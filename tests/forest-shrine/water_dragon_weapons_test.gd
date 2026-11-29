@@ -13,14 +13,81 @@ func equip_water(weapon:String):
  var item="weapon:water-dragon-boomerang" if weapon=="boomerang" else "weapon:"+weapon
  check(game.save_equipment_loadouts({Gear.character_key(37):{"1":item}},{},{}),"Equip Water Dragon "+weapon)
 
+func water_waves()->Array:
+ return game.crowd.army.presentation.effects.filter(func(effect):return effect.kind=="water-boomerang-wave")
+
+func shoot_bow(actor:Hero,enemy:Ninja):
+ var ability=actor.active_ability
+ ability.start_basic_attack(Vector3.FORWARD,enemy)
+ ability.tick(float(actor.model.normal_attack_pattern().contacts[0])/ability.primary_attack_tempo()+.002)
+
+func finish_arrows():
+ for i in 120:
+  for shot in shots:
+   if shot.pool_live:shot._physics_process(DT)
+
+func check_bow_contacts():
+ equip_water("bow");planted()
+ var p=game.player;var kit=p.active_ability;var army=game.army_runtime
+ var fx=game.crowd.army.presentation;var pool=Pool.service(game)
+ army.clear();game.model.enemies.clear();army.refresh_kits()
+ var enemy:Ninja=spawn(Vector3.FORWARD*18).target
+ var health:float=enemy.hp
+ shoot_bow(p,enemy)
+ check(shots.size()==1 and shots[0].water_contact_wave and water_waves().is_empty() and enemy.hp==health,"Water bow releases one arrow before any wave or damage")
+ if shots.size()!=1:return
+ check(shots[0].impact_sound==p.model.single_strike_sound(p.model.normal_attack_pattern().attack),"Water bow carries its prepared ice impact audio")
+ shots[0]._physics_process(DT)
+ check(water_waves().is_empty() and enemy.hp==health,"The arrow in flight leaves no wave")
+ var pose:Dictionary=p.model.normal_attack_pattern()
+ p.model.show_pose(5,float(pose.duration)*.8,false)
+ army.flush_presentation();fx.draw_effects();await water_capture("water-bow-release")
+ finish_arrows()
+ var effects=water_waves()
+ check(enemy.hp<health and effects.size()==1 and enemy.combat_bounds().grow(.05).has_point(effects[0].position),"A confirmed arrow hit creates one wave on the enemy's contact surface")
+ army.flush_presentation();fx.draw_effects();await water_capture("water-bow-impact")
+ fx.tick(.5);check(water_waves().is_empty(),"The bow wave expires in the shared effect pool")
+
+ planted();health=enemy.hp
+ shoot_bow(p,enemy)
+ shots[0].attack_ticket.accuracy=-100.0
+ finish_arrows()
+ check(enemy.hp==health and water_waves().is_empty(),"A dodged arrow creates no wave")
+
+ planted();health=enemy.hp
+ check(kit.counter_after_hit(Vector3.BACK,enemy.forest_id,true,false,Vector3.INF,true),"Start a Water bow counter")
+ if not kit.shin_counter.is_empty():kit.tick_shin_counter(float(kit.shin_counter.contact)/p.attack_speed_multiplier()+.002)
+ check(shots.size()==1 and water_waves().is_empty(),"The counter arrow also waits for impact")
+ finish_arrows()
+ check(enemy.hp<health and water_waves().size()==1,"The counter arrow plays the same wave on hit")
+
+ planted()
+ var copies=preload("res://scripts/warcraft_mirrors.gd").new(p,0)
+ for i in 4:check(copies.reinforce(37,home+Vector3((i-1.5)*2,0,1)),"Warm a native bow copy")
+ var created:int=pool.created
+ for body in copies.bodies:shoot_bow(body,enemy)
+ check(shots.size()==4 and water_waves().is_empty(),"Four simultaneous copies release arrows without waves")
+ for shot in shots:shot.attack_ticket.accuracy=100.0
+ finish_arrows()
+ check(water_waves().size()==4 and pool.created==created,"Simultaneous impacts reuse warmed arrows and the shared wave pool")
+ copies.dispose();await frames(2)
+
+ planted();game.select_shin_skin(37,100050)
+ shoot_bow(p,enemy)
+ check(shots.size()==1 and not shots[0].water_contact_wave,"A pooled arrow for original Shin clears the Water bow setting")
+ finish_arrows()
+ check(water_waves().is_empty(),"Original Shin's bow plays its usual impact")
+ game.select_shin_skin(37,900050);planted()
+
 func run():
  create_timer(240).timeout.connect(func():printerr("WATER_WEAPONS_TIMEOUT");quit(1))
  DirAccess.make_dir_recursive_absolute(WATER_EVIDENCE);root.size=Vector2i(1100,760);root.set_flag(Window.FLAG_NO_FOCUS,true)
- game=load("res://scenes/forest_title.tscn").instantiate();game.settings_path=cfg;root.add_child(game);current_scene=game;await frames(3)
+ var doc=load("res://scripts/forest/forest_map_document.gd").new();doc.load_wind_meadow()
+ await setup_fixture(doc.data)
  game.set_process(false);game.set_physics_process(false);game.player.set_physics_process(false);game.camera_rig.set_process(false)
  game.army_runtime.set_process(false);game.army_runtime.set_physics_process(false)
  game.settings.gear_loadouts={};game.settings.skill_item_loadouts={};game.settings.forest_pet_loadout=[]
- game.begin_arena();game.choose_rogue_character(37);game.select_shin_skin(37,900050);await frames(2);game.equipment_hub.enter_map();await frames(3)
+ game.player.select_character(37);game.select_shin_skin(37,900050)
  game.clear_menu();game.playing=true;game.paused=false;paused=false;game.forest_ui.hide();game.music.stop()
  game.model.waves.crossgate_pet_test=true;game.model.waves.patrol_posts.clear()
  home=Vector3(40,0,60);home.y=game.model.surface_height(home.x,home.z)+.05;game.model.update_vision(home)
@@ -46,6 +113,7 @@ func run():
    kit.shin_counter_equipped=true
    check(kit.counter_after_hit(Vector3.BACK,0,false),"Special spear counter starts with selected water art")
    kit.tick_shin_counter(.12);await water_capture("special-counter-blue");kit.clear_shin_counter()
+ await check_bow_contacts()
  equip_water("boomerang");planted();game.army_runtime.clear();game.model.enemies.clear();game.army_runtime.refresh_kits()
  var victim=spawn(Vector3.FORWARD*18);game.army_runtime.flush_presentation();var before:float=victim.target.hp
  kit.start_attack();var pattern:Dictionary=model.normal_attack_pattern();var rate=p.attack_speed_multiplier()

@@ -36,7 +36,8 @@ func prepare_projectiles():
  if hero.model.gear_external:
   super.prepare_projectiles();return
  var throw_duration:float=hero.model.appearance.clips["7:0"].duration
- var in_flight=ceili(dagger_range()/DAGGER_SPEED/throw_duration)*int(hero.model.fighter.get("kunai_count",1))
+ var throw_rate=minf(hero.ATTACK_SPEED_CAP,hero.base_attack_speed_multiplier()*AttackChain.MAX_MULTIPLIER)
+ var in_flight=ceili(dagger_range()/DAGGER_SPEED/throw_duration*throw_rate)+1
  if hero.model.combo_glow!=null:
   in_flight+=int(Skills.effective(hero,hero.RogueRoster.crossgate_profile(hero.character_id).id+"/blade-dance","count"))
  Pool.service(game).warm(hero,Shot,"maze_dagger",{"kind":"maze_dagger"},in_flight)
@@ -324,34 +325,13 @@ func throw_dagger():
  var origin=hero.auto_aim_origin()
  var direction=hero.facing
  var target=fire_target.get_ref() if fire_target!=null else null
+ if fire_target!=null and (not is_instance_valid(target) or target.dead):target=AttackChain.nearest_visible_target(hero,origin,dagger_range())
  if is_instance_valid(target) and not target.dead:
   var offset=AttackChain.aim_point(target,origin)-origin
   if offset.length_squared()>.0001:direction=offset.normalized()
  face_dagger(direction)
  hero.play_sound("cg_dagger_throw",.8,ticket)
- var count:int=1 if hero.model.beast_master else hero.model.fighter.get("kunai_count",1)
- var second_target=target
- if count>1:
-  var closest=dagger_range()*dagger_range()
-  for enemy in AttackChain.enemy_candidates(game,origin,dagger_range()):
-   if not is_instance_valid(enemy) or enemy.dead or enemy==target:continue
-   if game.has_method("forest_enemy_visible") and not game.forest_enemy_visible(enemy):continue
-   var point=AttackChain.aim_point(enemy,origin)
-   var distance=origin.distance_squared_to(point)
-   if distance>closest or not AttackChain.clear_line(hero,origin,point):continue
-   closest=distance;second_target=enemy
-  if not is_instance_valid(target) or target.dead:target=second_target
- var side=direction.cross(Vector3.UP).normalized()
- var volley_ticket=ticket.duplicate()
- if volley_ticket.has("sure_strike_damage"):volley_ticket.sure_strike_damage/=count
- for i in count:
-  var start=origin+side*(i-(count-1)*.5)*.6
-  var aim_target=target if i==0 else second_target
-  var shot_direction=direction
-  if is_instance_valid(aim_target) and not aim_target.dead:
-   var offset=AttackChain.aim_point(aim_target,start)-start
-   if offset.length_squared()>.0001:shot_direction=offset.normalized()
-  launch_dagger(start,shot_direction,volley_ticket,weakref(aim_target) if count>1 and is_instance_valid(aim_target) and not aim_target.dead else null)
+ launch_dagger(origin,direction,ticket.duplicate())
 
 func throw_blade_dance():
  var origin:Vector3=hero.auto_aim_origin()

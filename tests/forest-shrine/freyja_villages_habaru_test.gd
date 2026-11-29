@@ -1725,8 +1725,8 @@ func check_il_habaru_alyut():
 func check_habaru_slimes():
  for i in 6:await physics_frame
  var slimes=game.model.enemies.values()
- check(slimes.size()==42 and slimes.all(func(e):return e.skin==Habaru.GREEN_SLIME and game.army_runtime.handles.has(e.id)),
-  "Each Habaru passage has forty-two native green slimes")
+ check(slimes.filter(func(e):return e.has("habaru_slime_slot")).size()==42 and slimes.all(func(e):return e.skin==Habaru.GREEN_SLIME and game.army_runtime.handles.has(e.id)),
+  "Each Habaru passage retains forty-two source slots and uses native green slimes")
  check(Habaru.motions().variants[Habaru.GREEN_SLIME].id==101500,"The patrol uses the original green slime sprite")
 
 func check_habaru_slime_contact():

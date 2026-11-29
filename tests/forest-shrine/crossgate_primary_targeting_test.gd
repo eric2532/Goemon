@@ -78,8 +78,8 @@ func verify_weapon(character:int,weapon:String):
  if ranged:
   check(not shots.is_empty() and p.position.distance_to(start)<.2,stem+" holds its ranged position with a nearer enemy present")
   if weapon=="bow":check(near.hp==near.max_hp,stem+" sends its arrow to the marked target")
-  if p.model.daggers and p.model.fighter.get("kunai_count",1)>1:
-   check(near.hp<near.max_hp,stem+" connects both blades without earning an extra step")
+  if p.model.daggers:
+   check(shots.size()==1 and near.hp==near.max_hp,stem+" releases one blade and skips the nearer flank")
   var tempo=minf(p.ATTACK_SPEED_CAP,p.attack_speed_multiplier()*1.1)
   before_attack_click=game.voice_idx
   click_attack()

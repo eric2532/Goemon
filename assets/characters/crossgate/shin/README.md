@@ -1,5 +1,28 @@
 # Shin · Blue Cross Gate
 
+## 水龍 dagger waves at contact — 2026-11-29
+
+The dagger uses the same three directional blue wave drawings as the bow and
+custom boomerang. The initial throw and its follow-up each play a wave from
+their own confirmed hit position. Normal throws, counters and native copies
+use the existing projectile contact hook and shared effect pool.
+
+Run the all-weapons preparation commands below with `--weapon kunai` on the
+first command. The in-game frames and verification logs are in
+`build/Other Files/Asset Toolkit/Water Dagger Contact/`.
+
+## 水龍 bow wave at contact — 2026-11-29
+
+The bow plays its blue wave at confirmed arrow contact, including counters and
+native copies. All eight facings use the same three recovered wave drawings as
+the custom boomerang. The bow's attack atlas carries the original body and
+weapon poses with their native draw and release timing.
+
+For this route, run the all-weapons preparation commands below with
+`--weapon bow` on the first command. The existing `boomerang/contact-wave.png`
+provides the shared effect atlas. The rendered checks are in
+`water_dragon_weapons_test.gd`.
+
 ## 水龍 boomerang wave at contact — 2026-11-25
 
 The custom 水龍 Boomerang's blue wave now plays at confirmed enemy contact,
@@ -83,12 +106,11 @@ or foot colors as grip candidates. Bow retains its native armed poses and posed 
 decorative arc is fitted to the palm and limb ends. Native running hides the bow;
 do not invent a visible bow where the original body hides it.
 
-All new attacks bake the existing blue Gold Lightning wave behind their original
-body, aligned to each native contact/release. There is no extra effect hit or
-runtime sprite fitting. The spear special counter also reuses a cool-palette copy of its original
-counter burst, preserving the chroma key and returning to the original effect
-when another skin is selected. Basic counters use the equipped normal frames, including
-recovery and the wave, through the existing shadow player.
+Melee attack frames carry the existing blue Gold Lightning wave.
+The bow, dagger and custom boomerang use the shared wave at projectile contact.
+The spear special counter reuses a cool-palette copy of its original burst,
+with the chroma key preserved. Basic counters use the equipped normal frames
+through the existing shadow player.
 
 Impacts layer 水精 attack 264 onto each native weapon impact using prepared PCM
 mixes 900010–900014. Thrown weapons reuse the existing sword impact plus ice.

@@ -59,8 +59,7 @@ func run():
   shots.clear();var hp=enemy.hp
   p.active_ability.start_basic_attack(Vector3.FORWARD,enemy)
   p.active_ability.tick(float(p.model.normal_attack_pattern().duration)/p.attack_speed_multiplier()+.02)
-  var count=int(p.model.fighter.get("kunai_count",1)) if p.model.daggers else 1
-  check(shots.size()==count and shots.all(func(shot):return shot.kind==route[2]),"Actual attack releases "+route[2])
+  check(shots.size()==1 and shots[0].kind==route[2],"Actual attack releases "+route[2])
   if shots.is_empty():continue
   check(shots.all(func(shot):return shot.attack_ticket.get("projectile",false)),"Native hit is marked ranged "+route[2])
   for i in 240:
@@ -79,7 +78,7 @@ func run():
    p.active_ability.cancel(true);p.attack_chain.reset();shots.clear()
    p.active_ability.start_basic_attack(Vector3.FORWARD,enemy)
    p.active_ability.tick(float(p.model.normal_attack_pattern().duration)/p.attack_speed_multiplier()+.02)
-   check(shots.size()==count and shots.all(func(shot):return shot.attack_ticket.get("projectile",false)),"Reused flight retains ranged attribution "+route[2])
+   check(shots.size()==1 and shots[0].attack_ticket.get("projectile",false),"Reused flight retains ranged attribution "+route[2])
    pool.release_owner(p)
   check(pool.created==created and pool.misses==misses,"Repeated attacks reuse prepared projectiles "+route[2])
   game.respawn_left=1;await tick(30)

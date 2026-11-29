@@ -75,6 +75,7 @@ static func complete_destination(source:int)->bool:
  return int(row.get("recorded",0))==int(row.get("cells",-1))
 
 static func can_travel(game,source:int,cell:Vector2i)->bool:
+ if source in game.FalanTour.Winter.Recovered.CLOSED_ICE_ROOMS:return false
  if not complete_destination(source):return false
  if source in [100,300]:return not field_destination(source,cell).is_empty()
  if source==15531 and cell==Vector2i(49,32):cell=load("res://scripts/forest/forest_university_region.gd").landing_cell(source,cell,Vector2i.RIGHT,game.model.seed_value)

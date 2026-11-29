@@ -39,6 +39,12 @@ const SLIME_LANES=13
 const SLIME_ENTRY_SLOTS=SLIME_LANES*12
 const SLIME_REBIRTH_GROWTH=1.1
 const ACTIVE_CAP=240
+const OUTDOOR_STATION_SPACING=7 # Source tiles between patrol groups.
+const OUTDOOR_ENTRY_CLEARANCE=8.0
+const DUNGEON_PATROL_CAP=96
+const PATROL_REFILL_DISTANCE=42.0
+const PATROL_REFILL_INTERVAL=.4
+const PATROL_REFILL_ATTEMPTS=32
 const ADVENTURE_PACK_SIZE=3
 const ROAD_SPAWN_INTERVAL=.2
 const MAP_SWARM_RESPAWN_SCALE=5.0
@@ -101,6 +107,14 @@ var snow_pending:Array=[]
 var snow_group_ids:Array[int]=[]
 var route_state:Dictionary={}
 var route_owned_posts:Dictionary={}
+var regional_population:Script
+var authored_patrols=false
+var patrol_cap=ACTIVE_CAP
+var explore_populated=false
+var patrol_stations:Array[Dictionary]=[]
+var patrol_station_cursor=0
+var patrol_refills=0
+var patrol_refill_clock=0.0
 var habaru_cells:Array=[]
 var elite_posts:Dictionary={}
 func _init(model):
@@ -148,6 +162,7 @@ func _init(model):
 			if clear:clear_posts.append(post)
 		patrol_posts=clear_posts
 	if East.owns_model(model):
+		regional_population=East
 		patrol_source=East;patrol_posts.clear();patrol_frame=Transform2D.IDENTITY
 		route_state=East.state(model)
 		var prepared:Dictionary=East.prepare(model);var enemy_keys=[]
@@ -155,6 +170,7 @@ func _init(model):
 			if East.available(int(member)) and East.companion(int(member)):enemy_keys.append(East.data().species[int(member)].key)
 		model.set_meta("east_enemy_pet_keys",enemy_keys)
 	elif Snow.owns(model.falan_floor):
+		regional_population=Snow
 		patrol_source=Snow;patrol_posts.clear();patrol_frame=Transform2D.IDENTITY
 		if model.falan_floor==51031:
 			for row in Shalena.posts(model.falan_floor,model.seed_value):
@@ -163,10 +179,13 @@ func _init(model):
 				var cell=Vector2i(((point-state.origin)/3.0).round())+Winter.Recovered.crop(model.falan_floor).position
 				if not Snow.in_scope(model.falan_floor,cell):patrol_posts.append(row[0]);patrol_levels.append(row[1])
 	elif University.owns(model.falan_floor):
+		regional_population=University
 		patrol_source=University;patrol_posts.clear();patrol_frame=Transform2D.IDENTITY
 	elif Elsa.owns(model.falan_floor):
+		regional_population=Elsa
 		patrol_source=Elsa;patrol_posts.clear();patrol_frame=Transform2D.IDENTITY
 	elif South.encounters_own(model):
+		regional_population=South
 		patrol_source=South.bank(model);route_state=South.state(model)
 		if model.falan_area in South.FREYJA_AREAS:patrol_posts.clear()
 		if model.falan_floor==15526:model.set_meta("east_enemy_pet_keys",["original:2911"])
@@ -180,6 +199,16 @@ func _init(model):
 	elif Shalena.owns(model.falan_floor):
 		patrol_source=Shalena;patrol_posts.clear();patrol_frame=Transform2D.IDENTITY
 		for row in Shalena.posts(model.falan_floor,model.seed_value):patrol_posts.append(row[0]);patrol_levels.append(row[1])
+	var floor_id:int=model.falan_floor
+	authored_patrols=regional_population==null and (
+		Habaru.SLIME_CELLS.has(floor_id)
+		or floor_id!=Undersea.SOKIA and Undersea.PATROLS.has(floor_id)
+		or Winter.LEVELS.has(floor_id)
+		or Winter.Decree.floor_number(floor_id)>0 and floor_id not in Winter.Decree.GUARDIAN_FLOORS
+		or Winter.Recovered.Beast.owns(floor_id) and floor_id!=Winter.Recovered.Beast.BOSS_ROOM
+		or Falken.Route.owns(floor_id) and floor_id!=Falken.ROOM
+		or floor_id!=Zombie.FINAL and model.FalanFrontier.Regions.Sites.ZOMBIE_FORMATIONS.has(floor_id))
+	if floor_id!=0 and has_explore_population() and not Winter.Recovered.outdoor(floor_id):patrol_cap=DUNGEON_PATROL_CAP
 	var regional_pet_keys:Array=University.prepare(model)
 	if not regional_pet_keys.is_empty():
 		var enemy_keys:Array=model.get_meta("east_enemy_pet_keys",[]).duplicate()
@@ -204,7 +233,8 @@ func begin()->bool:
 		if remaining_counts[Balance.TYPES.find(Roles.BOSS)]>0:boss_pending[0]=true
 	spawn_clock=0.0;random_spawn_clock=RANDOM_SPAWN_INTERVAL;kill_spawn_pending=0;spawned=0;dungeon_boss_id=0;spawn_groups.clear();undersea_source_requested=false;undersea_source_pending=false
 	swarm_active=false
-	if not patrol_posts.is_empty():spawn_clock=1.0
+	explore_populated=false
+	patrol_stations.clear();patrol_station_cursor=0;patrol_refills=0;patrol_refill_clock=0.0
 	patrol_owners.clear();patrol_cursor=-1 if patrol_source in [Shalena,Snow] else 0
 	slime_placement_cursors.fill(0);slime_arrivals.fill(0);slime_side_cursor=0
 	slime_return_turns.fill(true)
@@ -382,6 +412,9 @@ func invite_map_enemies():
 
 func enemy_defeated(enemy:Dictionary={}):
 	if m.phase!="wave":return
+	if enemy.get("explore_patrol",false):
+		patrol_refills+=1
+		if patrol_refills==1:patrol_refill_clock=PATROL_REFILL_INTERVAL
 	if is_instance_valid(m.army_runtime) and is_instance_valid(m.army_runtime.game.get("explore_access")):
 		m.army_runtime.game.explore_access.defeated(enemy)
 	if enemy.has("snow_quest_drop") and is_instance_valid(m.army_runtime):
@@ -400,7 +433,7 @@ func enemy_defeated(enemy:Dictionary={}):
 			if Snow.draw(bags,"beast_scale",range(100).map(func(i):return i<rate),rng):
 				UniversityRegion.item(tree,"beast_scale");m.army_runtime.game.toast("獲得地龍的鱗片")
 			tree.set_meta("university_drop_bags",bags)
-	if not crossgate_pet_test:kill_spawn_pending+=2
+	if m.falan_area.is_empty() and not crossgate_pet_test:kill_spawn_pending+=2
 	elif enemy.get("variant",-1)==Roles.SLIME and enemy.has("slime_side"):
 		slime_rebirths[enemy.slime_side].append({"skin":enemy.skin,"level":int(enemy.get("level",1))+1,"health_scale":enemy.health_scale*SLIME_REBIRTH_GROWTH,"damage_scale":enemy.damage_scale*SLIME_REBIRTH_GROWTH,"wave":released_waves+1})
 		slime_rebirth_pending+=1
@@ -572,11 +605,14 @@ func spawn_slimes(hero:Vector3)->bool:
 			return true
 	return false
 
-func tick_outer_road(delta:float,hero:Vector3):
-	if not m.FalanFrontier.enemy_exposed(m,Vector2(hero.x,hero.z)):return
-	spawn_clock-=delta
-	if spawn_clock>0:return
-	spawn_clock=(ROAD_SPAWN_INTERVAL if m.falan_area in ["east_gate","east_coast","north_coast"] else .5)*(MAP_SWARM_RESPAWN_SCALE if swarm_active else 1.0)
+func tick_outer_road(delta:float,hero:Vector3,initial:bool=false):
+	if not initial:
+		if not m.FalanFrontier.enemy_exposed(m,Vector2(hero.x,hero.z)):return
+		spawn_clock-=delta
+		if spawn_clock>0:return
+		spawn_clock=(ROAD_SPAWN_INTERVAL if m.falan_area in ["east_gate","east_coast","north_coast"] else .5)*(MAP_SWARM_RESPAWN_SCALE if swarm_active else 1.0)
+	var gates:Array=m.get_meta("falan_links",[]) if initial else []
+	var army=m.army_runtime
 	var released=0
 	if patrol_cursor<0:
 		var nearest=INF;patrol_cursor=0
@@ -586,7 +622,7 @@ func tick_outer_road(delta:float,hero:Vector3):
 			if distance>=64 and distance<nearest:nearest=distance;patrol_cursor=slot
 	var start=patrol_cursor
 	for offset in patrol_posts.size():
-		if m.enemies.size()>=ACTIVE_CAP:return
+		if m.enemies.size()>=patrol_cap:return
 		var slot=(start+offset)%patrol_posts.size()
 		if route_owned_posts.has(slot):continue
 		var owner:int=patrol_owners.get(slot,0)
@@ -600,12 +636,17 @@ func tick_outer_road(delta:float,hero:Vector3):
 			patrol_owners[slot]=-1
 			continue
 		var point=Vector3(at.x,m.surface_height(at.x,at.y),at.y)
-		if point.distance_squared_to(hero)<64.0:continue
+		if initial:
+			if not outdoor_station_clear(at,hero,gates):continue
+		elif point.distance_squared_to(hero)<64.0:continue
 		var footprint=patrol_source.TREE_FOOTPRINT if patrol_source.tree(post.z) else patrol_source.FOOTPRINT
 		var fit:float=patrol_fits[post.z]*Roles.MAP_ENEMY_SCALE
 		if not navigation.move_clear(point,footprint*fit):
 			patrol_owners[slot]=-1
 			continue
+		var world_point=point*m.falan_scale
+		if initial and is_instance_valid(army) and not army.native.can_reach(world_point,world_point,footprint*fit):continue
+		if initial and not spawn_space_clear(world_point,footprint*fit):continue
 		var elite=elite_posts.has(slot) and navigation.move_clear(point,footprint*fit*2.0)
 		var escorts:Array[Vector3]=[]
 		if elite:
@@ -615,21 +656,250 @@ func tick_outer_road(delta:float,hero:Vector3):
 			for post_offset:Vector3 in Formation.POSTS:
 				var at_=point+(right*post_offset.x+forward*post_offset.z)*spacing/m.falan_scale
 				at_.y=m.surface_height(at_.x,at_.z)
+				if initial and not outdoor_station_clear(Vector2(at_.x,at_.z),hero,gates):break
 				if at_.distance_squared_to(hero)<64.0 or not navigation.move_clear(at_,footprint*fit):break
+				var world_escort=at_*m.falan_scale
+				if initial and is_instance_valid(army) and not army.native.can_reach(world_escort,world_escort,footprint*fit):break
 				escorts.append(at_)
 			elite=escorts.size()==5
-			if elite and m.enemies.size()+6>ACTIVE_CAP:continue
+			if elite and m.enemies.size()+6>patrol_cap:continue
 		var enemy=spawn_patrol(post,point,elite,patrol_levels[slot] if patrol_source in [Shalena,Snow] else 0)
+		register_spawn(enemy)
 		if m.falan_floor==13001:enemy.map_patrol_slot=m.falan_floor*1000+slot
 		elif patrol_source in [Shalena,Snow]:enemy.source_patrol_slot=slot
 		if elite:
 			for member in 5:
 				var escort=spawn_patrol(post,escorts[member],false)
 				escort.elite_leader=enemy.id;escort.escort_slot=member;escort.facing=enemy.facing
+				register_spawn(escort)
 		patrol_owners[slot]=enemy.id
 		patrol_cursor=(slot+1)%patrol_posts.size()
 		released+=6 if elite else 1
-		if released>=(ADVENTURE_PACK_SIZE if m.falan_area in ["east_gate","east_coast","north_coast"] else 1):return
+		if not initial and released>=(ADVENTURE_PACK_SIZE if m.falan_area in ["east_gate","east_coast","north_coast"] else 1):return
+
+func has_explore_population()->bool:
+	return not m.falan_area.is_empty() and (regional_population!=null or authored_patrols or not patrol_posts.is_empty())
+
+func outdoor_station_clear(at:Vector2,hero:Vector3,gates:Array)->bool:
+	var clearance_squared=OUTDOOR_ENTRY_CLEARANCE*OUTDOOR_ENTRY_CLEARANCE
+	return at.distance_squared_to(Vector2(hero.x,hero.z))>=clearance_squared and m.FalanFrontier.enemy_exposed(m,at) and not m.FalanFrontier.Regions.village_contains(m.falan_area,at) and not gates.any(func(link):return at.distance_squared_to(link.at)<clearance_squared)
+
+func populate_explore(hero:Vector3):
+	if explore_populated or not has_explore_population():return
+	var army=m.army_runtime
+	if is_instance_valid(army) and army.navigation_revision!=m.navigation_revision:return
+	if authored_patrols and not is_instance_valid(army):return
+	explore_populated=true
+	hero/=m.falan_scale
+	var gates:Array=m.get_meta("falan_links",[]).duplicate()
+	if m.falan_floor==Undersea.SOKIA:gates.append({"at":Undersea.BOSS_AT})
+	if regional_population!=null:
+		if route_state.is_empty():route_state=Winter.Recovered.state(m.falan_floor,m.seed_value)
+		stage_regional_patrols(hero,gates)
+	var first_id:int=m.next_id
+	if not patrol_posts.is_empty():
+		begin_spawn_query()
+		tick_outer_road(0.0,hero,true)
+		end_spawn_query()
+	if authored_patrols:stage_authored_cave(hero)
+	if m.next_id>first_id:stage_extra_patrols(hero,gates,first_id)
+
+func stage_authored_cave(hero:Vector3):
+	var id:int=m.falan_floor
+	if Winter.LEVELS.has(id):tick_frostpass()
+	elif Winter.Decree.floor_number(id)>0 or Winter.Recovered.Beast.owns(id):tick_holy_decree()
+	elif Falken.Route.owns(id):tick_falken()
+	elif Habaru.SLIME_CELLS.has(id):tick_habaru_slimes()
+	elif Undersea.PATROLS.has(id):tick_undersea(hero)
+	else:tick_zombie_cave(hero,m.FalanFrontier.Regions.Sites.ZOMBIE_FORMATIONS[id])
+
+func patrol_candidate_cells(state:Dictionary,spacing:int,map_rng:RandomNumberGenerator)->Array:
+	var cells=[]
+	var alternate=false
+	var start=2 if spacing==OUTDOOR_STATION_SPACING else 1
+	for y in range(start,state.size.y,spacing):
+		@warning_ignore("integer_division")
+		var first=start+spacing/2 if alternate else start
+		alternate=not alternate
+		for x in range(first,state.size.x,spacing):
+			var cell=Vector2i(x,y)
+			if Winter.Recovered.open(state.bits,state.size,cell):cells.append(cell)
+	return Shalena.refill(cells,map_rng)
+
+func stage_regional_patrols(hero:Vector3,gates:Array):
+	var population=regional_population
+	var eastern=population==East
+	var route=population==South
+	var indoors=patrol_cap==DUNGEON_PATROL_CAP
+	var army=m.army_runtime
+	var entry:Vector3=hero*m.falan_scale
+	var ally_radius:float=.55*m.falan_scale
+	var connected_entry=indoors and is_instance_valid(army) and army.native.can_reach_ally(entry,entry,ally_radius)
+	var items:Dictionary=army.get_tree().get_meta(UniversityRegion.ITEMS,{}) if is_instance_valid(army) else {}
+	var map_rng=RandomNumberGenerator.new()
+	map_rng.seed=m.seed_value+m.falan_area.hash()+m.falan_floor
+	var banks:Dictionary={}
+	var groups=0
+	var crop=Winter.Recovered.crop(m.falan_floor,m.seed_value).position if population in [Snow,University,Elsa] else Vector2i.ZERO
+	var spacing=4 if indoors else OUTDOOR_STATION_SPACING
+	var spare_stride=5 if indoors else 8
+	var reserved={}
+	for cell:Vector2i in patrol_candidate_cells(route_state,spacing,map_rng):
+		if m.enemies.size()>=patrol_cap:break
+		var point:Vector2=route_state.origin+Vector2(cell)*3.0
+		if not outdoor_station_clear(point,hero,gates):continue
+		var zone=patrol_zone_at(cell,point,crop)
+		if zone.is_empty() or zone.groups.is_empty():continue
+		if m.falan_floor==Undersea.SOKIA:
+			zone=zone.duplicate()
+			zone.groups=zone.groups.filter(func(choice):return str(choice[0]) not in ["9033","9034"])
+		var party=East.group(zone,banks,map_rng,items) if eastern else South.group(zone,banks,map_rng,items) if route else population.group(zone,banks,map_rng)
+		if party.is_empty() or m.enemies.size()+party.size()>patrol_cap:continue
+		if eastern and party.any(func(member):return not East.available(int(member[0]))):continue
+		var stations:Array[Dictionary]=[]
+		var party_cells:Array[Vector2i]=[]
+		for offset:Vector2i in [Vector2i.ZERO,Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN,Vector2i(-1,-1),Vector2i(1,-1),Vector2i(-1,1),Vector2i(1,1),Vector2i(-2,0),Vector2i(2,0),Vector2i(0,-2),Vector2i(0,2)]:
+			var candidate=cell+offset
+			if reserved.has(candidate) or not Winter.Recovered.open(route_state.bits,route_state.size,candidate):continue
+			var at:Vector2=route_state.origin+Vector2(candidate)*3.0
+			if not outdoor_station_clear(at,hero,gates) or patrol_zone_at(candidate,at,crop).get("id")!=zone.id:continue
+			if m.falan_floor==Undersea.SOKIA and at.distance_squared_to(Undersea.BOSS_AT)<32.*32.:continue
+			var member:Array=party[stations.size()]
+			var radius=regional_member_radius(population,member[0],route)
+			var world:Vector3=m.world_point(at)
+			if not patrol_ground_clear(world,radius):continue
+			if connected_entry and not army.native.can_reach_ally(entry,world,ally_radius):continue
+			if stations.any(func(other):return world.distance_squared_to(other.point)<pow(radius+other.radius,2)):continue
+			stations.append({"point":world,"radius":radius,"zone":zone,"member":member,"owner":0})
+			party_cells.append(candidate)
+			if stations.size()==party.size():break
+		if stations.size()!=party.size():continue
+		var snow_trial=population==Snow and m.falan_floor==15522 and party.any(func(member):return int(Snow.data().species[int(member[0])].id)==101413)
+		for i in stations.size():
+			reserved[party_cells[i]]=true
+			var station=stations[i]
+			if snow_trial:station.snow_quest_drop="snow_alraune" if int(Snow.data().species[int(party[i][0])].id)==101413 else "snow_mutant"
+			patrol_stations.append(station)
+			# Leave empty stations in every region for kills made near occupied patrols.
+			if groups%spare_stride!=spare_stride-1 or snow_trial:spawn_patrol_station(station)
+		groups+=1
+	if not indoors and m.enemies.size()<patrol_cap:
+		# Keep a few distant vacancies on smaller roads without thinning their opening crowds.
+		var vacancies=patrol_stations.filter(func(station):return station.owner==0)
+		var extra=clampi(vacancies.size()-8,0,patrol_cap-m.enemies.size())
+		for i in extra:spawn_patrol_station(vacancies[i])
+
+func patrol_zone_at(cell:Vector2i,at:Vector2,crop:Vector2i)->Dictionary:
+	if regional_population==East:
+		if m.falan_floor==0 and not South.encounter_scope(m,at):return {}
+		if m.FalanFrontier.Regions.private_source_context!=null and not East.encounter_scope(m,at):return {}
+		return East.zone_at(m.falan_floor,East.source_cell(m,at))
+	if regional_population==South:
+		if not South.encounter_scope(m,at):return {}
+		var source_map:int=m.falan_floor if m.falan_area=="interior" else 300 if m.falan_area in South.SOKIA_AREAS else 100
+		return South.zone_at(source_map,South.source_cell(m,at))
+	if regional_population==Snow and not Snow.in_scope(m.falan_floor,cell+crop):return {}
+	return regional_population.zone_at(m.falan_floor,cell+crop)
+
+func patrol_ground_clear(point:Vector3,radius:float)->bool:
+	if not navigation.move_clear(point/m.falan_scale,radius):return false
+	return not is_instance_valid(m.army_runtime) or m.army_runtime.native.can_reach(point,point,radius)
+
+func stage_extra_patrols(hero:Vector3,gates:Array,first_id:int):
+	var templates:Array[Dictionary]=[]
+	for id in range(first_id,m.next_id):
+		var row:Dictionary=m.enemies[id]
+		if not row.has("patrol_radius") or row.get("boss",false) or row.get("elite",false) or row.has("elite_leader"):continue
+		row.explore_patrol=true
+		var template={}
+		for key in ["variant","skin","footprint","enemy_name","level","max_hp","health_scale","damage_scale","xp_reward_tenths","patrol_radius","frontier_patrol","beast_scale_drop"]:
+			if row.has(key):template[key]=row[key]
+		templates.append(template)
+		var radius=patrol_template_radius(template)
+		patrol_stations.append({"point":row.pos,"radius":radius,"template":template,"owner":row.id})
+	if templates.is_empty():return
+	var map_rng=RandomNumberGenerator.new();map_rng.seed=m.seed_value+m.falan_floor
+	var points=[]
+	if m.falan_floor!=0:
+		var indoor=load("res://scripts/forest/forest_falan_interior.gd")
+		var floor_:Array=indoor.floor_info(m.falan_floor,m.seed_value)
+		var state={"size":floor_[0],"origin":floor_[1],"bits":indoor.walk_mask(m.falan_floor,floor_[0],floor_[2].hex_decode(),m.seed_value)}
+		for cell:Vector2i in patrol_candidate_cells(state,2,map_rng):points.append(state.origin+Vector2(cell)*3.0)
+	else:
+		for station in patrol_stations:
+			if not station.has("template"):continue
+			for offset in [Vector2(9,0),Vector2(-9,0),Vector2(0,9),Vector2(0,-9)]:
+				points.append(Vector2(station.point.x,station.point.z)/m.falan_scale+offset)
+	begin_spawn_query()
+	var added=0
+	var extra=mini(templates.size(),maxi(0,patrol_cap-m.enemies.size())) if m.falan_floor!=0 else 0
+	@warning_ignore("integer_division")
+	var spare=maxi(4,templates.size()/4)
+	for at:Vector2 in points:
+		if extra==0 and spare==0:break
+		if not outdoor_station_clear(at,hero,gates):continue
+		var template=templates[added%templates.size()]
+		var world:Vector3=m.world_point(at)
+		var radius=patrol_template_radius(template)
+		if not patrol_ground_clear(world,radius) or not spawn_space_clear(world,radius):continue
+		if patrol_stations.any(func(station):return world.distance_squared_to(station.point)<pow(radius+station.radius,2)):continue
+		var station={"point":world,"radius":radius,"template":template,"owner":0}
+		patrol_stations.append(station)
+		if extra>0 and (added%5!=4 or spare==0):
+			register_spawn(spawn_patrol_station(station))
+			extra-=1
+		else:
+			spare-=1
+		added+=1
+	end_spawn_query()
+
+func patrol_template_radius(template:Dictionary)->float:
+	var radius:float=template.get("footprint",Roles.footprint_radius(template.variant,m.balance.enemy_size_mult))
+	var army=m.army_runtime
+	if is_instance_valid(army) and not army.pet_geometry.is_empty() and template.variant in [Roles.SLIME,Roles.CAVE_BEAR,Roles.GATEKEEPER_HOUND]:
+		var dimensions=preload("res://scripts/forest/crowd/pet_dimensions.gd")
+		radius*=army.pet_geometry[dimensions.offset(template.variant,int(template.get("skin",0)))+6]
+	return radius
+
+func spawn_patrol_station(station:Dictionary)->Dictionary:
+	var enemy:Dictionary
+	if station.has("template"):
+		var template:Dictionary=station.template
+		enemy=spawn_enemy(template.variant,station.point,-1,int(template.get("skin",0)))
+		enemy.merge(template,true)
+		enemy.hp=enemy.max_hp
+	else:
+		enemy=spawn_regional_member(regional_population,station.zone,station.member,station.point/m.falan_scale,regional_population==South)
+		enemy.patrol_radius=10.0 if m.falan_floor!=0 else Patrols.LEASH
+		if station.has("snow_quest_drop"):enemy.snow_quest_drop=station.snow_quest_drop
+	enemy.explore_patrol=true
+	station.owner=enemy.id
+	return enemy
+
+func tick_patrol_refills(delta:float,hero:Vector3):
+	if patrol_refills<=0 or patrol_stations.is_empty():return
+	var army=m.army_runtime
+	if not is_instance_valid(army) or army.navigation_revision!=m.navigation_revision:return
+	if m.enemies.size()>=patrol_cap:return
+	patrol_refill_clock-=delta
+	if patrol_refill_clock>0:return
+	patrol_refill_clock=PATROL_REFILL_INTERVAL
+	for attempt in mini(PATROL_REFILL_ATTEMPTS,patrol_stations.size()):
+		var station=patrol_stations[patrol_station_cursor]
+		patrol_station_cursor=(patrol_station_cursor+1)%patrol_stations.size()
+		var point:Vector3=station.point
+		if m.enemies.has(station.owner) or Vector2(point.x-hero.x,point.z-hero.z).length_squared()<PATROL_REFILL_DISTANCE*PATROL_REFILL_DISTANCE:continue
+		if not patrol_ground_clear(point,station.radius):continue
+		if not army.query_aabb(AABB(point-Vector3(3,2,3),Vector3(6,6,6)),0).is_empty():continue
+		if station.has("member") and station.member.size()>3:
+			var route=regional_population==South
+			if route or regional_population==East and station.zone.get("source_party_contract",false):
+				var items:Dictionary=army.get_tree().get_meta(UniversityRegion.ITEMS,{})
+				var allowed=South.eligible_groups(station.zone,items,null if route else East.data().groups)
+				if not allowed.any(func(choice):return choice[0]==station.member[3]):continue
+		spawn_patrol_station(station)
+		patrol_refills-=1
+		return
 
 func spawn_patrol(post:Vector4i,point:Vector3,elite:bool,level_:int=0)->Dictionary:
 	var enemy=spawn_enemy(Roles.SLIME,point*m.falan_scale,-1,post.z)
@@ -678,10 +948,9 @@ func tick_habaru_slimes():
 	var cells:Array=habaru_patrol_cells()
 	for i in cells.size():
 		var slot:int=m.falan_floor*100+i
-		if slain.has(slot):continue
 		var at=(Vector2(cells[i])-Vector2(25,25))*3.0
 		var enemy=spawn_enemy(Roles.SLIME,m.world_point(at),-1,Habaru.GREEN_SLIME)
-		enemy.habaru_slime_slot=slot
+		if not slain.has(slot):enemy.habaru_slime_slot=slot
 		CaveProgression.apply(enemy,CaveProgression.HABARU[Habaru.GREEN_SLIME],_simulation_stats(Roles.SLIME),12 if m.falan_floor==11003 else 16)
 		enemy.footprint=.68
 		enemy.patrol_radius=8.0
@@ -738,6 +1007,7 @@ func tick_undersea(hero:Vector3,regular:bool=true):
 		for i in patrols.size():
 			var slot:int=m.falan_floor*100+i
 			if not slain.has(slot):spawn_undersea(slot,patrols[i][0],patrols[i][1],true)
+			elif authored_patrols:spawn_undersea(-1,patrols[i][0],patrols[i][1],true)
 		spawned=1
 	if m.falan_floor!=Undersea.SOKIA or Vector2(hero.x,hero.z).distance_squared_to(Undersea.BOSS_AT)>17.0*17.0:return
 	if not slain.has(0):
@@ -750,7 +1020,7 @@ func tick_undersea(hero:Vector3,regular:bool=true):
 
 func spawn_undersea(slot:int,at:Vector2,skin:int,patrol:bool)->Dictionary:
 	var enemy=spawn_enemy(Roles.SLIME,m.world_point(at),-1,skin)
-	enemy.undersea_slot=slot
+	if slot>=0:enemy.undersea_slot=slot
 	if patrol:enemy.patrol_radius=8.0
 	enemy.footprint=1.12 if skin==0 else .82
 	CaveProgression.apply(enemy,CaveProgression.UNDERSEA[skin],Undersea.STATS,0 if skin==0 else 26 if m.falan_floor==15593 else 20)
@@ -766,11 +1036,11 @@ func tick_zombie_cave(hero:Vector3,formation:Array):
 		var boss=skin==0
 		var hellhound=skin==Zombie.HELLHOUND
 		var slot=0 if boss else m.falan_floor*10+i
-		if slain.has(slot):continue
+		if slain.has(slot) and (boss or not authored_patrols):continue
 		var at:Vector2=formation[i][0]
 		if m.falan_floor==ZombieMaze.ROOM and i>=lab_count:at=ZombieMaze.patrol_point(i-lab_count,m.seed_value)
 		var enemy=spawn_enemy(Roles.SLIME,m.world_point(at),-1,skin)
-		enemy.zombie_slot=slot
+		if not slain.has(slot):enemy.zombie_slot=slot
 		if boss:mark_dungeon_boss(enemy)
 		enemy.patrol_radius=15.0 if boss else 12.0
 		enemy.footprint=.95 if boss else .84 if hellhound else .72
@@ -924,7 +1194,7 @@ func tick_map_encounters(hero:Vector3,route:bool=false):
 	if snow_distance<encounter_step and snow_pending.is_empty():return
 	# Other branches share this map; distant patrols must not suppress this corridor.
 	var nearby=AABB((hero-Vector3(24,12,24))*m.falan_scale,Vector3(48,24,48)*m.falan_scale)
-	if not m.army_runtime.query_aabb(nearby,0).is_empty():snow_distance=0.0;return
+	if not undersea_source_pending and not m.army_runtime.query_aabb(nearby,0).is_empty():snow_distance=0.0;return
 	var maps=Winter.Recovered
 	var eastern=East.owns_model(m)
 	var population=East if eastern else South if route else University if University.owns(m.falan_floor) else Elsa if Elsa.owns(m.falan_floor) else Snow
@@ -967,51 +1237,61 @@ func tick_map_encounters(hero:Vector3,route:bool=false):
 			if gates.any(func(link):return point.distance_squared_to(link.at)<36):continue
 			var at=Vector3(point.x,m.surface_height(point.x,point.y),point.y)
 			var member:int=snow_pending[mini(positions.size(),snow_pending.size()-1)][0]
-			var skin:int=int(population.data().species[member].skin) if route or population==University or eastern else member
-			var radius:float
-			if eastern:radius=East.radius(member)
-			elif population==University:radius=University.radius(member)
-			else:radius=(South.footprint(member) if route else population.TREE_FOOTPRINT if population.tree(skin) else population.FOOTPRINT)*patrol_fits[skin]*Roles.MAP_ENEMY_SCALE
+			var radius=regional_member_radius(population,member,route)
 			if not navigation.move_clear(at,radius):continue
 			if not m.army_runtime.native.can_reach(hero*m.falan_scale,at*m.falan_scale,radius):continue
+			var world=at*m.falan_scale
+			if undersea_source_pending and not m.army_runtime.query_aabb(AABB(world-Vector3(2,1,2),Vector3(4,5,4)),0).is_empty():continue
 			positions.append(at)
 			if positions.size()==snow_pending.size():break
 		if positions.size()==snow_pending.size():break
 	if positions.size()!=snow_pending.size():return
 	var snow_trial=population==Snow and m.falan_floor==15522 and snow_pending.any(func(member):return int(population.data().species[int(member[0])].id)==101413)
 	for i in snow_pending.size():
-		var member:Array=snow_pending[i];var skin:int=int(population.data().species[member[0]].skin) if route or population==University or eastern else int(member[0])
-		var species:Dictionary=population.data().species[member[0]]
-		var road=route and m.falan_area!="interior"
-		var role=Roles.GATEKEEPER_HOUND if eastern and East.companion(int(member[0])) or population==University and University.companion(int(member[0])) else Roles.SLIME
-		var enemy=spawn_patrol(Vector4i(0,0,skin,int(zone.id)),positions[i],false) if road else spawn_enemy(role,positions[i]*m.falan_scale,-1,skin)
-		if route and m.falan_floor==Undersea.SOKIA and undersea_source_pending:enemy.explore_undersea_member=true
-		if role==Roles.GATEKEEPER_HOUND:enemy.skin=skin
-		if road:
-			enemy.level=int(member[1]);enemy.xp_reward_tenths=Roles.level_xp_tenths(enemy.level);enemy.enemy_name=species.name;enemy.erase("patrol_radius")
-		else:
-			var hp=500 if route and int(member[0])==0 else 450 if route and int(member[0])==2 else 400 if route and int(member[0])==3 else 300
-			if route and m.falan_floor in Prayer.FLOORS:hp=int(species.native_hp_per_level)
-			CaveProgression.apply(enemy,[species.name,member[1],hp,false],Roles.stats(role) if role==Roles.GATEKEEPER_HOUND else patrol_source.STATS)
-		enemy.footprint=South.footprint(int(member[0])) if route else population.TREE_FOOTPRINT if population.tree(skin) else population.FOOTPRINT
-		if route:enemy.route_encounter=int(zone.id)
-		else:enemy.snow_encounter=int(zone.id)
-		if (route or eastern and (zone.get("freyja_source",false) or zone.get("freyja_trial_source",false) or zone.get("wind_tower_source",false) or zone.get("source_party_contract",false))) and member.size()>3:
-			enemy.source_enemy=member[2];enemy.source_group=member[3]
-			if zone.get("freyja_trial_source",false) or zone.get("wind_tower_source",false) or zone.get("source_party_contract",false):
-				for original in population.data().groups[str(member[3])].source_members:
-					if str(original.enemy_id)==str(member[2]):enemy.enemy_name=original.name;break
-			if m.falan_floor in Prayer.FLOORS:
-				enemy.source_dungeon_config=301;enemy.source_dungeon_floor=Prayer.FLOORS.find(m.falan_floor)+1;enemy.source_encounter=15001
-			if member[2] in ["9067","9068"]:
-				enemy.undersea_slot=0;enemy.footprint=1.12
-				CaveProgression.apply(enemy,CaveProgression.UNDERSEA[0],Undersea.STATS)
-				mark_dungeon_boss(enemy)
+		var member:Array=snow_pending[i]
+		var enemy=spawn_regional_member(population,zone,member,positions[i],route)
 		if snow_trial:
-			enemy.snow_quest_drop="snow_alraune" if int(species.id)==101413 else "snow_mutant"
+			enemy.snow_quest_drop="snow_alraune" if int(population.data().species[member[0]].id)==101413 else "snow_mutant"
 		snow_group_ids.append(enemy.id)
 	snow_pending=[];snow_distance=0.0
 	if undersea_source_pending:undersea_source_pending=false;undersea_source_requested=true
+
+func regional_member_radius(population:Script,member:int,route:bool)->float:
+	if population==East:return East.radius(member)
+	if population==University:return University.radius(member)
+	var skin:int=int(population.data().species[member].skin) if route else member
+	return (South.footprint(member) if route else population.TREE_FOOTPRINT if population.tree(skin) else population.FOOTPRINT)*patrol_fits[skin]*Roles.MAP_ENEMY_SCALE
+
+func spawn_regional_member(population:Script,zone:Dictionary,member:Array,point:Vector3,route:bool)->Dictionary:
+	var eastern=population==East
+	var species:Dictionary=population.data().species[member[0]]
+	var skin:int=int(species.skin) if route or population==University or eastern else int(member[0])
+	var road=route and m.falan_area!="interior"
+	var role=Roles.GATEKEEPER_HOUND if eastern and East.companion(int(member[0])) or population==University and University.companion(int(member[0])) else Roles.SLIME
+	var enemy=spawn_patrol(Vector4i(0,0,skin,int(zone.id)),point,false) if road else spawn_enemy(role,point*m.falan_scale,-1,skin)
+	if route and m.falan_floor==Undersea.SOKIA and undersea_source_pending:enemy.explore_undersea_member=true
+	if role==Roles.GATEKEEPER_HOUND:enemy.skin=skin
+	if road:
+		enemy.level=int(member[1]);enemy.xp_reward_tenths=Roles.level_xp_tenths(enemy.level);enemy.enemy_name=species.name;enemy.erase("patrol_radius")
+	else:
+		var hp=500 if route and int(member[0])==0 else 450 if route and int(member[0])==2 else 400 if route and int(member[0])==3 else 300
+		if route and m.falan_floor in Prayer.FLOORS:hp=int(species.native_hp_per_level)
+		CaveProgression.apply(enemy,[species.name,member[1],hp,false],Roles.stats(role) if role==Roles.GATEKEEPER_HOUND else patrol_source.STATS)
+	enemy.footprint=South.footprint(int(member[0])) if route else population.TREE_FOOTPRINT if population.tree(skin) else population.FOOTPRINT
+	if route:enemy.route_encounter=int(zone.id)
+	else:enemy.snow_encounter=int(zone.id)
+	if (route or eastern and (zone.get("freyja_source",false) or zone.get("freyja_trial_source",false) or zone.get("wind_tower_source",false) or zone.get("source_party_contract",false))) and member.size()>3:
+		enemy.source_enemy=member[2];enemy.source_group=member[3]
+		if zone.get("freyja_trial_source",false) or zone.get("wind_tower_source",false) or zone.get("source_party_contract",false):
+			for original in population.data().groups[str(member[3])].source_members:
+				if str(original.enemy_id)==str(member[2]):enemy.enemy_name=original.name;break
+		if m.falan_floor in Prayer.FLOORS:
+			enemy.source_dungeon_config=301;enemy.source_dungeon_floor=Prayer.FLOORS.find(m.falan_floor)+1;enemy.source_encounter=15001
+		if member[2] in ["9067","9068"]:
+			enemy.undersea_slot=0;enemy.footprint=1.12
+			CaveProgression.apply(enemy,CaveProgression.UNDERSEA[0],Undersea.STATS)
+			mark_dungeon_boss(enemy)
+	return enemy
 
 func tick_fixed_undersea(hero:Vector3)->bool:
 	if m.falan_floor!=Undersea.SOKIA:return false
@@ -1162,13 +1442,12 @@ func tick_frostpass():
 	var skins:Array=creature_keys.map(func(key):return Pets.skin(key))
 	for i in posts.size():
 		var slot=Vector2i(id,i)
-		if slain.has(slot):continue
 		var at=m.world_point(Winter.point(posts[i],id))
 		if not skins.is_empty():
 			var hound=i%2==1
 			var enemy=spawn_enemy(Roles.GATEKEEPER_HOUND,at)
 			enemy.skin=skins[i%2]
-			enemy.frostpass_slot=slot
+			if not slain.has(slot):enemy.frostpass_slot=slot
 			enemy.patrol_radius=10.0
 			enemy.footprint=.84 if hound else .72
 			var level=level_range.x+(i/2)%(level_range.y-level_range.x+1)
@@ -1178,7 +1457,7 @@ func tick_frostpass():
 		var kind=Roles.CAVE_BEAR if bear else Roles.GATEKEEPER_HOUND
 		var skin=Habaru.VENOA_BEAR_SKIN if bear else 0
 		var enemy=spawn_enemy(kind,at,-1,skin)
-		enemy.frostpass_slot=slot
+		if not slain.has(slot):enemy.frostpass_slot=slot
 		enemy.patrol_radius=10.0
 		var level=level_range.x+(i/3)%3
 		CaveProgression.apply(enemy,["Frost Bear" if bear else "Ridge Hound",level,440 if bear else 330,false],Roles.stats(kind))
@@ -1207,9 +1486,9 @@ func tick_falken(delta:float=0.):
 		if m.get_meta("explore_boss_spawn_blocker",{}).get("map",-1)==floor_id:m.remove_meta("explore_boss_spawn_blocker")
 	for slot in rows.size():
 		var key=Vector2i(floor_id,slot)
-		if slain.has(key):continue
+		if slain.has(key) and not authored_patrols:continue
 		var enemy=spawn_enemy(Roles.SLIME,positions.get(slot,m.world_point(rows[slot][0])),-1,rows[slot][1])
-		enemy.falken_slot=key
+		if not slain.has(key):enemy.falken_slot=key
 		enemy.footprint=.9 if rows[slot][1]==0 else .7
 		enemy.patrol_radius=12.0
 		CaveProgression.apply(enemy,Falken.PROFILES[rows[slot][1]],Falken.STATS)
@@ -1225,8 +1504,9 @@ func tick_holy_decree():
 	for i in rows.size():
 		var row:Array=rows[i]
 		var slot=Vector2i(id,row[5])
-		if slain.has(slot):continue
-		spawn_decree_row(row,id)
+		if slain.has(slot) and (row[4] or not authored_patrols):continue
+		var enemy=spawn_decree_row(row,id)
+		if slain.has(slot):enemy.erase("frostpass_slot")
 	spawned=1
 
 func spawn_decree_row(row:Array,id:int):
@@ -1278,36 +1558,31 @@ func reinforce_falken(source_id:int,skin:int):
 
 func tick(delta:float,hero:Vector3):
 	if m.phase!="wave":return
-	if East.owns_model(m):
+	if not explore_populated:populate_explore(hero)
+	if regional_population==East:
 		if tick_university(hero/m.falan_scale):return
 		spawn_clock=maxf(0.,spawn_clock-delta)
-		if East.encounter_scope(m,Vector2(hero.x,hero.z)/m.falan_scale):tick_map_encounters(hero/m.falan_scale)
-		else:snow_last=Vector3.INF;snow_distance=0.;snow_pending=[]
+		if not snow_pending.is_empty() and East.encounter_scope(m,Vector2(hero.x,hero.z)/m.falan_scale):tick_map_encounters(hero/m.falan_scale)
+		tick_patrol_refills(delta,hero)
 		return
-	if South.encounters_own(m):
+	if regional_population==South:
 		hero/=m.falan_scale
 		if (m.falan_floor in [15524,15525,15526] or is_instance_valid(m.army_runtime) and (UniversityRegion.active(m.army_runtime.get_tree(),m.falan_floor,m.falan_area).begins_with("sokia:") or str(m.army_runtime.get_tree().get_meta("university_victory","")).begins_with("sokia:"))) and tick_university(hero):return
 		if m.falan_floor in [11000,11001,11002]:tick_venoa_bears([])
 		spawn_clock=maxf(0.0,spawn_clock-delta)
 		if tick_fixed_undersea(hero):return
-		if South.encounter_scope(m,Vector2(hero.x,hero.z)):tick_map_encounters(hero,true)
-		else:
-			snow_last=Vector3.INF;snow_distance=0.;snow_pending=[]
-			if not patrol_posts.is_empty():tick_outer_road(delta,hero)
+		if not snow_pending.is_empty() and South.encounter_scope(m,Vector2(hero.x,hero.z)):tick_map_encounters(hero,true)
+		tick_patrol_refills(delta,hero*m.falan_scale)
 		return
-	if Snow.owns(m.falan_floor) or University.owns(m.falan_floor) or Elsa.owns(m.falan_floor):
-		if Elsa.owns(m.falan_floor) and tick_elsa_battle(hero/m.falan_scale):return
-		if (University.owns(m.falan_floor) or m.falan_floor==51031) and tick_university(hero/m.falan_scale):return
+	if regional_population!=null:
+		if regional_population==Elsa and tick_elsa_battle(hero/m.falan_scale):return
+		if (regional_population==University or m.falan_floor==51031) and tick_university(hero/m.falan_scale):return
 		spawn_clock=maxf(0.0,spawn_clock-delta)
-		var state=Winter.Recovered.state(m.falan_floor,m.seed_value)
-		var source_cell=Vector2i(((Vector2(hero.x,hero.z)/m.falan_scale-state.origin)/3.0).round())+Winter.Recovered.crop(m.falan_floor).position
-		if University.owns(m.falan_floor) or Elsa.owns(m.falan_floor) or Snow.in_scope(m.falan_floor,source_cell):tick_map_encounters(hero/m.falan_scale)
-		else:
-			snow_last=Vector3.INF;snow_distance=0.0
-			if not patrol_posts.is_empty():tick_outer_road(delta,hero/m.falan_scale)
+		if not snow_pending.is_empty():tick_map_encounters(hero/m.falan_scale)
+		tick_patrol_refills(delta,hero)
 		return
-	if not patrol_posts.is_empty():
-		tick_outer_road(delta,hero/m.falan_scale)
+	if explore_populated:
+		tick_patrol_refills(delta,hero)
 		return
 	if not m.falan_area.is_empty():
 		hero/=m.falan_scale

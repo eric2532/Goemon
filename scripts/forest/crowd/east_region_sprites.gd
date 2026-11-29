@@ -4,6 +4,7 @@ const ContextRegions=preload("res://scripts/forest/forest_freyja_regions.gd")
 ## Source data and prepared pages for the existing native Explore army owner.
 const ROOT="res://assets/characters/crossgate/east_region/"
 const Snow=preload("res://scripts/forest/crowd/snow_region_sprites.gd")
+const Prayer=preload("res://scripts/forest/forest_black_prayer.gd")
 const Index=preload("res://assets/maps/falan/east_region/map_index.gd")
 const BODY=Snow.BODY
 const STATS=Snow.STATS
@@ -125,7 +126,7 @@ static func data()->Dictionary:
  return population
 
 static func owns(id:int)->bool:
- if id in LEGACY_OWNERS:return false
+ if id in LEGACY_OWNERS or id in Prayer.FLOORS:return false
  var maps=load("res://scripts/forest/forest_original_maps.gd")
  # Map recovery keeps the existing Cursed Maze formation and spell owner on all sixty floors.
  if maps.floor_number(id)>0:return false

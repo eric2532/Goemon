@@ -516,6 +516,7 @@ func swap_stance():
 
 func set_stance(index:int):
  select_stance(index)
+ refresh_native_weapon_bonuses()
  var action=int(current_clip.get_slice(":",0))
  current_clip="";current_frame=-1
  if player_jump and show_jump_pose(locomotion.grounded,locomotion.vertical):return
@@ -660,7 +661,7 @@ func normal_attack_pattern(facing:Vector3=Vector3.ZERO)->Dictionary:
   if int(cue.get("id",0))!=139:sounds.append(float(cue.atMs)/1000.0)
  if sounds.is_empty() and style=="timed":sounds=[float(attack.duration)*float(attack.swing)]
  if style in ["bow","throw"]:sounds=[float(attack.draw)]
- return {"pose":pose,"attack":attack,"duration":float(attack.duration),"contacts":contacts,"sounds":sounds,"projectiles":int(fighter.get("kunai_count",1)) if pose==7 and not beast_master else 1}
+ return {"pose":pose,"attack":attack,"duration":float(attack.duration),"contacts":contacts,"sounds":sounds,"projectiles":1}
 
 func draw_pose(action:int):
  if action==9 and jump_guard_atlas!=null:
@@ -680,8 +681,14 @@ func draw_pose(action:int):
 func set_maze_weapon(weapon:int):
  if maze_weapon==weapon:return
  maze_weapon=weapon
+ refresh_native_weapon_bonuses()
  if current_clip.begins_with("5:") or current_clip.begins_with("qi:"):show_pose(0,0,false)
  elif not current_clip.is_empty():draw_pose(int(current_clip.get_slice(":",0)))
+
+func refresh_native_weapon_bonuses():
+ var hero=get_parent()
+ if gear_weapon.is_empty() and hero.model==self and (not hero.ai_controlled or hero.mirror_copy):
+  preload("res://scripts/forest/equipment.gd").refresh_bonuses(hero)
 
 func apply_frame(target:Sprite3D,data:Array,textures:Array[Texture2D]):
  target.texture=textures[int(data[0])]

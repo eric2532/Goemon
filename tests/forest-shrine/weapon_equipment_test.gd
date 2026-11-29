@@ -23,6 +23,8 @@ func attack_case(character:int,weapon:String):
  var p=game.player;var kit=p.active_ability;var army=game.army_runtime
  kit.cancel();p.attack_chain.reset();p.velocity=Vector3.ZERO;p.position=home;p.impact_pause=0
  p.set_auto_attack(false);game.update_character_tuning(character,"critical_chance",0)
+ var bonuses:Dictionary=p.accessory_bonuses
+ p.accessory_bonuses=bonuses.duplicate();p.accessory_bonuses.erase("critical_chance")
  army.clear();game.model.enemies.clear();army.refresh_kits();game.model.update_vision(home)
  game.enemies=game.enemies.filter(func(enemy):return is_instance_valid(enemy) and not enemy.is_queued_for_deletion())
  var direction:Vector3=game.attack_direction()
@@ -51,16 +53,17 @@ func attack_case(character:int,weapon:String):
  var expected=pattern.contacts.size()
  var actual=before-float(target.hp)
  var multiplier:float=p.base_character_attack_multiplier() if weapon=="beast-master" else p.damage_multiplier()
- var damage=Skills.basic_damage(pattern)*multiplier*expected*int(pattern.projectiles)
+ var damage=Skills.basic_damage(pattern,p)*multiplier*expected*int(pattern.projectiles)
  print("WEAPON_ATTACK character=",character," weapon=",weapon," contacts=",expected," hits=",weapon_hits.size()," damage=",actual," expected=",damage)
  check(is_equal_approx(actual,damage),"%d %s deals exactly its source-contact damage"%[character,weapon])
  if weapon=="bow":check(weapon_shots.size()==1 and is_zero_approx(p.melee_strike_reach()),"Bow releases one real arrow with no melee outline")
- elif weapon=="kunai":check(weapon_shots.size()==int(p.model.fighter.get("kunai_count",1)) and is_zero_approx(p.melee_strike_reach()),"Kunai keeps its original projectile count with no melee outline")
+ elif weapon=="kunai":check(weapon_shots.size()==1 and is_zero_approx(p.melee_strike_reach()),"Kunai releases one dagger with no melee outline")
  elif weapon in ["boomerang","water-dragon-boomerang"]:check(weapon_shots.size()==1 and is_zero_approx(p.melee_strike_reach()),"Boomerang releases one curved projectile with no melee outline")
  elif weapon=="beast-master":check(weapon_shots.size()==1 and is_zero_approx(p.melee_strike_reach()),"Beast Master releases one dagger with no melee outline")
  else:check(weapon_shots.is_empty(),"Melee weapon cannot leak arrows or kunai")
  for shot in weapon_shots:
   if shot.pool_live:shot.retire()
+ p.accessory_bonuses=bonuses
  kit.cancel(true)
 
 func run():
@@ -74,7 +77,7 @@ func run():
  var p=game.player
  game.begin_arena();game.choose_rogue_character(34);await frames(3)
  var hub=game.equipment_hub;var saved_hash=FileAccess.get_sha256(cfg)
- check(hub.available_items()==["weapon:sword","weapon:beast-master"] and hub.allowed_icons.filter(func(icon):return icon.visible).size()==2 and hub.allowed_icons[0].accessibility_name=="Sword" and hub.allowed_icons[0].tooltip_text.is_empty(),"Original Kaz displays the Sword and Beast Master icons beneath his feet")
+ check(hub.available_items()==["weapon:sword","weapon:beast-master"] and hub.allowed_icons.filter(func(icon):return icon.visible).size()==2 and "Sword\nATK +50" in hub.allowed_icons[0].accessibility_name and hub.allowed_icons[0].tooltip_text.is_empty(),"Original Kaz displays Sword bonuses and the Beast Master icon beneath his feet")
  hub.selected_item="weapon:bow";hub.equip_selected()
  check(hub.draft.is_empty(),"A forged bow selection cannot equip Original Kaz with a bow")
  check(not game.save_equipment_loadouts({Gear.character_key(34):{"1":"weapon:kunai"}},{},{}),"The save boundary rejects weapons unsupported by every outfit on that identity")

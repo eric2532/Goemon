@@ -1335,7 +1335,6 @@ func select_character(id: int):
 	attack_left=0;attack_motion_pending=false;attack_charged=false;heavy_buffer=0;combo=0;queued=false;impact_pause=0;air_turn=0
 	ensure_character(id)
 	character_id=id;model=character_models[id];model.rotation=rotation_before;model.show();model.set_process(true)
-	accessory_bonuses=preload("res://scripts/forest/equipment.gd").bonuses(game.settings.get("gear_loadouts",{}),preload("res://scripts/forest/equipment.gd").character_key(id),game.settings) if RogueRoster.is_crossgate_fighter(id) else {}
 	model.scale=Vector3.ONE*combat_tuning("model_scale")
 	_fit_character_capsule()
 	if id in [27,29]:_clear_large_character_spawn()
@@ -1345,6 +1344,7 @@ func select_character(id: int):
 		velocity.x=horizontal.x;velocity.z=horizontal.y
 	active_ability=character_abilities.get(id)
 	if RogueRoster.is_crossgate_fighter(id):preload("res://scripts/forest/equipment.gd").apply_model(model)
+	preload("res://scripts/forest/equipment.gd").refresh_bonuses(self)
 	if active_ability!=null:
 		active_ability.active=true;active_ability.cancel()
 		if id==13:active_ability.locomotion.reset();active_ability.locomotion.facing=facing
@@ -1420,7 +1420,7 @@ func base_character_attack_multiplier()->float:
 func damage_multiplier()->float:
 	return base_damage_multiplier()*(team_progression.stat_damage_multiplier() if uses_level_stats() else 1.0)
 func magic_damage_multiplier()->float:
-	return base_damage_multiplier()*(team_progression.stat_magic_multiplier() if uses_level_stats() else 1.0)*food_multiplier("jelly_magic")
+	return base_damage_multiplier()*(team_progression.stat_magic_multiplier() if uses_level_stats() else 1.0)*food_multiplier("jelly_magic")+float(accessory_bonuses.get("magic_power",0.0))/BASE_MAGIC_DAMAGE
 func base_magic_damage()->float:
 	return BASE_MAGIC_DAMAGE*magic_damage_multiplier()
 func magic_spell_damage(spell_base:float)->float:
@@ -1595,9 +1595,11 @@ func combat_attack_direction()->Vector3:
 
 func combat_tuning(key: String)->float:
 	var value=game.balance_value(character_id,key) if ai_controlled else game.hero_tuning(key)
-	if key in ["counter_chance","critical_chance","dodge_chance"]:value=clampf(value+float(accessory_bonuses.get(key,0.0)),0,100)
-	if key in ["critical_chance","dodge_chance","counter_chance"] and uses_level_stats():value=clampf(value+team_progression.stat_chance_bonus(key),0,100)
-	if key=="critical_chance":value=minf(100.0,value+pet_passive_bonus(key))
+	if key in ["counter_chance","critical_chance","dodge_chance"]:
+		value+=float(accessory_bonuses.get(key,0.0))
+		if uses_level_stats():value+=team_progression.stat_chance_bonus(key)
+		if key!="counter_chance":value+=pet_passive_bonus(key)
+		value=clampf(value,0,100)
 	if key=="accuracy":
 		value+=float(accessory_bonuses.get(key,0.0))
 		if uses_level_stats():value+=team_progression.stat_chance_bonus(key)
@@ -1607,7 +1609,7 @@ func combat_tuning(key: String)->float:
 	return value*sqrt(game.balance_value(character_id,"jump_height")) if key in ["jump_speed","second_jump_speed"] else value
 
 func effective_dodge_chance()->float:
-	return minf(combat_tuning("dodge_chance")+pet_passive_bonus("dodge_chance"),100.0)
+	return combat_tuning("dodge_chance")
 
 func uses_pet_passives()->bool:
 	return not ai_controlled and uses_level_stats() and RogueRoster.is_crossgate_fighter(character_id)

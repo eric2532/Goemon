@@ -793,7 +793,7 @@ func blade_dance_burst(enemy:Ninja,at:Vector3):
  if not game.forest_point_visible(at):return
  var center:Vector3=enemy.combat_bounds().get_center() if enemy.has_method("combat_bounds") else AttackChain.aim_point(enemy)
  add_effect("maze_blade_dance",center,BLADE_DANCE_FRAMES*BLADE_DANCE_FRAME_TIME,6.0)
-func water_boomerang_burst(at:Vector3,facing:int,scale_:float):
+func water_weapon_burst(at:Vector3,facing:int,scale_:float):
  if not hit_visible(at,get_viewport().get_camera_3d()):return
  var burst=add_effect("water-boomerang-wave",at,WATER_BOOMERANG_FRAMES*WATER_BOOMERANG_FRAME_TIME,scale_)
  if not burst.is_empty():burst.facing=facing

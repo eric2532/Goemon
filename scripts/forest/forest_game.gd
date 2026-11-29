@@ -436,8 +436,9 @@ func start_wave():
 		model.balance.waves=core_balance.waves.duplicate(true)
 		for key in ["spawn_group_start","spawn_group_growth"]:model.balance[key]=core_balance[key]
 		_sync_wave_balance()
-		if not model.waves.patrol_posts.is_empty():army_runtime.prepare_navigation()
+		if model.waves.has_explore_population():army_runtime.prepare_navigation()
 	if model.start_wave():
+		model.waves.populate_explore(player.position)
 		forest_ui.selected_id=-1;set_phase_view()
 		prepare_habaru_dialogue()
 		prepare_falken_dialogue()

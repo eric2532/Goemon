@@ -39,6 +39,7 @@ const REVERSE={15000:51001,15001:51002,15002:51003,4000:51004,4200:51005,
  4020:51006,4212:51007,4300:51011,4400:51012,4313:51013,4410:51014,4411:51016,4310:51018,4418:51019,
  4320:51021,4331:51022,4333:51023,400:SHALENA_SOUTH,402:SHALENA_NORTH}
 const OUTDOORS=[400,401,402,4000,4100,4200,4201,4300,4400,4409,15522,32181]
+const CLOSED_ICE_ROOMS=[59699,59700,59701,59702,59703,59704]
 const GUARD_CELLS=preload("res://assets/maps/original_crossgate/maze_encounters.gd").SEALS
 const NEXT_LANDINGS=[Vector2i(24,26),Vector2i(27,2),Vector2i(16,19),Vector2i(24,23),Vector2i(23,4)]
 const DECREE_POST_LANDINGS=[Vector2i(22,15),Vector2i(25,17),Vector2i(20,20),Vector2i(16,18),Vector2i(22,15),Vector2i(23,19)]
@@ -215,6 +216,7 @@ static func links(id:int,seed_:int=0)->Array:
   return load("res://scripts/forest/forest_east_region.gd").links(id,seed_)
  for values in Art.data().warps:
   if id in [51009,51010] or int(values[0])!=src:continue
+  if int(values[3]) in CLOSED_ICE_ROOMS and src not in CLOSED_ICE_ROOMS:continue
   # Superseded warp-table version: the client and reciprocal Abanis exits put this entrance on402 (182–184,161).
   if src==400 and int(values[3])==4300:continue
   var target=runtime_id(int(values[3]))

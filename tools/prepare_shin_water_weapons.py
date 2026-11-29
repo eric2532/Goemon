@@ -226,6 +226,7 @@ def prepare(source,only=None):
         return raw_cache[k]
     for kind,(key,row,source_axis,width)in KINDS.items():
         if only and kind not in only:continue
+        wave_on_contact=kind in ('bow','kunai','boomerang')
         folder=OUT/kind;folder.mkdir(exist_ok=True);item=Image.new('RGBA',SIZE);icon=cg_library.image_from_record('original',row);item.alpha_composite(icon);icon.save(folder/'item.png')
         if kind=='bow':
             mask=Image.new('L',SIZE);ImageDraw.Draw(mask).polygon([(0,0),(13,4),(20,21),(25,25),(34,31),(51,36),(60,45),(58,49),(47,43),(32,41),(19,35),(12,31),(11,14),(8,8),(0,5)],fill=255);item.putalpha(ImageChops.multiply(item.getchannel('A'),mask))
@@ -300,7 +301,7 @@ def prepare(source,only=None):
                         else:result=blue_theme(body);review[posekey]=None
                     prepared[ident]=result;poses[posekey]=result
                 result=prepared[ident];origin=ORIGIN
-                if action==5 and kind!='boomerang':
+                if action==5 and not wave_on_contact:
                     # Align the existing blue Gold Lightning wave to this weapon's actual contact/release.
                     phase=index/max(1,len(c['frames'])-1);contact=release/len(c['frames']);mapped=phase*.44/max(.001,contact) if phase<contact else .44+(phase-contact)*.56/max(.001,1-contact);wave=waves[f'5:{direction}'][min(24,round(mapped*24))]
                     if wave:
@@ -318,8 +319,9 @@ def prepare(source,only=None):
             if int(file.stem.split('-')[-1])>=pages:
                 file.unlink();file.with_suffix('.png.import').unlink(missing_ok=True)
         manifest=dict(key=key,id=900050,source_id=cg.actor(key)[0],weapon=kind,pages=pages,clips=clips,water_dragon=True,body_source=body_key,item_row=row,wave_source='puk2:1108',source_weapons={kind:key})
-        if kind=='boomerang':
+        if wave_on_contact:
             manifest['wave_on_contact']=True
+        if kind=='boomerang':
             # Keep the recovered wave pixels separate from the caster's throw drawings.
             cell=296;wave_atlas=Image.new('RGBA',(cell*3,cell*8))
             for facing in range(8):

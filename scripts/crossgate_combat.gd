@@ -755,6 +755,7 @@ func tick_shin_counter(delta:float):
      var direction:Vector3=counter.facing if toward.is_zero_approx() else toward.normalized()
      var config={"kind":counter.projectile,"position":origin,"velocity":direction*Shot.THROWN_SPEED,"lifetime":projectile_range()/Shot.THROWN_SPEED,"damage":counter.damage*hero.damage_multiplier(),"attack_ticket":counter.ticket}
      if cast_model().motions.get("water_dragon",false):config.impact_sound=counter.hit_sound
+     if cast_model().motions.get("wave_on_contact",false):config.water_contact_wave=true
      if counter.projectile in ["crossgate_boomerang","water_dragon_boomerang"]:config.boomerang_reach=clampf(toward.length(),2,projectile_range())
      Pool.service(game).launch(hero,Shot,counter.projectile,config)
     else:
@@ -1127,6 +1128,7 @@ func release_bow(shot_ticket:Dictionary,target_ref:WeakRef):
   config.attack_ticket.crossgate_sound_source=hero.character_id
  elif shot_ticket.get("action","")=="lancelot_random_shot":config.damage=Skills.damage(hero,shot_ticket,250.0)*hero.damage_multiplier()
  if cast_model().motions.get("water_dragon",false):config.impact_sound=shin_sound(true)
+ if cast_model().motions.get("wave_on_contact",false):config.water_contact_wave=true
  if kind in ["crossgate_boomerang","water_dragon_boomerang"]:
   var reach=origin.distance_to(AttackChain.aim_point(target,origin)) if is_instance_valid(target) and not target.dead else projectile_range()
   config.boomerang_reach=clampf(reach,2,projectile_range())

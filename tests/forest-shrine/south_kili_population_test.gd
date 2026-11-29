@@ -154,7 +154,7 @@ func run():
       var members=[]
       for m in Population.data().groups[choice[0]].members:members.append([int(m[0]),int(m[1])])
       game.model.waves.snow_pending=members;game.model.waves.spawn_clock=0
-      game.model.waves.tick(1.,game.player.position)
+      game.model.waves.tick_map_encounters(game.player.position/game.model.falan_scale,true)
       if game.model.enemies.size()!=members.size():clear_enemies();continue
       check(game.model.enemies.values().all(func(e):return e.has("route_encounter") and not e.has("patrol_radius")),"Documented group uses native encounters, not roaming posts")
       game.army_runtime.import_arrivals()
@@ -191,7 +191,7 @@ func run():
     game.model.waves.snow_last=game.player.position/game.model.falan_scale-Vector3(3.01,0,0);game.model.waves.snow_distance=0;game.model.waves.snow_pending=[];game.model.waves.spawn_clock=0
     var p=int(zone.probability[0]);game.model.waves.snow_bags["probability:%s"%zone.id]=[p];game.model.waves.snow_bags["check:%s:%d"%[zone.id,p]]=[true]
     game.model.waves.tick(1.,game.player.position)
-    check(not game.model.waves.snow_pending.is_empty() or not game.model.enemies.is_empty(),"Walked tile dispatches weighted source encounter")
+    check(game.model.waves.snow_pending.is_empty() and game.model.enemies.is_empty(),"Walked tile cannot summon a patrol")
     clear_enemies()
   else:
    clear_enemies()

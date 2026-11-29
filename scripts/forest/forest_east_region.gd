@@ -38,6 +38,7 @@ static func data()->Dictionary:
    if not doors_by_source.has(source):doors_by_source[source]=[]
    doors_by_source[source].append(door)
   for actor in routes.get("automatic",[]):
+   if str(actor.actor)=="806106":continue # The field entrance to the closed Ice Room.
    var source=int(actor.source)
    if not automatic_by_source.has(source):automatic_by_source[source]={}
    var bounds:Array=actor.bounds
@@ -126,6 +127,7 @@ static func can_travel_source(game,source:int,cell:Vector2i)->bool:
  var context=ContextRegions.private_source_context
  if context!=null and source in [100,2000,2400]:return context.can_travel(source,cell)
  var tour=game.FalanTour;var maps=tour.Winter.Recovered
+ if source in maps.CLOSED_ICE_ROOMS:return false
  if source==300:
   var terrain=game.model.FreyjaTerrain.new();terrain.variant=source_area(source,cell)
   var at=source_point(source,cell);var image:Image=terrain.mask_image();var pixel=Vector2i(((at-terrain.mask_origin())/3.).round())
@@ -186,6 +188,7 @@ static func field_arrival(cell:Vector2i)->Vector2i:
 
 static func destination_link(at:Vector2,target:int,landing:Vector2i)->Dictionary:
  var tour=load("res://scripts/forest/forest_falan_tour.gd");var maps=tour.Winter.Recovered
+ if target in maps.CLOSED_ICE_ROOMS:return {}
  if target in [100,300,2000,2400,1000,1500]or SOURCE_VILLAGES.has(target):
   var caption="返回 "+str(tour.Regions.Sites.VILLAGES[SOURCE_VILLAGES[target]][1])if SOURCE_VILLAGES.has(target)else "芙蕾雅" if target==100 else "索奇亞"if target==300 else "返回村莊" if target in [2000,2400] else "里謝里雅堡" if target==1500 else "法蘭城"
   return {"at":at,"to":"east_source","east_source_return":{"map":target,"cell":landing},"caption":caption,"door":true,"walk_in":true,"east_original":true}

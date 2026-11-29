@@ -17,12 +17,14 @@ var damage=25.0
 var lifetime=100.0/30
 var aim=Vector3.ZERO
 var target:WeakRef
+var dagger_followup=false
 var visual:MeshInstance3D
 var dagger_sprite:Sprite3D
 var tail_a:MeshInstance3D
 var tail_b:MeshInstance3D
 var age=0.0
 var impact_sound:AudioStream
+var water_contact_wave=false
 var water_wave_scale=1.0
 var boomerang_reach=THROWN_RANGE
 var boomerang_duration=1.0
@@ -60,7 +62,7 @@ func restart_visual():
  attack_ticket.projectile=true
  age=0
  hit_targets.clear()
- if kind=="water_dragon_boomerang":
+ if kind=="water_dragon_boomerang" or water_contact_wave:
   water_wave_scale=hero.model.sprite.pixel_size*hero.model.sprite.global_basis.y.length()*skill_factor("size")/.02
  if is_boomerang():
   boomerang_origin=global_position
@@ -120,14 +122,19 @@ func _physics_process(delta:float):
    if not AttackChain.clear_line(self,center,AttackChain.aim_point(enemy,center)):continue
    hit_targets[enemy.get_instance_id()]=true;touch.enemy=enemy
    damage_contact(touch,dark,hit_targets.size()==1)
- elif not contact.is_empty():damage_contact(contact,dark)
+ elif not contact.is_empty():
+  var connected=damage_contact(contact,dark)
+  if connected and not dagger_followup and kind in ["maze_dagger","water_dragon_dagger"] and attack_ticket.get("action","")!=BladeDance.BLADE_DANCE:
+   var center=from.lerp(end,float(contact.t))
+   var remaining=lifetime+delta-from.distance_to(center)/velocity.length()
+   if redirect_dagger(contact.enemy,contact.point,remaining):return
  if not contact.is_empty() or not wall.is_empty() or lifetime<=0:
   if dark and game.get("crowd")!=null:
    game.crowd.army.presentation.dark_sound(end,"fire_impact",true,attack_ticket);game.crowd.army.presentation.add_effect("dark-impact",end,.53,1)
   retire();return
  global_position=next
 
-func damage_contact(contact:Dictionary,dark:bool,primary:bool=true):
+func damage_contact(contact:Dictionary,dark:bool,primary:bool=true)->bool:
  if attack_ticket.has("sure_strike_size"):attack_ticket.impact_point=contact.point
  var connected=contact.enemy.take_hit(damage,velocity.normalized(),false,attack_ticket)!=false
  attack_ticket.erase("impact_point")
@@ -136,14 +143,49 @@ func damage_contact(contact:Dictionary,dark:bool,primary:bool=true):
  if connected and blade_dance:game.crowd.army.presentation.blade_dance_burst(contact.enemy,contact.point)
  var impact_cue="coin_hit" if kind=="crossgate_arrow" else "cg_dagger_hit" if kind=="maze_dagger" else ""
  var impact_sample:AudioStream=impact_sound if impact_sound!=null else SoundLibrary.CROSSGATE_BOW_SOUNDS.coin_hit if kind=="crossgate_arrow" else null
- var generic_impact=not dark and not blade_dance and kind!="water_dragon_boomerang"
+ var water_wave=kind=="water_dragon_boomerang" or water_contact_wave
+ var generic_impact=not dark and not blade_dance and not water_wave
  if connected:
-  if kind=="water_dragon_boomerang" and game.get("crowd")!=null:
-   game.crowd.army.presentation.water_boomerang_burst(contact.point,hero.model.direction_for(velocity),water_wave_scale)
+  if water_wave and game.get("crowd")!=null:
+   game.crowd.army.presentation.water_weapon_burst(contact.point,hero.model.direction_for(velocity),water_wave_scale)
   if hero.ai_controlled:game.confirm_ally_impact(contact.enemy,contact.point,velocity.normalized(),0,true,source,generic_impact,impact_sample,impact_cue)
   else:
    game.confirm_impact(contact.enemy,contact.point,velocity.normalized(),0,true,source,generic_impact,impact_sample,primary and attack_ticket.get("action","")!="stat_counter",impact_cue)
    if (not primary or attack_ticket.get("action","")=="stat_counter") and impact_sound!=null:game.sound("hit",.65,false,attack_ticket,source,impact_sound)
+ return connected
+
+func redirect_dagger(struck:Ninja,origin:Vector3,remaining:float)->bool:
+ var speed=velocity.length()
+ var reach=remaining*speed
+ if reach<=0:return false
+ var forward=Vector3(velocity.x,0,velocity.z).normalized()
+ var struck_center=AttackChain.aim_point(struck,origin)
+ var closest=reach*reach
+ var next_enemy:Ninja
+ var next_offset=Vector3.ZERO
+ for enemy in AttackChain.enemy_candidates(game,origin,reach):
+  if not is_instance_valid(enemy) or enemy.dead or enemy==struck:continue
+  var point=AttackChain.aim_point(enemy,origin)
+  var offset=point-origin
+  var distance=offset.length_squared()
+  if distance>=closest:continue
+  var behind=point-struck_center
+  behind.y=0
+  var ahead=behind.dot(forward)
+  # Stay within 45 degrees of the incoming direction beyond the first enemy.
+  if ahead<=0 or ahead*ahead<behind.length_squared()*.5:continue
+  if game.has_method("forest_enemy_visible") and not game.forest_enemy_visible(enemy):continue
+  if not AttackChain.clear_line(self,origin,point):continue
+  closest=distance;next_enemy=enemy;next_offset=offset
+ if next_enemy==null:return false
+ dagger_followup=true
+ target=weakref(next_enemy)
+ lifetime=remaining
+ global_position=origin
+ velocity=next_offset.normalized()*speed
+ update_dagger_facing()
+ reset_physics_interpolation()
+ return true
 
 func locked_contact(from:Vector3,to:Vector3,radius:float)->Dictionary:
  var enemy=target.get_ref()

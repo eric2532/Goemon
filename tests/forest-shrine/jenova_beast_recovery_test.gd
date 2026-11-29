@@ -82,14 +82,16 @@ func run():
   if not await cross(id):await finish();return
   var next=16511 if n==Beast.COUNT-1 else id+1
   var encounters=Beast.encounters(id,game.model.seed_value)
-  check(game.model.enemies.size()==encounters.size() and encounters.size()==24,"Both source species populate the maze")
-  for enemy:Dictionary in game.model.enemies.values():
+  var source_enemies=game.model.enemies.values().filter(func(enemy):return enemy.has("frostpass_slot"))
+  check(source_enemies.size()==encounters.size() and encounters.size()==24,"Both source species populate the maze")
+  for enemy:Dictionary in source_enemies:
    var expected:Array=encounters[enemy.frostpass_slot.y]
    check(enemy.enemy_name==expected[2] and enemy.level==expected[3],"Source species and dungeon level retained")
    check(game.army_runtime.handles.has(enemy.id),"Maze enemy uses the native lifecycle")
    check(game.army_runtime.native.can_reach(game.player.position,enemy.pos,enemy.footprint),"Native enemy stands in the stair-connected source region")
+  var count_=game.model.enemies.size()
   game.model.waves.tick_holy_decree()
-  check(game.model.enemies.size()==24,"Repeated population does not duplicate maze enemies")
+  check(game.model.enemies.size()==count_,"Repeated population does not duplicate maze enemies")
   if n==0:check_bomb_contacts()
   var gate=Original.links(id,game.model.seed_value).filter(func(l):return l.floor==next)[0]
   check(game.army_runtime.native.can_reach(game.player.position,game.model.world_point(gate.at,.15),.5),"Native route joins original stairs on beast floor "+str(n+1))

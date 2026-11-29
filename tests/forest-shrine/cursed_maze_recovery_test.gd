@@ -34,9 +34,10 @@ func run():
   var rows=Decree.encounters(id,game.model.seed_value)
   var expected={};var seen={};var types={};var bosses=[];var maze=Decree.maze(id,game.model.seed_value)
   for row in rows:expected[Vector2i(id,row[5])]=row
-  check(game.model.enemies.size()==rows.size(),"Every source-roster creature has a live spawn on floor "+str(number))
+  var source_enemies=game.model.enemies.values().filter(func(enemy):return enemy.has("frostpass_slot"))
+  check(source_enemies.size()==rows.size(),"Every source-roster creature has a live spawn on floor "+str(number))
   check(Original.state(id).raw==Original.Art.raw_map(Original.path_for(id)),"All three original map planes retained on floor "+str(number))
-  for enemy:Dictionary in game.model.enemies.values():
+  for enemy:Dictionary in source_enemies:
    var row:Array=expected.get(enemy.frostpass_slot,[])
    check(not row.is_empty(),"Spawn retains a stable encounter slot")
    if row.is_empty():continue

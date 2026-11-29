@@ -1043,13 +1043,12 @@ through Play Goemon, `-- --per-team=240 --allies=120 --duration=120 --scenario=o
 atlas cells; run through Play Goemon for reference pixel comparisons. Its
 headless pass covers logic, not rendering or smoothness.
 
-`maze_kunai_aim_test.gd` is the focused regular-pair regression under the current
-skill rules. It covers independent aim and native damage, nearest alternate
-selection, one/no enemies, cover, windup death, shared chain credit, repeated
-pool/target cleanup, nine simultaneous copies and Saizo's unchanged single
-kunai. Run `/Users/eric/Desktop/Play Goemon.command --script
+`maze_kunai_aim_test.gd` checks default weapon bonuses and the two-hit dagger
+route. It covers native Maze and Saizo throws, Water Dragon's equipped throw and
+counter, cover, misses, dodge, one chain link, pooled reuse and nine simultaneous
+copies. Run `/Users/eric/Desktop/Play Goemon.command --script
 res://tests/forest-shrine/maze_kunai_aim_test.gd` (add `--headless` for logic).
-Captures go to `build/Other Files/Asset Toolkit/Maze Kunai Aim/`. The older broad
+Captures go to `build/Other Files/Asset Toolkit/Default Weapon Balance/`. The older broad
 `crossgate_maze_test.gd` still contains historical fixed-skill expectations;
 its earlier failures can leave extra targets in subsequent checks.
 

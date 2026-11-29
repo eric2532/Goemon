@@ -60,7 +60,7 @@ func run():
   hub.selected_item="weapon:kunai";hub.equip_selected();await frames(3)
   var dagger_index=items.find("weapon:kunai")
   check(dagger_index>=0 and hub.allowed_icons[dagger_index].texture==dagger and hub.inventory[dagger_index].get_node("ItemIcon").texture==dagger and hub.preview.texture==dagger and hub.gear_buttons["1"].get_node("GearIcon").texture==dagger,"Allowed row, collection, preview and equipped slot share the smaller Dagger art")
-  check(hub.inventory[dagger_index].accessibility_name=="Dagger","Collection identifies the item as Dagger")
+  check(hub.inventory[dagger_index].accessibility_name.begins_with("Dagger\nATK +80"),"Collection identifies the Dagger and describes its bonus")
   await picture("dagger-equipment-%dx%d"%[dimensions.x,dimensions.y])
  game.player.select_character(37);hub.refresh_party();hub.select_owner(0)
  check(hub.panel.get_children().all(func(node):return not node is Label or node.text!="Shin"),"Shin is named only in the top owner row")

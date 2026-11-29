@@ -962,6 +962,7 @@ func apply_skin_loadout(character:int):
 		visual.set_stance(skin_weapon(character,int(visual.fighter.get("start_weapon",0)),visual.appearance.get("weapons",[]).size()))
 	preload("res://scripts/forest/equipment.gd").apply_model(visual)
 	if player.character_id==character:
+		preload("res://scripts/forest/equipment.gd").refresh_bonuses(player)
 		player.active_ability.prepare_projectiles();player.spell_loadout.prepare()
 
 func skin_weapon_choices(character:int)->Array:

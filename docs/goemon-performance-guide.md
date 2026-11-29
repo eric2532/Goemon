@@ -31365,3 +31365,129 @@ The latest user direction preserves both intentional post-victory portals and th
 The preceding24-case route sweep passes272 checks but exposed an insufficient same-map ordinary-loop match. Suppression now compares the original arrival for same-map doors; a return to the near side of a wall cannot replace the distinct Explore crossing. Both source33246 barrier and33247 entry routes pass23 focused checks, superseding the misleading first ordinary-loop proof. The joined checklist now has281 entrance declarations,81 source actors with strict Retry and79 rendered actors; the full normal-route/NPC/dungeon-ending audit remains unfinished. Exact source blockers remain separate. The old15-check smoke run used a global diamond-pin count and is not accepted portal evidence.
 
 No further route batch was started after the user requested this final polish and pause. The complete checkpoint is build/Other Files/Asset Toolkit/Explore Access/continuation-state.json; the concise playtest note is PLAYTEST-CHECKPOINT.txt in that folder. No app export or new FPS/long-session signoff. Resume goal work only when the user asks.
+
+## Default weapon bonuses and chained daggers — 2026-11-29
+
+Equipment and native stances read the same default weapon bonuses. A saved
+compatible weapon uses its own item stats. When an outfit falls back to its
+native stance, the stats follow the weapon that actually plays. The Staff adds
+100 flat spell power and 300 maximum MP. Current MP fills through the existing
+mana rules and is capped when capacity drops. The Axe's existing accuracy
+penalty applies once.
+
+Maze releases one dagger at the recovered marker. On an accepted contact, the
+shared projectile looks for the nearest eligible enemy within 45 degrees
+of the incoming direction beyond the struck enemy. Cover and the remaining
+flight range limit that search. The same pooled projectile leaves the impact
+point and can connect once more. Native and equipped throws and dagger
+counters use this path, including Water Dragon's art and sounds. Blade Dance
+uses its own multi-target skill rules.
+
+The old Maze release searched for a second target during the throw. The one
+bounded query now runs on first confirmed contact and the second flight reuses
+the same lease and attack ticket. To verify the behavior in Play Goemon, line up
+three enemies, target the first and attack once. Watch the first impact send
+the blade toward the second enemy. Repeat with the second enemy behind solid
+cover and with the first enemy alone.
+
+The rendered fixture passed 164 checks covering the live item stats, release
+timing, two-hit limit, rejected contacts, cover, repeated pool reuse, nine
+simultaneous copies, Beast Master and Water Dragon's equipped throw and counter.
+The Mirror Image regression passed 721 checks across the Cross Gate roster.
+Rendered click-to-attack checks passed for the dagger routes. The complete
+targeting sweep reproduced the same 216 assertion failures on the starting
+revision and on this change. Asset and original-audio preservation passed.
+Logs and captures are under
+`build/Other Files/Asset Toolkit/Default Weapon Balance/`.
+
+## 水龍 bow wave at arrow contact — 2026-11-29
+
+The bow uses the same three directional blue wave drawings as the custom Water
+Dragon boomerang. The arrow records its wave setting at release, then plays the
+effect through ArmyPresentation when a hit connects. Normal shots, counters
+and native copies use the existing arrow and effect pools. A fresh lease takes
+its setting from the bow that fired it. The contact effect uses the prepared
+ice impact audio.
+
+Recomposing all 384 bow frames matched the previous pixels and origins.
+The rendered Play Goemon fixture passed 118 checks, including release, flight,
+confirmed contact, dodge, counters and four simultaneous copies. It also
+verified normal arrow reuse after switching to original Shin. The release and
+impact captures are in `build/Other Files/Asset Toolkit/Water Bow Contact/`.
+
+## Pre-placed Explore patrols — 2026-11-29
+
+The follow-up below extends this setup to caves and replaces the original
+no-refill rule.
+
+Freyja and Sokia's outdoor regions prepare their ordinary enemies at map
+entry. Previously, covered source regions could spend the first seconds empty
+and generate one group around the player after a movement check. The existing
+wave owner now fills fixed stations across the map using the regional party
+shuffle bags. It checks walkable ground, native terrain and walls, and
+clearance around the entry, travel points and villages. Defeated outdoor
+patrols stay gone for the visit. Indoor progression, scripted encounters and
+arena scheduling use their existing triggers.
+
+The smallest runtime change is to move placement and group selection to map
+setup. The 240-enemy cap, native handles and renderer still own live enemies.
+Station and clearance searches finish during setup. Walking and melon-bread
+swarm ticks do no outdoor placement work. This increases the opening
+population and shifts placement cost to travel.
+
+Play Goemon populated 225–240 enemies at entry in ten sampled outdoor regions.
+The focused fixture checks native import, regional spread, safe approaches,
+movement and death cleanup. The six Freyja regions passed 2,913 desktop checks,
+including normal movement toward a visible East Gate patrol. The four Sokia
+regions passed 1,910 headless checks. The East Gate sample with 239 enemies
+measured 0.933 ms p95 and 2.348 ms maximum over 120 native integration calls.
+This sample excludes map loading and rendering time. Reproduce with
+`tests/forest-shrine/outdoor_patrol_population_test.gd` through Play Goemon.
+Use `-- --sokia` for the Sokia and Ghana maps. The arena wave timer passes
+37 checks, the swarm fixture passes 20, and asset preservation passes. Logs and the East Gate
+desktop view are in `build/Other Files/Asset Toolkit/Outdoor Patrols/`.
+
+## Cave patrols and distant replacements — 2026-11-29
+
+Explore prepares regular patrols during map entry, including source-pool
+caves and dungeon corridors. Authored passages retain their original enemies
+and defeat slots, then fill additional clear positions. On return, a new
+ordinary patrol can occupy an already-cleared slot without reclaiming its
+progress record. Black Prayer uses its prepared source party and sprite bank.
+Boss chambers, scripted fights and the arena keep their own schedules.
+
+Each ordinary patrol death queues one replacement. The same wave owner checks
+up to 32 prepared stations per attempt. It requires a vacant station at least
+42 world units away horizontally, checks current native terrain clearance,
+and uses a local army query before spawning. A queued enemy waits while every
+eligible station is near or occupied. There is a 0.4-second interval between
+attempts. Movement creates no spawn requests. Map travel clears the queue.
+
+This reuses the native army, guard positions and presentation. Placement and
+roster sampling run at map entry. Replacement attempts run only after a death
+and avoid scanning the army. Outdoor patrols use the existing 240 cap and
+enclosed floors use a cap of 96 for ordinary patrols. Narrow ground and safe
+approaches determine how much of that capacity a floor can use.
+
+Verify through Play Goemon with
+`tests/forest-shrine/outdoor_patrol_population_test.gd -- --caves`.
+The fixture checks opening density, steady population while walking, native
+death delivery, waiting for a distant station, and the guardian/re-entry
+rules. The fixture passed 463 headless and 474 rendered checks across six
+floors. The rendered run found 84 slimes in Habaru's Il passage, 96 enemies
+in Great Wind Cave, and 67 on the sampled Black Prayer floor. The separate
+Oznik boss and arena timing runs passed 38 and 37 checks. Logs and the Habaru view are under
+`build/Other Files/Asset Toolkit/Explore Patrol Refills/`.
+
+## 水龍 dagger waves on both hits — 2026-11-29
+
+The dagger reuses the bow and custom boomerang's blue wave. The equipped throw
+marks the projectile at launch. Each accepted contact emits one pooled wave
+at its hit point. The follow-up keeps the same projectile lease, so it uses
+the same effect when its own hit connects. The wave adds no damage or search.
+
+All 376 dagger poses recompose to the previous pixels and origins with the
+old wave placed behind them. The rendered Play Goemon fixture passed 193
+checks, including the release and both hits, a dodged follow-up, counters and
+four simultaneous copies sharing the pool. Captures and asset checks are
+under `build/Other Files/Asset Toolkit/Water Dagger Contact/`.

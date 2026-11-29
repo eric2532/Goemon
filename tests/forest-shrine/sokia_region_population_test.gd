@@ -64,7 +64,7 @@ func run():
     var members=[]
     for member in Population.data().groups[choice[0]].members:members.append([int(member[0]),int(member[1])])
     game.model.waves.snow_pending=members;game.model.waves.spawn_clock=0
-    game.model.waves.tick(1.,game.player.position)
+    game.model.waves.tick_map_encounters(game.player.position/game.model.falan_scale,true)
     if game.model.enemies.size()!=members.size():clear_enemies();continue
     game.army_runtime.import_arrivals()
     check(game.model.enemies.values().all(func(e):return e.has("route_encounter") and game.army_runtime.handles.has(e.id)),"Original pool uses the existing native owner "+choice[0])

@@ -66,7 +66,7 @@ const KAZI={
 }
 const MAZE={
 	"id":"maze","root":"maze","motion_root":"kazi",
-	"kunai_count":2,"kunai_size":.85*.85,
+	"kunai_size":.85*.85,
 	"strike":"cuts","throwing":true,"kagerou":true,"audio":MAZE_ID,"primary_setting":"maze_primary_kunai",
 	"name":"Maze","color":"#dbadff","description":"LMB / RMB Katana or nearest-enemy dagger throw · 3 Mirror Image · 6 陽炎 · Space Timed Dodge."
 }
