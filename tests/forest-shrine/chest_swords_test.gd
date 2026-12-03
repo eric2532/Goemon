@@ -76,7 +76,7 @@ func run():
  game.settings_path=path;loot.open_nearest()
  check(game.settings.chest_swords==["weapon:SW082"] and loot.opened_chests.has("save-retry"),"Retry saves the same reward and consumes chest")
  game.settings.chest_swords=collected;game.save_settings()
- var stats=[["SW016",3,55,10],["SW020",6,150,20],["SW042",2,45,30],["SW052",6,300,40],["SW082",10,400,0],["SW101",10,300,0]]
+ var stats=[["SW016",3,35,10],["SW020",6,130,20],["SW042",2,25,30],["SW052",6,280,40],["SW082",10,380,0],["SW101",10,280,0]]
  var baseline=p.effective_dodge_chance()
  var critical_baseline=p.combat_tuning("critical_chance")
  for row in stats:
@@ -87,8 +87,8 @@ func run():
   check(Skills.basic_damage(p.model.normal_attack_pattern(),p)==50+row[2],"Normal damage adds ATK once: "+row[0])
  game.settings.weapon_slot_unlocks[Gear.character_key(37)]=2
  equip_sword("weapon:SW016","weapon:SW052")
- check(p.accessory_bonuses.attack==55 and p.accessory_bonuses.dodge_chance==10,"Inactive carried sword adds no stats")
- check(Gear.cycle(p) and p.accessory_bonuses.attack==300 and p.accessory_bonuses.dodge_chance==40,"Z switches same-family sword stats")
+ check(p.accessory_bonuses.attack==35 and p.accessory_bonuses.dodge_chance==10,"Inactive carried sword adds no stats")
+ check(Gear.cycle(p) and p.accessory_bonuses.attack==280 and p.accessory_bonuses.dodge_chance==40,"Z switches same-family sword stats")
  game.update_character_tuning(37,"dodge_chance",90)
  check(p.effective_dodge_chance()==100,"Sword dodge chance caps at 100%")
  p.active_ability.kagerou_enabled=false;p.model.clear_kagerou_dodge();p.invuln=0;game.tuning.invincible=false
@@ -174,7 +174,7 @@ func run():
  equip_sword("weapon:SW082");reset_case();enemy=spawn(Vector3(0,0,-2))
  var copies=preload("res://scripts/warcraft_mirrors.gd").new(p,0)
  for i in 5:check(copies.reinforce(37,home),"Fire sword ally uses native lifecycle")
- check(copies.bodies.all(func(body):return body.accessory_bonuses.get("attack",0)==400 and body.accessory_bonuses.get("sword_fire",0)==7),"Five native allies inherit active sword stats and prepared Fire")
+ check(copies.bodies.all(func(body):return body.accessory_bonuses.get("attack",0)==380 and body.accessory_bonuses.get("sword_fire",0)==7),"Five native allies inherit active sword stats and prepared Fire")
  var warmed_created=pool.created;var warmed_misses=pool.misses
  for cycle in 3:
   shots.clear()

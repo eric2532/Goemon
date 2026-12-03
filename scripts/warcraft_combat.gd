@@ -126,7 +126,7 @@ func spawn_mirrors()->bool:
 	game.toast("Mirror Image needs clear ground for five allies")
 	return false
 func mirror_feedback():
-	mirror_cooldown=Kit.MIRROR_COOLDOWN;sound("wc_mirror")
+	mirror_cooldown=hero.lab_skill("blademaster/mirror-image","cooldown",Kit.MIRROR_COOLDOWN);sound("wc_mirror")
 	effects.mirror()
 func toggle_immolation():
 	if hero.hp<=0:return

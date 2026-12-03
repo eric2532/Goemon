@@ -34,6 +34,7 @@ static func mesh(serial:int,g:Dictionary)->Mesh:
   "native_crop":result=Base.combine([Base.foliage(g,load(ROOT+str(serial)+"-crop.png"),[0,0,g.rect[2],g.rect[3]],float(spec.ground_offset)),floor_card(g,load(ROOT+str(serial)+"-soil.png"),.04)])
   "native_flora":result=Base.foliage(g,front(serial),[0,0,g.rect[2],g.rect[3]],float(spec.ground_offset))
  if spec.get("height_frame","")!="original-owner":result=Base.owner_frame(result)
+ if spec.has("branches"):result=Trees.compact_branch_grid(result,g,spec)
  result.set_meta("east_source_graphic",serial);result.set_meta("east_nature_kind",spec.kind);result.set_meta("east_inferred_reverse",true)
  meshes[serial]=result
  return result

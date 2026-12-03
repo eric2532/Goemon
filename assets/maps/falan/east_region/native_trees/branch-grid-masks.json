@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "cell_pixels": 8,
+  "vertices_per_cell": 12,
+  "policy": "pad16_and_hypothetical_mips_union",
+  "reviewed_families": [
+    10063,
+    10064,
+    10072,
+    10074,
+    10085,
+    10086,
+    10087,
+    10088,
+    10089,
+    10090,
+    10091,
+    10093,
+    10094,
+    11692,
+    11693,
+    11694,
+    12172,
+    12173,
+    12174
+  ],
+  "records": {
+    "res://assets/maps/falan/east_region/native_trees/10063-branches.png": {
+      "png_sha256": "0539cd0bac3f00b32c669deba50c4eb1d18294417b27a46bb44dceb0ca792b10",
+      "import_sha256": "02b39951ff6d60807a9b1a334f7b65318b5020bad3cea8182a5a7ca34c000641",
+      "graphic_rgba_sha256": "46df0e791b665428f631c569fd0c89822c59ef3846a5155e2492f8f4afcf7bd5",
+      "size": [
+        192,
+        313
+      ],
+      "full_grid_cells": 960,
+      "serial": 10063,
+      "columns": 24,
+      "retained_cells": 168,
+      "mask": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P8A8P8A8P8A8P8A8P8A8P8A8P8A8P8A8P8A8P8A8P8A8P8A8P8A8P8A"
+    },
+    "res://assets/maps/falan/east_region/native_trees/10064-branches.png": {
+      "png_sha256": "4194da4b0f3ded82961c1032d53083628986f76e94294928f7263127b1af032e",
+      "import_sha256": "5b03df273c3e24212a30841c49c393f7d59600d6206678e6944dae34f1cd8ec4",
+      "graphic_rgba_sha256": "d488519e16f2c29409667de2c4817e56744322dee881357842e97622be0c99c4",
+      "size": [
+        184,
+        299
+      ],
+      "full_grid_cells": 874,
+      "serial": 10064,
+      "columns": 23,
+      "retained_cells": 182,
+      "mask": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P8B+P8A/H8A/j8A/x+A/w/A/wfg/wPw/wH4/wD8fwD+PwD/H4D/DwA="
+    },
+    "res://assets/maps/falan/east_region/native_trees/10072-branches.png": {
+      "png_sha256": "5ba32f05564663708cd7e52133f05fd8090fe65b67b5e9c900a9d85e1e5f6578",
+      "import_sha256": "b90d40ac14dec6f8c86ff58414ce64cabee555c1659a7904d9b4bafb6244aabf",
+      "graphic_rgba_sha256": "7015cf3eb6382c8f43461a30e73179236ca64afa6c97f565be3bba912ca22930",
+      "size": [
+        152,
+        224
+      ],
+      "full_grid_cells": 532,
+      "serial": 10072,
+      "columns": 19,
+      "retained_cells": 156,
+      "mask": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8f+D/A/8f+P/A/wf+P/D/gf8P/H/g/wP/H/j/AA=="
+    },
+    "res://assets/maps/falan/east_region/native_trees/10074-branches.png": {
+      "png_sha256": "7afd317001890bf93b9473462bba7e583d7e88fc5440909c3d254edb24b7d0e3",
+      "import_sha256": "1ae2c1d8d98156d26ea901ebdb550080689407ccd440c9c77531c692d8f04559",
+      "graphic_rgba_sha256": "34d6fae7e704b03143454c11f9bc640186ba12fedb5db44f5d7eab5c5bf0beed",
+      "size": [
+        228,
+        299
+      ],
+      "full_grid_cells": 1102,
+      "serial": 10074,
+      "columns": 29,
+      "retained_cells": 208,
+      "mask": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADw/wEA/j8AwP8HAPj/AAD/HwDg/wMA/H8AgP8PAPD/AQD+PwDA/wcA+P8AAP8fAOD/AwD8fwCA/w8A"
+    },
+    "res://assets/maps/falan/east_region/native_trees/10085-branches.png": {
+      "png_sha256": "de3b0de69bf55d26c6caa3964615793fb5eb8d0b9ebb145dec4d0d5bea713ada",
+      "import_sha256": "b36261320c8c3283c3aea08d21ee0818b8d85e27bfae56f1b7a19e83ba48af18",
+      "graphic_rgba_sha256": "4db8dc1917286f63f423993cecf402df39c91014f5e293d267073f5db64202a8",
+      "size": [
+        204,
+        244
+      ],
+      "full_grid_cells": 806,
+      "serial": 10085,
+      "columns": 26,
+      "retained_cells": 79,
+      "mask": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAA8AcAwB8AAH8AAP4BAPgPAOA/AID/AAD+AwD4DwA="
+    },
+    "res://assets/maps/falan/east_region/native_trees/10086-branches.png": {
+      "png_sha256": "c3438572100d67de621f93c6ba48f59bc1bc352ba385512874156ae90b627db4",
+      "import_sha256": "c1108b6781826fdbdf0a5d6c67a16e446eb6e0a41d76c5b8603a875f99add468",
+      "graphic_rgba_sha256": "a15ffc080faad5f563d0add433cca9050dc3b018f83a796e81b6afd8afe3062d",
+      "size": [
+        224,
+        252
+      ],
+      "full_grid_cells": 896,
+      "serial": 10086,
+      "columns": 28,
+      "retained_cells": 83,
+      "mask": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AcAAH8AAPAHAIB/AAD4DwCA/wAA+A8AgP8AAPgPAID/AA=="
+    },
+    "res://assets/maps/falan/east_region/native_trees/10087-branches.png": {
+      "png_sha256": "fb1d36e3a619d51987da438a3839b1ced2c8777fbb9e7618dfc08b780009bbe6",
+      "import_sha256": "4a0211a753d87177f06d5a11cc2bce094bebb08091ff710c51b4f67661b19c2f",
+      "graphic_rgba_sha256": "7b3cdef814b701b99fbfd33b3070081d1ce5c74a22875b63c98cff85b7614a6c",
+      "size": [
+        216,
+        257
+      ],
+      "full_grid_cells": 891,
+      "serial": 10087,
+      "columns": 27,
+      "retained_cells": 83,
+      "mask": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AEAwB8AAP4AAPAPAIB/AAD8AwDgHwAA/wAA+AcAwD8AAP4AAA=="
+    },
+    "res://assets/maps/falan/east_region/native_trees/10088-branches.png": {
+      "png_sha256": "b7178713f0226947d86d89295707556e07f828b5653e474f4c59347ffcf2538b",
+      "import_sha256": "68cc28abd821882a0e4860b96b879a2f9c0e657c2b44b4d935412d0598f7ef65",
+      "graphic_rgba_sha256": "d2a2f1fb910beff6e0c02d6c6c40f9594f96938347f1130990e2750d4fe3b978",
+      "size": [
+        232,
+        286
+      ],
+      "full_grid_cells": 1044,
+      "serial": 10088,
+      "columns": 29,
+      "retained_cells": 88,
+      "mask": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AADgHwAA/AMAgH8AAPAPAAD+AQDAPwAA+AcAAP8AAOAfAAD8AwA="
+    },
+    "res://assets/maps/falan/east_region/native_trees/10089-branches.png": {
+      "png_sha256": "a8a8cacbeee1973fdf5563183e19de87f845c8a7a1df94d8553a3076410d503c",
+      "import_sha256": "e59457589945406d139877384cb00e0a45c7bcb90921c812ab43da9a12d6b509",
+      "graphic_rgba_sha256": "8efa4317dc1b86ead1e0d85ded6840eb15fcba228e71c7886166e0c2755020ec",
+      "size": [
+        216,
+        282
+      ],
+      "full_grid_cells": 972,
+      "serial": 10089,
+      "columns": 27,
+      "retained_cells": 98,
+      "mask": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMA/AAD+AQD4DwDAfwAA/wMA+A8AwH8AAP4DAPAfAID/AAD8BwA="
+    },
+    "res://assets/maps/falan/east_region/native_trees/10090-branches.png": {
+      "png_sha256": "7de2f0927767309f16d19b78ed03c1515726b7e0ce6b090a295b536869ae6c9d",
+      "import_sha256": "bea18e034fc8a745dfc6164fe0d72be9b91ca6bcda1406005f9bc362c78c761a",
+      "graphic_rgba_sha256": "5673b2d8c96e5caeaceffa51c8ecd1b4f4e476680793b82ed46db35f8bf768f1",
+      "size": [
+        204,
+        282
+      ],
+      "full_grid_cells": 936,
+      "serial": 10090,
+      "columns": 26,
+      "retained_cells": 96,
+      "mask": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAHAMAfAIB/AAD+AQD8BwDwPwDA/wAA/wMA/A8A4D8AgH8A"
+    },
+    "res://assets/maps/falan/east_region/native_trees/10091-branches.png": {
+      "png_sha256": "60adce14e6f940ba222fcee6b23e83a4d7a01c4a36df72e4c59088b654ca15c8",
+      "import_sha256": "0f4e7c5d0352ec3058ca120f2eab04d6a984e43b063447b7c202ea710b2f9229",
+      "graphic_rgba_sha256": "058f32b4add1225232bf2d7de1f27e7caafd51d5749f22968de3cda2915a1abe",
+      "size": [
+        176,
+        239
+      ],
+      "full_grid_cells": 660,
+      "serial": 10091,
+      "columns": 22,
+      "retained_cells": 81,
+      "mask": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAPAPAHAPwBAH8A4D8A+A8A/gOA/wDgPwD4DwA="
+    },
+    "res://assets/maps/falan/east_region/native_trees/10093-branches.png": {
+      "png_sha256": "39e75c6f143e0205ec77aac196b24a695a803db66dd240d2b96f4acab55d0024",
+      "import_sha256": "21edb64dbe9f66edb44ff07f386a4ab9cbb7a41057eb706f44ac454d504abb7a",
+      "graphic_rgba_sha256": "9869afbd88c59c8f114bed87bb8dce166859aff096b4465c9f447b26c79874c6",
+      "size": [
+        184,
+        245
+      ],
+      "full_grid_cells": 713,
+      "serial": 10093,
+      "columns": 23,
+      "retained_cells": 75,
+      "mask": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwAAP4AAH8AgD8A4B8A8A8A+AcA/AMA/gEA/wAA"
+    },
+    "res://assets/maps/falan/east_region/native_trees/10094-branches.png": {
+      "png_sha256": "a3969d0755b711c5964aeab43a0f1579524c6e57e28c2f4405d11b88df75bed0",
+      "import_sha256": "ac5ebbb6202660aff6d9a8268e30cc4ca750b860716acdc0b2d6984ba8f65d20",
+      "graphic_rgba_sha256": "5dd21f2973c05daf52fba3a689622584a60084ce37b86c3cdfe2f2b86ea3dff1",
+      "size": [
+        168,
+        204
+      ],
+      "full_grid_cells": 546,
+      "serial": 10094,
+      "columns": 21,
+      "retained_cells": 75,
+      "mask": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AcA/AGAfwD4DwD/AeA/APwHgP8A8B8A"
+    },
+    "res://assets/maps/falan/east_region/nature/11692-branches.png": {
+      "png_sha256": "7c7692efb49bdd0d894a99f4d54abbe3ecac44839a0f59d49faa8d3ea4e13b9c",
+      "import_sha256": "013eb19c392b6d18daeeb345bf4414743ab69545cc2ddc938337afcac9acee66",
+      "graphic_rgba_sha256": "edba5ba195db4e349ba2c2410e7492c22cd42f5ab9abb21a08750d0286ffdeef",
+      "size": [
+        60,
+        71
+      ],
+      "full_grid_cells": 72,
+      "serial": 11692,
+      "columns": 8,
+      "retained_cells": 55,
+      "mask": "AAB/////////"
+    },
+    "res://assets/maps/falan/east_region/nature/11693-branches.png": {
+      "png_sha256": "48cea6cc5dfcd813ed126be165af0decc0b2038b5bf0e1eb6dd1dc6eb3dcb948",
+      "import_sha256": "75d4e6072a9c10d028949cae204b2ceb6b7d1dd76e1b1573f4659ee1f5778697",
+      "graphic_rgba_sha256": "d646f26545cc779d4e85ecb17c59f1fd866677cd3c0b1cfae3e6a68e2b07994f",
+      "size": [
+        60,
+        77
+      ],
+      "full_grid_cells": 80,
+      "serial": 11693,
+      "columns": 8,
+      "retained_cells": 64,
+      "mask": "AAD//////////w=="
+    },
+    "res://assets/maps/falan/east_region/nature/11694-branches.png": {
+      "png_sha256": "4bb169edbbf22e8f5f0feb2fe49541bd271e7d7119aa505861d29fa29b7135b6",
+      "import_sha256": "3f0bedcd802050eb0cdbe9379bcad2cc54e38f046aa1f0a214ba383e696d7c42",
+      "graphic_rgba_sha256": "82a76e8e67e122b565ad91a928321dfecf2687ef82e629b7bbb2be3ae768871d",
+      "size": [
+        60,
+        84
+      ],
+      "full_grid_cells": 88,
+      "serial": 11694,
+      "columns": 8,
+      "retained_cells": 70,
+      "mask": "AAD/////////f38="
+    },
+    "res://assets/maps/falan/east_region/nature/12172-branches.png": {
+      "png_sha256": "cc8997ec2f125c33a0f40e435bdcd43813dc72b19d63b455e9ef163f32318abb",
+      "import_sha256": "7f038232f4256ab1ebb0430b66900b68d783422bdae09876807f40fd72fc3591",
+      "graphic_rgba_sha256": "69a458120b2e183197395722b7eeeb0d4fc19a3c3d800e4ba409fc9b6a875643",
+      "size": [
+        64,
+        73
+      ],
+      "full_grid_cells": 80,
+      "serial": 12172,
+      "columns": 8,
+      "retained_cells": 64,
+      "mask": "AAD//////////w=="
+    },
+    "res://assets/maps/falan/east_region/nature/12173-branches.png": {
+      "png_sha256": "6ec7a2a224581e8e0564f758716a4ca5be7f58c2a39335b4d7a7ac23189c1f39",
+      "import_sha256": "535f0dc0cc31e5b46ad04559ffffe16a0069602022d6ae50355dcde010662364",
+      "graphic_rgba_sha256": "d97ce7f856fa3a438bcd79395f241dd8eebe06d5fc3adb216867419d10f89c59",
+      "size": [
+        60,
+        74
+      ],
+      "full_grid_cells": 80,
+      "serial": 12173,
+      "columns": 8,
+      "retained_cells": 64,
+      "mask": "AAD//////////w=="
+    },
+    "res://assets/maps/falan/east_region/nature/12174-branches.png": {
+      "png_sha256": "fb6cd8e39a4a4a198dcb1567409eaabaf048c10cd9552822fb2a9251820eaab6",
+      "import_sha256": "a5c7c1998143af8955d23bb3136ca1bd7a2e0cfa1e03213fba821f00e062d46d",
+      "graphic_rgba_sha256": "f3738cffb53f95e16cab2b2c34df21aa4cc21c9b5b3a6969ac20b57a68b727cb",
+      "size": [
+        40,
+        66
+      ],
+      "full_grid_cells": 45,
+      "serial": 12174,
+      "columns": 5,
+      "retained_cells": 35,
+      "mask": "APz///8f"
+    }
+  },
+  "source_manifests": {
+    "assets/maps/falan/east_region/native_trees/data.json": "ace92c0de09ae9077b92ee87523e5f0f0f33a752cfcccf0e87a7fdde0bfcf24d",
+    "assets/maps/falan/east_region/nature/data.json": "e0dd9a9219aa3c910f9079f08d76dbde415c3a40707ef3810aba70cc232700c6"
+  },
+  "preparer": "tools/study_east_branch_alpha_grid.py",
+  "preparer_sha256": "58a2e5bed53ed52222ba00bfb1d10a20418714e81f44b32f87562686a7306cbc",
+  "scope": "Only the19source families reviewed in the full965tree/240native-enemy TreeSea scene. Surviving grid attributes, original paint/materials and visible geometry unchanged. Original PNG/import pins require offline preservation checks. No frame-time/smoothness claim."
+}

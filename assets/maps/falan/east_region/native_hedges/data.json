@@ -1,0 +1,121 @@
+{
+  "appearances": [
+    10465,
+    10467,
+    10468
+  ],
+  "graphics": {
+    "10465": {
+      "page": 2,
+      "rect": [
+        1302,
+        1379,
+        56,
+        100
+      ],
+      "origin": [
+        -26,
+        -83
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "ground": 0,
+      "family": "",
+      "pack": "original",
+      "row": 7666,
+      "rgba_sha256": "60d7ac874f53940fee84b001e0187c80f75b021035edb4caa04c748a075b2d79",
+      "native_leaf_mean_linear": [
+        0.0800291107948395,
+        0.23360446490280923,
+        0.06959617289282495
+      ],
+      "green_pixels": 2852,
+      "inferred_module_base": [
+        2.2,
+        0.48,
+        3.01
+      ],
+      "inferred_crown_height": 2.7
+    },
+    "10467": {
+      "page": 2,
+      "rect": [
+        1426,
+        1379,
+        52,
+        101
+      ],
+      "origin": [
+        -26,
+        -79
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "ground": 0,
+      "family": "",
+      "pack": "original",
+      "row": 7668,
+      "rgba_sha256": "a98a8a7cdffb1602a625f6e1b32019826466045ef0cd22bf0e0a1a8bc5ed03b2",
+      "native_leaf_mean_linear": [
+        0.10632193234627058,
+        0.31788034289682215,
+        0.0873993400298729
+      ],
+      "green_pixels": 2212,
+      "inferred_module_base": [
+        2.2,
+        0.48,
+        3.01
+      ],
+      "inferred_crown_height": 2.7
+    },
+    "10468": {
+      "page": 2,
+      "rect": [
+        1482,
+        1379,
+        48,
+        100
+      ],
+      "origin": [
+        -31,
+        -78
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "ground": 0,
+      "family": "",
+      "pack": "original",
+      "row": 7669,
+      "rgba_sha256": "3193c307f66d1aa041dfaab92b30d94b53e572005f94d7fbf2f0ca4735eef76a",
+      "native_leaf_mean_linear": [
+        0.06836510794854786,
+        0.21022089215405051,
+        0.05984335809000573
+      ],
+      "green_pixels": 1686,
+      "inferred_module_base": [
+        2.2,
+        0.48,
+        3.01
+      ],
+      "inferred_crown_height": 2.7
+    }
+  },
+  "source_hashes": {
+    "tools/prepare_east_native_hedges.py": "d638261ec78ebd13824f16cfedab709e887c693df5be6bfa1b30c971e9f8be78",
+    "build/Other Files/Asset Toolkit/East Gate Region/region-checklist.json": "7c44ffba9794130c39fcc49bdbf9e6a7b203e6f5c833038aa055dd0029ffc298",
+    "assets/maps/original_crossgate/east/catalog.json": "554a2dbae3de1aaae3b05f5bde293c5c5d01054f5f68cc1d8efd3fa85379e0bc"
+  },
+  "inferences": [
+    "Unseen sides, leaf-card distribution and2.2x3.01module depth are inferred within the original source cell.",
+    "Original source anchors, source bitmaps, trimmed silhouette and separate pale masonry base remain authoritative.",
+    "10466/10469/10470/10471are different remaining variants, recorded explicitly rather than excluded from the full goal."
+  ]
+}

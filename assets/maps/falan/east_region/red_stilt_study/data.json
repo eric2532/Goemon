@@ -1,0 +1,659 @@
+{
+  "status": "PRIVATE complete compound. Main volume accepted in actual43500; adjoining roof wing/rear paint update awaits actual review. No runtime enrollment.",
+  "source_contract_sha256": "dd722c0aa53bc653bd509064990431317fa59b0b98f08953080fd544506449b9",
+  "source_raw_sha256": "1f5e12aec4d034409b4a24d86ffb783bc8aeb31873941d2105c4cb8bd6adab16",
+  "source_walk_sha256": "30d36d44305b8048d553686c126b5180ee74212d900a9d60634d6ffe36761ad7",
+  "graphics": {
+    "1233283": {
+      "serial": 1233283,
+      "source": 43500,
+      "source_cell": [
+        68,
+        82
+      ],
+      "size": [
+        294,
+        419
+      ],
+      "origin": [
+        -77,
+        -251
+      ],
+      "native_composite_crop": [
+        323,
+        399,
+        617,
+        818
+      ],
+      "source_foreground_rgba_sha256": "f4be715846f3e078f20b16d0c7b1578e1ea96fec52913eaeebeb77ee40a5b26e",
+      "shared_relative_bg_tuples": [
+        [
+          -4,
+          2,
+          25533
+        ],
+        [
+          -4,
+          3,
+          25543
+        ],
+        [
+          -4,
+          4,
+          25552
+        ],
+        [
+          -4,
+          5,
+          25560
+        ],
+        [
+          -3,
+          1,
+          25524
+        ],
+        [
+          -3,
+          2,
+          25534
+        ],
+        [
+          -3,
+          3,
+          25544
+        ],
+        [
+          -3,
+          4,
+          25553
+        ],
+        [
+          -3,
+          5,
+          25561
+        ],
+        [
+          -2,
+          0,
+          25518
+        ],
+        [
+          -2,
+          1,
+          25525
+        ],
+        [
+          -2,
+          2,
+          25535
+        ],
+        [
+          -2,
+          3,
+          25545
+        ],
+        [
+          -2,
+          4,
+          25554
+        ],
+        [
+          -2,
+          5,
+          25562
+        ],
+        [
+          -1,
+          -1,
+          25513
+        ],
+        [
+          -1,
+          0,
+          25519
+        ],
+        [
+          -1,
+          1,
+          25526
+        ],
+        [
+          -1,
+          2,
+          25536
+        ],
+        [
+          -1,
+          3,
+          25546
+        ],
+        [
+          -1,
+          4,
+          25555
+        ],
+        [
+          -1,
+          5,
+          25563
+        ],
+        [
+          0,
+          -2,
+          25510
+        ],
+        [
+          0,
+          -1,
+          25514
+        ],
+        [
+          0,
+          0,
+          25520
+        ],
+        [
+          0,
+          1,
+          25527
+        ],
+        [
+          0,
+          2,
+          25537
+        ],
+        [
+          0,
+          3,
+          25547
+        ],
+        [
+          0,
+          4,
+          25556
+        ],
+        [
+          0,
+          5,
+          25564
+        ],
+        [
+          1,
+          -2,
+          25511
+        ],
+        [
+          1,
+          -1,
+          25515
+        ],
+        [
+          1,
+          0,
+          25521
+        ],
+        [
+          1,
+          1,
+          25528
+        ],
+        [
+          1,
+          2,
+          25538
+        ],
+        [
+          1,
+          3,
+          25548
+        ],
+        [
+          1,
+          4,
+          25557
+        ],
+        [
+          1,
+          5,
+          25565
+        ],
+        [
+          2,
+          -2,
+          25512
+        ],
+        [
+          2,
+          -1,
+          25516
+        ],
+        [
+          2,
+          0,
+          25522
+        ],
+        [
+          2,
+          1,
+          25529
+        ],
+        [
+          2,
+          2,
+          25539
+        ],
+        [
+          2,
+          3,
+          25549
+        ],
+        [
+          2,
+          4,
+          25558
+        ],
+        [
+          2,
+          5,
+          25566
+        ],
+        [
+          3,
+          -1,
+          25517
+        ],
+        [
+          3,
+          0,
+          25523
+        ],
+        [
+          3,
+          1,
+          25530
+        ],
+        [
+          3,
+          2,
+          25540
+        ],
+        [
+          3,
+          3,
+          25550
+        ],
+        [
+          3,
+          4,
+          25559
+        ],
+        [
+          3,
+          5,
+          25567
+        ],
+        [
+          4,
+          1,
+          25531
+        ],
+        [
+          4,
+          2,
+          25541
+        ],
+        [
+          4,
+          3,
+          25551
+        ],
+        [
+          5,
+          1,
+          25532
+        ],
+        [
+          5,
+          2,
+          25542
+        ]
+      ],
+      "observed_visible_piling_bases_native": [
+        [
+          444,
+          812
+        ],
+        [
+          354,
+          753
+        ]
+      ],
+      "pilings": [
+        [
+          121,
+          413
+        ],
+        [
+          31,
+          354
+        ]
+      ],
+      "hidden_pilings": [
+        [
+          153.00849469161426,
+          249.31050773283096
+        ],
+        [
+          243.00849469161426,
+          308.31050773283096
+        ]
+      ],
+      "fitted_foot_ring_center_xz": [
+        -2.19700427231626,
+        7.8224024609856775
+      ],
+      "ring_radius_reused_from_gold": 7.311505772177514,
+      "floor_center_pixel": [
+        137.00424734580713,
+        331.1552538664155
+      ],
+      "floor_level_pixels": 75,
+      "body": {
+        "base": [
+          137.00424734580713,
+          256.1552538664155
+        ],
+        "level_pixels": 75,
+        "height_pixels": 71,
+        "diameter": 224,
+        "material": "timber",
+        "window": "tree_window",
+        "profile": [
+          [
+            0,
+            0.98
+          ],
+          [
+            0.08,
+            1
+          ],
+          [
+            0.92,
+            1
+          ],
+          [
+            1,
+            0.98
+          ]
+        ]
+      },
+      "roof": {
+        "base": [
+          137.00424734580713,
+          185.15525386641548
+        ],
+        "level_pixels": 146,
+        "height_pixels": 112,
+        "diameter": 260,
+        "material": "leaf_roof_red",
+        "profile": [
+          [
+            0,
+            1
+          ],
+          [
+            0.08,
+            1.02
+          ],
+          [
+            0.27,
+            0.95
+          ],
+          [
+            0.5,
+            0.77
+          ],
+          [
+            0.75,
+            0.49
+          ],
+          [
+            0.9,
+            0.24
+          ],
+          [
+            1,
+            0.08
+          ]
+        ]
+      },
+      "stairs": {
+        "near": [
+          [
+            236,
+            393
+          ],
+          [
+            274,
+            366
+          ]
+        ],
+        "far": [
+          [
+            199,
+            326
+          ],
+          [
+            237,
+            301
+          ]
+        ],
+        "height_pixels": 75,
+        "steps": 5,
+        "fit_status": "Private provisional source-aligned draft; native marker and rendered review still required"
+      },
+      "finial_outline": [
+        [
+          128,
+          0
+        ],
+        [
+          139,
+          0
+        ],
+        [
+          146,
+          9
+        ],
+        [
+          156,
+          18
+        ],
+        [
+          168,
+          23
+        ],
+        [
+          180,
+          23
+        ],
+        [
+          188,
+          32
+        ],
+        [
+          195,
+          45
+        ],
+        [
+          201,
+          56
+        ],
+        [
+          188,
+          60
+        ],
+        [
+          181,
+          53
+        ],
+        [
+          175,
+          56
+        ],
+        [
+          169,
+          72
+        ],
+        [
+          159,
+          79
+        ],
+        [
+          151,
+          75
+        ],
+        [
+          145,
+          67
+        ],
+        [
+          130,
+          68
+        ],
+        [
+          118,
+          66
+        ],
+        [
+          114,
+          52
+        ],
+        [
+          102,
+          49
+        ],
+        [
+          94,
+          44
+        ],
+        [
+          96,
+          37
+        ],
+        [
+          109,
+          28
+        ],
+        [
+          115,
+          23
+        ],
+        [
+          117,
+          10
+        ],
+        [
+          122,
+          4
+        ]
+      ],
+      "roof_surface_pitch": [
+        4.78125,
+        3.2399999999999998
+      ],
+      "petal_source_crop_native": [
+        422,
+        548,
+        494,
+        620
+      ],
+      "helmet_source_crop_native": [
+        449,
+        420,
+        485,
+        452
+      ],
+      "front_rgba_sha256": "db6bb6191499e27df41dfcb337acf80b832f7641c475a6f56f065885a0c97d24",
+      "water_alpha_removed": 35674,
+      "roof_wing": {
+        "base": [
+          65.5,
+          76
+        ],
+        "level_pixels": 146,
+        "height_pixels": 76,
+        "diameter": 131,
+        "material": "leaf_roof_red",
+        "profile": [
+          [
+            0,
+            0.9
+          ],
+          [
+            0.1,
+            1
+          ],
+          [
+            0.32,
+            0.91
+          ],
+          [
+            0.58,
+            0.7
+          ],
+          [
+            0.82,
+            0.4
+          ],
+          [
+            1,
+            0.045
+          ]
+        ],
+        "top": [
+          66,
+          0
+        ],
+        "fit_status": "Native131x119wing at269,482..400,601 lifted to the existing roof base; hidden joining volume is inferred, not a new house."
+      },
+      "helmet_back_source_crop_native": [
+        445,
+        444,
+        455,
+        454
+      ],
+      "helmet_back_inference": "One quiet native green patch across the closed helmet reverse/edge; readable front retains original paint. The unseen reverse design is inferred."
+    }
+  },
+  "houses": [
+    {
+      "cell": [
+        68,
+        82
+      ],
+      "foreground_rgba_sha256": "f4be715846f3e078f20b16d0c7b1578e1ea96fec52913eaeebeb77ee40a5b26e",
+      "borders_existing_town_component": true
+    },
+    {
+      "cell": [
+        50,
+        176
+      ],
+      "foreground_rgba_sha256": "f4be715846f3e078f20b16d0c7b1578e1ea96fec52913eaeebeb77ee40a5b26e",
+      "borders_existing_town_component": false
+    }
+  ],
+  "reuse": [
+    "Existing East round body/closed roof profiles, turned timber, open treads/rails and finial contour extrusion",
+    "The58sharedBGcore omits six pilot-local headers now identified as the adjoining source roof wing; the exact wing owner is separately prepared.",
+    "One cached candidate per1233283drawing, shared by original placements only after source context validation"
+  ],
+  "inferred": [
+    "Only two piling bases are source-visible; the gold-family foot-ring radius selects a new source-specific centre and two unseen supports. This is reconstruction, not an exact whole-gold-body match.",
+    "75pixel loft,71pixel body,112pixel curved roof and260pixel roof diameter retain the accepted main volume. The added wing uses native bounds, with hidden roof join inferred.",
+    "The right-facing five-tread stair retains its source-aligned draft; normal43570door entry/return passed on the accepted main volume.",
+    "Hanging hooks/lantern depth, rear paint joins and helmet depth remain inferred; do not claim the whole cottage perfect.",
+    "No rectangular BGfamily removal, source map/PGchange, Native/collision/route/NPCchange or southern path is authorized."
+  ]
+}

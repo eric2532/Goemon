@@ -1,5 +1,6 @@
 extends RefCounted
 ## Saved gear belongs to a fighter or a stable pet identity, independently of run levels.
+const LabBalance=preload("res://scripts/forest/balance_lab_values.gd")
 const Roster=preload("res://scripts/rogue_roster.gd")
 const Pets=preload("res://scripts/forest/pet_catalog.gd")
 const Spells=preload("res://scripts/spells/spell_catalog.gd")
@@ -14,27 +15,27 @@ const CHEST_AXES=["weapon:AX018","weapon:AX013","weapon:AX024"]
 const CHEST_BOWS=["weapon:BW033"]
 const CHEST_WEAPONS=CHEST_SWORDS+CHEST_AXES+CHEST_BOWS
 static var ITEMS={
- "weapon:sword":{"name":"Sword","weapon":"sword","description":"ATK +50 · Attack speed +15%.","effects":{"attack":50.0,"attack_speed":.15},"icon":preload("res://assets/ui/crossgate/weapons/defaults/sword.png")},
- "weapon:SW016":{"name":"SW016 · Lv3 Sword","weapon":"sword","level":3,"description":"ATK +55 · Dodge chance +10 percentage points.","effects":{"attack":55.0,"dodge_chance":10.0},"icon":preload("res://assets/items/crossgate/swords/sw016.png")},
- "weapon:SW020":{"name":"SW020 · Lv6 Sword","weapon":"sword","level":6,"description":"ATK +150 · Dodge chance +20 percentage points.","effects":{"attack":150.0,"dodge_chance":20.0},"icon":preload("res://assets/items/crossgate/swords/sw020.png")},
- "weapon:SW042":{"name":"SW042 · Lv2 Sword","weapon":"sword","level":2,"description":"ATK +45 · Dodge chance +30 percentage points.","effects":{"attack":45.0,"dodge_chance":30.0},"icon":preload("res://assets/items/crossgate/swords/sw042.png")},
- "weapon:SW052":{"name":"SW052 · Lv6 Sword","weapon":"sword","level":6,"description":"ATK +300 · Dodge chance +40 percentage points.","effects":{"attack":300.0,"dodge_chance":40.0},"icon":preload("res://assets/items/crossgate/swords/sw052.png")},
- "weapon:SW082":{"name":"SW082 · Lv10 Sword","weapon":"sword","level":10,"description":"ATK +400 · Connected normal attacks add level 7 Fire, without a casting motion.","effects":{"attack":400.0,"sword_fire":7.0},"icon":preload("res://assets/items/crossgate/swords/sw082.png")},
- "weapon:SW101":{"name":"SW101 · Lv10 Sword","weapon":"sword","level":10,"description":"ATK +300 · One click performs two normal attacks.","effects":{"attack":300.0,"sword_repeat":1.0},"icon":preload("res://assets/items/crossgate/swords/sw101.png")},
- "weapon:three-weapon":{"name":"Three-Weapon Combo","weapon":"three-weapon","description":"Cycles sword → spear → axe with matching sounds. Uses this character's sword attack stats.","icon":preload("res://assets/ui/crossgate/weapons/three-weapon.png")},
- "weapon:axe":{"name":"Axe","weapon":"axe","description":"ATK +70 · Critical chance +30 points · Dodge −10 points · Accuracy −10.","effects":{"attack":70.0,"critical_chance":30.0,"dodge_chance":-10.0},"icon":preload("res://assets/ui/crossgate/weapons/defaults/axe.png")},
- "weapon:AX018":{"name":"AX018 · Lv3 Axe","weapon":"axe","level":3,"description":"ATK +150 · Critical chance +30 percentage points · Accuracy −10.","effects":{"attack":150.0,"critical_chance":30.0},"icon":preload("res://assets/items/crossgate/axes/ax018.png")},
- "weapon:AX013":{"name":"AX013 · Lv4 Axe","weapon":"axe","level":4,"description":"ATK +300 · Critical chance +30 percentage points · Accuracy −10.","effects":{"attack":300.0,"critical_chance":30.0},"icon":preload("res://assets/items/crossgate/axes/ax013.png")},
- "weapon:AX024":{"name":"AX024 · Lv8 Axe","weapon":"axe","level":8,"description":"ATK +500 · Accuracy −10 · A connected normal hit triggers an extra level 4 乾坤 strike.","effects":{"attack":500.0,"axe_sure_strike":4.0},"icon":preload("res://assets/items/crossgate/axes/ax024.png")},
- "weapon:polearm":{"name":"Spear","weapon":"polearm","description":"ATK +40 · Counter chance +30 points.","effects":{"attack":40.0,"counter_chance":30.0},"icon":preload("res://assets/ui/crossgate/weapons/defaults/polearm.png")},
- "weapon:bow":{"name":"Bow","weapon":"bow","description":"ATK +80 · Attack speed +10%.","effects":{"attack":80.0,"attack_speed":.10},"icon":preload("res://assets/ui/crossgate/weapons/defaults/bow.png")},
- "weapon:BW033":{"name":"BW033 · Lv10 Bow","weapon":"bow","level":10,"description":"ATK +500 · Attack speed +200% · 亂射影分身 Lv30, no cooldown.","effects":{"attack":500.0,"attack_speed":2.0,"barrage_shadows_max":1.0},"icon":preload("res://assets/items/crossgate/bows/bw033.png")},
- "weapon:staff":{"name":"Staff","weapon":"staff","description":"Magic power +100 · Max MP +300.","effects":{"magic_power":100.0,"mana":300.0},"icon":preload("res://assets/ui/crossgate/weapons/defaults/staff.png")},
- "weapon:unarmed":{"name":"Boxing Gloves","weapon":"unarmed","icon":preload("res://assets/ui/crossgate/weapons/defaults/boxing-gloves-red.png")},
- "weapon:boomerang":{"name":"Boomerang","weapon":"boomerang","description":"ATK +60. Curves out and returns to you. Hits each enemy once per throw.","effects":{"attack":60.0},"icon":preload("res://assets/ui/crossgate/weapons/defaults/boomerang.png")},
- "weapon:water-dragon-boomerang":{"name":"水龍 Boomerang","weapon":"water-dragon-boomerang","description":"Custom 水龍 boomerang with ice impacts and the blue shockwave.","icon":preload("res://assets/characters/crossgate/shin/900050/boomerang/item.png")},
- "weapon:kunai":{"name":"Dagger","weapon":"kunai","description":"ATK +80 · Critical chance +30 points. A hit sends a second dagger toward an enemy behind it.","effects":{"attack":80.0,"critical_chance":30.0},"icon":preload("res://assets/ui/crossgate/weapons/defaults/dagger.tres")},
- "weapon:beast-master":{"name":"Beast Master","weapon":"beast-master","description":"Left click throws a dagger for base damage. Press 1–5 to summon pets at enemies within 60 m and queue attacks. Press 6 to command the whole group.","icon":preload("res://assets/ui/crossgate/weapons/beast-master.png")},
+ "weapon:sword":{"name":"Sword","weapon":"sword","description":"ATK +30 · Attack speed +15%.","effects":{"attack":30.0,"attack_speed":.15},"icon":preload("res://assets/ui/crossgate/weapons/defaults/sword.png")},
+ "weapon:SW016":{"name":"SW016 · Lv3 Sword","weapon":"sword","level":3,"description":"ATK +35 · Dodge chance +10 percentage points.","effects":{"attack":35.0,"dodge_chance":10.0},"icon":preload("res://assets/items/crossgate/swords/sw016.png")},
+ "weapon:SW020":{"name":"SW020 · Lv6 Sword","weapon":"sword","level":6,"description":"ATK +130 · Dodge chance +20 percentage points.","effects":{"attack":130.0,"dodge_chance":20.0},"icon":preload("res://assets/items/crossgate/swords/sw020.png")},
+ "weapon:SW042":{"name":"SW042 · Lv2 Sword","weapon":"sword","level":2,"description":"ATK +25 · Dodge chance +30 percentage points.","effects":{"attack":25.0,"dodge_chance":30.0},"icon":preload("res://assets/items/crossgate/swords/sw042.png")},
+ "weapon:SW052":{"name":"SW052 · Lv6 Sword","weapon":"sword","level":6,"description":"ATK +280 · Dodge chance +40 percentage points.","effects":{"attack":280.0,"dodge_chance":40.0},"icon":preload("res://assets/items/crossgate/swords/sw052.png")},
+ "weapon:SW082":{"name":"SW082 · Lv10 Sword","weapon":"sword","level":10,"description":"ATK +380 · Connected normal attacks add level 7 Fire, without a casting motion.","effects":{"attack":380.0,"sword_fire":7.0},"icon":preload("res://assets/items/crossgate/swords/sw082.png")},
+ "weapon:SW101":{"name":"SW101 · Lv10 Sword","weapon":"sword","level":10,"description":"ATK +280 · One click performs two normal attacks.","effects":{"attack":280.0,"sword_repeat":1.0},"icon":preload("res://assets/items/crossgate/swords/sw101.png")},
+ "weapon:three-weapon":{"name":"Three-Weapon Combo","weapon":"three-weapon","description":"ATK -20 · Cycles sword → spear → axe with matching sounds. Uses this character's sword attack stats.","effects":{"attack":-20.0},"icon":preload("res://assets/ui/crossgate/weapons/three-weapon.png")},
+ "weapon:axe":{"name":"Axe","weapon":"axe","description":"ATK +50 · Critical chance +30 points · Dodge −10 points · Accuracy −10.","effects":{"attack":50.0,"critical_chance":30.0,"dodge_chance":-10.0},"icon":preload("res://assets/ui/crossgate/weapons/defaults/axe.png")},
+ "weapon:AX018":{"name":"AX018 · Lv3 Axe","weapon":"axe","level":3,"description":"ATK +130 · Critical chance +30 percentage points · Accuracy −10.","effects":{"attack":130.0,"critical_chance":30.0},"icon":preload("res://assets/items/crossgate/axes/ax018.png")},
+ "weapon:AX013":{"name":"AX013 · Lv4 Axe","weapon":"axe","level":4,"description":"ATK +280 · Critical chance +30 percentage points · Accuracy −10.","effects":{"attack":280.0,"critical_chance":30.0},"icon":preload("res://assets/items/crossgate/axes/ax013.png")},
+ "weapon:AX024":{"name":"AX024 · Lv8 Axe","weapon":"axe","level":8,"description":"ATK +480 · Accuracy −10 · A connected normal hit triggers an extra level 4 乾坤 strike.","effects":{"attack":480.0,"axe_sure_strike":4.0},"icon":preload("res://assets/items/crossgate/axes/ax024.png")},
+ "weapon:polearm":{"name":"Spear","weapon":"polearm","description":"ATK +20 · Counter chance +30 points.","effects":{"attack":20.0,"counter_chance":30.0},"icon":preload("res://assets/ui/crossgate/weapons/defaults/polearm.png")},
+ "weapon:bow":{"name":"Bow","weapon":"bow","description":"ATK +60 · Attack speed +10%.","effects":{"attack":60.0,"attack_speed":.10},"icon":preload("res://assets/ui/crossgate/weapons/defaults/bow.png")},
+ "weapon:BW033":{"name":"BW033 · Lv10 Bow","weapon":"bow","level":10,"description":"ATK +480 · Attack speed +200% · 亂射影分身 Lv30, no cooldown.","effects":{"attack":480.0,"attack_speed":2.0,"barrage_shadows_max":1.0},"icon":preload("res://assets/items/crossgate/bows/bw033.png")},
+ "weapon:staff":{"name":"Staff","weapon":"staff","description":"ATK -20 · Magic power +100 · Max MP +300.","effects":{"attack":-20.0,"magic_power":100.0,"mana":300.0},"icon":preload("res://assets/ui/crossgate/weapons/defaults/staff.png")},
+ "weapon:unarmed":{"name":"Boxing Gloves","weapon":"unarmed","description":"ATK -20.","effects":{"attack":-20.0},"icon":preload("res://assets/ui/crossgate/weapons/defaults/boxing-gloves-red.png")},
+ "weapon:boomerang":{"name":"Boomerang","weapon":"boomerang","description":"ATK +40. Curves out and returns to you. Hits each enemy once per throw.","effects":{"attack":40.0},"icon":preload("res://assets/ui/crossgate/weapons/defaults/boomerang.png")},
+ "weapon:water-dragon-boomerang":{"name":"水龍 Boomerang","weapon":"water-dragon-boomerang","description":"ATK -20 · Custom 水龍 boomerang with ice impacts and the blue shockwave.","effects":{"attack":-20.0},"icon":preload("res://assets/characters/crossgate/shin/900050/boomerang/item.png")},
+ "weapon:kunai":{"name":"Dagger","weapon":"kunai","description":"ATK +60 · Critical chance +30 points. A hit sends a second dagger toward an enemy behind it.","effects":{"attack":60.0,"critical_chance":30.0},"icon":preload("res://assets/ui/crossgate/weapons/defaults/dagger.tres")},
+ "weapon:beast-master":{"name":"Beast Master","weapon":"beast-master","description":"ATK -20 · Left click throws a dagger for base damage. Press 1–5 to summon pets at enemies within 60 m and queue attacks. Press 6 to command the whole group.","effects":{"attack":-20.0},"icon":preload("res://assets/ui/crossgate/weapons/beast-master.png")},
  "accessory:22":{"name":"#22 · Red Range Bangle","category":"accessories","icon":preload("res://assets/ui/crossgate/accessories/22.png"),"description":"Attack range ×2. Multiplies with #23 for ×6.","effects":{"range":2.0}},
  "accessory:23":{"name":"#23 · Violet Range Bangle","category":"accessories","icon":preload("res://assets/ui/crossgate/accessories/23.png"),"description":"Attack range ×3. Multiplies with #22 for ×6.","effects":{"range":3.0}},
  "accessory:72":{"name":"#72 · Counter Charm","category":"accessories","icon":preload("res://assets/ui/crossgate/accessories/72.png"),"description":"Counterattack chance +35 percentage points, capped at 100%.","effects":{"counter_chance":35.0}},
@@ -313,7 +314,7 @@ static func apply_model(visual:Node)->bool:
  visual.refresh_cosmetics()
  return changed
 
-static func bonuses(loadouts:Dictionary,owner:String,settings:Dictionary={},native_weapon:String="")->Dictionary:
+static func bonuses(loadouts:Dictionary,owner:String,settings:Dictionary={},native_weapon:String="",balance_values:Dictionary={})->Dictionary:
  var result={}
  var slots:Dictionary=loadouts.get(owner,{})
  var active=equipped(loadouts,int(owner.trim_prefix("character:"))) if owner.begins_with("character:") else ""
@@ -321,6 +322,16 @@ static func bonuses(loadouts:Dictionary,owner:String,settings:Dictionary={},nati
  if active.is_empty() and not native_weapon.is_empty():active="weapon:"+native_weapon
  for id in [active]+ACCESSORY_SLOTS.map(func(slot):return slots.get(slot,"")):
   var item:Dictionary=item_data(id,settings)
+  if id==active and ITEMS.has(id) and not balance_values.is_empty():
+   result.balance_lab_weapon=active
+   var effects:Dictionary=item.get("effects",{}).duplicate()
+   var character:=int(owner.trim_prefix("character:"))
+   var rank:=int(settings.get("sword_upgrades",{}).get(id,0)) if id in CHEST_WEAPONS else 0
+   for key in ITEMS[id].get("effects",{}):
+    var original:float=ITEMS[id].effects[key]
+    var tuned=LabBalance.weapon_value(balance_values,character,id,key,original)
+    if tuned!=original:effects[key]=roundf(tuned*(1.0+.1*rank)) if key=="attack" and rank>0 else tuned
+   item.effects=effects
   for key in item.get("effects",{}):
    result[key]=float(result.get(key,1.0))*float(item.effects[key]) if key in ["range","movement_speed"] else float(result.get(key,0.0))+float(item.effects[key])
   if item.has("primary") and active!="weapon:beast-master":result.primary=item.primary
@@ -328,9 +339,8 @@ static func bonuses(loadouts:Dictionary,owner:String,settings:Dictionary={},nati
 
 static func refresh_bonuses(hero:Node):
  var settings:Dictionary=hero.game.settings
- hero.accessory_bonuses=bonuses(settings.get("gear_loadouts",{}),character_key(hero.character_id),settings,hero.model.current_weapon()) if Roster.is_crossgate_fighter(hero.character_id) else {}
- hero.max_mana=hero.BASE_MANA+float(hero.accessory_bonuses.get("mana",0.0))
- hero.mana=minf(hero.mana,hero.max_mana)
+ hero.accessory_bonuses=bonuses(settings.get("gear_loadouts",{}),character_key(hero.character_id),settings,hero.model.current_weapon(),LabBalance.values_for(hero.game)) if Roster.is_crossgate_fighter(hero.character_id) else {}
+ hero.refresh_max_mana()
 
 static func apply(hero:Node):
  var previous:Dictionary=hero.accessory_bonuses

@@ -308,6 +308,7 @@ func make_map_features():
 		playable_bounds=Rect2(Vector2(-234,-234)*model.terrain_scale*model.map_expansion,Vector2(468,468)*model.terrain_scale*model.map_expansion)
 		if model.falan_road.is_empty():preload("res://scripts/forest/forest_camp_prototype.gd").build(self)
 	if model.falan_road=="east_gate" or model.falan_area=="south_lakes":playable_bounds=model.terrain.mask_bounds()
+	if model.terrain_detail==model.EastSurvivalTerrain.ID:playable_bounds=model.EastSurvivalTerrain.BOUNDS
 	playable_bounds=Rect2(playable_bounds.position*model.falan_scale,playable_bounds.size*model.falan_scale)
 	if model.terrain_detail==model.Arena.ID:
 		playable_bounds=model.terrain.arena_bounds()

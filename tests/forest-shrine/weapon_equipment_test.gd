@@ -77,7 +77,7 @@ func run():
  var p=game.player
  game.begin_arena();game.choose_rogue_character(34);await frames(3)
  var hub=game.equipment_hub;var saved_hash=FileAccess.get_sha256(cfg)
- check(hub.available_items()==["weapon:sword","weapon:beast-master"] and hub.allowed_icons.filter(func(icon):return icon.visible).size()==2 and "Sword\nATK +50" in hub.allowed_icons[0].accessibility_name and hub.allowed_icons[0].tooltip_text.is_empty(),"Original Kaz displays Sword bonuses and the Beast Master icon beneath his feet")
+ check(hub.available_items()==["weapon:sword","weapon:beast-master"] and hub.allowed_icons.filter(func(icon):return icon.visible).size()==2 and "Sword\nATK +30" in hub.allowed_icons[0].accessibility_name and hub.allowed_icons[0].tooltip_text.is_empty(),"Original Kaz displays Sword bonuses and the Beast Master icon beneath his feet")
  hub.selected_item="weapon:bow";hub.equip_selected()
  check(hub.draft.is_empty(),"A forged bow selection cannot equip Original Kaz with a bow")
  check(not game.save_equipment_loadouts({Gear.character_key(34):{"1":"weapon:kunai"}},{},{}),"The save boundary rejects weapons unsupported by every outfit on that identity")

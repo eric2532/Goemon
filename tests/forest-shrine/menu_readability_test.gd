@@ -36,9 +36,9 @@ func run():
 		check(title.get_global_rect().end.x<=dimensions.x*.32,"Title buttons stay in the artwork's left margin "+suffix)
 		check(art.texture.resource_path.ends_with("/blue_cross_gate_title_roster.png"),"Title screen shows the expanded Cross Gate cast")
 		check(heading.text=="Cross Gate" and heading.is_visible_in_tree() and heading.get_global_rect().end.y<title.get_global_rect().position.y,"Cross Gate heading fits above the title buttons "+suffix)
-		check(game.find_child("ForestPlay",true,false).text=="ARENA · SLIME WAVES","Play identifies the arena and its slime waves")
-		check(game.find_child("ForestPlay",true,false).alignment==HORIZONTAL_ALIGNMENT_CENTER,"Main buttons center their captions")
-		var font=game.find_child("ForestPlay",true,false).get_theme_font("font")
+		check(game.find_child("ForestPlay",true,false)==null,"Retired slime waves stay out of the main menu")
+		check(game.find_child("ForestEastGateSurvival",true,false).alignment==HORIZONTAL_ALIGNMENT_CENTER,"Main buttons center their captions")
+		var font=game.find_child("ForestEastGateSurvival",true,false).get_theme_font("font")
 		check(font.get_font_name().contains("Oxanium") and font.variation_opentype.get(2003265652)==600.0,"Menus use the shared semibold sci-fi typeface")
 		await shot("title-"+suffix)
 		game.begin_forest();await settle()
@@ -116,7 +116,9 @@ func run():
 			check(ui.overlay.get_global_rect().encloses(button.get_global_rect()),"Pause button stays inside its frame")
 		await shot("pause-"+suffix)
 		game.show_settings(true);await settle()
-		for item in [["CharacterBalanceButton","CHARACTER BALANCE"],["SoundStudioButton","SOUND STUDIO"],["CameraHUDSettingsButton","CAMERA & HUD"]]:
+		for id in ["CharacterBalanceButton","EnemyBalanceButton","SkillBalanceButton"]:
+			check(game.menu.find_child(id,true,false)==null,"Settings hides the retired "+id)
+		for item in [["SoundStudioButton","SOUND STUDIO"],["CameraHUDSettingsButton","CAMERA & HUD"]]:
 			var button=game.menu.find_child(item[0],true,false)
 			check(button.text==item[1] and button.alignment==HORIZONTAL_ALIGNMENT_CENTER,"Settings uses a short centered caption for "+item[0])
 		for id in ["BackgroundMusicToggle","FullscreenToggle"]:

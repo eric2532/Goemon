@@ -366,9 +366,11 @@ static func gable_roof(g:Dictionary,spec:Dictionary,eaves:Array)->Mesh:
    var q:Vector3=ridge[0].lerp(a,high.x);q.y=lerpf(a.y,ridge[0].y,high.y)
    var r:Vector3=ridge[1].lerp(b,high.x);r.y=lerpf(b.y,ridge[1].y,high.y)
    var s:Vector3=ridge[1].lerp(b,low.x);s.y=lerpf(b.y,ridge[1].y,low.y)
-   if side==0:back.quad(p,s,r,q);painted_quad(front,p,s,r,q)
-   else:back.quad(s,p,q,r)
-  rod(back,a,b,.12,"gold")
+   var corners=[p,s,r,q]if side==0 else[s,p,q,r]
+   if spec.get("roof_faces_up",false)and(corners[2]-corners[0]).cross(corners[1]-corners[0]).y<0:corners.reverse()
+   back.quad(corners[0],corners[1],corners[2],corners[3])
+   if side==0:painted_quad(front,corners[0],corners[1],corners[2],corners[3])
+  rod(back,a,b,.12,spec.get("roof_trim","gold"))
  back.part=spec.get("wall","plaster")
  var center:Vector3=(eaves[0]+eaves[2])*.5
  for end in 2:

@@ -1,5 +1,912 @@
 # Keeping Goemon smooth
 
+## Attack the enemy in the charge path first — 2026-12-03
+
+The user wants a normal melee approach to prioritize an enemy it encounters
+before the originally selected target. The existing Cross Gate combat owner now
+checks only the upcoming player-width path, using the native bounded candidate
+query and exact fitted body intersections. It chooses the earliest contact before
+the selected enemy, rather than the nearest root or an enemy beside the path.
+Lookahead includes the current weapon reach and a bounded fast-step allowance;
+the path width uses the player's actual capsule radius and growth. Visibility,
+solid cover and native combat/contact timing remain active. A redirected windup
+keeps its ticket, elapsed clock and remaining approach budget. A held attack
+clears successive path enemies before returning to the originally aimed target.
+
+Path checks run during ordinary melee approach/movement, not stationary swings,
+committed contacts, ranged targeting, copied/AI controllers, explicit charged
+skills or guard replies. Already in-range windups keep the usual aim behavior.
+Pointing at a new distant enemy still changes the intended destination, but an
+enemy physically in that new approach path takes priority before arrival. No new
+simulation, renderer, navigation owner, effect, pool or asset loading was added.
+This is a targeting correction, not a measured frame-time improvement.
+
+Fresh Play Goemon Metal verification passes 147 checks across all 21 Cross Gate
+fighters: melee path priority and real hits, preserved ranged behavior, two
+successive blockers then the original target, a newly arriving enemy during a
+fast approach, unchanged windup ticket, capsule-width grazing/exclusion and
+cover/fog/death/skill exclusions. No ScriptErrors occurred; shutdown resource
+warnings remain recorded. The inspected capture shows the nearer enemy being
+attacked while the original far target remains alive; bodies partly overlap in
+that view. The held-attack/mouse-aim regression passes 427 headless checks with
+no ScriptErrors. That complementary run used the same engine/source/painterly
+flags directly after stopping only its own queued launcher process, because an
+unrelated scenery review occupied the shared slot and logged a Metal fence wait.
+The 147-check rendered path run itself used Play Goemon. Asset/audio
+preservation passes all three checks. Full-crowd pacing
+and long-session behavior were not benchmarked. Evidence is under
+`build/Other Files/Asset Toolkit/Charge Path/` and adjacent `Charge Path-*.log`.
+
+Verify through Play Goemon: aim at a distant enemy with another directly between
+you and it, then hold left mouse. Attack the front enemy first; after it dies,
+continue down the path. An enemy just beside the path must not steal the charge.
+Keep path selection local and use first fitted contact if tuning this further.
+No app was exported.
+
+## Automatic counter range and hovering bats — 2026-12-03
+
+Automatic shadow counters now preserve the selected model's scale in their
+detached hit transform. Previously, a normal sword/spear contact could connect
+at model scale 2 while the counter missed at the same distance. The bounded
+melee owner also treats the original counter attacker as its selected target,
+reusing normal melee's existing lift to a hovering body's lower edge. Before
+this correction, both normal and elite 迷你蝙蝠 took zero counter damage because
+the shadow struck below their fitted airborne boxes. The elite box starts
+4.624m above its root in the current prepared fit. Original art, world size,
+horizontal reach, cover checks, native HP/AI and the single-attacker rule remain.
+
+Connected automatic counters still deal one normal contact's damage. In the
+isolated Kaz/sword case, that is 80 versus 160 across his normal two-contact
+animation. Enemy physical evasion remains its existing 5% baseline, reduced by
+Accuracy; a rejected evasion roll is separate from a geometry miss. Geometry
+fixtures set Accuracy to 100 and protect player HP only during moving-target
+normal attacks, so enemy interruption/evasion cannot masquerade as bad range.
+The real damage-triggered counter phase restores ordinary incoming damage.
+
+Fresh headless verification passes 202 checks: sword/spear model scales .5/2,
+in/out-of-range contact, both bat sizes, actual click/approach against a moving
+elite across all 21 Cross Gate fighters, and ten repeated normal-damage counters
+per fighter with unchanged warmed node/resource counts. Asset/audio preservation
+passes all three checks. Headless shutdown resource warnings remain separate
+from script/assertion results. This is a contact repair with no new simulation,
+target search, resource loading or measured frame-time improvement. Desktop
+visual verification is blocked: the sandboxed graphical launch aborted before
+engine startup, and the desktop retry waited behind a separate scenery review
+that logged a Metal fence timeout. The counter retry was cancelled while still
+queued, without stopping that other review. No rendered acceptance or ordinary
+crowded-battle feel is established by these headless results.
+
+Verify in Play Goemon: aim/click an elite 迷你蝙蝠 with a melee weapon, watch its
+HP as you approach, then let it hit you with Counter Chance high. The automatic
+shadow should reach that same flying body; moving the real player away must
+leave the shadow at the original hit position. Evidence uses the adjacent
+`counter-bat-*` logs and `Counter Range Damage/` under Asset Toolkit. No app
+export or damage rebalance was requested.
+
+## Mouse aim overrides a held attack target — 2026-12-03
+
+While left mouse is held, a newly pointed visible enemy now takes priority over
+the remembered target, even while the old enemy is alive. This also releases an
+old Tab lock when it conflicts with the new pointed enemy. Empty aim retains a
+valid pursuit, and losing it still falls back to the existing nearby selection.
+The existing bounded camera/body query and exact hero-to-target cover checks run
+at most once per 0.1 seconds of hold polling; there is no whole-army search.
+
+An ordinary uncommitted windup or approach can follow the newly aimed enemy
+without restarting its ticket, elapsed clock or remaining approach budget. A
+released arrow or committed melee contact keeps its original target/timing;
+the held reference instead selects the next attack. Pet combinations finish
+their committed group stroke before changing targets. Explicit skills, guard
+replies and counters retain their existing targeting owners. Aim polling runs
+with the existing cooldown timers before hit-stop's early return, so the next
+target can be recorded while attack pose/time remain frozen. No new simulation,
+renderer, resource loading or effect was added. This is an input correction,
+not a measured FPS improvement.
+
+Verify in Play Goemon: hold on enemy A, move the pointer onto living enemy B
+during a slow windup, then repeat after an arrow is released. The first case
+should turn the same windup toward B; the second should leave the arrow alone
+and send the next attack to B. Move onto empty space, release, and try a pet
+combination as well. Tests/captures use the existing Held Attack directory and
+adjacent `Held Attack-aim-*.log` files. Full-crowd feel and foreground performance
+still require an ordinary playtest; no app was exported.
+
+Fresh Metal verification passes 428 checks across all 21 Cross Gate fighters,
+including asserted 0.1 windups, real redirected hits, unchanged attack clocks,
+an asserted 0.25 released-arrow case, empty-aim retention and the earlier hold,
+recovery/release/cover checks. Native pet-combination verification passes 135
+checks, including aiming at a new living enemy and release cleanup. The corrected
+close-click calibration also passes 203 headless checks, and all three asset/audio
+preservation checks pass. No runtime ScriptErrors occurred. Shutdown resource
+warnings remain separate. These scoped
+checks do not establish full-crowd frame pacing or long-session resource usage.
+
+Assert the effective speed in timing fixtures. The current Cross Gate balance
+UI omits `attack_speed`, so `update_character_tuning` silently ignores a test's
+request for 0.25 or 0.1. The aiming and close-click fixtures now set an isolated
+test-profile override and assert `combat_tuning("attack_speed")` before use.
+Earlier held/close checks did not assert that calibration; their requested
+slow-speed labels alone are not proof of a slow run. Do not restore a production
+balance control to accommodate a fixture.
+
+## Normal 連擊 contacts and random Explosion cards — 2026-12-03
+
+Base 連擊 now repeats the equipped weapon's native contacts and hit geometry,
+including normal melee cleave or ranged projectiles, with the existing skill
+damage, contact budget, charge, hops and effects. It no longer adds a second
+radius hit around each victim. Native pet 連擊 also loses that automatic splash.
+The saved `combo_splash_radius` setting remains compatible as the Explosion
+card's nearby-target search radius; changing it grants no damage without a card.
+
+The existing level-up picker and run progression now offer separate Explosion
++1 cards for 連擊, 乾坤 and 諸刃 when equipped. Each card adds one distinct random
+nearby target per real connected hit; all rarities add the same count. Three picks
+per skill is the stock cap. Balance Lab edits the gain, cap and offer tokens.
+The target bag reuses the run RNG, retains unused eligible targets across hits,
+and refills only when empty, without repeating a target within the same hit.
+Dead, hidden, distant and covered targets are excluded. Extra hits reuse native
+damage and each skill's prepared burst; they cannot create another explosion,
+earn chain links or apply the triggering damage multiplier twice. Cast tickets
+snapshot the count, and run reset clears earned cards. Player cards do not grant
+upgrades to pets or copies. Existing explicit equipment effects retain their owner.
+
+Borrowed 連擊 uses the receiving Cross Gate model for the actual repeated hits;
+its prepared donor charge remains intact. The hidden donor does not animate the
+receiver's weapon clips, which may not exist in the donor atlas. No new renderer,
+simulation, asset loading or per-unit retargeting was added. The card work uses
+one existing bounded query per connected hit and at most its awarded target
+count. This is a behavior correction and new upgrade, not a measured FPS gain.
+Verify through Play Goemon: compare the same clustered enemies with a normal
+attack and base 連擊, then choose Explosion +1 and watch a separate nearby target
+receive a burst. Repeat for 乾坤 and 諸刃, then start a new run to clear the cards.
+
+The final focused fixture passes 80 headless and 98 Metal-rendered assertions,
+including persistent bag exhaustion, native cleave, bow/kunai release, actual
+contacts for all three skills, real card selection, stacking, caps and reset.
+These final bag runs used the same engine/source/painterly flags directly while
+the launcher was occupied by a separate scenery review with a Metal fence wait;
+the earlier launcher fixture passes 77 headless and 95 rendered checks. Play
+Goemon's retarget regression passes 214 checks across the Cross Gate roster,
+and its Mirror Image regression passes 721, including nine Kaz copies, borrowed
+charge visuals, resumed following, interruption and pooled reuse. These passing
+runs have no ScriptErrors. Asset/audio preservation passes all three checks.
+
+The broader native-pet fixture is not wholly green: 87 of 89 checks pass, with
+Moon's one-contact quota and Spirit's damage assertions failing. Its combo hop,
+Hold cancellation, recall/death cleanup, resummoning and repeated five-pet
+resource/pool checks pass. Do not report the entire pet suite as passing. The
+first dense lethal-retarget assertions assumed one victim per contact; they now
+check the contact budget separately from normal cleave and one death per victim.
+Inspected captures show readable card rewards and the reused red/blue bursts;
+dense effects still obscure parts of overlapping bodies, so this is not full
+roster visual approval. No full-battle frame-time benchmark, long-session soak
+or app export was performed. Evidence uses `skill-explosion-*` logs and
+`Skill Explosion Cards/` captures under `build/Other Files/Asset Toolkit/`.
+
+## Held attacks survive a defeated target — 2026-12-03
+
+The user found it awkward that holding left mouse stopped after its selected
+enemy died. Hold intent now lives separately from the weak target reference in
+the existing Cross Gate combat owner. A normal click still prioritizes the
+explicit lock or pointed enemy; without one it can select the closest reachable
+close body around the player. Holding follows a newly pointed enemy; otherwise
+it retains a valid pursuit and acquires a nearby replacement after death/loss.
+New acquisitions reuse fitted contacts,
+visibility, cover, actual equipped reach and the four-unit/growth close limit.
+An empty hold waits without air swings or chasing a new distant enemy, and
+retries the bounded native query at most once per 0.1 seconds. This corrects
+input behavior; no CPU/GPU bottleneck or speedup was measured.
+
+Taking damage still interrupts a swing and plays its existing recovery. Holding
+resumes afterward, including a press made during forced recovery; a fresh click
+cannot skip hurt recovery. Release during recovery cancels continuation. Pause,
+focus loss, defense, dodge, weapon changes and explicit skill transitions clear
+the appropriate intent. Shadow-counter completion keeps its existing owner;
+held normal attacks wait for it. Automatic pet-combination completion preserves
+hold intent for a replacement, while manual movement still breaks the group.
+Keep ordinary completion/hit cancellation separate from explicit input cleanup;
+clearing only the target must not accidentally release the physical hold.
+
+Fresh Play Goemon checks: 231/0 with the Metal renderer across all 21 Cross Gate
+fighters, including real contacts/projectiles, nearest replacement, empty wait,
+new arrival, release, slow hit recovery, forced recovery and quick side clicks;
+133/0 native pet-combination checks, including held replacement after a kill;
+201/0 headless close-click regression checks. No runtime ScriptErrors occurred.
+An inspected capture shows the resumed existing attack after damage. Earlier
+fixtures had lethal hits that could be dodged; they now assert actual death
+using an accurate native hit instead of assuming it. The real-renderer fixture
+uses a non-focusing window and explicit player mouse handlers to isolate combat
+from OS focus-click consumption, and separately verifies focus cleanup. Godot
+shutdown resource warnings remain recorded. These are bounded correctness
+checks, not a foreground full-battle frame-time or long-session benchmark.
+
+Verify through Play Goemon: use low attack speed, hold left mouse through a hit
+and a kill, let another enemy crowd in, then release or open a menu. Keep precise
+target selection and new-target acquisition local when tuning this further.
+Evidence: `build/Other Files/Asset Toolkit/Held Attack/` and adjacent
+`Held Attack-*.log` files. No app export or new combat/presentation owner.
+
+## Slime Waves removed from the main menu — 2026-12-03
+
+The user retired the separate Arena · Slime Waves entry. The title now uses a
+shorter panel and gives the first remaining mode the primary button style.
+East Gate Survival, the saved Falan adventure, Balance Lab, settings and quit
+retain their existing entry points. The standard/large arena preset aliases,
+saved-map support and internal arena setup remain for compatibility and Cross
+Gate character/skill fixtures. Slime art also serves Explore and native tests.
+
+This is menu cleanup, not a measured performance optimization. East Gate's
+director disables the old slime-wave flag at setup and owns its own arrivals;
+the retired wave branch does not tick during East Gate combat. Deleting that
+shared source or art has no demonstrated combat-frame-time benefit, and merely
+removing a menu button does not prove lower startup time or memory. Keep the
+native lifecycle, saved maps and reusable assets intact. Verify through Play
+Goemon and `arena_menu_test.gd`: inspect both title sizes, enter East Gate via
+fighter selection and Equipment, then return to title. Evidence is under
+`build/Other Files/Asset Toolkit/Retired Slime Menu/`.
+
+Fresh Play Goemon Metal verification passes 23 checks without runtime script
+errors, including both 1280×800 and 960×600 title layouts, both arena aliases,
+the existing Equipment flow, the gentler Survival opening and return to title.
+Both captures were inspected: the five remaining buttons fit the shorter panel
+without clipping. All three asset/audio preservation checks pass. The import
+refresh records headless shutdown resource warnings separately. No full-battle
+performance benchmark or app export was run for this menu change.
+
+## Clicking enemies beside the player — 2026-12-03
+
+The user reported that very close enemies require looking down or repositioning,
+especially with slow attacks. The old fixed crosshair selection strip misses a
+close side target with the ordinary camera for all 21 Cross Gate fighters in the
+focused fixture. Normal attack selection now adds a small screen allowance
+(10 pixels at 800px view height, scaled with the viewport). When no pointed or
+explicitly locked target is valid, the existing Cross Gate combat owner also
+accepts a visible close enemy within the forward 120-degree sector. That fallback
+uses the existing bounded native candidate query and fitted body contacts, capped
+at four world units times growth and the equipped weapon's actual reach. Cover,
+fog, death, vertical separation and exact attack contact still apply. No pointer
+art, camera preference, attack speed, damage, combat clock or new targeting owner
+was introduced. Pet order selection retains its previous allowance.
+
+Keep the existing selected-target tracking until the attack commits. Fresh slow
+Kaz/Shin cases at 0.25 attack-speed tuning move the enemy into/past the player
+during windup; real native contacts land without player/camera repositioning.
+The focused Play Goemon Metal run passes 203 assertions with no ScriptErrors,
+including all 21 fighters, both screen edges at 12/30/60m and two viewport sizes,
+close-only fallback, cover/fog/death exclusions, explicit/direct target priority
+and 30 repeated clicks without extra nodes. Two inspected game captures show the
+enemy below the pointer and the resulting hit; the impact effect obscures part
+of the second view. These are bounded input/contact checks, not full-battle feel,
+frame-time or long-session resource measurements. Godot shutdown resource
+warnings remain separate from runtime ScriptErrors.
+
+The older broad primary-targeting fixture is not green: its 2,872 assertions
+include 216 failures on the current weapon catalog. A replay substituting only
+the previous selection function has the identical failure labels/counts, with
+no ScriptErrors in either run. Do not present that suite as passing evidence or
+change its expectations just to hide those failures. Evidence and the baseline
+adapter are under `build/Other Files/Asset Toolkit/Click Forgiveness/`; its run
+logs are alongside that folder. Verify feel by restarting Play Goemon, keeping
+the camera level, letting an enemy crowd the front/side, then clicking with low
+attack speed. Check nearby target choice in a real crowd before widening the
+sector or allowance further. No app was exported.
+
+## East Gate swarm variety — 2026-12-03
+
+East Gate and Balance Lab share 261 encounters after 18 equivalent source
+fights were merged. The retained encounter keeps its original enemy budget
+and live cap. Later swarms vary their enemy mix, opening lanes and ordinary
+refill time. The first wave keeps the slower opening described below.
+
+The roster is prepared once at wave start using the same deterministic
+shuffle-bag draw as the Lab preview. Spawning reads that roster by index and
+still uses the existing army owner and one-at-a-time release clock. Compare
+two later waves under Balance Lab → Waves to verify their roster and Advanced
+tuning to verify their opening counts per side. The focused native fixture
+matched all 96 regular arrivals in wave 82 to the Lab roster. The rendered
+opening showed 7, 5, 3 and 1 enemies across the four sides. The renderer logged
+a Metal fence timeout during that capture run. Evidence is under
+`build/Other Files/Asset Toolkit/East Gate Survival/Wave Variety/`.
+
+## Gentler first Survival wave — 2026-12-03
+
+The user finds the beginning too rushed and explicitly wants the swarm waves
+kept as they are. Only wave one's default arrival multiplier changes from 1 to
+2 (0.6–1.8 seconds between queued enemies), with ordinary pack refills every
+20 seconds instead of 12. All 48 regulars, source combat stats, elites, bosses,
+rewards and the native owner remain. Later normal and mega waves retain their
+existing settings. The boss toast no longer lists compass directions. Explicit
+Balance Lab overrides still win. This supersedes wave-one timing below; it is
+balance tuning, not a measured performance improvement.
+
+The focused native balance fixture passes 36 checks, including all first-wave
+enemy counts, unchanged later-wave pacing, source boss stats and roster edits.
+The rendered Metal arrival fixture passes 2,979 checks without script errors:
+all 48 regulars arrive by 108.7 simulated seconds, the unchanged mega wave
+reaches 128 living enemies, hitches release at most one enemy per tick, and
+Equipment still pauses the timer. These timing checks fast-forward native
+ticks and eliminate regulars; they are not an ordinary combat playthrough.
+Asset preservation passes all three checks. Review through Play Goemon → East
+Gate Survival: wave one's ordinary packs now span at least 100 seconds, giving
+more time to reposition and collect drops. Judge the feel in play; these checks
+do not establish preferred difficulty or frame-time improvements. Evidence is
+under `build/Other Files/Asset Toolkit/East Gate Survival/Opening Pace/`.
+
+## Assassination passes through without a swing — 2026-12-03
+
+The user's correction supersedes the older native-sword-motion rule for 暗殺.
+After appearing behind the target, the shared Cross Gate controller immediately
+uses its existing run pose and prepared afterimages to pass through. One exact
+native melee contact from the checked rear position resolves at the end of the
+pass; there is no equipped-weapon attack animation or additional swing delay.
+The passive shuffle bag, charge, landing checks, quiet kill, next-cast speed,
+KILL display and return keep their existing owners. No new assets, effects,
+queries or per-frame setup were added. This corrects behavior; it is not a
+measured performance improvement. Verify in Play Goemon by triggering 暗殺:
+watch for a continuous run through the enemy, then KILL and the return home.
+Its balance settings omit attack damage, mana cost and the ordinary damage
+preview. Use trigger chance, cooldown, range, cast tempo, visual size and contact
+area instead. The normal Skill Balance screen also omits unused extra-hit and
+travel-speed controls for this skill. Existing boss contact handling is unchanged.
+The KILL label's base scale is reduced from 2.1 to 1.4 (one third smaller), using
+the same recovered image, hold time and renderer; casting shine size is unchanged.
+
+Fresh launcher checks pass 32 headless sword checks, 32 headless staff checks
+and 41 rendered sword/settings checks, without script errors. Asset/audio
+preservation passes all three checks. Inspected captures show the run pose with
+afterimages, the smaller KILL label and both settings screens without damage
+controls. The label's final visual size remains subject to the user's feedback;
+these focused checks do not measure full-army frame pacing or a long-session
+soak. No app was exported. Logs use `assassination-*` under the Asset Toolkit
+directory; captures are in its `Balance Lab/` subdirectory.
+
+## One-second character casting shines — 2026-12-03
+
+The user asked for a longer, readable casting shine. Character skill windups
+now use the existing one-second shared duration and advance original ordinary/EX
+frames proportionally. Meditation's seven frames and body clip stretch across
+the windup; its heal waits for completion. Bee Flurry keeps its faster strikes
+after the opening. Cast-speed bonuses still apply; ordinary staff/bow attacks,
+native pet timelines, reactive counters and Spirit's longer cast keep their clocks.
+This is presentation/timing work, not a measured performance bottleneck or speedup.
+No new owner, effect, material, asset loading or target scan was added.
+
+Fresh checks pass 149 headless timing assertions, 154 Metal capture/timing
+assertions and 721 Cross Gate mirror
+lifecycle assertions, including nine Kaz copies, charge completion, following,
+interruption and pooled reuse, with no script errors. Asset preservation passes.
+The older shared-meditation UI fixture fails at its staff-equipment setup before
+casting and is not passing evidence. Verify through Play Goemon: cast at levels
+1 and 30, watch the shine for about one second before release, then interrupt and
+cast again. Full-army frame pacing is unmeasured; no app was exported. Evidence
+is under `build/Other Files/Asset Toolkit/Cast Shine Duration/`. The mirror run
+used Play Goemon; focused runs used the same engine, source and painterly flags
+directly while another chat held the launcher slot for a scenery bake. Inspected
+captures show the original level-30 rays still present at 0.75 seconds and the
+elemental casting flame at 0.5 seconds. Those visual observations are separate
+from timing assertions and do not establish full-battle feel or frame pacing.
+
+## East Explore scenery: bounded wall publication and terrain preparation — 2026-12-02
+
+Carved wall1230054 now uses the existing fixed-map batch owner in119original
+placements across five maps. It shares one6072triangle/two-surface mesh; there
+is no per-instance preparation, new simulation or combat-loop work. The
+canonical no-substitution check passes170assertions with no ScriptErrors and
+stable code/native-bank fingerprints. All15canonical images were inspected.
+Two extra reverse views remain NPC-occluded; normal views are clear. The front
+cleanup and unseen relief are labeled reconstruction. Surrounding wall types,
+floor/room art and whole-map acceptance remain unfinished.
+
+The earlier318-instance private wall replacement was too expensive to publish
+as a group: its static sample median/p95 changed17.11/32.87ms to36.49/96.97ms.
+That is a scoped warning about the trial, not a controlled whole-game benchmark.
+Only the useful54form is active. Its later canonical capped samples have
+p9517.456–18.549ms and maximum47.022ms, with concurrent CPU audit work. Do not
+claim a speedup or forest/army smoothness from those samples. Keep native source
+counts and judge each remaining family separately. To review54in Play Goemon,
+direct-load33608near its carved border, then33600/33601/33604/35003. Matched and
+canonical views are under `Mouse Room Piers/Carved 54 Five Maps 2026-12-02/`.
+
+The private source100 preparation also found a real height defect: neighbouring
+closed cells can leave a steep shared corner inside otherwise open ground.
+Centre/edge checks missed it; the unchanged local Native probe rejected39clear
+body samples. Offline geometry grading fixes all39without opening either closed
+cell or adding a movement graph. It changes only the required inferred dry apron
+and preserves the2.1mprimary bank,6mbridges/paving and unaffected base profile.
+Measured triangle slope is at most.282842892; Native tolerances are unchanged.
+This is preparation evidence only. Both display-frame projections, effective
+bridge/water pieces,197outside-owner interfaces and actual player/pet crossings
+still gate activation. Host remains unready and the private context stays null.
+
+Minokia's cottage pilot reuses existing round roofs, turned timber and wooden
+stairs. Its earlier fit used a stair foot and an out-of-image point as piling
+bases; source-pixel review caught that error. The corrected pilot uses visible
+supports and its own roof-petal crop, leaving shared atlases/originals untouched.
+The exact gold family is now active in all four original placements, sharing
+one 3255-triangle/15-surface mesh. Exact source CPU floor arrays supply the
+168 changed BG tuples without uploaded-ground readback; production BG setup
+measures 3.226ms. The canonical90-check review preserves Native/collision,
+48NPC identities, travel, seed and road traversal, with two ordinary camera
+limits retained explicitly. All eight images were inspected; reachable second
+views show those houses clearly. Other12cottages, pool gaps and fences are
+unfinished. This is bounded art acceptance, not whole-village completion.
+Tree10074's rounded-leaf/whole-crown replacement is now active in178placements
+across16owned fixed maps. The raw census also contains one separately owned Il
+tree, which this hook does not change. Focused geometry/source/data contracts
+pass19checks. The canonical map tour captured all178instances without a mesh
+substitution, but source-spawn name handling and later Native-library changes
+require targeted clean replays. TreeSea now has actual samples with all965trees and240native enemies;
+its normal6mout/back crossing passes. The window stayed in the background, so
+p9528.67–69.81ms does not establish smoothness. Foreground-by-PID activation,
+draw ownership and same-scene old/new10074cost diagnosis remain unfinished.
+Maini's52trees and TreeSea's full workloads must remain intact. The other26tree drawings and back wood polish remain unfinished.
+Asset previews and source checks alone do not approve whole maps.
+
+All three asset-preservation checks pass for this checkpoint. The generic GLB
+audit finds no exported models in this procedural East directory; the actual
+mesh counts come from the renderer fixtures. A separate East Gate walk/direct
+view run passed16assertions but logged six NPC-profile ScriptErrors, so it is
+not clean gameplay evidence. No app was exported and no Survival behavior was
+changed by the scenery pass.
+
+The later focused gate replay passes22checks and five captures with no script
+errors; the private source context stays off. It still logs a Metal fence wait,
+so keep movement correctness separate from clean rendering. The late43000run
+also reports a Metal wait in a fresh process. Both continental ground caches
+were stale after Main/PainterlySurface changed. Rebuilding with
+`Play Goemon.command --headless --script res://tools/bake_east_continental_ground.gd`
+passes four exact save/reload checks and restores their current setup path.
+Never edit the stored hashes to force an old cache through. Serialization keeps
+the same draw geometry and does not establish an FPS improvement.
+
+For the dense forest, a private CPU study found that the shared fine-branch
+builder emits the whole original image grid even where its alpha is zero.
+TreeSea has1,547,944such triangles; a conservative source-pinned candidate keeps
+292,528without deleting visible pixels, rods, crowns or instances. All53source
+PNGimports currently have mipmaps disabled. This is a possible GPU-work fix,
+not a published optimization: prove the effective culling bounds, paired views
+and foreground frame times with all965trees/240enemies before activation. An
+ordinary physical AABB may tighten when empty geometry is removed; verify that
+every retained visible vertex is enclosed instead of adding fake empty geometry
+to satisfy a bounds equality assertion. Evidence is under the rounded-leaf
+candidate's `Transparent Branch Grid Study/` directory.
+
+## East Gate Survival Balance Lab — 2026-12-02
+
+Normal Explore keeps its existing settings and runtime path. The Lab opens from
+the development mode menu. Its draft and active Survival presets use a separate
+file from the regular save. A trial uses the real wave director, pools, army and
+combat clocks. The editor and runtime share the enemy and wave formulas, and an
+enemy receives its configured HP and optional native balance fields at spawn.
+There is no new per-enemy search or controller. The source encounter catalog
+indexes reinforcement levels once when opening the mode and reuses the prepared
+formations on retry. Keep that work out of the combat loop.
+
+Verify by selecting 熊弟's wave in the Lab, entering 100 HP per source level,
+adding two source levels and setting 1.5× wave HP. The Lab and all four native
+copies should agree on 4,050 HP. Use Escape to retry with stock and compare the
+same setup. The rendered fixture also exercised the live player HP and weapon
+damage, skill cooldown, preset reset and normal Explore after applying a preset.
+Stock arrivals, native chase/bodyguard/dodge and the Cross Gate Mirror Image
+regression passed separately. This was a correctness check, without a new frame
+time or full-ladder soak measurement. See the Balance Lab guide and logs under
+`build/Other Files/Asset Toolkit/Balance Lab/`.
+
+The Waves roster edits each enemy row directly. Survival builds custom spawn
+counts when the wave starts and applies the stat overrides at spawn through
+the existing native movement and combat inputs. The rendered check used three
+熊弟 at 4,100 HP, 68 attack damage, 16 XP and 4.2 m/s. The native fixture
+also verified exact swarm and reinforcement counts. These checks cover
+correctness. They did not measure frame time.
+
+Food and card tuning uses the existing loot and progression owners. Food
+bags rebuild only when exhausted, and card exclusions are evaluated when
+the game prepares an offer. The trial log is bounded and held in memory.
+The focused checks cover whole bag draws, real pickup and expiry, card
+selection, and unchanged fixture saves. The combined Lab check verifies
+that an applied preset reaches the normal Survival owners and Explore
+bypasses those settings.
+
+Skill cost and base cooldown upgrades use the player's existing cast costs
+and timers. Only the current Survival run owns the earned reductions.
+Max Mana cards refresh the active resource cap. Mana and health
+regeneration cards use the existing recovery ticks. Barrage Shadows
+resizes its prepared pool when overlap can increase, and waits for a
+group of prepared bodies when the pool is full.
+
+Skills that originally had no cooldown start a timer in the existing spell
+loadout when a Lab override is positive and the activation succeeds. An empty
+timer table skips countdown work. Assassination runs in the shared Cross Gate
+combat controller and uses its run pose to pass through, without a weapon swing.
+Each eligible ordinary swing draws one result from a shuffle bag. The usual
+reach check runs before the draw, and a successful draw uses the existing
+landing checks. Charge art and afterimages reuse the prepared sprites. Verify
+by equipping the skill, attacking an enemy normally and checking the trigger
+rate and mana in the Lab.
+
+Assassination uses the same world size per source pixel and chest anchor as
+the other physical charge effects. The original sheets set the size at each
+skill tier, and Visual size applies on top. The cast updates its existing
+sprite when the passive triggers.
+
+迷你蝙蝠 uses a fitted airborne hurt box. A selected melee attack can aim up to
+the bottom of that box at the enemy's terrain level. The approach check and
+the actual hit share this contact rule for the selected target. Horizontal reach,
+terrain checks and the existing native candidate query still apply. To verify,
+aim at 迷你蝙蝠 with a melee weapon, click and watch its HP. The focused fixture
+also measures shared and individual enemy speed against the native attack clock.
+
+## Staggered Survival arrivals and elites — 2026-12-01
+
+East Gate Survival releases one pending enemy at a time. Each refillable timing
+bag contains 0.30/0.45/0.60/0.75/0.90-second gaps; mega waves use 12% of those
+gaps. Queues mix the four approaches and adjacent lane members no longer repeat
+the same species in authored pairs. A frame hitch releases at most one enemy,
+and Equipment pauses the shared gameplay clock. Original wave totals, 32/128
+live caps, reinforcement budgets, required bosses/phases and rewards remain.
+Opening eight/64/96-enemy queues now enter over time rather than simultaneously.
+
+Each full twenty-outcome bag of ordinary arrivals replaces one member with an
+elite. These use the existing native 2x body/contact scale, 3x source HP/damage/XP,
+Elite name and existing elite chest reward, without adding escort parties or
+extra enemies. Source boss and themed escort profiles retain their original
+stats. Normal Explore's population and existing elites are unchanged.
+
+This fixes visibly synchronized arrivals, not a measured CPU bottleneck. The
+existing Survival queue and native army own spawning, movement, combat and
+presentation. Wave setup prepares normal and elite navigation radii before
+arrivals; no new per-enemy controller, renderer, art or effect pool was added.
+Run `survival_arrivals_test.gd` through Play Goemon and watch the four approaches;
+the native progression fixtures fast-forward pending queues explicitly, while
+the arrival fixture checks the real delay logic. Evidence uses
+`survival-arrivals-*` logs and `East Gate Survival/Arrivals/` captures under the
+Asset Toolkit directory. Older simultaneous-opening descriptions below are
+historical. No app export was requested.
+
+Fresh rendered arrival verification passes 2,021 checks, including one release
+per tick during a hitch, all 48 first-wave enemies, exact elite HP/damage/XP and
+native contact bounds, existing elite chests, a full 128-enemy crowd, and pausing
+a nonzero arrival timer in Equipment. The source-stat/cap fixture passes 30
+checks, including 熊弟 and paired guardians. The 279-wave progression sweep
+reached final victory with all 2,856 assertions passing, but reported two script
+errors during retry initialization; it is not a clean whole-suite result.
+Survival now refreshes the map's navigation before preparing elite routes.
+Fresh targeted initial/victory/defeat/menu checks pass all 12 checks without
+script errors. The full 279-wave sweep was not repeated after that startup fix.
+All three asset/audio preservation checks pass.
+
+The separate fresh rendered wave-120 combat sample passes 19 checks over 35
+seconds with level-99 Kaz and five level-99 pets, ordinary stat allocation,
+no invulnerability and no damage override. It observes 104 simultaneous native
+enemies in camera, 197 ordinary-combat kills, and 68 queued arrivals per lane;
+the cap remains 128. At 1280x800/Forward+, measured wall-frame intervals have
+p95 7.656 ms and maximum 30.574 ms, with none above 33.34 ms. This run was not
+the older 60-FPS-capped workload; the fixture's stale fixed cap annotation was
+removed. These are current short-sample observations, not a before/after
+performance claim or full-run balance/soak signoff. Captures confirm the reused
+larger elite drawing; timing/stat assertions do not establish visual approval.
+
+## Every weapon's base ATK bonus reduced by 20 — 2026-12-01
+
+All 21 equipment weapons now grant 20 less base ATK: Sword +30, Bow/Dagger +60,
+BW033/AX024 +480, and previously zero-ATK weapons -20. Descriptions match the
+catalog. Duplicate ranks still add 10% of the newly reduced base per rank, with
+the existing rounding. Other weapon effects and attack timing retain their
+existing owners. Beast Master's normal dagger accepts the negative weapon ATK
+while retaining its exclusion of positive accessory attack bonuses.
+
+No performance bottleneck or speedup was measured; the catalog and existing
+damage calculation own this balance change. Verify in Play Goemon's Equipment
+screen and compare the same target with the same stats and weapon. Fresh
+rendered `weapon_attack_balance_test.gd` verification passes 123 checks covering
+every weapon, descriptions, runtime damage calculations, save/reload, upgrade
+scaling, nine prepared native copies and repeated equipment application.
+Asset/audio preservation passes all three checks. Logs use `weapon-atk-minus-20`
+and the capture is under `Asset Toolkit/Weapon Attack Balance/`. No full combat
+sweep, fresh Mirror Image movement run or long-session soak was performed for
+this balance change. Godot still reports resource/RID warnings on shutdown.
+No app was exported.
+
+## Survival boss-source correction — 2026-11-30
+
+The current ladder contains 279 prepared Explore encounter formations, ordered
+by each opening boss's original reference level. Required later phases retain
+their levels within the encounter. The previous 289-count included ten invented
+Goemon dungeon guards; those are now excluded from Survival. The existing
+reference encounter tables are community CGMSV data, not authenticated BlueCG
+server source. Original BlueCG client assets do not establish complete boss
+coverage. See `docs/east-gate-survival-boss-sources.md` for the source audit,
+published-guide evidence, gaps and reproduction commands. This content/order
+change adds no per-enemy processing. Earlier rendered swarm measurements below
+are historical results, not a fresh performance sample of this roster.
+Fresh launcher verification passes 2,856 native progression checks across all
+279 waves, including required phases/escorts, one reward per wave, final victory,
+victory retry, defeat retry and return to menu. Catalog ordering/uniqueness and
+all three asset/audio preservation checks pass. The progression fixture injects
+lethal hits and uses invulnerability; it does not measure normal-loadout balance.
+The rendered follow-up passes 17 checks: four 熊弟 and 104 required enemies,
+one weapon reward, final weapon/victory, both retry buttons, and normal Explore
+launch/state isolation. Visual inspection confirms the level-25 HUD fits and the
+279-wave victory text is visible. No new frame-time measurement was taken.
+
+## Twenty-second food effects and Survival battle/rest music — 2026-11-30
+
+Every ongoing food bonus now lasts 20 gameplay seconds: ordinary meals, all
+three jellies, 親子丼 skill size, nutrition stat boosts, pet stat boosts and
+melon-bread map attraction. Healing and character/pet level rewards apply
+instantly. Another serving refreshes its own bonus timer; expiry clears that
+bonus's stacks, preserving allocated stats, earned XP/levels and committed cast
+snapshots. Equipment and other gameplay pauses freeze the timers. Food effect
+messages/tooltips show the new lifetime; food receipts remain hidden.
+
+Temporary nutrition uses a bounded timer dictionary on the existing team
+progression owner, advanced by the existing player food tick. Native pet growth
+is refreshed only when a bonus expires. Recalled pets restore mana clamped to
+their current maximum, and pets summoned after eating receive active food
+growth even before earning XP. Melon-bread expiry clears the existing native
+map-swarm flag and returns spawning to its ordinary interval. No new simulation,
+effect renderer, frame-time asset loading or per-enemy search was added.
+
+Survival now plays b0 immediately for ordinary enemy arrivals, b1 for required
+bosses, then resumes the East Gate outdoor f1 track during clear/rest periods.
+The prepared streams, single music player, mute preference and saved area
+playback position are reused. Normal Explore's proximity-based music is unchanged.
+
+Fresh launcher checks pass 178 duration/native-pet checks, 86 pet-loadout/lifecycle
+checks, 721 shared Mirror Image movement checks and 21 rendered music/intermission
+checks. The ordinary pickup/timed-jelly fixture passes 167 checks and the
+nutrition/save/restart fixture passes 506 checks. All three asset/audio
+preservation checks pass. The broader skill-size visual/hit fixture reports
+19 failures, including no-food cases; it is not a clean visual regression.
+No fresh swarm performance sample or full Survival run was repeated for this
+food/music follow-up. Logs are under the existing East Gate Survival toolkit
+directory (`all-food-duration-final`, `timed-food-pet-lifecycle`,
+`timed-food-mirror-regression`, `battle-rest-music`, `food-twenty-seconds`,
+`timed-nutrition-regression`, `timed-skill-food-regression`, `timed-food-assets`).
+
+## Space dodge mana recovery — 2026-11-30
+
+An accepted player Space dodge restores 10 MP, capped at that fighter's current
+maximum, including equipment bonuses. This covers the warning dodge and an
+equipped free backstep. Unprompted presses, key echoes, cooldown-blocked presses,
+jumps and passive chance dodges do not grant it. Passive player recovery is now
+0.5 MP per gameplay second, replacing 2 MP/s; pet recovery remains 1 MP/s.
+The existing mana tick, pause rules and HUD own the change. Kagerou retains its
+5 MP/s drain, so its net drain without dodging is now 4.5 MP/s. The mana-bar
+tooltip describes both player recovery sources. No new timer, pool or effect
+was added, and no simulation performance improvement is claimed.
+Fresh headless verification passes 875 Cross Gate plain-dodge checks, including
+the 10-MP reward, repeated/rejected input, caster equipment mana caps and original
+step/counter behavior, plus 165 mana/HUD checks covering 0.5 MP/s, paid skills,
+free Bodyguard and Kagerou's drain. The shared Mirror Image movement regression
+passes 721 checks (9,060 steps), including charge cleanup and pooled reuse,
+with no script errors. All three asset/audio preservation checks pass.
+The wider Lancelot bow/shadow fixture reports
+15 failures in damage, weapon/Equipment expectations and funded overlap; it is
+not a clean regression result. Its ownership cases now fund mana explicitly
+instead of assuming the superseded 2 MP/s income.
+
+## East Gate Survival original stats, alternating swarms and chase speeds — 2026-11-30
+
+Launch Desktop → Play Goemon.command → East Gate Survival → fighter → Equipment
+→ Enter Map. Normal waves (1, 3, 5...) have a 32-enemy live cap; mega-swarm waves
+(2, 4, 6...) keep the 128-enemy cap. Explore population is unchanged. Wave one
+opens with eight enemies, two per lane, and adds another eight every 12 seconds
+as capacity opens. Its 48 regulars take at least a minute to arrive. Later normal
+waves open with up to sixteen. Mega waves open with 64 enemies (96 later), then
+release sixteen-enemy four-lane packs every three seconds as capacity opens.
+
+Ordinary field enemies reuse `Patrols.progression(skin, 0)`; higher-level species
+join the mix as source boss levels rise. Bosses and escorts use their original
+Explore profiles without Survival HP/damage reductions or wave-level overrides.
+Themed extras also reuse actual escort/wild records; no 60-HP-per-level fallback
+remains. Required paired guardians keep their original boss stats too. Four
+identical primary bosses remain in every wave. Each adds four themed regulars
+on normal waves or sixteen on mega waves, in addition to original escorts.
+熊弟's mega wave therefore retains four level-25 bosses at 30,000 HP / 200 damage,
+36 source escorts and 64 extra level-20 bears at 10,000 HP / 87 damage. Required
+phases, escorts and added packs must all die before the single weapon chest.
+After a clear, the HUD counts down 30 gameplay seconds to the next wave; Equipment
+and other pause screens pause that clock. Unclaimed weapons remain in their
+chests. The final wave waits for its weapon claim before showing victory.
+Survival uses regular battle music during ordinary waves, the boss theme while
+required bosses are present, and the East Gate outdoor track during waiting.
+Food effects appear once in the top HUD; the lower receipt remains for equipment.
+
+Movement stays in the native army owner. The optional per-skin
+`survival_chase_speeds` kit table replaces only Survival regulars' chase speed.
+It uses the existing target and reach, a smooth distance ramp and a 10 m/s cap.
+Normal contact/facing still starts the original attack and cancels movement;
+long-range profiles do not accelerate. Boss skins are excluded from the table,
+including every later phase. An empty table keeps ordinary Explore behavior.
+No per-enemy script movement controller or extra target search was added.
+
+Historical rendered wave-120 evidence before the original-stat rebalance,
+on Apple M3, Forward+, 1280×800, capped at 60 FPS:
+128 enemies simultaneously alive in the native rendered snapshot and inside the camera, 88 arrivals from each
+lane, and 330 ordinary-combat kills in 35 seconds. A level-99 Kaz with an ordinary
+98-point allocation and five level-99 pets used no invulnerability or damage
+override. Measured frame intervals averaged 60.0 FPS; median 16.67 ms, p95 18.39 ms,
+p99 20.23 ms, maximum 29.24 ms, with no frames over 33.34 ms.
+These are wall-frame intervals excluding screenshot capture pauses, not the
+engine's cached process-time monitor. This is a short representative combat
+sample, not a full-run soak or proof of every loadout's balance.
+
+That earlier visible chase comparison measured a bat at 6.20 → 9.35 m/s and a tree spirit
+at 2.80 → 4.39 m/s as they approached. Closest distances were 1.68 m and 2.43 m;
+neither slid through the stationary player. Native chase checks cover 20/30/60 Hz,
+wind-up stops, the cap, range exclusions and an empty normal-mode table. Existing
+crowd-pressure (1,171 checks) and 熊弟 counter (1,663 checks) regressions also pass.
+The earlier swarm/themed-pack progression sweep passed 2,668 checks through all
+289 unique source encounters, including every required phase, all 29 food items,
+one saved weapon per wave, final victory, both retry paths and menu return.
+The earlier rendered first-wave normal-loadout check passed after 196 native kills.
+That full sweep predates the automatic-countdown follow-up. Fresh follow-up
+verification passes 19 rendered checks: the real 30-second clock, Equipment
+pause, an unclaimed weapon surviving into the next wave, food-only top messages,
+East Gate waiting music, boss arrival music, final victory and retry. The food
+regression passes 510 checks, and all three asset/audio preservation checks pass.
+The wider music regression passes 189/196 checks; seven Elsa theme/silence checks
+fail. A separate Elsa 59510 probe selects d1 with Survival disabled and matches
+the original Explore selection expression, so these failures are outside this
+Survival music change. No new swarm frame-time measurement or full 289-wave
+sweep was run for the UI/music follow-up.
+The original-stat rebalance passes 30 focused checks for the first minute,
+normal/mega alternation, exact field/boss/bear stats, four bosses, themed packs,
+one weapon and the automatic break. These are simulated progression checks,
+including native boss HP and both required guardians' stats/movement. These
+checks do not establish normal-loadout balance or rendered performance.
+The new full progression sweep passes 2,956 checks across all 289 encounters,
+including normal/mega caps, required phases, one weapon per wave, automatic
+intermissions, final victory and both retry paths. The rendered first-wave
+normal-loadout check passes 11 checks: level-1 Kaz with ordinary pets clears
+68 enemies in 103.68 gameplay seconds and reaches level 10, with a peak of 15
+living enemies. No invulnerability or damage override was used.
+
+The current rendered mega-wave-120 fixture passes 19 checks. In 35.0 seconds it
+reaches 128 native enemies simultaneously alive and visible, with 36 arrivals
+from each lane and 23 ordinary-combat kills. The same level-99 Kaz/98-point
+allocation/five-pet setup uses no invulnerability or damage override. On Apple
+M3, Forward+, 1280×800, capped at 60 FPS, wall-frame intervals average 60.0 FPS:
+median 16.67 ms, p95 17.68 ms, p99 18.33 ms, maximum 38.27 ms, three frames over
+33.34 ms and none over 50 ms. Screenshot pauses are excluded. This is a short
+regular-enemy mega-wave sample, not a manual playthrough of later full-strength
+bosses, and predates the Space-MP and twenty-second-food follow-ups. Actual chase speeds still differ and ramp: bat 6.20 → 9.35 m/s, tree
+spirit 2.80 → 4.39 m/s, stopping at 1.68 m / 2.43 m respectively.
+Reuse these owners and
+prepared sprite pages when extending the mode. Do not raise the cap or change
+combat timing merely to produce a larger counter.
+
+Fixtures: `east_gate_survival_play_test.gd`, `east_gate_survival_swarm_test.gd`,
+`east_gate_survival_review.gd`, `east_gate_survival_progression_test.gd` and native
+`survival_chase_test.cpp`. Captures, source-encounter progression and measurements
+are under `build/Other Files/Asset Toolkit/East Gate Survival/`. No app was exported.
+
+## Equipment weapon changes clear skills — 2026-11-30
+
+Choosing a different weapon type in Equipment now clears all six skill assignments
+for the selected character's current appearance before the existing atomic save.
+Replacing a sword, axe or bow with another of the same type keeps skills, using
+the existing route's base weapon type for variants. Removing a weapon also
+keeps skills when the remaining/default weapon has the same type. Clicking the
+current weapon or editing accessories keeps skills. Learned levels, other appearances,
+older inherited records and pet skills remain intact; empty appearance records
+prevent old fighter assignments from reappearing. Failed saves restore the
+weapon and skills together. In-game Z cycling retains its existing behavior.
+
+This fixes a menu eligibility problem, with no measured simulation bottleneck
+or performance claim. It reuses the existing save, cancellation and preparation
+owners and adds no combat work. Verify through Play Goemon: equip Bow and 亂射,
+choose Sword in Equipment, then confirm six empty skill slots and choose new
+skills. The rendered `equipment_weapon_clear_test.gd` passes 157 checks across
+the current Cross Gate roster, including same-type sword/axe/bow replacements,
+save/reload, native fallback, failed-write recovery and unrelated-loadout
+preservation. The headless
+Mirror Image regression passes 721 checks, including nine Kaz copies, charge
+cleanup, resumed following and pooled reuse, with no script errors. Asset/audio
+preservation passes all three checks. Follow-up evidence uses the `equipment-weapon-type`
+logs and `Equipment Weapon Clear/` capture under the Asset Toolkit directory.
+Godot reports resource/RID cleanup warnings on shutdown. No app was exported.
+
+## Automatic field running and living 連擊 targets — 2026-11-30
+
+Outside settlements, the player now uses the existing sprint speed and run
+drawings without holding Shift. Falan/castle, village maps, original town
+districts and their interiors, and Elsa Island keep ordinary walking and Shift
+running. Joined Il/Alyut boundaries reuse the existing village containment
+query in map-local coordinates, so crossing their boundary changes the gait.
+Ctrl retains slow manual walking. Click-to-attack approaches always use the
+existing run drawings, including without dash boots and inside a walking area.
+Ranged weapons keep their existing firing distance. Ground-travel phase,
+the high-speed cadence cap, collisions and the native copy gait remain shared.
+The older Shift-only movement descriptions below now describe town behavior.
+
+連擊 now excludes defeated targets, including a victim killed during charge or
+before contact. Remaining strikes first search other unvisited living enemies
+through the existing bounded 32 m query, reachability and cover checks. If only
+previously hit living enemies remain, the existing eligible fallback can reuse
+them. With no living target, the cast ends and releases its retained facade.
+Native companion combos use the same living-target rule and existing visit list.
+This supersedes only 連擊's November 17 defeated-body continuation; Bee Flurry
+retains its separate committed sequence. Damage, splash, strike budgets, mana,
+cooldowns, native deaths/rewards and pooled presentation keep their owners.
+
+No simulation bottleneck was measured or targeted. These changes reuse the
+prepared animation resources, shared input/controller path and existing local
+target queries; they add no model loads, effect pools or whole-army searches.
+Verify through Play Goemon: leave a village without Shift, hold Ctrl, return to
+town and try Shift, then click a distant enemy with a melee weapon. Cast 連擊
+beside several weak enemies and watch it move to living targets after each kill.
+The focused fixtures are `automatic_running_test.gd`,
+`combo_lethal_retarget_test.gd` and `combo_overkill_test.gd`; the latter keeps
+Bee Flurry's separate expectations. Evidence is under
+`build/Other Files/Asset Toolkit/Automatic Running/` and the adjoining named logs.
+
+Fresh Play Goemon verification passes 371 rendered movement checks, 218 rendered
+living-target combo checks, 1,336 headless gait/cadence/buff checks, 721 headless
+Mirror Image checks (including nine Kaz copies), and 109 native-pet skill checks.
+The retarget fixture now explicitly prepares mana, the assigned skill route,
+the current level's strike count and 100 Accuracy: an ordinary dodge leaves an
+enemy alive and must not be mistaken for striking a corpse. Companion fixtures
+weaken enemies after skill commitment so the existing MP-saving basic-attack
+rule remains intact. The standalone native pet/bodyguard checks pass 106,875
+and 4,578 assertions. Asset/audio preservation passes all three checks.
+
+The separate rendered sequence-cleanup review passes 124 of 125 checks; pet 21's
+Bee Flurry contact-count assertion fails. Its player and companion 連擊 cleanup
+checks pass. The standalone Bee Flurry suite also fails its cancellation
+assertion at line 72 both with this native change and with only its two native
+edits reverted; see `Automatic Running/native-checks.json`. This is not a clean
+whole-suite or Bee Flurry signoff. Godot still reports resource/RID warnings on
+shutdown. No full-army performance claim, long-session soak or app export was
+made. Final requested-behavior logs use `automatic-running-rendered`,
+`automatic-running-cadence`, `automatic-running-mirror`,
+`combo-live-retarget-final`, and `combo-pet-skills-headless` in the toolkit root.
+Reviewed captures show Kaz's existing run/walk poses and multi-target combo
+placement; assertions do not establish visual approval of every appearance.
+
+## High-speed movement glide — 2026-11-29
+
+The user finds extreme boosted movement looks like fast-forwarded animation and
+requested a glide above twice ordinary speed. This supersedes the requirement
+below to match ground distance at every boosted speed. Cross Gate's existing
+sprite phase still follows actual horizontal travel through 2× the ordinary
+gait, then holds that cadence as travel gets faster. The reference is the shared
+default 10.2 m/s walk or 18 m/s Shift sprint, so equipment and edited speed
+settings both reach the cap. Model scale still calibrates the stride.
+
+Only the phase advance changes. Its existing footfall events follow the capped
+cycle and the prepared audio keeps its existing limiter. Movement, acceleration,
+braking, collision, attack/cast clocks, original frames and native ownership
+retain their current contracts. Obstructions and airborne travel still produce
+no grounded strides. Native copies use the same presentation clock. There is no
+new load, effect, material, pool or target search in locomotion. This addresses a
+visual cadence complaint; no CPU bottleneck or frame-time improvement is claimed.
+
+Compare ordinary movement and Shift with Speed Shoes in Play Goemon; release
+Shift, stop against a wall and remove the shoes. The legs should stop cycling
+faster above the cap while the body still travels faster. Review the motion
+separately from assertions: the unchanged source frames are discrete and this
+deliberately allows ground sliding at high speed. Reproduce the focused roster,
+threshold, physics and reuse checks with `crossgate_movement_feel_test.gd --
+--visual --glide-review`. Evidence belongs under
+`build/Other Files/Asset Toolkit/High Speed Glide/`.
+
+Fresh rendered verification passes 1,496 checks across the Cross Gate roster,
+including threshold crossings, native presentation, actual Shift/Ctrl input,
+stacked buffs, obstruction and 600 warmed cadence changes without retained
+node/resource growth. Speed Shoes sprinting measures 54 m/s in both versions;
+the one-second footfall-event sample falls from 25 to 16. These are animation
+cues, not audible sample counts: the audio limiter remains authoritative.
+Ordinary travel and stopping samples match the baseline. Asset preservation
+passes all three checks. Before/after GIFs sample rendered gameplay at 20 fps;
+they support visual comparison, not a full-rate motion or smoothness signoff.
+Godot still reports resource/RID cleanup warnings at shutdown. No full-army
+soak or app export was performed.
+The required headless Mirror Image movement regression also passes all 721
+checks with no script errors, including nine Kaz copies, borrowed charge
+progression, resumed following, interrupted-charge cleanup and pooled reuse.
+
 ## BW033 bow and Barrage Shadows — 2026-11-28
 
 Barrage Shadows used to clear every active shadow at the start of a successful
@@ -16,10 +923,12 @@ Play Goemon. The attack should reach the original release frame sooner and
 emit one stronger arrow. The icon is original graphic 20832 (`original:13504`).
 
 While BW033 is active, the equipped 亂射影分身 skill uses level 30 and can
-recast as soon as mana allows. At 50 maximum mana, 2 mana per second and 35
-mana per cast, three seven-shadow groups can overlap within their separate
-30-second lifetimes. Equipment setup prepares that capacity and more arrow
-slots for the faster bow. The native army and projectile pool still own the
+recast as soon as mana allows. Each cast costs 35 mana; with the November 30
+0.5 MP/s passive recovery, extra income such as accepted Space dodges is needed
+for quick recasts. Funded seven-shadow groups retain separate 30-second
+lifetimes. Equipment setup prepares the passive-mana-supported capacity and
+more arrow slots for the faster bow; the existing body owner can grow for
+additional funded overlap. The native army and projectile pool still own the
 active bodies and arrows. Individual volleys use the caster's current 亂射
 level. Switching weapons restores the learned shadow level and normal cooldown.
 
@@ -4198,7 +5107,8 @@ that a two-contact attack produces a single guard break.
 
 ## Mana costs and 崩擊 — 2026-11-20
 
-The player regenerates 2 mana per second and each summoned pet regenerates 1
+The player now regenerates 0.5 mana per second (changed November 30) and gains
+10 MP per accepted Space dodge. Each summoned pet regenerates 1 mana per second
 up to 50. Paused menus stop regeneration. The skill catalog owns the approved
 costs and sends the same values to the native pet kits during setup. A committed
 cast pays once, including multi-hit skills and summons. The native owner uses
@@ -4259,22 +5169,27 @@ preservation passed. There was no controlled frame-time comparison.
 
 ## Skill cards — 2026-11-19
 
-The existing team level-up picker now offers run-only skill levels for the
-hero and selected pets. Awarding XP still grants a stat point per level. A
-choice updates the existing learned level and prepares affected skill capacity
-while the picker pauses combat. Pet preparation uses the chosen caster; hero
-preparation uses the existing skill balance path. Draft construction reads the
-equipped skills only (updated 2026-11-26). Empty or fully capped loadouts skip
-cards while retaining XP and stat points. The rarity bag holds twenty entries
-and refills only after the last draw. The picker reuses its three controls for
-queued levels.
+The level-up picker offers run-only rewards for the hero and selected pets.
+As of 2026-12-02, each draft includes a character stat. Eligible equipped
+skills can use the other two slots. When fewer skills qualify, the picker
+fills those slots with stats. Stat cards use a separate shuffled bag and a
+fixed bonus. Skill cards still draw from the twenty-entry rarity bag.
+Each level still awards its ordinary stat points.
+
+Attack Damage adds flat weapon damage before the existing multipliers.
+Attack Speed adds 30% of baseline speed and uses the shared 3× total cap.
+Critical, Dodge and Counter Chance add 30 percentage points and use their
+existing 100% caps. Bonuses feed the existing player stat and attack paths.
+The picker builds the draft on level-up and reuses its three controls for
+queued levels. Skill cards still prepare affected capacity through the
+existing hero or pet caster.
 
 Use Play Goemon, equip a character skill and a pet skill, then reach the next
-team level. Check that a card lists the recipient and exact level change, that
-the other skills and stat points stay as they were, and that the next cast uses
-the new level. The focused `skill_cards_test.gd` covers bag counts, seed
-reproduction, equipped-only offers, empty/capped loadouts, queued choices, two
-window sizes and pet ownership. See `build/Other Files/Asset Toolkit/Skill Cards/`.
+team level. Look for the hero skill, pet skill and stat choice. Choose a stat
+and open Q Equipment to verify the updated value and available points.
+The focused `skill_cards_test.gd` covers both bags, equipped-only skills,
+empty and capped loadouts, stat application, queued choices, two window sizes
+and pet ownership. See `build/Other Files/Asset Toolkit/Skill Cards/`.
 The 2026-11-19 desktop card fixture passed 29 checks and the native survival fixture
 passed 91, including three consecutive in-battle card choices. The team
 progression, Equipment, stat allocation and asset checks passed. The broader
@@ -11467,9 +12382,9 @@ No weapon asset, grip, recovered motion or animation sample was changed.
 
 連擊 uses the native gesture at each hop and splits its per-hop damage. A kill
 immediately seeks the next reachable target in the existing 32 m search. Hop
-limits and charge protection remain. 暗殺 now plays the native sword contacts
-before its existing pass/return; the normal-enemy instant kill still occurs only
-once, and a dead target cannot receive the remaining cut. Native polearm counter,
+limits and charge protection remain. The later 2026-12-03 correction makes 暗殺
+pass through without a sword motion; its single contact resolves at pass end.
+Native polearm counter,
 Two Birds, kunai Blade Dance and archer barrage already use the appropriate
 single-contact attack; their intrinsic follow-ups remain separate spell behavior.
 
@@ -15934,6 +16849,8 @@ rendering and native army integration. Logs and captures are in
 
 ## Solid 追月 crescent — 2026-11-26
 
+Historical. On 2026-11-29 the user requested the previous folded design.
+
 The folded mesh's transparent atlas left open-looking blade faces. The approved
 solid crescent uses one closed 390-triangle mesh with tapered tips and an opaque,
 depth-writing bevel shader. The blade opens wider on release and sits slightly
@@ -15949,6 +16866,17 @@ apply to their respective revisions. In Play Goemon, equip 追月 on Kaz and cas
 toward open ground from the Falan steps. Look for a continuous silver edge at
 release, then orbit to see the thin profile during flight. Captures and logs are
 under `build/Other Files/Asset Toolkit/Moon Crescent Concepts/`.
+
+## Folded 追月 restored — 2026-11-29
+
+The projectile and shader match the pre-crescent revision `9a2493c1`. The
+shared folded mesh draws the original atlas with silver shading and a white
+spark trail. The cast clock and ground trace drive the pooled projectile.
+All 105 追月 checks passed across 21 Cross Gate fighters.
+The broader test reproduced the same three Combo failures as the older
+baseline. A Play Goemon capture shows Kaz's restored three-wave cast on a
+flat test platform, with zero projectile pool misses. Logs and image are
+under `build/Other Files/Asset Toolkit/Moon Visual Restore/`.
 
 ## White sparks on 追月 — 2026-11-10
 
@@ -31491,3 +32419,664 @@ old wave placed behind them. The rendered Play Goemon fixture passed 193
 checks, including the release and both hits, a dodged follow-up, counters and
 four simultaneous copies sharing the pool. Captures and asset checks are
 under `build/Other Files/Asset Toolkit/Water Dagger Contact/`.
+
+
+### Blue Cross Gate shared pet/enemy base scale (2026-12-03)
+
+The final catalog has 2,532 stable selection keys and 733 shared-art pet-number aliases. Each alias inherits one authoritative form value, body and sprite density from `assets/characters/crossgate/pet_world_scales.json`; it has no independent world factor. All 2,412 prior fit/world rows are preserved. The 85 newly recovered physical forms use documented **provisional implementation fits for user review**, not user-approved sizes or verified original BlueCG world scale. Explore, East Gate Survival and other native modes share the same value. The native geometry's seventh range/stride float remains unchanged; never alter stats or reach to accommodate art.
+
+There are 375 active same-form enemy mappings across 17 banks. The source audit proves 204,368 exact normalized frame references across 380 prepared forms; five belong only to the retired Falan preservation bank. Exact visible RGBA, original action selection and constant source-origin transforms cancel prepared enemy pixel-density normalization. Ghost walk substitutions, Judas's sprint and Yellow Bee's archive defeat variant remain intact. Three same-ID archive-art mismatches (Ruby/Bog/Cupid) and 89 entries without a pet counterpart retain their existing fits. Only `guard_pets`, an explicit canonical proof or an authored `enemy_forms` mapping may inherit a pet value; a source key or numeric ID alone is insufficient. Nonunit override checks cover those mismatches.
+
+The user selected **same final size** for proved identical pet/enemy forms: canonical `enemy_role_scale=1.0` is published and is the factory default. The historical 1.38 comparison is unselected evidence; unmatched enemy role fits and summoned-bear rules remain intact. Source headers and the inspected original contest footage do not establish original world size. The later Stone Age exclusion affects companion selections only: retain enemy appearances, encounter membership, counts, stats and behavior, including joy:90/East120 Baras in Nori's formation. Its exact uses are in `Stone Age Origin Research/confirmed-origin-current-enemy-uses.json`.
+
+The scale guard passed 111,644 checks with no failures or script errors, including all 2,532 RGBAF profile texels, 733 alias contracts and unchanged native range/stride fields in both world-size paths. Paired normal-camera review passed 176 checks across Explore and Survival, including new Lei/East252, Rajafar/East244 and purple plant/East129 mappings. A separate 522-check actual Metal review covers 19 original-geometry representatives of all 85 new physical forms in both modes, with identical mode records. Original successful guard/Explore executions are retained explicitly through a zero-difference scale/render-input proof across the independently validated cast-only metadata repair; this is not described as a fresh execution. The exact equipped Bei bow/Qu Yuan comparison supports the current-game 81px fit and -3px foot placement, not original-world scale. Red/blue Gyarados share all 800 alpha/XY/clock frames, supporting reuse of the existing blue fit while preserving their different colors. New human anatomy excludes weapons, shadows and ornaments; the new wolf family retains its declared published-GIF version gap rather than redrawing source art.
+
+Visually, the new bodies and source foot/hover placement are coherent and consistent across modes. All sizes remain provisional. The raw normal-camera captures, full review sheets and separate technical/visual judgments are in `final-scale-verification.json`, `Human Scale Review/`, `New Form Scale Review/` and `Scale Review/Final Review Sheets/`. Explicit source-picture and mail combat-adaptation legends are in `Gameplay/Review Legends/`; their embedded screenshots are unchanged. The user previously preserved the displayed old mouse/hound/tree sizes. Do not interpret those choices as approval of the new 85 sizes or as original BlueCG scale verification.
+
+A bounded normal startup/Q selection check passed 20/0: draw the default scene, actually P-summon the full default pack, draw 31 frames, then change equipment through Q and use P recall/resummon. Mouse and ex971 arrived normally; shared frame/pixel resources retained their IDs/RIDs. This actual Metal route and final scale renders recorded no fence or script warnings. Earlier first-refresh stress fences remain historical evidence; the setup-order explanation is a hypothesis, not a proven cause or eliminated-driver claim. The measured Q callbacks were about 0.9 seconds of setup work, not FPS. Headless shutdown still reports Resource/RID warnings; these checks do not certify clean teardown or sustained performance. Preserve the failed no-P and wrong-reference-equipment fixture receipts as diagnosed test mistakes, not production regressions.
+
+Four stale East Elsa copies (skins 87/157/158/159) were repaired through `prepare_east_region_population.stage_native_refresh`, using pinned source hashes and a separate source-fit rebind for 87. All 1,624 source RGBA frames/origins/counts/durations/densities now match; all 300 variant records, native timelines, sounds, authored heights, unrelated rows and palette prefix remain intact. One exact palette row was appended. The original 14-check rendered comparison shows complete sprites instead of clipped fragments or wrong palettes. Recheck with `python3 tools/repair_bluecg_east_pet_sources.py --check`.
+
+The canonical publisher stages from `canonical-enemy-source-proof.json` and requires matching candidate guards, actual rendered review and unchanged source/catalog/stat inputs before activation. Run `Play Goemon.command --headless --script res://tests/forest-shrine/bluecg_pet_world_scale_test.gd` for the contract. Admit lazy East atlas pages through the existing setup owner before judging isolated-bank visibility. Rebuild changed data and retain provenance; never rewrite preservation baselines to hide a failure.
+
+
+## Full supplied-client pet recovery — 2026-12-02
+
+The catalog keeps the previous 617 stable form keys and adds 1,182 source-backed
+forms plus 733 separately numbered shared-art identities, for 2,532 total keys.
+The twelve pre-existing Judas archive aliases remain hidden. The roster audit compares all 12,936 archived actor
+records, pet-album data and exact reference-image evidence; the live checklist
+and source-gap proofs are in `build/Other Files/Asset Toolkit/Blue Cross Gate Pets/`.
+Do not interpret a source ID alone as a species: archives reuse numeric IDs and
+some earlier layouts are superseded by the original client's ID lookup.
+
+The recovery extends the existing immutable sprite bank and native pet owner.
+Its original six state tables remain first; source guard and cast tables follow.
+`PetCatalog.COUNT`, `PetDimensions.COMPANION_SKINS` and native `HOUND_SKINS` must
+agree when appending forms; the shader reads the prepared profile texture rather
+than a roster-sized uniform array. Composition preserves old
+form ordering, source pixels, sound samples, body fits and stats. A pinned source
+audit corrects attack-clock mistakes in 260 old forms and 304 earlier additions;
+sound-only source markers must not cause extra damage. The original preservation
+baseline remains, with these specific metadata exceptions recorded separately. Keep source
+art and family profiles; rebuild derived bank files through the recovery tools.
+The opt-in indexed-source packer accelerates offline preparation, not gameplay.
+The 733 shared-art identities append only clip/timeline metadata and reuse existing
+frame, atlas, palette, portrait and audio resources. Their published pet numbers
+are distinct identities; they are not collapsed into name aliases. Shader size
+and origin data use a setup-time RGBAF lookup texture, avoiding a fixed uniform
+array that grows with the roster. The texture is shared with derived materials;
+no lookup resource is constructed during combat.
+
+Ranged pet skills use their own original cast clock, release markers and sound
+markers. Ordinary/physical attacks retain their original direction decision and
+attack clock. The native render tag for casting does not replace the combat
+state. Source guard audio plays once on entry through the existing voice pool;
+a one-frame guard with zero duration is a static pose, not an invalid loop.
+Where source art or a release marker is absent, the manifest and checklist name
+the precise fallback. Never relabel the shared Goemon skill rules as recovered
+BlueCG server behavior.
+
+Source sound IDs 275, 282, 284, 290 and 302 overlap existing world-status numbers
+after adding the historical 500 offset. Native source cues now carry
+`source_sound` through both full and compact event transfers. Runtime dispatch
+and presentation route that flag before world-status handlers. Otherwise a
+sound can be swallowed, create a false MISS or enter an unrelated guardian or
+reinforcement path. All three native sprite kinds share this fix and reuse their
+existing sound banks and voice pool. Preserve unflagged gameplay status events
+and the separate blink marker. The focused Hound regression exercises all five
+collisions through compact dispatch; the world regression uses actual East Gate
+source timelines through both transfer formats.
+
+Fifteen large recovered forms exposed an arrival limitation: the fixed radial
+fallback search could not clear the bodies of an equipped five-pet pack. The
+shared formation owner now derives that fallback extent from the selected
+pack's body radii while keeping its 28 candidate limit. Preferred posts, native
+targeting, unit sizes, stats and attack range remain independent. A targeted
+replay completed three summon/recall cycles for all fifteen forms in Explore
+and Survival, followed 12 metres, and exercised F/Z and pooled handle reuse:
+208 checks passed. The warmed node/resource counts were stable. Cold-inclusive
+headless callback maxima were 40.257 ms in Explore and 25.662 ms in Survival;
+these are not rendered frame times or evidence of smooth gameplay.
+
+The earlier 1,689-form stage passed all ordinary positive-damage checks and
+13,512 directional normal/cast rows. The 2,412-form receipts remain historical
+checkpoints under the recovery report folder. The final supplied-client bank has
+2,532 forms; use its separately named final receipts when checking that bank. Focused
+native regressions also cover frozen casts, F/Z cancellation, recall, fresh
+pooled handles and unchanged ordinary direction selection. These technical
+checks establish clocks and lifecycle, not visual quality or original world size.
+
+Final 2,532-form native matrices passed 192,434 normal checks and 121,537 cast
+checks, covering all 20,256 directions in each matrix. Normal expectations use
+the actual packed float32 clocks and native crossing epsilon, and stop at the
+first DONE so a following swing cannot contaminate audio observations. Cast
+checks cover release/audio/duration and per-contact fractions totaling one.
+All 2,532 ordinary allied-damage cases passed before the cast-only metadata
+repair; its exact unchanged-normal-data proof retains that evidence separately.
+The final 120 additions plus eight old controls passed 688 saved-key equipment,
+P/F/Z, following, recall and fresh-handle checks. Across the recovery stages,
+1,923 identities have full saved-control receipts. Keep original-source fidelity
+and companion exclusions separate from those playability results.
+
+The final actual Metal pooled-audio check passed 8,695 checks across all 2,532
+prepared forms, including every prepared original non-attack cue, actual moving
+bee/hit/defeat, recall cleanup and repeated five-pet playback. The hardware mixer
+capture peak was 0.035274; audio-owner callback p95/max were 40/123 microseconds.
+These are scoped callback samples, not gameplay FPS. The actual process had no
+warning/error before its result and no Metal fence mention; importer and exit
+resource/RID diagnostics remain recorded. This run explicitly skips duplicate
+native attack checks, whose all-direction audio evidence is the normal matrix
+above. See `final-pet-audio-playback-2532-verification.json` and the captured WAV
+under `build/Other Files/Asset Toolkit/Pet Audio/`.
+
+To verify manually, run Play Goemon, equip a small, medium and large form, summon
+with P, move around obstacles, focus with right-click, defend with F, return with
+Z and recall with P. Assign an elemental skill and watch the source cast through
+its impact; repeat with Beast Master. Compare Explore East Gate and Survival at
+the normal camera. Review several grounded frames and the attack/recovery
+sequence. Keep the reviewed provisional pet sizes until user feedback changes
+them. Use the focused `bluecg_pet_*` and `bluecg_world_source_audio_test.gd`
+fixtures through Play Goemon; retain source/preservation tests when repacking.
+Under the former 1.38 enemy-role comparison, automatic targeting exposed two
+shared contact-planning gaps: pets could choose a hovering bat they could not strike, and a single large pet could stop
+outside its actual contact capsule. Automatic candidate eligibility now uses the
+existing bounded contact planner; a single pursuer uses its existing cached
+approach record, with the closer fitting poses already used by multi-pet surround.
+Explicit focus remains the player's request, and ranged skills retain their
+existing contact rules. No source scale, collision body, attack capsule, range,
+damage, cooldown or target-claim preference is widened to make art fit. Contact
+probes carry the unit's existing body_scale, including grown/shrunk targets.
+
+That former-role nine-case native gameplay replay passed 28 checks: small, medium and
+large automatic pets damaged the grounded mouse, explicit airborne focus remained
+held without invented melee hits, and a large pet could attack alone. Headless
+callback p50 was 0.161–0.166 ms and p95 was 0.170–0.211 ms, with a 13.365 ms maximum
+in that small diagnostic. These are absolute callback samples at that revision/policy, not a before/after
+speedup, current-role benchmark or rendered FPS. The user subsequently selected
+role 1.0 for identical forms; current contact feasibility must follow the actual
+body/capsule, including native grown/shrunk-target checks. All nine native suites passed at final 2,532-form capacity,
+including 456,572 defense and 434,340 skill assertions. The staged universal
+arm64/x86_64 library was activated only after its source fingerprints matched,
+and the active library passed strict code-signature and architecture checks.
+Source-cast cancellation,
+freeze/thaw, direction clocks, surround, guard, bodyguard and target decisions
+remain covered. No app export is part of this development recovery.
+
+### Pet atlas selection setup — 2026-12-03
+
+At the 2,412-key checkpoint, changing the selected pet atlas pages rewrote all
+1,217,828 source-frame references and uploaded the 41,443,328-byte RGBAF frame
+table again. This was setup work, but its cost grew with the entire recovered
+roster even when selecting a single small pet. The existing Hound setup owner
+now keeps that frame table immutable and uploads a 2,753-entry RF page map
+(11,012 bytes). The shader resolves each original page through that map. The
+selected atlas array and page-map resources retain their identities when updated,
+so duplicated afterimage materials see the same new pages without another owner
+or a combat-time resource allocation. Repeating the same selection still skips
+the update.
+
+An isolated actual Metal viewport on Apple M3 measured initial ex:971 setup at
+336.566 ms before and 92.980 ms on the latest owner; changing to the mouse measured
+228.050 ms and 30.358 ms, and returning to ex:971 measured 267.950 ms and 36.922 ms.
+Cached same-selection calls measured 0.009 ms and 0.020 ms. Concurrent offline source
+indexing can affect these wall times: these are setup-call samples, not rendered
+FPS, a broad gameplay benchmark or a claim that earlier whole-scene Metal fence
+timeouts have been explained. Both isolated runs had no fence timeout; the after
+run also had no launcher import or actual-process script errors. Atlas creation
+is outside the assertion so release builds perform the same update.
+
+The after fixture passed 11,046 checks: every selected/unselected page mapping
+was correct across four selections, the full frame texture remained byte-identical,
+and the frame/atlas resource IDs and RIDs stayed stable. A duplicated material
+observed the same updated resources. Reports are `page-setup-metal-before.json`
+and `page-setup-metal-final.json` in the pet recovery folder; the intermediate
+`page-setup-metal-after.json` retains the first after-change measurements. A
+separate real native guard-art/defeat follow-up passed 157 checks, including two
+complete 18-slot corpse sequences and cleanup, without script errors or a Metal
+fence timeout. Its source guard presentation preview is not an allied defensive
+command. A later actual Survival five-pair review passed 55 checks with coherent
+selected art but still logged one Metal fence timeout during its first atlas-array
+upload. The setup rewrite is removed; the intermittent whole-scene upload fence
+is unresolved and must remain reported separately. At final 2,532 capacity, an
+actual normal Explore route passed 20 checks: the untouched five-pet default pack
+was summoned with P and drawn for 31 frames before Q equipment/card selection,
+then P recalled and resummoned the mouse and ex:971 selections. The actual Metal
+process logged no fence, script error, warning or other error. Shared frame/pixel
+resources and RIDs remained unchanged. This bounded normal route did not reproduce
+the earlier stress warnings; it does not establish their cause or elimination.
+The selected-card callbacks took 968.959 and 872.807 ms, which are setup wall
+times rather than gameplay FPS. Its receipt is `Normal Selection Review/review.json`.
+To maintain this,
+keep atlas admission in `Hound.prepare_pages`, reuse its resources, and verify
+casts, guards, defeat and a lazy East enemy bank visually after shader changes;
+do not reintroduce a full-frame-table rewrite when the selected pages change.
+
+### Original encrypted sprite recovery — 2026-12-03
+
+`tools/crossgate_pet_source_streams.py` is an offline preparation helper. It
+extends the recovered `db03` decoder stream from 26,009 to 26,188 bytes, using
+an independently readable original compressed copy: graphic276527 contains the
+same pixel/palette payload as encrypted391529. Every known compressed payload
+byte agrees; only unused header bytes3/12 differ. The helper pins both original
+payload hashes and dimensions, the intact plaintext hash and the prior stream
+hash, then checks the entire recovered compressed payload and decoded pixels/
+palette before applying an in-memory extension. It never edits the supplied
+client, key table or source stream file. Matching sibling palettes was a useful
+lead, but the intact compressed duplicate supplies the independent proof.
+
+The guarded extension repaired 136 previously failing hash tokens covering 301
+original frame references. The original successful hashes remain unchanged.
+Keep the earlier failure receipt and the extension/module hashes with the delta
+repair; update only affected error tokens and rejoin cached references rather
+than repeating the full 8.6-million-reference scan. This is offline recovery,
+not a runtime decoder, new rendering owner or gameplay speedup. The two focused
+source-stream tests check exact recovery, repeatability, source-file preservation
+and rejection of changed payloads/unproved bytes.
+
+The extension does not cover the eight long `puk3:618` attack pictures, whose
+encrypted lengths are 29,081–34,418 bytes. A bounded search of 45 independently
+readable same-length payloads found no matching compressed-body copy. Their
+sixteen declared frame holds remain; do not describe those substituted slots as
+original pictures. The stream proof and remaining per-picture gaps are under
+the pet recovery report folder.
+
+The bear-family repack restores the previously missing original `puk3:583`
+cast-direction-1 art, and exposes a separate source-metadata omission: all
+thirteen original bear forms have a silent `10000` release on cast frame14/18.
+The old packed metadata lost that marker and used provisional frame17 timing.
+Their 104 physical direction rows and 88 inherited shared-identity rows now use
+the source 1,555.5556 ms release instead of 1,888.8889 ms. Original sound timing,
+normal attacks, previously readable drawings and body fits remain unchanged.
+Keep the exact old/new cast-row proof separate from the original preservation
+baseline; an independently proved source correction is not a baseline rewrite.
+
+That finding triggered an independent raw-source check of all 19,680 available
+cast-direction rows. A further 234 original motion keys and 130 numbered
+identities had omitted silent markers in 2,912 direction rows. The guarded
+`crossgate_pet_source_cast_fixes.json` manifest pins source indices, durations,
+frame counts, complete source-frame hashes and exact silent-marker positions.
+The existing offline clock helper restores those cues before composing cast
+timelines. It retains every original sound cue and leaves frame/page/palette
+data, normal clocks, profiles and selection order unchanged. The 576 mail-pet
+direction rows have no original cast and remain explicitly adapted. For source
+clips with no release marker, the final-frame release remains provisional.
+`puk2:738` has both an original sound/contact `10304` and a later silent `10000`;
+both must survive. The native owner already divides each skill's contribution
+by its contact count; verify the actual pooled effects as well as event fractions
+when restoring multiple contacts.
+
+The actual repeated `puk2:738` ice probe exposed a real shared-owner bug: both
+source releases emitted half-damage events and launched effects, but reused one
+elemental hit-gate array. Only three pulses landed, dealing 50 instead of the
+existing 100-damage cast. `PetCaster.receive` now calls the existing
+`skill.reset_element_hits()` for each elemental contact, matching the normal
+Qigong owner. That method assigns fresh arrays/dictionaries; never clear the
+previous objects, because in-flight projectiles retain them. Moon, Spirit and
+punch handling stay under their existing contracts.
+
+The focused post-fix replay passed 15 checks over two casts: six actual
+16.6667-damage pulses and 100 total HP loss each, separate new hit arrays, intact
+previous hit dictionaries, and reuse of the same pooled projectile node across
+releases/cycles. The before-fix failure receipt remains alongside the after
+receipt. This is a correctness repair; no frame-time improvement was measured.
+
+Source numeric actions 2/4/7 have inspector labels, not independently verified
+original client triggers or a throw/projectile contract. Their prepared art is
+kept separately from the eight mapped gameplay poses; do not claim they all play
+in Goemon or describe this implementation boundary as missing source pictures.
+The last omitted old-hound action2 art is now in the standalone
+`assets/characters/crossgate/pet_source_extras/` archive: 48 complete clips/448
+frames plus 16 readable `ch1:890` action4 pictures, with exact origins, clocks and
+cue flags. That action4's sixteen other pictures have explicit unrecovered-key
+slots, graphic IDs and source errors; no placeholder or guessed drawing is
+packed. This archive leaves the active bank, native controls and timing unchanged.
+
+### Original noncombat pets in Goemon combat
+
+The source mail/walk forms have idle0, walk1 and eight nonempty emote actions
+11/12/13/15/16/17/18/19 in all eight facings; action14 has no source header.
+They have no original run, attack, cast, hurt, guard or defeat drawings.
+`tools/crossgate_pet_action_fallbacks.py` permits only explicit same-facing
+reuse and retains every original emote, source frame/index, palette, coordinate
+and cue flag. A fallback must carry its exact source action and timing provenance.
+
+The conservative Goemon adaptation reuses the original walk and its clock for
+running. Missing attack/hurt/defeat states reuse original idle drawings with the
+existing original:2818 Goemon cadence: 1,000 ms attack, a silent contact at
+8,000/9 ms, 1,000 ms hurt and 1,500 ms defeat. Those are adapted state clocks,
+not original mail-pet combat timing. Source idle cues are suppressed only in
+these derived combat states; the original idle/emote audio and raw flags remain
+intact. The synthetic contact stays separate from the source frame flags. Missing
+cast/guard use the existing labeled attack/held-idle fallbacks. Stats and reach
+are independent. A future emote substitution needs visual review of the actual
+drawings and movement, rather than trusting generic inspector emote labels.
+
+Check these adaptations through actual native damage, assigned skills, hit/
+corpse handling, summon/recall and both gameplay modes. Passing a prepared clock
+test does not establish an original source strike or release marker. Keep
+playability verification separate from source-fidelity status. Excluded companion
+forms must also be ignored by the shared party-passive owner when old settings
+still contain their keys; retain their stored progression/name/skill data.
+
+
+## Minokia source contours and GPU readback (2026-12-03)
+
+This was a freshly observed setup reliability problem, not a new gameplay FPS
+measurement. The new Minokia BAR contour called OriginalMapArt.page_image for
+an East page absent from its prepared CPU registry. That function fell back to
+Texture2D.get_image. Actual comparison54470 logged two Metal fence timeouts,
+then returned unusable contour pixels. The failed run created no replacements.
+
+The smallest fix keeps the original rendering texture and reads an exact
+prepared64×145RGBA8 Image for contour setup.
+`tools/prepare_east_bar_cpu_image.gd` writes/checks
+`assets/maps/falan/east_region/native_signs/1233156-source.res`; all37120bytes
+match the original bitmap hash. The existing sign owner still caches its mesh
+through Forms and performs no contour work during frames or interactions.
+CPUpreflight12/0and final actual48/0pass. No root page-registry or unrelated
+source-texture behavior was changed.
+
+For future source-derived setup geometry, inspect page_image's actual path
+before assuming it is CPU-only. Reuse a prepared Image or offline contours when
+a texture read would synchronize the GPU. Preserve original textures/alpha and
+verify saved CPU bytes; a source hash label alone is not enough. The red cottage
+BG owner likewise copies retained CPU floor arrays instead of filtering uploaded
+ground in production. Its1.099–1.129ms BG-only setup samples exclude model/game
+loading and do not establish an FPS gain. Recheck the original Minokia road and
+68,88↔43570door through Play Goemon.command after edits. Dense-forest foreground
+timing and long-session resource behavior remain separate, unfinished checks.
+
+### Minokia double-lamp setup follow-up (2026-12-03)
+
+The actual lamp trial reused the matching existing master but logged one Metal fence timeout in FalanLamps.block → SurfaceTool.append_from. Its29/1 report also retains a changed BAR report-tool hash; it is not a clean run. Keep the accepted lamp shape. `tools/prepare_east_minokia_lamp.gd` saves that exact measured model offline, verifies all four saved surface arrays and bounds (6/0), and records source hashes. The bounded Minokia owner loads and caches this resource once, without constructing primitives or reading uploaded meshes during setup. Final default-map70/0 replay with six captures has no script error, Metal wait or source drift; all21 lamp anchors, three signs, Native/collision/NPCs and original road movement are preserved. This is setup reliability evidence, not dense-forest FPS or long-session resource proof. Rebuild when recorded master/fit/paint inputs change; keep source validation at setup.
+
+### Minokia source shed and headless placement limits (2026-12-03)
+
+Fresh real-renderer review of livestock shed11083 verifies its native anchor, shared stable arrays, original road/Native/collision/48NPC/travel and four views (paired32/0, default56/0). The shared stable shell builder is reused once at setup; no frame-time model construction, GPU image readback or new gameplay owner was added. This is bounded scenery/reliability evidence, not a densest-forest or long-session performance result.
+
+Dummy headless MultiMesh transform readback returned identity, leaving only the chunk offset. Do not infer moved scenery from that readback: source14/0with the real renderer verified the exact original105,0,81anchor. Retain source tuples/CPU geometry contracts in headless checks and use real-renderer instance evidence for placement. The first vent candidate passed31technical checks but was visibly stretched by ambiguous roof-triangle extrapolation; it was rejected before activation. The final source-specific vent covers use interpolated measured ridge height and bounded closed timber faces. Native original contours and pixels remain intact.
+
+### Complete triangles in prepared native lamp paint (2026-12-03)
+
+The lamp10424native-paint pass filtered individual smooth-normal vertices, producing238paint triangles that were not faces of the solid lamp. Keep or reject each complete original triangle. The prepared repair retains every original solid array and source bitmap; painted vertices decrease3444→2730. CPU15/0verifies zero unmatched faces at1mm coordinate quantization, all vane arrays bit-identical and source hashes current. Default70/0/six inspected views preserve exact historical camera strings,21anchors, road/Native/collision/48NPC/travel. No new runtime construction/readback or performance gain is claimed. Weather-vane crossed silhouettes beside the shed did not share this defect; do not conflate shape/material review with the confirmed topology fix.
+
+### Minokia northern cottages: source camera connectivity and raised UV centers (2026-12-03)
+
+The three active1233287northern cottages share a cached6170-triangle/24-surface mesh and the existing retained-CPU floor builder. CPU14/0preserves all accepted blue floor/water arrays, materials, names and transforms exactly. No per-frame model construction or GPU ground readback was added. Default91/0checks all three normal room entries/returns; additional front98/0provides six more views. These are bounded source/geometry/route checks, not densest-forest foreground smoothness or long-session resource evidence.
+
+A prior86/0camera/road fixture was misleading: its stands were isolated one-cell walk patches and47..51,90was closed. Preserve the original arrival component before any landmark search resets local state; require every capture stand in that same3604-cell component and check the actual47..51,91road. Strict replacement before98/0retains full bounds, original collision rays, ordinary camera distance and at least15degrees between eyes. Do not weaken these guards to obtain an image.
+
+For the five rounded lobe/turret/support modules, UV centers must use the actual raised source projection. East.point changes XZ when its height argument changes; a zero-level center produced stripes despite technically closed geometry. Full-circumference coverage now checks each module. Keep original paint as complete well-projected triangles, and protect the full source PG1alpha when removing connected water. The classifier had removed19small blue lantern pixels; explicit restoration preserves all68,096opaque PG1pixels exactly. Technical passes do not accept the visible crest join, rear palette or flat hanging details; those remain on the scenery list.
+
+### Minokia stable feeding objects and useful camera evidence (2026-12-03)
+
+Stable11082now caches7369triangles/10surfaces once in its existing group30owner. Shared `Stable.build` stays unchanged for livestock shed11083; the stable-only finish removes the combined detail-card surface and reuses existing timber, vessel/profile and primitive geometry for separate feeding objects. CPU10/0compares every retained shell/roof/floor/support vertex/normal and every shared shed array exactly; original source bitmap and face projection are retained, and welded horse shells have zero open edges. Material overrides belong to this stable, with no shared-material mutation or per-frame geometry work. Native pail paint and existing stone replace a visually rejected grey-pail/dark-paving stage.
+
+Actual default74/0passes the original road and full source/Native/collision/48NPC/travel checks. Six before/after camera strings match literally; all six images were inspected. This does not establish anatomy quality, forest smoothness or long-session resource behavior. Keep simplified horse forms/rear palette on the visual list. Source-pixel registration and closure are technical facts, not visual acceptance.
+
+A whole-building frustum check plus a clear center ray can still yield an unhelpful feeding-bay image: roof or foreground scenery may hide the objects of interest. Inspect the actual frame and distinguish wide building views from close detail crops. The lower/front full-bounds search failed41/1under original collision with0captures; it was not a reason to weaken collision guards. Existing reachable detail eyes were replayed separately, preserving their crop/occlusion limits. One literal transform equality check failed on normal native float normalization; use explicit sub0.1mmposition/1e-6basis checks when assigning a stored transform, then compare actual captured before/after strings. Final equality is6/6. Headless shutdown warnings remain separate from runtime ScriptErrors.
+
+
+### Shared native planters and honest regional camera checks (2026-12-03)
+
+Three existing Falan masters are offline-saved unchanged and reused by original-map group33at940source placements on22maps. Each has three surfaces and4492/5172/4492triangles; the wrapper caches one immutable resource per ID and checks source origin/RGBA and preparation hashes at setup. It skips the old extra generic shrub, including72duplicate low-bed shrubs in Minokia. Preparation21/0proves source arrays identical; Minokia170/0replays six literal before poses and both roads. These figures describe prepared geometry and correctness, not a measured FPS improvement. The densest forest and long-session foreground checks remain unfinished.
+
+Full feature framing and a center physics ray do not establish visual visibility. The original8.5m navigation-edge bodies have no visual children; the review records their hits separately while leaving every normal camera probe and full player barrier unchanged. Ordinary hero-to-eye clamping is valid and should not be confused with feature clipping. Actual images rejected three wall-hidden indoor pairs despite passing geometric checks; a crate-hidden second view and flower-obscured rim also remain pending. Preserve the images and their limitations instead of moving source props or altering collisions to make a fixture pass.
+
+Record the run seed when comparing generated travel definitions. Both continental source owners build some dungeon links from that seed; the first planter before fixture omitted it. Current controlled90824/90825/replay checks6/0prove identical same-seed links and fixed links, with different generated landings across seeds. This cannot recover the historical seed or erase the two cross-run hash failures. Keep those comparisons explicit; all other protected state, within-run links and20normal local crossings passed. Ground caches were refreshed4/0with unchanged geometry/counts/current hashes after the Main hook. No foreground smoothness is established by headless checks or forced-draw captures.
+
+
+### Native hedge volume, leaf coverage and seeded reviews (2026-12-03)
+
+Original-map group34now shares three cached2572-triangle/four-surface resources at1426native10465/10467/10468anchors across ten maps. It reuses960individual leaves from the unchanged shrub master, with separate existing Falan soil/masonry and pale coping. The loader checks original RGBA/origin and preparation hashes once per ID at setup. No per-frame geometry construction, new simulation or target search was added. Four other hedge variants and whole-map quality remain unfinished.
+
+Moving leaf centers into a trimmed volume while leaving the individual leaves too small made the hedge see-through from lower regional eyes. The sparse82/0and131/0runs were technically valid but visually rejected. Increasing whole-leaf overlap and refitting into the same bounds preserves every leaf count, triangle count, base footprint and source anchor. Final82/0and131/0replay six Minokia and20regional frames; original Native/collision/NPC/travel state and ten normal roads are retained. Three foliage/building/pole-obscured regional views remain unaccepted. Dense overlap can affect pixel overdraw; these checks establish no foreground forest FPS improvement or long-session resource result.
+
+Use the same recorded seed for before/after generated links. The regional hedge fixture pins90824without changing production RNG, and its protected state stores that seed. JSON decodes numbers as floats: normalize the saved run_seed to int in memory before strict dictionary comparison. Keep every original before file and all other protected comparisons unchanged. This fixed false equality failures whose field values already matched. Camera transform serialization can normalize basis components by4e-8while preserving position; use explicit1e-6basis/0.1mmposition limits and report literal string equality separately. Ground caches remain geometrically unchanged and source-current after4/0refresh; their refresh does not prove smoothness.
+
+
+### Reusing the remaining native hedge forms (2026-12-03)
+
+Group35adds1262native10466/10469/10470/10471placements across ten maps, bringing the complete seven-IDfamily to2688active placements on eleven maps. The four derive from the existing complete dense10467resource: rotate the straight run to its source X-axis, use compact inferred corner/junction frames and duplicate only the foliage material for the original native palette. Each remains2572triangles/four surfaces/960individual leaf quads. The three accepted resources are byte-identical before/after preparation; no new runtime construction, simulation or target query is added.
+
+Fresh default131/0retains20literal before-camera strings, every1262source anchor/basis/resource, original Native/collision/NPCs/links and ten normal crossings at seed90824. All20frames were inspected;45013fence/market and46010tree occlusions remain visual limits. Source corner/join refinement, surrounding scenery and dense-forest foreground timing remain pending. This is no measured speedup or whole-map acceptance.
+
+When transforming saved mesh arrays, compare serialization against the engine's committed normal packing, not uncommitted transformed floats. The offline preparer now captures committed arrays before saving and verifies all four resources exactly. Preserve the template's existing5mmjoining overlap when asserting source-cell bounds; do not change the geometry to satisfy an accidentally tighter guard. Preparation35/0also verifies accepted resource hashes unchanged. Ground refresh4/0preserves original geometry/counts and current signatures after the new Main hook; shutdown warnings remain distinct from rendered ScriptErrors.
+
+
+## Native gateway geometry and inferred stone backs — 2026-12-03
+
+The ten10047/10048pieces across43000/43500/44000now reuse the existing static chunk owner and two cached whole meshes. They contain1912/1111triangles and four surfaces each; no per-instance preparation, navigation owner, simulation or frame-loop work was added. Compared with a single full-art extrusion, distinct stone/paint surfaces can increase draw submissions; this is an appearance fix, not a measured speedup. The front original crops/layer/UV projection were correct. Wrong X geometry/ground shear made the header slab20.64375m tall; the source-aligned Z header is12.15m. Native directional grain tiled on hidden backs looked like a colored mosaic and was rejected; native sample colors plus shared world-space brush shading replace that repetition. Source front RGBA remains exact.
+
+Default42/0has six inspected literal before-camera matches, exact ten anchors/cached assets, identical raw/walk/Native/obstacles/NPC/links/seed and three normal roads. Both Minokia gateways pass normal exit/return controls12/0; only backing palette/preparer changed later, with all gameplay/geometry sources identical. The original8.5m44000ceiling cut through the native header. Existing source-landmark headroom now places it at13.65m; actual roof/collision remains active and clears the source gateway by1.5m. Final geometry/source/headroom3041/0includes closed physical post/header checks; per-triangle finite assertions do not prove visual quality. Current continental ground4/0retains identical geometry/counts and fresh input/scene hashes.
+
+Verify in Play Goemon: walk each Minokia gateway onto Kuruks and back, inspect both reachable angles, and direct-load44000near79,125for the cave header. Existing red walls/foreground props there still obscure parts of the posts. Profile/trim/material joins and the wider regional pass remain unfinished. Final42/0has no ScriptError/Metal wait; one earlier clipped-ceiling40/0run logged a fence wait, and headless shutdown warnings remain historical evidence. These small static captures do not verify foreground dense-forest or army smoothness. No app export or Survival edits. Evidence: `build/Other Files/Asset Toolkit/Waterfront Screenshot Defects 2026-12-03/Gateway10047 Source/`.
+
+
+## Source-sized native noticeboards — 2026-12-03
+
+Eleven10413/10415/10416boards across eight original-map contexts now reuse three complete offline-prepared Falan models through group37. Their376/2176/2176triangles and two surfaces replace nine metal cubes and two wooden cropped upper profiles with a central pole. Iron curls/round feet add geometry; this is a visual repair, not a measured speedup. No new simulation/navigation owner or per-frame construction/loading was added. Each immutable resource is loaded/cached once; original map placement and source walk ownership stay intact.
+
+Native checkerboard shadows and transparent poster padding made a whole-bounds fit too broad/short. Foot-contact colors and structural tops give contact errors under one source pixel; wood board/poster width reuses existing parts at the native31/29pixel spans. Original Falan master arrays/materials/lettering remain unchanged. Prepared27/0and --check reproduce all saved arrays; Falan street paint source check passes. Default105/0has16inspected literal before-camera/cell matches, all11anchors/resources, equal raw/walk/Native/obstacles/NPC/links/seed and eight normal crossings. Asset preservation3PASS, catalog audit319/0read errors and current ground4/0are scoped checks. Catalog audit does not measure the prepared board meshes.
+
+Verify through Play Goemon: Minokia’s central board at75,121and west board near17,88, Lektal’s square/shops, and wood signs35007at57,43or43630at9,9using original entry contexts.33500reverse foliage and43630reverse wall16985occlusion still need better views; six other map pairs show bounded support/body depth. Current105/0has no ScriptError/Metal wait; headless resource-shutdown warnings remain recorded. These small static views do not establish foreground dense-forest or army performance. Source10464tiered topiary and10463brick piers seen nearby remain unfinished, as do the full region’s terrain/facades/dungeons. No app export or Survival edits. Evidence: `build/Other Files/Asset Toolkit/Waterfront Screenshot Defects 2026-12-03/Native Noticeboards/`.
+
+
+## Native10464 ivy/masonry — 2026-12-03
+
+Eight original placements on33500/46010/51002now share one offline-prepared
+4026-triangle/five-surface resource through group38. It replaces a3×3×2.34m
+one-surface generic prop box. The extra leaf/masonry geometry is an appearance
+repair, not a measured speedup. No per-frame loads, simulation, navigation owner
+or scene reconstruction was added; the existing original-map chunk batches own
+placement and collision.1920individual leaf quads occupy two real3Dclouds.
+
+Enlarge original pixels before choosing a reusable asset: the thumbnail was
+misread as a root/trunk tree, but the original clearly has a brick plinth/pale
+rim below ivy. The pine-wood version was rejected despite technical passes.
+Final geometry reuses existing closed moulding profiles, exact native base paint,
+shared masonry shading and shrub leaves. A dense overlapping stem avoids the
+false side gap from disjoint source image strips. Unseen depth/base registration
+and rear palette are inferred, not separately verified original coordinates.
+
+Prepared14/0andfresh --check reproduce saved arrays/input hashes. Default40/0
+has six literal before-camera/cell matches, eight exact anchors/cached resources,
+identical raw/walk/Native/obstacles/NPCs/links/seed and three normal roads. All six
+images inspected;33500foliage obscures both eyes,46010flowers/51002hedges partly
+cover bases. Keep those limits visible; full bounds and a clear physics ray do
+not prove a clear rendered view. Foreground leafy-card/cutaway consistency there
+still needs investigation without removing source props. Fine leaf/material and
+whole-map finish remain open. Final rendered run has no ScriptError/Metal wait;
+headless shutdown resource warnings remain recorded.
+
+Both continental caches remain source-current with identical geometry/counts
+(4/0); ten prior hedge/board resources are byte-identical. Catalog319/0and asset
+preservation3PASSare scoped checks; catalog audit does not count this prepared
+mesh. None of these small static views verifies dense-forest foreground FPS or
+army performance. No export or Survival change. Review through Play Goemon at
+33500(55,53),46010(49,31), and51002original entry context; the reverse courtyard
+view shows masonry/foliage depth more clearly. Evidence:
+`build/Other Files/Asset Toolkit/Waterfront Screenshot Defects 2026-12-03/Native Tiered Topiary/`.
+
+
+## Native10463 brick piers and current approach baseline — 2026-12-03
+
+106 original piers across nine original-map contexts now share one prepared
+118-triangle, three-surface resource through group39. Native cap width1.875
+replaces the generic2.7-wide Tcap; map-local height3.87, source anchors, collision,
+NPCs and travel remain unchanged. Existing profile/stone shading reused. The
+closed brick body and separate closed pale stone cap retain the observed native
+paint; hidden rear course scale is inferred and owned, not a global material
+change. No per-frame construction or measured speedup is claimed.
+
+Prepared11/0plus fresh --check verifies saved arrays and input hashes. Default
+106/0has14literal camera/cell matches,106exact resources/anchors, equal protected
+map state and seven normal road crossings. Root inspected14paired views at1:1
+pixels; three pairs43100/45013/46010are bounded clear views. Other pairs retain
+foliage/awning occlusions;33298/46005are ownership-only at original entries, with
+no invented visual approach. Bounds and physics rays alone are insufficient.
+Ground caches4/0remain current with identical geometry/counts;11previous prepared
+resources are byte-identical. Catalog319/0and preservation3PASSare scoped checks.
+
+A fresh normal Explore East Gate exit/return and direct-load baseline passes
+22/0with five inspected images. Current model/player/shader hero coordinates
+agree, with four registered Wind canopy materials cutaway-enabled. This does
+not explain foliage visibility differences on other maps. Trace actual scene
+materials/uniforms there before changing cutaway logic or reducing foliage.
+The current starting area still has triangular ground seams, coarse path edges
+and streaked sloped fortress footing paint. Diagnose the actual playable owner;
+keep the failed private Source100height Host disabled. These small views do not
+establish965-tree/240-enemy foreground smoothness. No app export or Survival edit.
+Evidence: Native Brick Piers/publication.json and East Gate Region/Verification/
+Scenery Pass2026-12-03-Current Approach/verification.json under Asset Toolkit.
+
+
+## East Gate native fitting, retained fort arrays and renderer waits — 2026-12-03
+
+Native fitting scales fort height and width independently. Multiplying normals
+by that basis produced31.15°error on the traced10653/10661footing faces. Use the
+inverse transpose at the final fitting stage. A broader correction changed six
+source cap UV surfaces, so internal source cap UV-axis construction is retained.
+Final24/0preserves all22fort position/UV/color/index arrays and bounds; the two
+traced flat-base errors are below0.02°. No collision or silhouette changed.
+
+Normal East Gate/vista reuses the existing owned weathered-masonry shader for
+source base surfaces, with one immutable variant per graphic. Retain prepared CPU
+arrays while adding original surfaces, then upload those arrays to the variant.
+Do not use Mesh.duplicate or add a GPU readback per scene/chunk. Prepared source
+still owns collision. This is bounded setup work, not a measured speedup or new
+per-frame system.358base-bearing placements receive the finish;362original fort
+placements, including four unchanged lintels, and14exterior transforms remain.
+Final31/0has normal exit/return and six inspected views. Five before views match;
+four camera strings are literal, the fifth differs by2.6e-7with exact cell/FOV.
+Reverse arrow-slit backings, window/belt paint, ground joins and whole-map finish
+remain open. The ordinary city return retains its original footing material.
+
+Final replay still logged three Metal fence waits. An earlier exact backtrace
+passes through Geo.mesh/create_trimesh_collision on fresh IlRiverBridge
+ArchivedGrassDeck; CPU triangles are already available. Investigate that readback
+while preserving TriangleMesh snapping, backface collision, support and normal
+bridge crossings. Capture get_image also waited; do not blame all waits on the
+bridge or infer ordinary-play FPS from capture delays. An unrelated headless combo
+test was observed and untouched; no foreground qualification was attempted.
+
+Original native sampling reproduces the hard tile seams offline. A private18cm
+join candidate passes4/0small GPU preservation checks (disabled land/water and
+50176tile-interior pixels exact) and looks softer in stills. Its full-scene replay
+hit a fence wait and600-second deadline. It remains disabled; canonical ground/
+FreyjaArt are restored byte for byte. Footing-only replay also waited, so shader
+cost is not established as the cause. Use bounded full-scene0vs candidate A/B
+after the setup/readback diagnosis, retaining normal art, counts and collision.
+Source100height/bridge/interface work and965-tree/240-native-enemy foreground
+smoothness remain unqualified. Preservation3PASS, no export or Survival edit.
+Evidence: Asset Toolkit/East Gate Region/Verification/Scenery Pass2026-12-03-
+Approach Finish/publication.json and Footing Source Trace/.
+
+
+### 精靈族 recovery and unified pet races (2026-12-03)
+
+The earlier 2,532-form receipts above describe that historical bank. The current
+bank has 2,560 stable selection keys: 25 additional original source forms and
+three numbered identities sharing those forms. The unified 精靈族 filter now has
+94 listed entries. 灰熊厲害 and 贊助 remain additional acquisition filters. The
+original art family is retained separately by `PetCatalog.family()`: use it for
+existing passives, bee dodge and progression. Use `category()` for the display
+race only. Per-number race data wins over a reused body's other identities.
+Unresolved race data remains 待確認種族; family race defaults are labeled fallback
+taxonomy, not newly authenticated source facts.
+
+The missed source bindings came from requiring exact guide-GIF RGBA equality.
+`tools/recheck_bluecg_elf_references.py` searches exact cropped alpha and records
+visible RGB RMS for every reference frame, allowing bounded GIF palette/dither
+loss. Original client colors are never repainted. Candidate matches still need
+uniqueness/version review. `tools/prepare_bluecg_elf_batch.py` uses the existing
+lossless packer, clips, native clocks and pooled owners. No species targeting or
+per-frame loading path was added. Categories are cached once with the catalog.
+
+`tools/verify_bluecg_elf_batch.py` freshly checked all11,145 new prepared frame
+records and source origins, including all available source slots. All previous
+2,532 IDs, normal/cast clocks, atlas bytes and world fits were compared unchanged
+across publication (1,699,715 referenced old action frames). Haunter has an
+explicit idle direction3-to4 reuse because that original header is absent;
+its remaining movement/combat facings are original. Gardevoir's damaged index
+width/height is corrected only in the offline decoder using its independent
+original RD header and full pixel/palette decode. Original files are untouched.
+
+The shared world-scale/geometry guard freshly passed112,670 checks with the
+native reach/stride fields preserved. The category/progression guard passed
+15,235 checks. The full2560-form
+native normal matrix passed194,562 checks, the cast matrix passed122,881 checks
+across20,480 directions, and all2560 ordinary allied-damage cases passed. These
+headless results do not establish visual quality or frame rate. Dummy-renderer
+resource cleanup warnings at process exit remain in the logs and are separate
+from script/assertion failures. The actual Metal menu/lifecycle/individual representative review passed13,181
+checks, covering all28 new saved-control lifecycles and four representatives
+through normal attacks, equipped ice/effects, Beast Master and recall in both
+Explore and Survival. All per-mode scale records agree. Failed mixed-pack
+experiments remain in Category Review: some large/small companions waited
+around the same single target, so those runs are not reported as fixed or
+passed. Settled source-art captures are labeled PROVISIONAL; Gardevoir appears
+tall beside Kaz and remains flagged for visual review.
+
+All148 attached numbered Elf references are compiled in
+`build/Other Files/Asset Toolkit/Blue Cross Gate Pets/Category Review/ELF-ROSTER.md`.
+92 have unique numbered runtime bindings; Lucario's card matches two already
+playable source forms;55 still need a proved reference-to-client model binding
+and readable directional source data. An all-idle shadow-masked rescan and the
+additional GA99 bank review found no further binding. There are298 actor records
+with some unreadable idle artwork in the source scan; an unmatched reference
+is not proof that its bytes are absent. Original server innate skill contracts
+and original world size remain separate gaps. No roster-wide resize was made;
+black Gyarados keeps the existing blue fit after800 alpha/origin/clock matches.
+
+## Balance Lab assigned pet defaults — 2026-12-03
+
+The Pets page keeps five assigned-slot shortcuts beside a searchable race-filtered
+catalog. Each stable pet identity saves its own HP, MP, attack speed, damage and
+defense, plus optional flat gains per level, in `forest_pet_balance` within the
+ordinary atomic preference save. Assignment is the existing `forest_pet_loadout`.
+These defaults follow the pet across slots and restarts, including Explore and
+both Stock/Draft trials; they are independent of Survival presets. Blank gains
+retain the original diminishing growth curve. Reset removes that stat's base
+and growth override. Original family bonuses, food, skills and XP are retained.
+
+The existing native owner applies the effective values at summon, level-up and
+food updates. Its validated setter supports bases below the old shared values,
+preserves wounds/current mana on repeated updates, and resets per-unit defense
+on pooled reuse. Defense uses `100 / (100 + defense)` on incoming damage, and
+rest retains it. No new simulation, targeting loop, renderer, pool or frame-loop
+resource loading was added. This addresses editor friction; it is not a measured
+frame-time improvement, and it makes no claim about ordinary crowded-game feel.
+
+Fresh launcher verification: the existing Lab passes 168 headless checks; the
+focused Metal pet fixture passes 36, with an inspected 1280×800 editor capture
+and actual native defense, all five level gains and recall/resummon. Its earlier
+headless run passes 32 (before adding the blank-gain checks); that run used the
+same engine/source/painterly flags directly while another review held the
+launcher slot. The original pet-progression fixture passes 2,954 headless checks,
+including all 2,560 pets at levels 1/2/10/99 and repeated five-family resource
+reuse. Native C++ checks include validation, defense damage, rest, pooled reuse
+and 1,000 repeated updates. Asset/audio preservation passes all three checks.
+No ScriptErrors occurred in passing gameplay runs; dummy-renderer/import shutdown
+resource warnings remain distinct in the logs. No long-session or full-crowd
+performance benchmark was run, and no app was exported.
+
+Verify through Play Goemon → Balance Lab → Pets: select an assigned slot, edit
+a stat and its gain, press Enter, then Play draft. Recall/resummon and restart
+to confirm it follows that pet. A custom 100 defense halves incoming damage;
+a custom +10 HP gain adds exactly 10 per earned level. Evidence is under
+`build/Other Files/Asset Toolkit/Balance Lab-pets-*.log` and
+`Balance Lab/pets-editor.png`.
+
+
+### East Gate CPU bridge collision and round supports (2026-12-03)
+
+The Il bridge deck was already assembled as CPU triangles. The recorded Metal
+wait stack passed through Geo.mesh/create_trimesh_collision reading the uploaded
+mesh. Its existing builder now constructs ConcavePolygonShape3D from those same
+CPU vertices, with Godot TriangleMesh's 0.0001 snapping and backface collision.
+The private host adapter reads the retained arrays too; it remains disabled.
+Fresh before/after36/0 preserves all42oriented triangles per owner,42top/underside
+rays per owner, visual arrays, bounds, transforms, layers and terrain products
+across East Gate/East Coast. Recorded real crossing/return173/0keeps the same
+world/native handles and240units, with no Metal wait in that replay. Single
+headless setup samples improved, but do not call that a foreground speedup.
+Capture get_image and other waits are independent unresolved work.
+
+Five original round-tower families now load immutable prepared support-depth
+variants at32East Gate/vista placements. Only hidden backs extend along the
+native camera ray; their contour/caps and full original bounds remain. No new
+collision, per-frame model construction or new renderer is added. Keep the
+render mesh's own retained CPU arrays when copying source metadata; replacing
+them with collision-source arrays silently loses the render geometry contract.
+Regenerate with tools/prepare_east_round_buttress_depth.gd through Play Goemon
+after its pinned sources change, then run --check. Both preparation and saved
+reproduction pass20/0. Original22source meshes/UVs/colors/bounds still pass24/0.
+The default normal-exit/return replay passes69/0with six literal matched camera
+poses, all inspected, no source drift and two Metal waits. It is a bounded visual
+repair, not a smoothness result. The separate white V maps to lower-details
+paint surface3, not the fin geometry; bands/openings/ground joins remain open.
+
+The forest fixture no longer uses JXA/osascript activation. It announces its
+exact PID/window and waits for normal desktop focus, records all600frame focus
+states, and rejects any sample that loses focus. No background substitute counts
+as foreground evidence. Full965trees/51in the densest block/240native enemies and
+all10volumetric10074placements must remain; current foreground result is pending.
+Do not infer smoothness from the earlier headless/background samples.
+Evidence: Asset Toolkit/East Gate Region/Verification/Il Bridge CPU Collision/
+and Round Buttress Depth/publication.json. No app export or Survival edit.
+
+The first new forest replay is now recorded:24checks/3failures, all three strict
+focus checks. Canonical focus fractions0.148333/0.793333make its frame samples
+unqualified. Full population and the normal6mroundtrip pass, with no source
+drift. Both current images are visibly unfinished. Geometry census points at
+137xxfallback fragments, not the10rounded10074trees. Maps.build11032trace7/0
+confirms13723/13746are3×3mfilled boxes5.895/5.625mhigh, using opaque solid atlas
+paint despite their narrow native alpha. Their1026/847placements create417/420
+batches. The frozen audit already lists36families across six TreeSea maps. Fix
+source-specific foliage geometry/materials while retaining hanging height and
+all placements/collision, then profile compatible batching. Do not reduce forest
+counts or mistake these object-layer fragments for floor art.15022is a separate
+small-clump/boulder classification needing source shape review. See Verification/
+TreeSea Ground Trace/live-dispatch.json and its untouched native PNG crops.

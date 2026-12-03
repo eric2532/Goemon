@@ -1,6 +1,7 @@
 extends RefCounted
 ## Original sheets are loaded at setup and reused by all casts and pooled projectiles.
 const Levels=preload("res://scripts/spells/skill_levels.gd")
+const CAST_DURATION=1.0
 const PHYSICAL_SHINES=["110103","110102","110101","110100","111016"]
 const ELEMENT_SHINES=["110055","110054","110053","110052","111001"]
 const ROOT="res://assets/characters/crossgate/skill_tiers/"

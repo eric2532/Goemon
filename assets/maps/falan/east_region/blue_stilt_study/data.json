@@ -1,0 +1,8922 @@
+{
+  "status": "PRIVATE blue study; no runtime registration. Exact alpha and actual-map review pending.",
+  "source": 43500,
+  "graphic": 1233286,
+  "source_cell": [
+    125,
+    101
+  ],
+  "source_raw_sha256": "1f5e12aec4d034409b4a24d86ffb783bc8aeb31873941d2105c4cb8bd6adab16",
+  "source_walk_sha256": "30d36d44305b8048d553686c126b5180ee74212d900a9d60634d6ffe36761ad7",
+  "source_contract_sha256": "dd722c0aa53bc653bd509064990431317fa59b0b98f08953080fd544506449b9",
+  "source_foreground_rgba_sha256": "0426514ac860fe03000a42a9d75df81fc26c7e426326772d62f0c8200371123e",
+  "crop": [
+    314,
+    397,
+    594,
+    834
+  ],
+  "size": [
+    280,
+    437
+  ],
+  "origin": [
+    -86,
+    -253
+  ],
+  "gold_geometry_uv_pixel_offset": [
+    0,
+    1
+  ],
+  "native_foot_samples_crop": [
+    [
+      175,
+      413
+    ],
+    [
+      259,
+      338
+    ],
+    [
+      39,
+      326
+    ]
+  ],
+  "gold_body_geometry_reused": true,
+  "pilot_bg_context_tuples": 47,
+  "pilot_changed_tuples": 42,
+  "houses": [
+    {
+      "cell": [
+        125,
+        101
+      ],
+      "graphic": 1233286,
+      "native_graphic": 33286,
+      "rgba_sha256": "0426514ac860fe03000a42a9d75df81fc26c7e426326772d62f0c8200371123e",
+      "borders_existing_town_component": true
+    },
+    {
+      "cell": [
+        108,
+        124
+      ],
+      "graphic": 1233286,
+      "native_graphic": 33286,
+      "rgba_sha256": "0426514ac860fe03000a42a9d75df81fc26c7e426326772d62f0c8200371123e",
+      "borders_existing_town_component": true
+    },
+    {
+      "cell": [
+        48,
+        143
+      ],
+      "graphic": 1233286,
+      "native_graphic": 33286,
+      "rgba_sha256": "0426514ac860fe03000a42a9d75df81fc26c7e426326772d62f0c8200371123e",
+      "borders_existing_town_component": true
+    },
+    {
+      "cell": [
+        61,
+        177
+      ],
+      "graphic": 1233286,
+      "native_graphic": 33286,
+      "rgba_sha256": "0426514ac860fe03000a42a9d75df81fc26c7e426326772d62f0c8200371123e",
+      "borders_existing_town_component": false
+    }
+  ],
+  "backgrounds": [
+    {
+      "layer": 0,
+      "cell": [
+        125,
+        99
+      ],
+      "native_graphic": 25682,
+      "graphic": 1225682,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8643d21f3d055de0d194c0c2a42484d9436898edc0c9d8bc0e69032b0acf90a5",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 19925,
+      "rect": [
+        70,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 638,
+      "inferred_water_pixels": 638,
+      "water_reference": {
+        "cell": [
+          125,
+          98
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        99
+      ],
+      "native_graphic": 25683,
+      "graphic": 1225683,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c52a18437f41f2ae3432c0580a704dce744115bbf960c14f713485c239a4cf33",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 19926,
+      "rect": [
+        138,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1509,
+      "inferred_water_pixels": 1509,
+      "water_reference": {
+        "cell": [
+          126,
+          98
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        123,
+        100
+      ],
+      "native_graphic": 25684,
+      "graphic": 1225684,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "ad30180aaf8d667c3a716fba41bbf4e0593848084265616bc4ca10e3a3119abc",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20123,
+      "rect": [
+        206,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 315,
+      "inferred_water_pixels": 315,
+      "water_reference": {
+        "cell": [
+          123,
+          99
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        124,
+        100
+      ],
+      "native_graphic": 25685,
+      "graphic": 1225685,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "26a303f49fa6a7a483138c8863214ccfcd0e5d933426d24cf32a2ebf15448271",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20124,
+      "rect": [
+        274,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 973,
+      "inferred_water_pixels": 973,
+      "water_reference": {
+        "cell": [
+          123,
+          99
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        125,
+        100
+      ],
+      "native_graphic": 25686,
+      "graphic": 1225686,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "6e87cfb0928c77ef798d17d1b4db1cd4bf1067d14f369aff9187a75160b620c5",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20125,
+      "rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1458,
+      "inferred_water_pixels": 1458,
+      "water_reference": {
+        "cell": [
+          125,
+          98
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        100
+      ],
+      "native_graphic": 25687,
+      "graphic": 1225687,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "37180871be953cc69050261da5507800fdd41c25be3f32bd9ae6936946f2c7ec",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20126,
+      "rect": [
+        410,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          127,
+          99
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        127,
+        100
+      ],
+      "native_graphic": 25688,
+      "graphic": 1225688,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "4ceaaefc42b23e0c281724071a27899e1338c449c7debd5fa588301d8d33cf35",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20127,
+      "rect": [
+        478,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          127,
+          99
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        123,
+        101
+      ],
+      "native_graphic": 25689,
+      "graphic": 1225689,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9f30ae7c8d4737c8ad7b5f7c7d3bda9ef48d485a04b97bbcb9993ecb1e6e539a",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20323,
+      "rect": [
+        2,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 500,
+      "inferred_water_pixels": 500,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        124,
+        101
+      ],
+      "native_graphic": 25690,
+      "graphic": 1225690,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2b3fc3b512755970f91ee32b5ddc4e1f4474b39f8427ae2e20b06962fa67a32b",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20324,
+      "rect": [
+        70,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1533,
+      "inferred_water_pixels": 1533,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        125,
+        101
+      ],
+      "native_graphic": 25691,
+      "graphic": 1225691,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "ed4881abbf0fbf457689ee9da7802f98b7c1bec61cf2776b376c488cb0b59649",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20325,
+      "rect": [
+        138,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1535,
+      "inferred_water_pixels": 1535,
+      "water_reference": {
+        "cell": [
+          123,
+          99
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        101
+      ],
+      "native_graphic": 25692,
+      "graphic": 1225692,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8b7be892e9b55451668d226681a6ffe1cb06cba627d2b7d99230bb023f745064",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20326,
+      "rect": [
+        206,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          127,
+          99
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        127,
+        101
+      ],
+      "native_graphic": 25693,
+      "graphic": 1225693,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8b74c6ba59a469d29d5a29aa66eb53f0855826b8e5cde82a703e98a3399d67df",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20327,
+      "rect": [
+        274,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          128,
+          100
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        128,
+        101
+      ],
+      "native_graphic": 25694,
+      "graphic": 1225694,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "45cbb53bc8d8b4ac5670292cc7a67f2207e8e68ad1c65ba67ff21718bff1c63e",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20328,
+      "rect": [
+        342,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          128,
+          100
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        122,
+        102
+      ],
+      "native_graphic": 25696,
+      "graphic": 1225696,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8cf915a66e6340ea40ccc3b47148e9931dd008556a181d9783e03e6871c795b4",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20522,
+      "rect": [
+        410,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 626,
+      "inferred_water_pixels": 626,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        123,
+        102
+      ],
+      "native_graphic": 25697,
+      "graphic": 1225697,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c5ec3481b01a95485eac45734296cd1ec106e199d116c64c21e3665ad7d2076e",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20523,
+      "rect": [
+        478,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1441,
+      "inferred_water_pixels": 1441,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        124,
+        102
+      ],
+      "native_graphic": 25698,
+      "graphic": 1225698,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "62cc5acb0d2da47cb0209a0eb07350d396613ad35a872ebc6cb206df2546b302",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20524,
+      "rect": [
+        2,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        125,
+        102
+      ],
+      "native_graphic": 25699,
+      "graphic": 1225699,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "fe5078645f847f9ba2adb6e665fbcff7848c4b8ef669be3c160da4cf3252e8d5",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20525,
+      "rect": [
+        70,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        102
+      ],
+      "native_graphic": 25700,
+      "graphic": 1225700,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a8935456b2bf35f00a94b486a6836d9993710b8b3159b33d241914f788ec8508",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20526,
+      "rect": [
+        138,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          128,
+          100
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        127,
+        102
+      ],
+      "native_graphic": 25701,
+      "graphic": 1225701,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9fb4609ecef8e0c117b1a619f15646ec2136db420e85a600def84c1663f70d69",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20527,
+      "rect": [
+        206,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          129,
+          102
+        ],
+        "native_graphic": 5006,
+        "rgba_sha256": "b6a042dd4af50e6e056051e1380d92691602d1d856cf6f66f3e2690325ddd1c6"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        128,
+        102
+      ],
+      "native_graphic": 25702,
+      "graphic": 1225702,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a16f8ecb04647afcd80176398058249e3521e1db46b9039a9d3595ee9c0affe3",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20528,
+      "rect": [
+        274,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          129,
+          102
+        ],
+        "native_graphic": 5006,
+        "rgba_sha256": "b6a042dd4af50e6e056051e1380d92691602d1d856cf6f66f3e2690325ddd1c6"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        122,
+        103
+      ],
+      "native_graphic": 25706,
+      "graphic": 1225706,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "73a54bf14cd01345f83dcbff7a0586845585e39dc7dd49cba77ec456eb0efb8c",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20722,
+      "rect": [
+        342,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1331,
+      "inferred_water_pixels": 1331,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        123,
+        103
+      ],
+      "native_graphic": 25707,
+      "graphic": 1225707,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "5b7be6f6b82226ff35c700c437b34b3007d9b1dd1ed78bb3653e93cc4ed5c557",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20723,
+      "rect": [
+        410,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1047,
+      "inferred_water_pixels": 1047,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        124,
+        103
+      ],
+      "native_graphic": 25708,
+      "graphic": 1225708,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "944bb3c827d4b260b0db5d944c7e8a0641e6899961bd2931e1fea4c0f7558ff9",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20724,
+      "rect": [
+        478,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1534,
+      "inferred_water_pixels": 1534,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        125,
+        103
+      ],
+      "native_graphic": 25709,
+      "graphic": 1225709,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8f3c78586aed5c903c7fbe37df66491ca27a696ddc498cd3467cab439cdeb6cd",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20725,
+      "rect": [
+        2,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1534,
+      "inferred_water_pixels": 1534,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        103
+      ],
+      "native_graphic": 25710,
+      "graphic": 1225710,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "58aaec9044031a1d4c50579829a1f67a6c73dd68293013832cfc58494b1646ca",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20726,
+      "rect": [
+        70,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          128,
+          105
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        127,
+        103
+      ],
+      "native_graphic": 25711,
+      "graphic": 1225711,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "63b8fa30902fa17104799b4e0e73c28080e62e3b23e0ffe4540bacb0668f5236",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20727,
+      "rect": [
+        138,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          129,
+          103
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        128,
+        103
+      ],
+      "native_graphic": 25712,
+      "graphic": 1225712,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "b6b347ea0bd98490abcc8f5722c0cf46193db1e02ed8d53770b22eb07c987776",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20728,
+      "rect": [
+        206,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1413,
+      "inferred_water_pixels": 1413,
+      "water_reference": {
+        "cell": [
+          129,
+          103
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        122,
+        104
+      ],
+      "native_graphic": 25716,
+      "graphic": 1225716,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "470afac249a0eeb651aa796c827a8d9135e612007165f9140d711c430295a7f5",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20922,
+      "rect": [
+        274,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 5,
+      "inferred_water_pixels": 5,
+      "water_reference": {
+        "cell": [
+          121,
+          106
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        123,
+        104
+      ],
+      "native_graphic": 25717,
+      "graphic": 1225717,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "be3c77e718104fdd1326ec33046f662b786e5875849c6758470976e5b1b23056",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20923,
+      "rect": [
+        342,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 310,
+      "inferred_water_pixels": 310,
+      "water_reference": {
+        "cell": [
+          121,
+          106
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        124,
+        104
+      ],
+      "native_graphic": 25718,
+      "graphic": 1225718,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "35ea59dd4e39ee8b1f54432aefdb19cad14818ee87e860765ba0456f947e8148",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20924,
+      "rect": [
+        410,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1218,
+      "inferred_water_pixels": 1218,
+      "water_reference": {
+        "cell": [
+          124,
+          107
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        125,
+        104
+      ],
+      "native_graphic": 25719,
+      "graphic": 1225719,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f6afdbf223536c961b391dc2ac4f126ba2cdefb323f4e264a3ae7edb62b9a1e7",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20925,
+      "rect": [
+        478,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1535,
+      "inferred_water_pixels": 1535,
+      "water_reference": {
+        "cell": [
+          127,
+          106
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        104
+      ],
+      "native_graphic": 25720,
+      "graphic": 1225720,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c7f2cb61a1a4dbe345db6bfc9049832277c7d88fbf28ba039e95872fcb16c5a3",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20926,
+      "rect": [
+        2,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          128,
+          105
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        127,
+        104
+      ],
+      "native_graphic": 25721,
+      "graphic": 1225721,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "4e58b480da5908569750b5688a79a2eaf34ad727aa5e1f1f912601534ac20395",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20927,
+      "rect": [
+        70,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1450,
+      "inferred_water_pixels": 1450,
+      "water_reference": {
+        "cell": [
+          128,
+          105
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        128,
+        104
+      ],
+      "native_graphic": 25722,
+      "graphic": 1225722,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "34edd01bfcd86642bdccbbb6131c6cf2a712d42777034647d4a9e9305a5944c5",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20928,
+      "rect": [
+        138,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 322,
+      "inferred_water_pixels": 322,
+      "water_reference": {
+        "cell": [
+          129,
+          104
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        123,
+        105
+      ],
+      "native_graphic": 25725,
+      "graphic": 1225725,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f55acad912075ef313c1cdb1e50ff6a720da9c3c3174f04d2847dc87e933dc79",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21123,
+      "rect": [
+        342,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 365,
+      "inferred_water_pixels": 365,
+      "water_reference": {
+        "cell": [
+          123,
+          107
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        124,
+        105
+      ],
+      "native_graphic": 25726,
+      "graphic": 1225726,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f2b1d2be4d793846c793caa7dc4ad70e7283cadc45b99a1d91ef944d9b5f94ae",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21124,
+      "rect": [
+        410,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 644,
+      "inferred_water_pixels": 644,
+      "water_reference": {
+        "cell": [
+          124,
+          107
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        125,
+        105
+      ],
+      "native_graphic": 25727,
+      "graphic": 1225727,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9c068b2b24c2cbe068b40e3c30734dd29f01264f323dd2f4a7fbcd7849c77a96",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21125,
+      "rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 260,
+      "inferred_water_pixels": 260,
+      "water_reference": {
+        "cell": [
+          125,
+          107
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        105
+      ],
+      "native_graphic": 25728,
+      "graphic": 1225728,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "1c7a59a3c172271e6cab7c8f89a4993f3c326fc45359d66cee025a4314bf4e1d",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21126,
+      "rect": [
+        2,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 952,
+      "inferred_water_pixels": 952,
+      "water_reference": {
+        "cell": [
+          127,
+          106
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        127,
+        105
+      ],
+      "native_graphic": 25729,
+      "graphic": 1225729,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "0713e45f9e6b76f619a30dd0dbbbbd574ab59bdcf55dc010ebb9dc3799bb5ab9",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21127,
+      "rect": [
+        70,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 436,
+      "inferred_water_pixels": 436,
+      "water_reference": {
+        "cell": [
+          128,
+          105
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        123,
+        106
+      ],
+      "native_graphic": 25731,
+      "graphic": 1225731,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "974bcf294179caa6834ae99268af63f464f22a4553dc106bbcd9709b1a64b606",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21323,
+      "rect": [
+        206,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 280,
+      "inferred_water_pixels": 280,
+      "water_reference": {
+        "cell": [
+          123,
+          107
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        124,
+        106
+      ],
+      "native_graphic": 25732,
+      "graphic": 1225732,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a27034609de4c4373a20eb86bf4e0175ec374d16176b6037e21a3771bb66ea47",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21324,
+      "rect": [
+        274,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 10,
+      "inferred_water_pixels": 10,
+      "water_reference": {
+        "cell": [
+          124,
+          107
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        106
+      ],
+      "native_graphic": 25734,
+      "graphic": 1225734,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2418910eb111cb516ac4c96097cbc07f5f56b97cdd9e35b61834b736668ea25d",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21326,
+      "rect": [
+        410,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 187,
+      "inferred_water_pixels": 187,
+      "water_reference": {
+        "cell": [
+          127,
+          106
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        108,
+        122
+      ],
+      "native_graphic": 25682,
+      "graphic": 1225682,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8643d21f3d055de0d194c0c2a42484d9436898edc0c9d8bc0e69032b0acf90a5",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 24508,
+      "rect": [
+        70,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 638,
+      "inferred_water_pixels": 638,
+      "water_reference": {
+        "cell": [
+          108,
+          121
+        ],
+        "native_graphic": 5006,
+        "rgba_sha256": "b6a042dd4af50e6e056051e1380d92691602d1d856cf6f66f3e2690325ddd1c6"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        109,
+        122
+      ],
+      "native_graphic": 25683,
+      "graphic": 1225683,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c52a18437f41f2ae3432c0580a704dce744115bbf960c14f713485c239a4cf33",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 24509,
+      "rect": [
+        138,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1509,
+      "inferred_water_pixels": 1509,
+      "water_reference": {
+        "cell": [
+          109,
+          121
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        106,
+        123
+      ],
+      "native_graphic": 25684,
+      "graphic": 1225684,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "ad30180aaf8d667c3a716fba41bbf4e0593848084265616bc4ca10e3a3119abc",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 24706,
+      "rect": [
+        206,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 315,
+      "inferred_water_pixels": 315,
+      "water_reference": {
+        "cell": [
+          106,
+          122
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        107,
+        123
+      ],
+      "native_graphic": 25685,
+      "graphic": 1225685,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "26a303f49fa6a7a483138c8863214ccfcd0e5d933426d24cf32a2ebf15448271",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 24707,
+      "rect": [
+        274,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 973,
+      "inferred_water_pixels": 973,
+      "water_reference": {
+        "cell": [
+          106,
+          122
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        108,
+        123
+      ],
+      "native_graphic": 25686,
+      "graphic": 1225686,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "6e87cfb0928c77ef798d17d1b4db1cd4bf1067d14f369aff9187a75160b620c5",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 24708,
+      "rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1458,
+      "inferred_water_pixels": 1458,
+      "water_reference": {
+        "cell": [
+          108,
+          121
+        ],
+        "native_graphic": 5006,
+        "rgba_sha256": "b6a042dd4af50e6e056051e1380d92691602d1d856cf6f66f3e2690325ddd1c6"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        109,
+        123
+      ],
+      "native_graphic": 25687,
+      "graphic": 1225687,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "37180871be953cc69050261da5507800fdd41c25be3f32bd9ae6936946f2c7ec",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 24709,
+      "rect": [
+        410,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          110,
+          122
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        110,
+        123
+      ],
+      "native_graphic": 25688,
+      "graphic": 1225688,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "4ceaaefc42b23e0c281724071a27899e1338c449c7debd5fa588301d8d33cf35",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 24710,
+      "rect": [
+        478,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          110,
+          122
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        106,
+        124
+      ],
+      "native_graphic": 25689,
+      "graphic": 1225689,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9f30ae7c8d4737c8ad7b5f7c7d3bda9ef48d485a04b97bbcb9993ecb1e6e539a",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 24906,
+      "rect": [
+        2,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 500,
+      "inferred_water_pixels": 500,
+      "water_reference": {
+        "cell": [
+          105,
+          124
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        107,
+        124
+      ],
+      "native_graphic": 25690,
+      "graphic": 1225690,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2b3fc3b512755970f91ee32b5ddc4e1f4474b39f8427ae2e20b06962fa67a32b",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 24907,
+      "rect": [
+        70,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1533,
+      "inferred_water_pixels": 1533,
+      "water_reference": {
+        "cell": [
+          105,
+          124
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        108,
+        124
+      ],
+      "native_graphic": 25691,
+      "graphic": 1225691,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "ed4881abbf0fbf457689ee9da7802f98b7c1bec61cf2776b376c488cb0b59649",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 24908,
+      "rect": [
+        138,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1535,
+      "inferred_water_pixels": 1535,
+      "water_reference": {
+        "cell": [
+          106,
+          122
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        109,
+        124
+      ],
+      "native_graphic": 25692,
+      "graphic": 1225692,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8b7be892e9b55451668d226681a6ffe1cb06cba627d2b7d99230bb023f745064",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 24909,
+      "rect": [
+        206,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          110,
+          122
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        110,
+        124
+      ],
+      "native_graphic": 25693,
+      "graphic": 1225693,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8b74c6ba59a469d29d5a29aa66eb53f0855826b8e5cde82a703e98a3399d67df",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 24910,
+      "rect": [
+        274,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          111,
+          123
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        111,
+        124
+      ],
+      "native_graphic": 25694,
+      "graphic": 1225694,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "45cbb53bc8d8b4ac5670292cc7a67f2207e8e68ad1c65ba67ff21718bff1c63e",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 24911,
+      "rect": [
+        342,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          111,
+          123
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        105,
+        125
+      ],
+      "native_graphic": 25696,
+      "graphic": 1225696,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8cf915a66e6340ea40ccc3b47148e9931dd008556a181d9783e03e6871c795b4",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25105,
+      "rect": [
+        410,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 626,
+      "inferred_water_pixels": 626,
+      "water_reference": {
+        "cell": [
+          105,
+          124
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        106,
+        125
+      ],
+      "native_graphic": 25697,
+      "graphic": 1225697,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c5ec3481b01a95485eac45734296cd1ec106e199d116c64c21e3665ad7d2076e",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25106,
+      "rect": [
+        478,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1441,
+      "inferred_water_pixels": 1441,
+      "water_reference": {
+        "cell": [
+          105,
+          124
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        107,
+        125
+      ],
+      "native_graphic": 25698,
+      "graphic": 1225698,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "62cc5acb0d2da47cb0209a0eb07350d396613ad35a872ebc6cb206df2546b302",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25107,
+      "rect": [
+        2,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          105,
+          124
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        108,
+        125
+      ],
+      "native_graphic": 25699,
+      "graphic": 1225699,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "fe5078645f847f9ba2adb6e665fbcff7848c4b8ef669be3c160da4cf3252e8d5",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25108,
+      "rect": [
+        70,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          105,
+          124
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        109,
+        125
+      ],
+      "native_graphic": 25700,
+      "graphic": 1225700,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a8935456b2bf35f00a94b486a6836d9993710b8b3159b33d241914f788ec8508",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25109,
+      "rect": [
+        138,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          111,
+          123
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        110,
+        125
+      ],
+      "native_graphic": 25701,
+      "graphic": 1225701,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9fb4609ecef8e0c117b1a619f15646ec2136db420e85a600def84c1663f70d69",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25110,
+      "rect": [
+        206,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          111,
+          123
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        111,
+        125
+      ],
+      "native_graphic": 25702,
+      "graphic": 1225702,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a16f8ecb04647afcd80176398058249e3521e1db46b9039a9d3595ee9c0affe3",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25111,
+      "rect": [
+        274,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          112,
+          124
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        105,
+        126
+      ],
+      "native_graphic": 25706,
+      "graphic": 1225706,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "73a54bf14cd01345f83dcbff7a0586845585e39dc7dd49cba77ec456eb0efb8c",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25305,
+      "rect": [
+        342,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1331,
+      "inferred_water_pixels": 1331,
+      "water_reference": {
+        "cell": [
+          105,
+          124
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        106,
+        126
+      ],
+      "native_graphic": 25707,
+      "graphic": 1225707,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "5b7be6f6b82226ff35c700c437b34b3007d9b1dd1ed78bb3653e93cc4ed5c557",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25306,
+      "rect": [
+        410,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1047,
+      "inferred_water_pixels": 1047,
+      "water_reference": {
+        "cell": [
+          105,
+          124
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        107,
+        126
+      ],
+      "native_graphic": 25708,
+      "graphic": 1225708,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "944bb3c827d4b260b0db5d944c7e8a0641e6899961bd2931e1fea4c0f7558ff9",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25307,
+      "rect": [
+        478,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1534,
+      "inferred_water_pixels": 1534,
+      "water_reference": {
+        "cell": [
+          105,
+          124
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        108,
+        126
+      ],
+      "native_graphic": 25709,
+      "graphic": 1225709,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8f3c78586aed5c903c7fbe37df66491ca27a696ddc498cd3467cab439cdeb6cd",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25308,
+      "rect": [
+        2,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1534,
+      "inferred_water_pixels": 1534,
+      "water_reference": {
+        "cell": [
+          105,
+          124
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        109,
+        126
+      ],
+      "native_graphic": 25710,
+      "graphic": 1225710,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "58aaec9044031a1d4c50579829a1f67a6c73dd68293013832cfc58494b1646ca",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25309,
+      "rect": [
+        70,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          111,
+          128
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        110,
+        126
+      ],
+      "native_graphic": 25711,
+      "graphic": 1225711,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "63b8fa30902fa17104799b4e0e73c28080e62e3b23e0ffe4540bacb0668f5236",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25310,
+      "rect": [
+        138,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          112,
+          127
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        111,
+        126
+      ],
+      "native_graphic": 25712,
+      "graphic": 1225712,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "b6b347ea0bd98490abcc8f5722c0cf46193db1e02ed8d53770b22eb07c987776",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25311,
+      "rect": [
+        206,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1413,
+      "inferred_water_pixels": 1413,
+      "water_reference": {
+        "cell": [
+          112,
+          127
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        105,
+        127
+      ],
+      "native_graphic": 25716,
+      "graphic": 1225716,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "470afac249a0eeb651aa796c827a8d9135e612007165f9140d711c430295a7f5",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25505,
+      "rect": [
+        274,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 5,
+      "inferred_water_pixels": 5,
+      "water_reference": {
+        "cell": [
+          104,
+          129
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        106,
+        127
+      ],
+      "native_graphic": 25717,
+      "graphic": 1225717,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "be3c77e718104fdd1326ec33046f662b786e5875849c6758470976e5b1b23056",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25506,
+      "rect": [
+        342,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 310,
+      "inferred_water_pixels": 310,
+      "water_reference": {
+        "cell": [
+          104,
+          129
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        107,
+        127
+      ],
+      "native_graphic": 25718,
+      "graphic": 1225718,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "35ea59dd4e39ee8b1f54432aefdb19cad14818ee87e860765ba0456f947e8148",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25507,
+      "rect": [
+        410,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1218,
+      "inferred_water_pixels": 1218,
+      "water_reference": {
+        "cell": [
+          107,
+          130
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        108,
+        127
+      ],
+      "native_graphic": 25719,
+      "graphic": 1225719,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f6afdbf223536c961b391dc2ac4f126ba2cdefb323f4e264a3ae7edb62b9a1e7",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25508,
+      "rect": [
+        478,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1535,
+      "inferred_water_pixels": 1535,
+      "water_reference": {
+        "cell": [
+          110,
+          129
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        109,
+        127
+      ],
+      "native_graphic": 25720,
+      "graphic": 1225720,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c7f2cb61a1a4dbe345db6bfc9049832277c7d88fbf28ba039e95872fcb16c5a3",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25509,
+      "rect": [
+        2,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          111,
+          128
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        110,
+        127
+      ],
+      "native_graphic": 25721,
+      "graphic": 1225721,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "4e58b480da5908569750b5688a79a2eaf34ad727aa5e1f1f912601534ac20395",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25510,
+      "rect": [
+        70,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1450,
+      "inferred_water_pixels": 1450,
+      "water_reference": {
+        "cell": [
+          111,
+          128
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        111,
+        127
+      ],
+      "native_graphic": 25722,
+      "graphic": 1225722,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "34edd01bfcd86642bdccbbb6131c6cf2a712d42777034647d4a9e9305a5944c5",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25511,
+      "rect": [
+        138,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 322,
+      "inferred_water_pixels": 322,
+      "water_reference": {
+        "cell": [
+          112,
+          127
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        106,
+        128
+      ],
+      "native_graphic": 25725,
+      "graphic": 1225725,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f55acad912075ef313c1cdb1e50ff6a720da9c3c3174f04d2847dc87e933dc79",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25706,
+      "rect": [
+        342,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 365,
+      "inferred_water_pixels": 365,
+      "water_reference": {
+        "cell": [
+          106,
+          130
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        107,
+        128
+      ],
+      "native_graphic": 25726,
+      "graphic": 1225726,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f2b1d2be4d793846c793caa7dc4ad70e7283cadc45b99a1d91ef944d9b5f94ae",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25707,
+      "rect": [
+        410,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 644,
+      "inferred_water_pixels": 644,
+      "water_reference": {
+        "cell": [
+          107,
+          130
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        108,
+        128
+      ],
+      "native_graphic": 25727,
+      "graphic": 1225727,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9c068b2b24c2cbe068b40e3c30734dd29f01264f323dd2f4a7fbcd7849c77a96",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25708,
+      "rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 260,
+      "inferred_water_pixels": 260,
+      "water_reference": {
+        "cell": [
+          108,
+          130
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        109,
+        128
+      ],
+      "native_graphic": 25728,
+      "graphic": 1225728,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "1c7a59a3c172271e6cab7c8f89a4993f3c326fc45359d66cee025a4314bf4e1d",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25709,
+      "rect": [
+        2,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 952,
+      "inferred_water_pixels": 952,
+      "water_reference": {
+        "cell": [
+          110,
+          129
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        110,
+        128
+      ],
+      "native_graphic": 25729,
+      "graphic": 1225729,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "0713e45f9e6b76f619a30dd0dbbbbd574ab59bdcf55dc010ebb9dc3799bb5ab9",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25710,
+      "rect": [
+        70,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 436,
+      "inferred_water_pixels": 436,
+      "water_reference": {
+        "cell": [
+          111,
+          128
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        106,
+        129
+      ],
+      "native_graphic": 25731,
+      "graphic": 1225731,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "974bcf294179caa6834ae99268af63f464f22a4553dc106bbcd9709b1a64b606",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25906,
+      "rect": [
+        206,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 280,
+      "inferred_water_pixels": 280,
+      "water_reference": {
+        "cell": [
+          106,
+          130
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        107,
+        129
+      ],
+      "native_graphic": 25732,
+      "graphic": 1225732,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a27034609de4c4373a20eb86bf4e0175ec374d16176b6037e21a3771bb66ea47",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25907,
+      "rect": [
+        274,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 10,
+      "inferred_water_pixels": 10,
+      "water_reference": {
+        "cell": [
+          107,
+          130
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        109,
+        129
+      ],
+      "native_graphic": 25734,
+      "graphic": 1225734,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2418910eb111cb516ac4c96097cbc07f5f56b97cdd9e35b61834b736668ea25d",
+      "original_open": false,
+      "house_cell": [
+        108,
+        124
+      ],
+      "placement_index": 25909,
+      "rect": [
+        410,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 187,
+      "inferred_water_pixels": 187,
+      "water_reference": {
+        "cell": [
+          110,
+          129
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        142
+      ],
+      "native_graphic": 25684,
+      "graphic": 1225684,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "ad30180aaf8d667c3a716fba41bbf4e0593848084265616bc4ca10e3a3119abc",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28446,
+      "rect": [
+        206,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 315,
+      "inferred_water_pixels": 315,
+      "water_reference": {
+        "cell": [
+          46,
+          141
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        47,
+        142
+      ],
+      "native_graphic": 25685,
+      "graphic": 1225685,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "26a303f49fa6a7a483138c8863214ccfcd0e5d933426d24cf32a2ebf15448271",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28447,
+      "rect": [
+        274,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 973,
+      "inferred_water_pixels": 973,
+      "water_reference": {
+        "cell": [
+          47,
+          141
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        48,
+        142
+      ],
+      "native_graphic": 25686,
+      "graphic": 1225686,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "6e87cfb0928c77ef798d17d1b4db1cd4bf1067d14f369aff9187a75160b620c5",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28448,
+      "rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1458,
+      "inferred_water_pixels": 1458,
+      "water_reference": {
+        "cell": [
+          48,
+          141
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        49,
+        142
+      ],
+      "native_graphic": 25687,
+      "graphic": 1225687,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "37180871be953cc69050261da5507800fdd41c25be3f32bd9ae6936946f2c7ec",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28449,
+      "rect": [
+        410,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          49,
+          141
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        50,
+        142
+      ],
+      "native_graphic": 25688,
+      "graphic": 1225688,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "4ceaaefc42b23e0c281724071a27899e1338c449c7debd5fa588301d8d33cf35",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28450,
+      "rect": [
+        478,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          50,
+          141
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        143
+      ],
+      "native_graphic": 25689,
+      "graphic": 1225689,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9f30ae7c8d4737c8ad7b5f7c7d3bda9ef48d485a04b97bbcb9993ecb1e6e539a",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28646,
+      "rect": [
+        2,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 500,
+      "inferred_water_pixels": 500,
+      "water_reference": {
+        "cell": [
+          45,
+          143
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        47,
+        143
+      ],
+      "native_graphic": 25690,
+      "graphic": 1225690,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2b3fc3b512755970f91ee32b5ddc4e1f4474b39f8427ae2e20b06962fa67a32b",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28647,
+      "rect": [
+        70,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1533,
+      "inferred_water_pixels": 1533,
+      "water_reference": {
+        "cell": [
+          47,
+          141
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        48,
+        143
+      ],
+      "native_graphic": 25691,
+      "graphic": 1225691,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "ed4881abbf0fbf457689ee9da7802f98b7c1bec61cf2776b376c488cb0b59649",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28648,
+      "rect": [
+        138,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1535,
+      "inferred_water_pixels": 1535,
+      "water_reference": {
+        "cell": [
+          48,
+          141
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        49,
+        143
+      ],
+      "native_graphic": 25692,
+      "graphic": 1225692,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8b7be892e9b55451668d226681a6ffe1cb06cba627d2b7d99230bb023f745064",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28649,
+      "rect": [
+        206,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          49,
+          141
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        50,
+        143
+      ],
+      "native_graphic": 25693,
+      "graphic": 1225693,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8b74c6ba59a469d29d5a29aa66eb53f0855826b8e5cde82a703e98a3399d67df",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28650,
+      "rect": [
+        274,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          51,
+          142
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        51,
+        143
+      ],
+      "native_graphic": 25694,
+      "graphic": 1225694,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "45cbb53bc8d8b4ac5670292cc7a67f2207e8e68ad1c65ba67ff21718bff1c63e",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28651,
+      "rect": [
+        342,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          51,
+          142
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        45,
+        144
+      ],
+      "native_graphic": 25696,
+      "graphic": 1225696,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8cf915a66e6340ea40ccc3b47148e9931dd008556a181d9783e03e6871c795b4",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28845,
+      "rect": [
+        410,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 626,
+      "inferred_water_pixels": 626,
+      "water_reference": {
+        "cell": [
+          45,
+          143
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        144
+      ],
+      "native_graphic": 25697,
+      "graphic": 1225697,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c5ec3481b01a95485eac45734296cd1ec106e199d116c64c21e3665ad7d2076e",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28846,
+      "rect": [
+        478,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1441,
+      "inferred_water_pixels": 1441,
+      "water_reference": {
+        "cell": [
+          45,
+          143
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        47,
+        144
+      ],
+      "native_graphic": 25698,
+      "graphic": 1225698,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "62cc5acb0d2da47cb0209a0eb07350d396613ad35a872ebc6cb206df2546b302",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28847,
+      "rect": [
+        2,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          45,
+          143
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        48,
+        144
+      ],
+      "native_graphic": 25699,
+      "graphic": 1225699,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "fe5078645f847f9ba2adb6e665fbcff7848c4b8ef669be3c160da4cf3252e8d5",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28848,
+      "rect": [
+        70,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          48,
+          141
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        49,
+        144
+      ],
+      "native_graphic": 25700,
+      "graphic": 1225700,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a8935456b2bf35f00a94b486a6836d9993710b8b3159b33d241914f788ec8508",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28849,
+      "rect": [
+        138,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          51,
+          142
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        50,
+        144
+      ],
+      "native_graphic": 25701,
+      "graphic": 1225701,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9fb4609ecef8e0c117b1a619f15646ec2136db420e85a600def84c1663f70d69",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28850,
+      "rect": [
+        206,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          52,
+          144
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        51,
+        144
+      ],
+      "native_graphic": 25702,
+      "graphic": 1225702,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a16f8ecb04647afcd80176398058249e3521e1db46b9039a9d3595ee9c0affe3",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 28851,
+      "rect": [
+        274,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          52,
+          144
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        45,
+        145
+      ],
+      "native_graphic": 25706,
+      "graphic": 1225706,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "73a54bf14cd01345f83dcbff7a0586845585e39dc7dd49cba77ec456eb0efb8c",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29045,
+      "rect": [
+        342,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1331,
+      "inferred_water_pixels": 1331,
+      "water_reference": {
+        "cell": [
+          45,
+          143
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        145
+      ],
+      "native_graphic": 25707,
+      "graphic": 1225707,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "5b7be6f6b82226ff35c700c437b34b3007d9b1dd1ed78bb3653e93cc4ed5c557",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29046,
+      "rect": [
+        410,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1047,
+      "inferred_water_pixels": 1047,
+      "water_reference": {
+        "cell": [
+          45,
+          143
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        47,
+        145
+      ],
+      "native_graphic": 25708,
+      "graphic": 1225708,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "944bb3c827d4b260b0db5d944c7e8a0641e6899961bd2931e1fea4c0f7558ff9",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29047,
+      "rect": [
+        478,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1534,
+      "inferred_water_pixels": 1534,
+      "water_reference": {
+        "cell": [
+          45,
+          143
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        48,
+        145
+      ],
+      "native_graphic": 25709,
+      "graphic": 1225709,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8f3c78586aed5c903c7fbe37df66491ca27a696ddc498cd3467cab439cdeb6cd",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29048,
+      "rect": [
+        2,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1534,
+      "inferred_water_pixels": 1534,
+      "water_reference": {
+        "cell": [
+          45,
+          143
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        49,
+        145
+      ],
+      "native_graphic": 25710,
+      "graphic": 1225710,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "58aaec9044031a1d4c50579829a1f67a6c73dd68293013832cfc58494b1646ca",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29049,
+      "rect": [
+        70,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          51,
+          147
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        50,
+        145
+      ],
+      "native_graphic": 25711,
+      "graphic": 1225711,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "63b8fa30902fa17104799b4e0e73c28080e62e3b23e0ffe4540bacb0668f5236",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29050,
+      "rect": [
+        138,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          52,
+          145
+        ],
+        "native_graphic": 5005,
+        "rgba_sha256": "d67cca6def677cb2a723831465ace6a83684e9ff7f4e1873ccc1642b88d61f24"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        51,
+        145
+      ],
+      "native_graphic": 25712,
+      "graphic": 1225712,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "b6b347ea0bd98490abcc8f5722c0cf46193db1e02ed8d53770b22eb07c987776",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29051,
+      "rect": [
+        206,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1413,
+      "inferred_water_pixels": 1413,
+      "water_reference": {
+        "cell": [
+          52,
+          145
+        ],
+        "native_graphic": 5005,
+        "rgba_sha256": "d67cca6def677cb2a723831465ace6a83684e9ff7f4e1873ccc1642b88d61f24"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        45,
+        146
+      ],
+      "native_graphic": 25716,
+      "graphic": 1225716,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "470afac249a0eeb651aa796c827a8d9135e612007165f9140d711c430295a7f5",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29245,
+      "rect": [
+        274,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 5,
+      "inferred_water_pixels": 5,
+      "water_reference": {
+        "cell": [
+          43,
+          147
+        ],
+        "native_graphic": 5005,
+        "rgba_sha256": "d67cca6def677cb2a723831465ace6a83684e9ff7f4e1873ccc1642b88d61f24"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        146
+      ],
+      "native_graphic": 25717,
+      "graphic": 1225717,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "be3c77e718104fdd1326ec33046f662b786e5875849c6758470976e5b1b23056",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29246,
+      "rect": [
+        342,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 310,
+      "inferred_water_pixels": 310,
+      "water_reference": {
+        "cell": [
+          44,
+          148
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        47,
+        146
+      ],
+      "native_graphic": 25718,
+      "graphic": 1225718,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "35ea59dd4e39ee8b1f54432aefdb19cad14818ee87e860765ba0456f947e8148",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29247,
+      "rect": [
+        410,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1218,
+      "inferred_water_pixels": 1218,
+      "water_reference": {
+        "cell": [
+          47,
+          149
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        48,
+        146
+      ],
+      "native_graphic": 25719,
+      "graphic": 1225719,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f6afdbf223536c961b391dc2ac4f126ba2cdefb323f4e264a3ae7edb62b9a1e7",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29248,
+      "rect": [
+        478,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1535,
+      "inferred_water_pixels": 1535,
+      "water_reference": {
+        "cell": [
+          50,
+          148
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        49,
+        146
+      ],
+      "native_graphic": 25720,
+      "graphic": 1225720,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c7f2cb61a1a4dbe345db6bfc9049832277c7d88fbf28ba039e95872fcb16c5a3",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29249,
+      "rect": [
+        2,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          51,
+          147
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        50,
+        146
+      ],
+      "native_graphic": 25721,
+      "graphic": 1225721,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "4e58b480da5908569750b5688a79a2eaf34ad727aa5e1f1f912601534ac20395",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29250,
+      "rect": [
+        70,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1450,
+      "inferred_water_pixels": 1450,
+      "water_reference": {
+        "cell": [
+          51,
+          147
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        51,
+        146
+      ],
+      "native_graphic": 25722,
+      "graphic": 1225722,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "34edd01bfcd86642bdccbbb6131c6cf2a712d42777034647d4a9e9305a5944c5",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29251,
+      "rect": [
+        138,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 322,
+      "inferred_water_pixels": 322,
+      "water_reference": {
+        "cell": [
+          52,
+          146
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        147
+      ],
+      "native_graphic": 25725,
+      "graphic": 1225725,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f55acad912075ef313c1cdb1e50ff6a720da9c3c3174f04d2847dc87e933dc79",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29446,
+      "rect": [
+        342,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 365,
+      "inferred_water_pixels": 365,
+      "water_reference": {
+        "cell": [
+          46,
+          149
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        47,
+        147
+      ],
+      "native_graphic": 25726,
+      "graphic": 1225726,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f2b1d2be4d793846c793caa7dc4ad70e7283cadc45b99a1d91ef944d9b5f94ae",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29447,
+      "rect": [
+        410,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 644,
+      "inferred_water_pixels": 644,
+      "water_reference": {
+        "cell": [
+          47,
+          149
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        48,
+        147
+      ],
+      "native_graphic": 25727,
+      "graphic": 1225727,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9c068b2b24c2cbe068b40e3c30734dd29f01264f323dd2f4a7fbcd7849c77a96",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29448,
+      "rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 260,
+      "inferred_water_pixels": 260,
+      "water_reference": {
+        "cell": [
+          48,
+          149
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        49,
+        147
+      ],
+      "native_graphic": 25728,
+      "graphic": 1225728,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "1c7a59a3c172271e6cab7c8f89a4993f3c326fc45359d66cee025a4314bf4e1d",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29449,
+      "rect": [
+        2,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 952,
+      "inferred_water_pixels": 952,
+      "water_reference": {
+        "cell": [
+          50,
+          148
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        50,
+        147
+      ],
+      "native_graphic": 25729,
+      "graphic": 1225729,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "0713e45f9e6b76f619a30dd0dbbbbd574ab59bdcf55dc010ebb9dc3799bb5ab9",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29450,
+      "rect": [
+        70,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 436,
+      "inferred_water_pixels": 436,
+      "water_reference": {
+        "cell": [
+          51,
+          147
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        148
+      ],
+      "native_graphic": 25731,
+      "graphic": 1225731,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "974bcf294179caa6834ae99268af63f464f22a4553dc106bbcd9709b1a64b606",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29646,
+      "rect": [
+        206,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 280,
+      "inferred_water_pixels": 280,
+      "water_reference": {
+        "cell": [
+          46,
+          149
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        47,
+        148
+      ],
+      "native_graphic": 25732,
+      "graphic": 1225732,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a27034609de4c4373a20eb86bf4e0175ec374d16176b6037e21a3771bb66ea47",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29647,
+      "rect": [
+        274,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 10,
+      "inferred_water_pixels": 10,
+      "water_reference": {
+        "cell": [
+          47,
+          149
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        49,
+        148
+      ],
+      "native_graphic": 25734,
+      "graphic": 1225734,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2418910eb111cb516ac4c96097cbc07f5f56b97cdd9e35b61834b736668ea25d",
+      "original_open": false,
+      "house_cell": [
+        48,
+        143
+      ],
+      "placement_index": 29649,
+      "rect": [
+        410,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 187,
+      "inferred_water_pixels": 187,
+      "water_reference": {
+        "cell": [
+          50,
+          148
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        61,
+        175
+      ],
+      "native_graphic": 25682,
+      "graphic": 1225682,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8643d21f3d055de0d194c0c2a42484d9436898edc0c9d8bc0e69032b0acf90a5",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35061,
+      "rect": [
+        70,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 638,
+      "inferred_water_pixels": 638,
+      "water_reference": {
+        "cell": [
+          61,
+          174
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        62,
+        175
+      ],
+      "native_graphic": 25683,
+      "graphic": 1225683,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c52a18437f41f2ae3432c0580a704dce744115bbf960c14f713485c239a4cf33",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35062,
+      "rect": [
+        138,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1509,
+      "inferred_water_pixels": 1509,
+      "water_reference": {
+        "cell": [
+          62,
+          174
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        59,
+        176
+      ],
+      "native_graphic": 25684,
+      "graphic": 1225684,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "ad30180aaf8d667c3a716fba41bbf4e0593848084265616bc4ca10e3a3119abc",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35259,
+      "rect": [
+        206,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 315,
+      "inferred_water_pixels": 315,
+      "water_reference": {
+        "cell": [
+          59,
+          175
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        60,
+        176
+      ],
+      "native_graphic": 25685,
+      "graphic": 1225685,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "26a303f49fa6a7a483138c8863214ccfcd0e5d933426d24cf32a2ebf15448271",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35260,
+      "rect": [
+        274,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 973,
+      "inferred_water_pixels": 973,
+      "water_reference": {
+        "cell": [
+          59,
+          175
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        61,
+        176
+      ],
+      "native_graphic": 25686,
+      "graphic": 1225686,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "6e87cfb0928c77ef798d17d1b4db1cd4bf1067d14f369aff9187a75160b620c5",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35261,
+      "rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1458,
+      "inferred_water_pixels": 1458,
+      "water_reference": {
+        "cell": [
+          61,
+          174
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        62,
+        176
+      ],
+      "native_graphic": 25687,
+      "graphic": 1225687,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "37180871be953cc69050261da5507800fdd41c25be3f32bd9ae6936946f2c7ec",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35262,
+      "rect": [
+        410,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          63,
+          175
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        63,
+        176
+      ],
+      "native_graphic": 25688,
+      "graphic": 1225688,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "4ceaaefc42b23e0c281724071a27899e1338c449c7debd5fa588301d8d33cf35",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35263,
+      "rect": [
+        478,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          63,
+          175
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        59,
+        177
+      ],
+      "native_graphic": 25689,
+      "graphic": 1225689,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9f30ae7c8d4737c8ad7b5f7c7d3bda9ef48d485a04b97bbcb9993ecb1e6e539a",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35459,
+      "rect": [
+        2,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 500,
+      "inferred_water_pixels": 500,
+      "water_reference": {
+        "cell": [
+          58,
+          177
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        60,
+        177
+      ],
+      "native_graphic": 25690,
+      "graphic": 1225690,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2b3fc3b512755970f91ee32b5ddc4e1f4474b39f8427ae2e20b06962fa67a32b",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35460,
+      "rect": [
+        70,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1533,
+      "inferred_water_pixels": 1533,
+      "water_reference": {
+        "cell": [
+          58,
+          177
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        61,
+        177
+      ],
+      "native_graphic": 25691,
+      "graphic": 1225691,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "ed4881abbf0fbf457689ee9da7802f98b7c1bec61cf2776b376c488cb0b59649",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35461,
+      "rect": [
+        138,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1535,
+      "inferred_water_pixels": 1535,
+      "water_reference": {
+        "cell": [
+          59,
+          175
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        62,
+        177
+      ],
+      "native_graphic": 25692,
+      "graphic": 1225692,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8b7be892e9b55451668d226681a6ffe1cb06cba627d2b7d99230bb023f745064",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35462,
+      "rect": [
+        206,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          63,
+          175
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        63,
+        177
+      ],
+      "native_graphic": 25693,
+      "graphic": 1225693,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8b74c6ba59a469d29d5a29aa66eb53f0855826b8e5cde82a703e98a3399d67df",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35463,
+      "rect": [
+        274,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          64,
+          176
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        64,
+        177
+      ],
+      "native_graphic": 25694,
+      "graphic": 1225694,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "45cbb53bc8d8b4ac5670292cc7a67f2207e8e68ad1c65ba67ff21718bff1c63e",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35464,
+      "rect": [
+        342,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          64,
+          176
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        58,
+        178
+      ],
+      "native_graphic": 25696,
+      "graphic": 1225696,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8cf915a66e6340ea40ccc3b47148e9931dd008556a181d9783e03e6871c795b4",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35658,
+      "rect": [
+        410,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 626,
+      "inferred_water_pixels": 626,
+      "water_reference": {
+        "cell": [
+          58,
+          177
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        59,
+        178
+      ],
+      "native_graphic": 25697,
+      "graphic": 1225697,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c5ec3481b01a95485eac45734296cd1ec106e199d116c64c21e3665ad7d2076e",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35659,
+      "rect": [
+        478,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1441,
+      "inferred_water_pixels": 1441,
+      "water_reference": {
+        "cell": [
+          58,
+          177
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        60,
+        178
+      ],
+      "native_graphic": 25698,
+      "graphic": 1225698,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "62cc5acb0d2da47cb0209a0eb07350d396613ad35a872ebc6cb206df2546b302",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35660,
+      "rect": [
+        2,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          58,
+          177
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        61,
+        178
+      ],
+      "native_graphic": 25699,
+      "graphic": 1225699,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "fe5078645f847f9ba2adb6e665fbcff7848c4b8ef669be3c160da4cf3252e8d5",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35661,
+      "rect": [
+        70,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          58,
+          177
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        62,
+        178
+      ],
+      "native_graphic": 25700,
+      "graphic": 1225700,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a8935456b2bf35f00a94b486a6836d9993710b8b3159b33d241914f788ec8508",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35662,
+      "rect": [
+        138,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          64,
+          176
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        63,
+        178
+      ],
+      "native_graphic": 25701,
+      "graphic": 1225701,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9fb4609ecef8e0c117b1a619f15646ec2136db420e85a600def84c1663f70d69",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35663,
+      "rect": [
+        206,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          64,
+          176
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        64,
+        178
+      ],
+      "native_graphic": 25702,
+      "graphic": 1225702,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a16f8ecb04647afcd80176398058249e3521e1db46b9039a9d3595ee9c0affe3",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35664,
+      "rect": [
+        274,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          65,
+          177
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        58,
+        179
+      ],
+      "native_graphic": 25706,
+      "graphic": 1225706,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "73a54bf14cd01345f83dcbff7a0586845585e39dc7dd49cba77ec456eb0efb8c",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35858,
+      "rect": [
+        342,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1331,
+      "inferred_water_pixels": 1331,
+      "water_reference": {
+        "cell": [
+          58,
+          177
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        59,
+        179
+      ],
+      "native_graphic": 25707,
+      "graphic": 1225707,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "5b7be6f6b82226ff35c700c437b34b3007d9b1dd1ed78bb3653e93cc4ed5c557",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35859,
+      "rect": [
+        410,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1047,
+      "inferred_water_pixels": 1047,
+      "water_reference": {
+        "cell": [
+          58,
+          177
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        60,
+        179
+      ],
+      "native_graphic": 25708,
+      "graphic": 1225708,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "944bb3c827d4b260b0db5d944c7e8a0641e6899961bd2931e1fea4c0f7558ff9",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35860,
+      "rect": [
+        478,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1534,
+      "inferred_water_pixels": 1534,
+      "water_reference": {
+        "cell": [
+          58,
+          177
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        61,
+        179
+      ],
+      "native_graphic": 25709,
+      "graphic": 1225709,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8f3c78586aed5c903c7fbe37df66491ca27a696ddc498cd3467cab439cdeb6cd",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35861,
+      "rect": [
+        2,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1534,
+      "inferred_water_pixels": 1534,
+      "water_reference": {
+        "cell": [
+          58,
+          177
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        62,
+        179
+      ],
+      "native_graphic": 25710,
+      "graphic": 1225710,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "58aaec9044031a1d4c50579829a1f67a6c73dd68293013832cfc58494b1646ca",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35862,
+      "rect": [
+        70,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          64,
+          181
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        63,
+        179
+      ],
+      "native_graphic": 25711,
+      "graphic": 1225711,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "63b8fa30902fa17104799b4e0e73c28080e62e3b23e0ffe4540bacb0668f5236",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35863,
+      "rect": [
+        138,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          65,
+          180
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        64,
+        179
+      ],
+      "native_graphic": 25712,
+      "graphic": 1225712,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "b6b347ea0bd98490abcc8f5722c0cf46193db1e02ed8d53770b22eb07c987776",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 35864,
+      "rect": [
+        206,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1413,
+      "inferred_water_pixels": 1413,
+      "water_reference": {
+        "cell": [
+          65,
+          180
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        58,
+        180
+      ],
+      "native_graphic": 25716,
+      "graphic": 1225716,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "470afac249a0eeb651aa796c827a8d9135e612007165f9140d711c430295a7f5",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 36058,
+      "rect": [
+        274,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 5,
+      "inferred_water_pixels": 5,
+      "water_reference": {
+        "cell": [
+          56,
+          180
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        59,
+        180
+      ],
+      "native_graphic": 25717,
+      "graphic": 1225717,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "be3c77e718104fdd1326ec33046f662b786e5875849c6758470976e5b1b23056",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 36059,
+      "rect": [
+        342,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 310,
+      "inferred_water_pixels": 310,
+      "water_reference": {
+        "cell": [
+          57,
+          182
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        60,
+        180
+      ],
+      "native_graphic": 25718,
+      "graphic": 1225718,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "35ea59dd4e39ee8b1f54432aefdb19cad14818ee87e860765ba0456f947e8148",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 36060,
+      "rect": [
+        410,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1218,
+      "inferred_water_pixels": 1218,
+      "water_reference": {
+        "cell": [
+          60,
+          183
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        61,
+        180
+      ],
+      "native_graphic": 25719,
+      "graphic": 1225719,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f6afdbf223536c961b391dc2ac4f126ba2cdefb323f4e264a3ae7edb62b9a1e7",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 36061,
+      "rect": [
+        478,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1535,
+      "inferred_water_pixels": 1535,
+      "water_reference": {
+        "cell": [
+          63,
+          182
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        62,
+        180
+      ],
+      "native_graphic": 25720,
+      "graphic": 1225720,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c7f2cb61a1a4dbe345db6bfc9049832277c7d88fbf28ba039e95872fcb16c5a3",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 36062,
+      "rect": [
+        2,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          64,
+          181
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        63,
+        180
+      ],
+      "native_graphic": 25721,
+      "graphic": 1225721,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "4e58b480da5908569750b5688a79a2eaf34ad727aa5e1f1f912601534ac20395",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 36063,
+      "rect": [
+        70,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1450,
+      "inferred_water_pixels": 1450,
+      "water_reference": {
+        "cell": [
+          64,
+          181
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        64,
+        180
+      ],
+      "native_graphic": 25722,
+      "graphic": 1225722,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "34edd01bfcd86642bdccbbb6131c6cf2a712d42777034647d4a9e9305a5944c5",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 36064,
+      "rect": [
+        138,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 322,
+      "inferred_water_pixels": 322,
+      "water_reference": {
+        "cell": [
+          65,
+          180
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        59,
+        181
+      ],
+      "native_graphic": 25725,
+      "graphic": 1225725,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f55acad912075ef313c1cdb1e50ff6a720da9c3c3174f04d2847dc87e933dc79",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 36259,
+      "rect": [
+        342,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 365,
+      "inferred_water_pixels": 365,
+      "water_reference": {
+        "cell": [
+          59,
+          183
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        60,
+        181
+      ],
+      "native_graphic": 25726,
+      "graphic": 1225726,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f2b1d2be4d793846c793caa7dc4ad70e7283cadc45b99a1d91ef944d9b5f94ae",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 36260,
+      "rect": [
+        410,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 644,
+      "inferred_water_pixels": 644,
+      "water_reference": {
+        "cell": [
+          60,
+          183
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        61,
+        181
+      ],
+      "native_graphic": 25727,
+      "graphic": 1225727,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9c068b2b24c2cbe068b40e3c30734dd29f01264f323dd2f4a7fbcd7849c77a96",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 36261,
+      "rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 260,
+      "inferred_water_pixels": 260,
+      "water_reference": {
+        "cell": [
+          61,
+          183
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        62,
+        181
+      ],
+      "native_graphic": 25728,
+      "graphic": 1225728,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "1c7a59a3c172271e6cab7c8f89a4993f3c326fc45359d66cee025a4314bf4e1d",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 36262,
+      "rect": [
+        2,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 952,
+      "inferred_water_pixels": 952,
+      "water_reference": {
+        "cell": [
+          63,
+          182
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        63,
+        181
+      ],
+      "native_graphic": 25729,
+      "graphic": 1225729,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "0713e45f9e6b76f619a30dd0dbbbbd574ab59bdcf55dc010ebb9dc3799bb5ab9",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 36263,
+      "rect": [
+        70,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 436,
+      "inferred_water_pixels": 436,
+      "water_reference": {
+        "cell": [
+          64,
+          181
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        59,
+        182
+      ],
+      "native_graphic": 25731,
+      "graphic": 1225731,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "974bcf294179caa6834ae99268af63f464f22a4553dc106bbcd9709b1a64b606",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 36459,
+      "rect": [
+        206,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 280,
+      "inferred_water_pixels": 280,
+      "water_reference": {
+        "cell": [
+          59,
+          183
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        60,
+        182
+      ],
+      "native_graphic": 25732,
+      "graphic": 1225732,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a27034609de4c4373a20eb86bf4e0175ec374d16176b6037e21a3771bb66ea47",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 36460,
+      "rect": [
+        274,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 10,
+      "inferred_water_pixels": 10,
+      "water_reference": {
+        "cell": [
+          60,
+          183
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        62,
+        182
+      ],
+      "native_graphic": 25734,
+      "graphic": 1225734,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2418910eb111cb516ac4c96097cbc07f5f56b97cdd9e35b61834b736668ea25d",
+      "original_open": false,
+      "house_cell": [
+        61,
+        177
+      ],
+      "placement_index": 36462,
+      "rect": [
+        410,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        563,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 187,
+      "inferred_water_pixels": 187,
+      "water_reference": {
+        "cell": [
+          63,
+          182
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    }
+  ],
+  "tuples": [
+    {
+      "layer": 0,
+      "cell": [
+        125,
+        99
+      ],
+      "native_graphic": 25682,
+      "graphic": 1225682,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8643d21f3d055de0d194c0c2a42484d9436898edc0c9d8bc0e69032b0acf90a5",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 19925,
+      "rect": [
+        70,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 638,
+      "inferred_water_pixels": 638,
+      "water_reference": {
+        "cell": [
+          125,
+          98
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        99
+      ],
+      "native_graphic": 25683,
+      "graphic": 1225683,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c52a18437f41f2ae3432c0580a704dce744115bbf960c14f713485c239a4cf33",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 19926,
+      "rect": [
+        138,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1509,
+      "inferred_water_pixels": 1509,
+      "water_reference": {
+        "cell": [
+          126,
+          98
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        123,
+        100
+      ],
+      "native_graphic": 25684,
+      "graphic": 1225684,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "ad30180aaf8d667c3a716fba41bbf4e0593848084265616bc4ca10e3a3119abc",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20123,
+      "rect": [
+        206,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 315,
+      "inferred_water_pixels": 315,
+      "water_reference": {
+        "cell": [
+          123,
+          99
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        124,
+        100
+      ],
+      "native_graphic": 25685,
+      "graphic": 1225685,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "26a303f49fa6a7a483138c8863214ccfcd0e5d933426d24cf32a2ebf15448271",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20124,
+      "rect": [
+        274,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 973,
+      "inferred_water_pixels": 973,
+      "water_reference": {
+        "cell": [
+          123,
+          99
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        125,
+        100
+      ],
+      "native_graphic": 25686,
+      "graphic": 1225686,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "6e87cfb0928c77ef798d17d1b4db1cd4bf1067d14f369aff9187a75160b620c5",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20125,
+      "rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1458,
+      "inferred_water_pixels": 1458,
+      "water_reference": {
+        "cell": [
+          125,
+          98
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        100
+      ],
+      "native_graphic": 25687,
+      "graphic": 1225687,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "37180871be953cc69050261da5507800fdd41c25be3f32bd9ae6936946f2c7ec",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20126,
+      "rect": [
+        410,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          127,
+          99
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        127,
+        100
+      ],
+      "native_graphic": 25688,
+      "graphic": 1225688,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "4ceaaefc42b23e0c281724071a27899e1338c449c7debd5fa588301d8d33cf35",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20127,
+      "rect": [
+        478,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          127,
+          99
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        123,
+        101
+      ],
+      "native_graphic": 25689,
+      "graphic": 1225689,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9f30ae7c8d4737c8ad7b5f7c7d3bda9ef48d485a04b97bbcb9993ecb1e6e539a",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20323,
+      "rect": [
+        2,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 500,
+      "inferred_water_pixels": 500,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        124,
+        101
+      ],
+      "native_graphic": 25690,
+      "graphic": 1225690,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2b3fc3b512755970f91ee32b5ddc4e1f4474b39f8427ae2e20b06962fa67a32b",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20324,
+      "rect": [
+        70,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1533,
+      "inferred_water_pixels": 1533,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        125,
+        101
+      ],
+      "native_graphic": 25691,
+      "graphic": 1225691,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "ed4881abbf0fbf457689ee9da7802f98b7c1bec61cf2776b376c488cb0b59649",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20325,
+      "rect": [
+        138,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1535,
+      "inferred_water_pixels": 1535,
+      "water_reference": {
+        "cell": [
+          123,
+          99
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        101
+      ],
+      "native_graphic": 25692,
+      "graphic": 1225692,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8b7be892e9b55451668d226681a6ffe1cb06cba627d2b7d99230bb023f745064",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20326,
+      "rect": [
+        206,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          127,
+          99
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        127,
+        101
+      ],
+      "native_graphic": 25693,
+      "graphic": 1225693,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8b74c6ba59a469d29d5a29aa66eb53f0855826b8e5cde82a703e98a3399d67df",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20327,
+      "rect": [
+        274,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          128,
+          100
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        128,
+        101
+      ],
+      "native_graphic": 25694,
+      "graphic": 1225694,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "45cbb53bc8d8b4ac5670292cc7a67f2207e8e68ad1c65ba67ff21718bff1c63e",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20328,
+      "rect": [
+        342,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          128,
+          100
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        122,
+        102
+      ],
+      "native_graphic": 25696,
+      "graphic": 1225696,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8cf915a66e6340ea40ccc3b47148e9931dd008556a181d9783e03e6871c795b4",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20522,
+      "rect": [
+        410,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 626,
+      "inferred_water_pixels": 626,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        123,
+        102
+      ],
+      "native_graphic": 25697,
+      "graphic": 1225697,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c5ec3481b01a95485eac45734296cd1ec106e199d116c64c21e3665ad7d2076e",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20523,
+      "rect": [
+        478,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1441,
+      "inferred_water_pixels": 1441,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        124,
+        102
+      ],
+      "native_graphic": 25698,
+      "graphic": 1225698,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "62cc5acb0d2da47cb0209a0eb07350d396613ad35a872ebc6cb206df2546b302",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20524,
+      "rect": [
+        2,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        125,
+        102
+      ],
+      "native_graphic": 25699,
+      "graphic": 1225699,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "fe5078645f847f9ba2adb6e665fbcff7848c4b8ef669be3c160da4cf3252e8d5",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20525,
+      "rect": [
+        70,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        102
+      ],
+      "native_graphic": 25700,
+      "graphic": 1225700,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a8935456b2bf35f00a94b486a6836d9993710b8b3159b33d241914f788ec8508",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20526,
+      "rect": [
+        138,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          128,
+          100
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        127,
+        102
+      ],
+      "native_graphic": 25701,
+      "graphic": 1225701,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9fb4609ecef8e0c117b1a619f15646ec2136db420e85a600def84c1663f70d69",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20527,
+      "rect": [
+        206,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          129,
+          102
+        ],
+        "native_graphic": 5006,
+        "rgba_sha256": "b6a042dd4af50e6e056051e1380d92691602d1d856cf6f66f3e2690325ddd1c6"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        128,
+        102
+      ],
+      "native_graphic": 25702,
+      "graphic": 1225702,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a16f8ecb04647afcd80176398058249e3521e1db46b9039a9d3595ee9c0affe3",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20528,
+      "rect": [
+        274,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          129,
+          102
+        ],
+        "native_graphic": 5006,
+        "rgba_sha256": "b6a042dd4af50e6e056051e1380d92691602d1d856cf6f66f3e2690325ddd1c6"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        122,
+        103
+      ],
+      "native_graphic": 25706,
+      "graphic": 1225706,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "73a54bf14cd01345f83dcbff7a0586845585e39dc7dd49cba77ec456eb0efb8c",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20722,
+      "rect": [
+        342,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1331,
+      "inferred_water_pixels": 1331,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        123,
+        103
+      ],
+      "native_graphic": 25707,
+      "graphic": 1225707,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "5b7be6f6b82226ff35c700c437b34b3007d9b1dd1ed78bb3653e93cc4ed5c557",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20723,
+      "rect": [
+        410,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1047,
+      "inferred_water_pixels": 1047,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        124,
+        103
+      ],
+      "native_graphic": 25708,
+      "graphic": 1225708,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "944bb3c827d4b260b0db5d944c7e8a0641e6899961bd2931e1fea4c0f7558ff9",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20724,
+      "rect": [
+        478,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1534,
+      "inferred_water_pixels": 1534,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        125,
+        103
+      ],
+      "native_graphic": 25709,
+      "graphic": 1225709,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8f3c78586aed5c903c7fbe37df66491ca27a696ddc498cd3467cab439cdeb6cd",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20725,
+      "rect": [
+        2,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1534,
+      "inferred_water_pixels": 1534,
+      "water_reference": {
+        "cell": [
+          122,
+          101
+        ],
+        "native_graphic": 5004,
+        "rgba_sha256": "ad03dd09647cd24091f8da12183f97fb0049dcb4cdb50a4b7b9f53da6d48cdd9"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        103
+      ],
+      "native_graphic": 25710,
+      "graphic": 1225710,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "58aaec9044031a1d4c50579829a1f67a6c73dd68293013832cfc58494b1646ca",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20726,
+      "rect": [
+        70,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          128,
+          105
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        127,
+        103
+      ],
+      "native_graphic": 25711,
+      "graphic": 1225711,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "63b8fa30902fa17104799b4e0e73c28080e62e3b23e0ffe4540bacb0668f5236",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20727,
+      "rect": [
+        138,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          129,
+          103
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        128,
+        103
+      ],
+      "native_graphic": 25712,
+      "graphic": 1225712,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "b6b347ea0bd98490abcc8f5722c0cf46193db1e02ed8d53770b22eb07c987776",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20728,
+      "rect": [
+        206,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1413,
+      "inferred_water_pixels": 1413,
+      "water_reference": {
+        "cell": [
+          129,
+          103
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        122,
+        104
+      ],
+      "native_graphic": 25716,
+      "graphic": 1225716,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "470afac249a0eeb651aa796c827a8d9135e612007165f9140d711c430295a7f5",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20922,
+      "rect": [
+        274,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 5,
+      "inferred_water_pixels": 5,
+      "water_reference": {
+        "cell": [
+          121,
+          106
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        123,
+        104
+      ],
+      "native_graphic": 25717,
+      "graphic": 1225717,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "be3c77e718104fdd1326ec33046f662b786e5875849c6758470976e5b1b23056",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20923,
+      "rect": [
+        342,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 310,
+      "inferred_water_pixels": 310,
+      "water_reference": {
+        "cell": [
+          121,
+          106
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        124,
+        104
+      ],
+      "native_graphic": 25718,
+      "graphic": 1225718,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "35ea59dd4e39ee8b1f54432aefdb19cad14818ee87e860765ba0456f947e8148",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20924,
+      "rect": [
+        410,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1218,
+      "inferred_water_pixels": 1218,
+      "water_reference": {
+        "cell": [
+          124,
+          107
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        125,
+        104
+      ],
+      "native_graphic": 25719,
+      "graphic": 1225719,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f6afdbf223536c961b391dc2ac4f126ba2cdefb323f4e264a3ae7edb62b9a1e7",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20925,
+      "rect": [
+        478,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1535,
+      "inferred_water_pixels": 1535,
+      "water_reference": {
+        "cell": [
+          127,
+          106
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        104
+      ],
+      "native_graphic": 25720,
+      "graphic": 1225720,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c7f2cb61a1a4dbe345db6bfc9049832277c7d88fbf28ba039e95872fcb16c5a3",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20926,
+      "rect": [
+        2,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "inferred_water_pixels": 1536,
+      "water_reference": {
+        "cell": [
+          128,
+          105
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        127,
+        104
+      ],
+      "native_graphic": 25721,
+      "graphic": 1225721,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "4e58b480da5908569750b5688a79a2eaf34ad727aa5e1f1f912601534ac20395",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20927,
+      "rect": [
+        70,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1450,
+      "inferred_water_pixels": 1450,
+      "water_reference": {
+        "cell": [
+          128,
+          105
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        128,
+        104
+      ],
+      "native_graphic": 25722,
+      "graphic": 1225722,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "34edd01bfcd86642bdccbbb6131c6cf2a712d42777034647d4a9e9305a5944c5",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 20928,
+      "rect": [
+        138,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 322,
+      "inferred_water_pixels": 322,
+      "water_reference": {
+        "cell": [
+          129,
+          104
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        123,
+        105
+      ],
+      "native_graphic": 25725,
+      "graphic": 1225725,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f55acad912075ef313c1cdb1e50ff6a720da9c3c3174f04d2847dc87e933dc79",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21123,
+      "rect": [
+        342,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 365,
+      "inferred_water_pixels": 365,
+      "water_reference": {
+        "cell": [
+          123,
+          107
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        124,
+        105
+      ],
+      "native_graphic": 25726,
+      "graphic": 1225726,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f2b1d2be4d793846c793caa7dc4ad70e7283cadc45b99a1d91ef944d9b5f94ae",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21124,
+      "rect": [
+        410,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 644,
+      "inferred_water_pixels": 644,
+      "water_reference": {
+        "cell": [
+          124,
+          107
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        125,
+        105
+      ],
+      "native_graphic": 25727,
+      "graphic": 1225727,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9c068b2b24c2cbe068b40e3c30734dd29f01264f323dd2f4a7fbcd7849c77a96",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21125,
+      "rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 260,
+      "inferred_water_pixels": 260,
+      "water_reference": {
+        "cell": [
+          125,
+          107
+        ],
+        "native_graphic": 5000,
+        "rgba_sha256": "2dae4c45ec6eb3f2167ad4521193183085892c5fd14728b0cc711b53b073d2cc"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        105
+      ],
+      "native_graphic": 25728,
+      "graphic": 1225728,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "1c7a59a3c172271e6cab7c8f89a4993f3c326fc45359d66cee025a4314bf4e1d",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21126,
+      "rect": [
+        2,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 952,
+      "inferred_water_pixels": 952,
+      "water_reference": {
+        "cell": [
+          127,
+          106
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        127,
+        105
+      ],
+      "native_graphic": 25729,
+      "graphic": 1225729,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "0713e45f9e6b76f619a30dd0dbbbbd574ab59bdcf55dc010ebb9dc3799bb5ab9",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21127,
+      "rect": [
+        70,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 436,
+      "inferred_water_pixels": 436,
+      "water_reference": {
+        "cell": [
+          128,
+          105
+        ],
+        "native_graphic": 5008,
+        "rgba_sha256": "7c803dfa540ba16c0a00b02ddd9b2eb870ce029ae482b717b3f684f977bfa0eb"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        123,
+        106
+      ],
+      "native_graphic": 25731,
+      "graphic": 1225731,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "974bcf294179caa6834ae99268af63f464f22a4553dc106bbcd9709b1a64b606",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21323,
+      "rect": [
+        206,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 280,
+      "inferred_water_pixels": 280,
+      "water_reference": {
+        "cell": [
+          123,
+          107
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        124,
+        106
+      ],
+      "native_graphic": 25732,
+      "graphic": 1225732,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a27034609de4c4373a20eb86bf4e0175ec374d16176b6037e21a3771bb66ea47",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21324,
+      "rect": [
+        274,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 10,
+      "inferred_water_pixels": 10,
+      "water_reference": {
+        "cell": [
+          124,
+          107
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        126,
+        106
+      ],
+      "native_graphic": 25734,
+      "graphic": 1225734,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2418910eb111cb516ac4c96097cbc07f5f56b97cdd9e35b61834b736668ea25d",
+      "original_open": false,
+      "house_cell": [
+        125,
+        101
+      ],
+      "placement_index": 21326,
+      "rect": [
+        410,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 187,
+      "inferred_water_pixels": 187,
+      "water_reference": {
+        "cell": [
+          127,
+          106
+        ],
+        "native_graphic": 5002,
+        "rgba_sha256": "d43ab55ffff1dbd8f45ea4fc74a01cc6257852e9ba82369a603784aad2eed994"
+      }
+    }
+  ],
+  "changed_tuple_count": 42,
+  "inferred_hidden_water_pixels": 45329,
+  "blocked_subtuples": [],
+  "retained_native_water_exceptions": [
+    {
+      "house": [
+        48,
+        143
+      ],
+      "cell": [
+        48,
+        141
+      ],
+      "relative_cell": [
+        0,
+        -2
+      ],
+      "native_graphic": 5007,
+      "original_pg1": 0,
+      "action": "Retain the genuine existing water tuple; no BGsuppression or infill here."
+    },
+    {
+      "house": [
+        48,
+        143
+      ],
+      "cell": [
+        49,
+        141
+      ],
+      "relative_cell": [
+        1,
+        -2
+      ],
+      "native_graphic": 5000,
+      "original_pg1": 0,
+      "action": "Retain the genuine existing water tuple; no BGsuppression or infill here."
+    }
+  ],
+  "protected_water_probes": [
+    {
+      "rect": [
+        478,
+        819,
+        507,
+        834
+      ],
+      "rgba_unchanged": true
+    },
+    {
+      "rect": [
+        563,
+        750,
+        585,
+        768
+      ],
+      "rgba_unchanged": true
+    },
+    {
+      "rect": [
+        293,
+        681,
+        309,
+        698
+      ],
+      "rgba_unchanged": true
+    },
+    {
+      "rect": [
+        396,
+        782,
+        413,
+        799
+      ],
+      "rgba_unchanged": true
+    },
+    {
+      "rect": [
+        518,
+        775,
+        542,
+        789
+      ],
+      "rgba_unchanged": true
+    }
+  ],
+  "limits": [
+    "Gold structural ownership stencil is transferred only as a private proposal after visual matching of blue body, stair and three piling feet. All BGalpha pixels require native retained/removed review before enrollment.",
+    "Blue PG1roof alpha and every source RGB byte remain authoritative. The gold blue-water classifier is never applied to the blue roof.",
+    "Blue roof rear petals and unseen geometry reuse the measured gold model; helmet rear/UV joins and hidden water remain inference.",
+    "Three blue houses border the original town component; the fourth is disconnected. No route is added."
+  ]
+}

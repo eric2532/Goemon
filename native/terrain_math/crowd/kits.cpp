@@ -2,6 +2,7 @@
 #include <algorithm>
 namespace army {
 bool valid_kit_data(const KitData& d){
+    if(!d.survival_chase_speeds.empty()&&(d.survival_chase_speeds.size()!=SLIME_SKINS||std::any_of(d.survival_chase_speeds.begin(),d.survival_chase_speeds.end(),[](float speed){return !std::isfinite(speed)||speed<0||speed>10;})))return false;
     if(!d.enemy_evasion.empty()&&(d.enemy_evasion.size()!=ENEMY_KIND_COUNT||std::any_of(d.enemy_evasion.begin(),d.enemy_evasion.end(),[](double v){return !std::isfinite(v)||v<0||v>100;})))return false;
     if(d.cursed_guardian<0||d.cursed_guardian>6)return false;
     if(!d.snow_patrol_skins.empty()&&(d.snow_patrol_skins.size()!=2||d.snow_patrol_skins[0]==d.snow_patrol_skins[1]||
@@ -36,9 +37,10 @@ bool valid_kit_data(const KitData& d){
             if(k[25]!=-1&&(k[25]<0||k[25]>=ENEMY_KIND_COUNT||pet_skin_count(int(k[25]))!=0||k[25]!=int(k[25])||std::find(d.soldier_kinds.begin(),d.soldier_kinds.end(),int(k[25]))==d.soldier_kinds.end()||k[25]==d.soldier_kinds[i/26]))return false;
         }
     }
-    for(int kind:{HOUND_KIND,SLIME_KIND,BEAR_KIND}){
-      const auto& attacks=kind==HOUND_KIND?d.hound_attacks:kind==BEAR_KIND?d.bear_attacks:d.slime_attacks;
-      const bool enabled=std::find(d.soldier_kinds.begin(),d.soldier_kinds.end(),kind)!=d.soldier_kinds.end();
+    for(int bank:{HOUND_KIND,SLIME_KIND,BEAR_KIND,-1}){
+      const int kind=bank==-1?HOUND_KIND:bank;
+      const auto& attacks=bank==-1?d.hound_casts:kind==HOUND_KIND?d.hound_attacks:kind==BEAR_KIND?d.bear_attacks:d.slime_attacks;
+      const bool enabled=std::find(d.soldier_kinds.begin(),d.soldier_kinds.end(),kind)!=d.soldier_kinds.end()&&(bank!=-1||!attacks.empty());
       if(attacks.size()!=(enabled?pet_skin_count(kind)*8*HOUND_TIMELINE_STRIDE:0))return false;
       for(size_t row=0;row<attacks.size();row+=HOUND_TIMELINE_STRIDE){
         const auto* attack=attacks.data()+row;
@@ -54,6 +56,10 @@ bool valid_kit_data(const KitData& d){
             tagged=tagged||(code==20113); // Original Isabell attack audio; this remains a sound cue.
             tagged=tagged||(code==10286||code==20286); // Original powder/slime contact and audio retain distinct tags.
             tagged=tagged||(code==20260); // Original Ktado audio; its contact tag remains unsupported.
+            tagged=tagged||(code==20289||code==20312); // Recovered normal-attack preparation sounds, without contact.
+            // Additional exact source markers in the complete BlueCG pet roster.
+            constexpr int recovered_sounds[]={1,3,16,65,98,100,118,142,143,151,154,155,156,160,161,163,167,198,199,200,201,204,205,206,208,209,212,213,215,217,218,253,256,259,261,270,271,272,275,278,279,280,281,283,284,287,291,298,300,309,315,317,322,325,326,327,329,330,331,400,402,403,404,405,408,409,419,422,431,439,443,448,450,465};
+            tagged=tagged||((code/10000==1||code/10000==2)&&std::find(std::begin(recovered_sounds),std::end(recovered_sounds),sound)!=std::end(recovered_sounds));
             bool known=tagged||(kind!=HOUND_KIND?(cue==106||cue==112||cue==131||cue==135||cue==138||cue==157||cue==164||cue==165):
                 (cue==117||cue==143||cue==161||cue==103||cue==105||cue==107||cue==110||cue==138||cue==191||cue==133||cue==135||cue==137||cue==101||cue==131||cue==132||cue==176||cue==264||cue==267||cue==288||cue==289||cue==290));
             if(!std::isfinite(tick)||tick<0||tick>=attack[0]||tick<=previous||!std::isfinite(cue)||cue!=code||!known)return false;

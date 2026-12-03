@@ -1,0 +1,19 @@
+{
+  "graphic": 10074,
+  "source_rgba_sha256": "34d6fae7e704b03143454c11f9bc640186ba12fedb5db44f5d7eab5c5bf0beed",
+  "source_png": "assets/maps/falan/east_region/native_trees/10074-foliage.png",
+  "source_png_sha256": "fb105cec98c515ffa377e4cb3208b2fe30bdae6ff2ca891d2192718fcd639612",
+  "crop": [
+    90,
+    79,
+    96,
+    89
+  ],
+  "paint_mean_linear": [
+    0.10248380068499456,
+    0.2664818805114577,
+    0.12353043393919173
+  ],
+  "leaf_sha256": "5c9e80cc1e71aa915190a2a8b0d8df6141c49af360621796ed86f65f23753356",
+  "inferred": "Rounded leaf alpha and30%linear-light crop contrast; reuse the intact whole woodland canopy and source-traced wood. No source art, placement, collision or navigation changes."
+}

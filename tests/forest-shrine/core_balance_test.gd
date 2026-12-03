@@ -71,7 +71,7 @@ func run():
 		game.equipment_hub.enter_map()
 		game.show_pause();game.show_settings(true);game.show_core_balance(true);await settle()
 		var escape=InputEventKey.new();escape.physical_keycode=KEY_ESCAPE;escape.pressed=true;game._input(escape);await settle()
-		check(node("CharacterBalanceButton")!=null and game.ordinary_pause,"Escape returns from Core Balance to paused Settings")
+		check(node("SoundStudioButton")!=null and game.ordinary_pause,"Escape returns from Core Balance to paused Settings")
 		game.show_core_balance(true);await settle()
 		node("Core_spawn_group_start").value=8
 		node("Core_spawn_group_growth").value=0

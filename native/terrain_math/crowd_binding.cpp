@@ -132,8 +132,8 @@ void write_events(army::Combat& combat,void* result,bool compact=false){
     if(!count)return;
     // Intern each transfer key once per drain, rather than once per event field.
     // These own their engine values only inside this main-thread API call.
-    enum Field{SERIAL,KIND,SOURCE,TARGET,TICKET,PROJECTILE_ID,POSITION,DIRECTION,HP,AMOUNT,SOURCE_TICK,PROJECTILE,HEAVY,CRITICAL,ACTION_INDEX,UNIT_KIND,TEAM,EXTERNAL_KIND,FIELDS};
-    const char* texts[]={"serial","kind","source_id","target_id","ticket_id","projectile_id","position","direction","hp","amount","source_tick","projectile","heavy","critical","action_index","unit_kind","team","external_kind"};
+    enum Field{SERIAL,KIND,SOURCE,TARGET,TICKET,PROJECTILE_ID,POSITION,DIRECTION,HP,AMOUNT,SOURCE_TICK,PROJECTILE,HEAVY,CRITICAL,ACTION_INDEX,UNIT_KIND,TEAM,EXTERNAL_KIND,SOURCE_SOUND,FIELDS};
+    const char* texts[]={"serial","kind","source_id","target_id","ticket_id","projectile_id","position","direction","hp","amount","source_tick","projectile","heavy","critical","action_index","unit_kind","team","external_kind","source_sound"};
     Variant keys[FIELDS];
     for(int i=0;i<FIELDS;++i){Blob text;string_new(&text,texts[i]);from_type(STR)(&keys[i],&text);destructor(STR)(&text);}
     const char* names[]={"melee","muzzle","bullet","done","damage","death","external_damage","projectile_impact","status","landing_pulse","shield_counter","attack_started","pet_skill_started","pet_skill_contact","pet_skill_move"};
@@ -150,6 +150,7 @@ void write_events(army::Combat& combat,void* result,bool compact=false){
         cave_special|=event.action_index==army::GUARDIAN_ARRIVAL;
         cave_special|=event.unit_kind==army::HOUND_KIND&&event.action_index==army::HABARU_DOUBLE_EDGE;
         cave_special|=event.unit_kind==army::HOUND_KIND&&event.amount>0&&(event.action_index==army::ZOMBIE_HEAL||event.action_index==army::RUBY_RECOVER_TICK||event.action_index==army::RUBY_HEAL_EFFECT);
+        cave_special=cave_special&&!event.source_sound;
         bool gameplay=event.kind==army::PET_SKILL_STARTED||event.kind==army::PET_SKILL_CONTACT||event.kind==army::PET_SKILL_MOVE||event.kind==army::DAMAGE||event.kind==army::DEATH||event.kind==army::EXTERNAL_DAMAGE||(event.kind==army::STATUS_EVENT&&(event.action_index==6000||event.action_index==army::BODYGUARD_START||event.action_index==army::BODYGUARD_PUSH||event.action_index==army::ENEMY_GUARD_BREAK_WINDUP||cave_special||(event.unit_kind>=101&&event.action_index>=400)));
         if(!compact||gameplay){
             integer(&dict,SOURCE,event.source_id);integer(&dict,TARGET,event.target_id);integer(&dict,TICKET,event.ticket_id);integer(&dict,PROJECTILE_ID,event.projectile_id);
@@ -169,6 +170,7 @@ void write_events(army::Combat& combat,void* result,bool compact=false){
             else if(event.kind==army::STATUS_EVENT&&event.unit_kind==army::SLIME_KIND)integer(&dict,SOURCE,event.source_id);
             if((event.kind==army::STATUS_EVENT||event.kind==army::PROJECTILE_IMPACT)&&event.unit_kind==4){integer(&dict,SOURCE,event.source_id);integer(&dict,UNIT_KIND,4);store(&dict,AMOUNT,FLOAT,&event.amount);store(&dict,DIRECTION,VEC3,&event.direction);}
         }
+        if(event.source_sound)boolean(&dict,SOURCE_SOUND,true);
         auto slot=array_index(result,i);variant_destroy(slot);from_type(DICT)(slot,&dict);destructor(DICT)(&dict);
     }
     for(auto& key:keys)variant_destroy(&key);for(auto& text:names_text)destructor(STR)(&text);
@@ -234,6 +236,7 @@ void snapshot(army::Crowd& crowd,void* dict){
                 else if(u.landing_left>0){render=11;clock=.8-u.landing_left;}
                 else if(u.shot_left>0){render=12;clock=.2-u.shot_left;}
             }
+            if(render==1&&u.kind==army::HOUND_KIND&&army::pet_ranged_skill(u.pet_skill))render=army::PET_SOURCE_CAST;
         }
         body_scales.push_back(u.body_scale);ages.push_back(u.age);shelter_modes.push_back(u.shelter_mode);ice.push_back(u.ice_visual());ice_time.push_back(float(u.ice_time));
         pose_rows.push_back(u.pose_row);render_actions.push_back(render);render_time.push_back(float(clock));stun.push_back(float(u.stun));flash.push_back(float(u.flash_left));air_phase.push_back(u.air_phase);
@@ -645,10 +648,10 @@ void projectile_buffers(void* snapshot,double bullet_scale,const int32_t* limits
     for(size_t i=0;i<batches.size();++i){auto key=i==29?std::string("undersea-qi"):i>=22?"finale-shot"+std::to_string(i-22):i<16?"bullet"+std::to_string(i):(i==16?std::string("star"):(i==17?std::string("ranger-arrow"):(i==18?std::string("ranger-power-arrow"):(i==19?std::string("skullpion-ball"):(i==20?std::string("dragon"):std::string("dark-lumina-ball"))))));field(&output,key.c_str(),F32,batches[i]);}
     put(result,"projectiles",DICT,&output);destructor(DICT)(&output);field(result,"shields",F32,shield);put_bool(result,"valid",true);
 }
-enum Method{CONFIGURE,SPAWN,DESPAWN,VALID,CLEAR,SNAPSHOT,QUERY,NAVIGATION,GOALS,STEP,KITS,HIT,EVENTS,TARGETS,STATE,POSE,RENDER,REST,GUARD,REST_TICK,FILTER_BOXES,INSTANCE_BUFFERS,NEARBY_POINTS,SYNC_FACADES,SYNC_HELPERS,QUERY_STATS,COLLECTORS,STEP_PROFILE,BEGIN_STEP,FINISH_STEP,CAPTURE_HELPERS,SNAPSHOT_HELPERS,PARALLEL_MOVEMENT,SCENE_EVENTS,REGISTER_FACADE,SYNC_REGISTERED,INDEX_ENEMIES,PROJECTILE_BUFFERS,SYNC_MODEL_ROWS,SYNC_MODEL_ROWS_FOR,QUERY_ACTORS,MIRROR,MIRROR_BUSY,ENEMY_SCALING,CAN_REACH,HOUND_SKIN,ALLY_GROUND_CLEAR,CONFIRM_DRAIN,MIRROR_SPELL_REACH,PET_SKILLS,PET_READY,BOSS_DODGE,HERO_DODGE_THREAT,HOUND_FOCUS,PET_MANA,PET_GROWTH,PATROL_COUNTER,BODY_SCALE,ENEMY_ESCORT,PREPARE_ROUTES,ENEMY_ARRIVAL,PET_TRAINING,PET_BODYGUARD_LEVEL,COMBINED_POWER_BEGIN,COMBINED_POWER_READY,COMBINED_POWER_END,COMBINED_POWER_STRIKE,PET_SKILL_GROUPS,BEAST_PET_QUEUE,BEAST_PET_BUSY,CAN_REACH_ALLY,COUNT};
-const VT types[COUNT][6]={{INT,INT},{INT,INT,INT,VEC3,FLOAT,FLOAT},{INT},{INT},{},{},{AABB,INT},{DICT},{I64,V3S,F32},{FLOAT},{DICT},{INT,DICT},{},{DICT},{INT},{INT,VEC3,FLOAT},{},{},{INT,VEC3,FLOAT},{FLOAT},{V3S,V3S,VEC3,VEC3},{DICT,DICT},{V3S,VEC3,FLOAT},{DICT,DICT,DICT,DICT,GDEXTENSION_VARIANT_TYPE_OBJECT},{DICT,DICT},{BOOL},{DICT,DICT,DICT,FLOAT,FLOAT,FLOAT},{BOOL},{FLOAT},{},{},{DICT,DICT,DICT},{BOOL},{},{INT,DICT,GDEXTENSION_VARIANT_TYPE_OBJECT},{DICT},{ARRAY,DICT,DICT},{DICT,FLOAT,GDEXTENSION_VARIANT_TYPE_VECTOR2I},{},{I64},{AABB,DICT,ARRAY,ARRAY},{INT,INT,FLOAT,FLOAT,VEC3},{INT,BOOL},{INT,FLOAT,FLOAT},{VEC3,VEC3,FLOAT},{INT,INT},{VEC3,FLOAT},{INT,FLOAT},{INT,FLOAT},{INT,I32,INT},{INT,INT},{INT,FLOAT,FLOAT},{},{},{INT,FLOAT},{INT,FLOAT,FLOAT},{INT},{INT,FLOAT},{INT,INT,INT},{F32,INT},{INT},{INT,FLOAT,FLOAT,FLOAT,BOOL},{INT,INT},{INT,FLOAT},{},{},{},{INT,INT},{INT,INT},{INT},{VEC3,VEC3,FLOAT}};
-const VT outputs[COUNT]={NIL,INT,NIL,BOOL,NIL,DICT,I64,NIL,NIL,NIL,BOOL,DICT,ARRAY,NIL,DICT,NIL,DICT,NIL,NIL,NIL,I64,DICT,I64,INT,INT,DICT,DICT,DICT,BOOL,NIL,DICT,INT,NIL,ARRAY,BOOL,INT,DICT,DICT,INT,INT,ARRAY,BOOL,NIL,BOOL,BOOL,BOOL,BOOL,NIL,NIL,BOOL,BOOL,BOOL,DICT,INT,BOOL,BOOL,BOOL,BOOL,BOOL,BOOL,BOOL,BOOL,BOOL,BOOL,BOOL,BOOL,INT,BOOL,BOOL,BOOL,BOOL};
-const int counts[COUNT]={2,6,1,1,0,0,2,1,3,1,1,2,0,1,1,3,0,0,3,1,4,2,3,5,2,1,6,1,1,0,0,3,1,0,3,1,3,3,0,1,4,5,2,3,3,2,2,2,2,3,2,3,0,0,2,3,1,2,3,2,1,5,2,2,0,0,0,2,2,1,3};
+enum Method{CONFIGURE,SPAWN,DESPAWN,VALID,CLEAR,SNAPSHOT,QUERY,NAVIGATION,GOALS,STEP,KITS,HIT,EVENTS,TARGETS,STATE,POSE,RENDER,REST,GUARD,REST_TICK,FILTER_BOXES,INSTANCE_BUFFERS,NEARBY_POINTS,SYNC_FACADES,SYNC_HELPERS,QUERY_STATS,COLLECTORS,STEP_PROFILE,BEGIN_STEP,FINISH_STEP,CAPTURE_HELPERS,SNAPSHOT_HELPERS,PARALLEL_MOVEMENT,SCENE_EVENTS,REGISTER_FACADE,SYNC_REGISTERED,INDEX_ENEMIES,PROJECTILE_BUFFERS,SYNC_MODEL_ROWS,SYNC_MODEL_ROWS_FOR,QUERY_ACTORS,MIRROR,MIRROR_BUSY,ENEMY_SCALING,CAN_REACH,HOUND_SKIN,ALLY_GROUND_CLEAR,CONFIRM_DRAIN,MIRROR_SPELL_REACH,PET_SKILLS,PET_READY,BOSS_DODGE,HERO_DODGE_THREAT,HOUND_FOCUS,PET_MANA,PET_GROWTH,PATROL_COUNTER,BODY_SCALE,ENEMY_ESCORT,PREPARE_ROUTES,ENEMY_ARRIVAL,PET_TRAINING,PET_BODYGUARD_LEVEL,COMBINED_POWER_BEGIN,COMBINED_POWER_READY,COMBINED_POWER_END,COMBINED_POWER_STRIKE,PET_SKILL_GROUPS,BEAST_PET_QUEUE,BEAST_PET_BUSY,CAN_REACH_ALLY,SURVIVAL_BALANCE,PET_BALANCE,COUNT};
+const VT types[COUNT][6]={{INT,INT},{INT,INT,INT,VEC3,FLOAT,FLOAT},{INT},{INT},{},{},{AABB,INT},{DICT},{I64,V3S,F32},{FLOAT},{DICT},{INT,DICT},{},{DICT},{INT},{INT,VEC3,FLOAT},{},{},{INT,VEC3,FLOAT},{FLOAT},{V3S,V3S,VEC3,VEC3},{DICT,DICT},{V3S,VEC3,FLOAT},{DICT,DICT,DICT,DICT,GDEXTENSION_VARIANT_TYPE_OBJECT},{DICT,DICT},{BOOL},{DICT,DICT,DICT,FLOAT,FLOAT,FLOAT},{BOOL},{FLOAT},{},{},{DICT,DICT,DICT},{BOOL},{},{INT,DICT,GDEXTENSION_VARIANT_TYPE_OBJECT},{DICT},{ARRAY,DICT,DICT},{DICT,FLOAT,GDEXTENSION_VARIANT_TYPE_VECTOR2I},{},{I64},{AABB,DICT,ARRAY,ARRAY},{INT,INT,FLOAT,FLOAT,VEC3},{INT,BOOL},{INT,FLOAT,FLOAT},{VEC3,VEC3,FLOAT},{INT,INT},{VEC3,FLOAT},{INT,FLOAT},{INT,FLOAT},{INT,I32,INT},{INT,INT},{INT,FLOAT,FLOAT},{},{},{INT,FLOAT},{INT,FLOAT,FLOAT},{INT},{INT,FLOAT},{INT,INT,INT},{F32,INT},{INT},{INT,FLOAT,FLOAT,FLOAT,BOOL},{INT,INT},{INT,FLOAT},{},{},{},{INT,INT},{INT,INT},{INT},{VEC3,VEC3,FLOAT},{INT,F32},{INT,F64,BOOL}};
+const VT outputs[COUNT]={NIL,INT,NIL,BOOL,NIL,DICT,I64,NIL,NIL,NIL,BOOL,DICT,ARRAY,NIL,DICT,NIL,DICT,NIL,NIL,NIL,I64,DICT,I64,INT,INT,DICT,DICT,DICT,BOOL,NIL,DICT,INT,NIL,ARRAY,BOOL,INT,DICT,DICT,INT,INT,ARRAY,BOOL,NIL,BOOL,BOOL,BOOL,BOOL,NIL,NIL,BOOL,BOOL,BOOL,DICT,INT,BOOL,BOOL,BOOL,BOOL,BOOL,BOOL,BOOL,BOOL,BOOL,BOOL,BOOL,BOOL,INT,BOOL,BOOL,BOOL,BOOL,BOOL,BOOL};
+const int counts[COUNT]={2,6,1,1,0,0,2,1,3,1,1,2,0,1,1,3,0,0,3,1,4,2,3,5,2,1,6,1,1,0,0,3,1,0,3,1,3,3,0,1,4,5,2,3,3,2,2,2,2,3,2,3,0,0,2,3,1,2,3,2,1,5,2,2,0,0,0,2,2,1,3,2,3};
 void ptrcall(void* userdata,void* instance,const void* const* args,void* ret){
     auto& owner=*static_cast<Instance*>(instance);auto& crowd=owner.crowd;
     const auto method=intptr_t(userdata);
@@ -679,6 +682,7 @@ void ptrcall(void* userdata,void* instance,const void* const* args,void* ret){
         case PET_READY:*static_cast<GDExtensionBool*>(ret)=crowd.set_pet_skill_ready(*static_cast<const int64_t*>(args[0]),int(*static_cast<const int64_t*>(args[1])));break;
         case PET_MANA:*static_cast<GDExtensionBool*>(ret)=crowd.set_pet_mana(*static_cast<const int64_t*>(args[0]),*static_cast<const double*>(args[1]));break;
         case PET_TRAINING:*static_cast<GDExtensionBool*>(ret)=crowd.set_pet_training(*static_cast<const int64_t*>(args[0]),*static_cast<const double*>(args[1]),*static_cast<const double*>(args[2]),*static_cast<const double*>(args[3]),*static_cast<const GDExtensionBool*>(args[4]));break;
+        case PET_BALANCE:*static_cast<GDExtensionBool*>(ret)=crowd.set_pet_balance(*static_cast<const int64_t*>(args[0]),unpack<double>(args[1],F64),*static_cast<const GDExtensionBool*>(args[2]));break;
         case PET_GROWTH:*static_cast<GDExtensionBool*>(ret)=crowd.set_pet_growth(*static_cast<const int64_t*>(args[0]),*static_cast<const double*>(args[1]),*static_cast<const double*>(args[2]));break;
         case HOUND_SKIN:{
             auto u=crowd.unit(*static_cast<const int64_t*>(args[0]));auto skin=*static_cast<const int64_t*>(args[1]);
@@ -705,6 +709,7 @@ void ptrcall(void* userdata,void* instance,const void* const* args,void* ret){
         case ENEMY_ARRIVAL:*static_cast<GDExtensionBool*>(ret)=crowd.combat.begin_enemy_arrival(crowd,*static_cast<const int64_t*>(args[0]));break;
         case PATROL_COUNTER:*static_cast<GDExtensionBool*>(ret)=crowd.set_patrol_counter(*static_cast<const int64_t*>(args[0]));break;
         case BOSS_DODGE:*static_cast<GDExtensionBool*>(ret)=crowd.set_boss_reactions(*static_cast<const int64_t*>(args[0]),*static_cast<const double*>(args[1]),*static_cast<const double*>(args[2]));break;
+        case SURVIVAL_BALANCE:*static_cast<GDExtensionBool*>(ret)=crowd.set_survival_balance(*static_cast<const int64_t*>(args[0]),unpack<float>(args[1],F32));break;
         case ENEMY_SCALING:*static_cast<GDExtensionBool*>(ret)=crowd.set_enemy_scaling(*static_cast<const int64_t*>(args[0]),*static_cast<const double*>(args[1]),*static_cast<const double*>(args[2]));break;
         case CONFIRM_DRAIN:crowd.combat.confirm_zombie_drain(crowd,*static_cast<const int64_t*>(args[0]),*static_cast<const double*>(args[1]));break;
         case MIRROR:*static_cast<GDExtensionBool*>(ret)=crowd.set_mirror(*static_cast<const int64_t*>(args[0]),*static_cast<const int64_t*>(args[1]),*static_cast<const double*>(args[2]),*static_cast<const double*>(args[3]),*static_cast<const army::Vec3*>(args[4]));break;
@@ -883,6 +888,7 @@ void ptrcall(void* userdata,void* instance,const void* const* args,void* ret){
             data.pet_geometry=vector<float>(dict,"pet_geometry",F32);
             data.enemy_contact_ends=vector<float>(dict,"enemy_contact_ends",F32);
             data.hound_attacks=vector<float>(dict,"hound_attacks",F32);
+            data.hound_casts=vector<float>(dict,"hound_casts",F32);
             data.snow_patrol_skins=vector<int32_t>(dict,"snow_patrol_skins",I32);
             data.bear_attacks=vector<float>(dict,"bear_attacks",F32);
             data.hound_move_scale=float(scalar<double>(dict,"hound_move_scale",FLOAT,1));
@@ -894,6 +900,7 @@ void ptrcall(void* userdata,void* instance,const void* const* args,void* ret){
             data.pet_skill_costs=vector<float>(dict,"pet_skill_costs",F32);
             data.pet_ranged_reach=float(scalar<double>(dict,"pet_ranged_reach",FLOAT,data.pet_ranged_reach));
             data.slime_attacks=vector<float>(dict,"slime_attacks",F32);
+            data.survival_chase_speeds=vector<float>(dict,"survival_chase_speeds",F32);
             data.cursed_guardian=int(scalar<int64_t>(dict,"cursed_guardian",INT,0));
             data.zombie_boss=scalar<GDExtensionBool>(dict,"zombie_boss",BOOL,false);
             data.grave_boss=scalar<GDExtensionBool>(dict,"grave_boss",BOOL,false);
@@ -964,6 +971,9 @@ void ptrcall(void* userdata,void* instance,const void* const* args,void* ret){
                     target.map_swarm=scalar<GDExtensionBool>(dict,"player_map_swarm",BOOL,false);
                     target.bodyguard=scalar<GDExtensionBool>(dict,"player_bodyguard",BOOL,false);
                     target.bodyguard_level=int(std::clamp(scalar<int64_t>(dict,"player_bodyguard_level",INT,1),int64_t(1),int64_t(30)));
+                    target.bodyguard_chance=int(std::clamp(scalar<int64_t>(dict,"player_bodyguard_chance",INT,-1),int64_t(-1),int64_t(100)));
+                    target.bodyguard_defense=std::clamp(scalar<double>(dict,"player_bodyguard_defense",FLOAT,-1.0),-1.0,1.0);
+                    target.bodyguard_reach=std::clamp(scalar<double>(dict,"player_bodyguard_reach",FLOAT,12.0),0.0,48.0);
                     target.guarding=scalar<GDExtensionBool>(dict,"player_guarding",BOOL,false);
                     target.evading=scalar<GDExtensionBool>(dict,"player_evading",BOOL,false);
                     target.attack_facing=scalar<army::Vec3>(dict,"player_attack_facing",VEC3,{});
@@ -1119,6 +1129,7 @@ bool initialize(GDExtensionInterfaceGetProcAddress proc,GDExtensionClassLibraryP
     bind(ENEMY_ARRIVAL,"begin_enemy_arrival",handle);
     const char* patrol_counter[]={"handle"};bind(PATROL_COUNTER,"set_patrol_counter",patrol_counter);
     const char* dodge[]={"handle","dodge","counter"};bind(BOSS_DODGE,"set_boss_reactions",dodge);
+    const char* survival_balance[]={"handle","values"};bind(SURVIVAL_BALANCE,"set_survival_balance",survival_balance);
     const char* scaling[]={"handle","health_scale","damage_scale"};bind(ENEMY_SCALING,"set_enemy_scaling",scaling);
     const char* drain[]={"handle","damage"};bind(CONFIRM_DRAIN,"confirm_zombie_drain",drain);
     const char* hound_skin[]={"handle","skin"};bind(HOUND_SKIN,"set_hound_skin",hound_skin);bind(HOUND_SKIN,"set_pet_skin",hound_skin);
@@ -1129,6 +1140,7 @@ bool initialize(GDExtensionInterfaceGetProcAddress proc,GDExtensionClassLibraryP
     const char* beast_pet_queue[]={"handle","count"};bind(BEAST_PET_QUEUE,"queue_beast_pet_attacks",beast_pet_queue);
     bind(BEAST_PET_BUSY,"beast_pet_busy",handle);
     const char* pet_mana[]={"handle","mana"};bind(PET_MANA,"set_pet_mana",pet_mana);
+    const char* pet_balance[]={"handle","values","heal"};bind(PET_BALANCE,"set_pet_balance",pet_balance);
     const char* pet_growth[]={"handle","health_bonus","damage_bonus"};bind(PET_GROWTH,"set_pet_growth",pet_growth);
     const char* pet_training[]={"handle","movement","attack","mana_bonus","heal"};bind(PET_TRAINING,"set_pet_training",pet_training);return true;
 }

@@ -21,7 +21,7 @@ func _ready():
 	for row in Balance.special_rows(character_id):number_row(specific,row)
 	if specific.find_child("Balance_combo_charge_size",true,false)!=null:
 		var baseline=Label.new();baseline.name="ComboBaseline"
-		baseline.text="連擊 baseline: glow 1× · effect %s× body · splash %s m"%[Balance.value({}, {},character_id,"combo_effect_height"),Balance.value({}, {},character_id,"combo_splash_radius")]
+		baseline.text="連擊: normal weapon hits · effect %s× body · card explosion search %s m"%[Balance.value({}, {},character_id,"combo_effect_height"),Balance.value({}, {},character_id,"combo_splash_radius")]
 		baseline.add_theme_font_size_override("font_size",16);baseline.add_theme_color_override("font_color",Color("dfc384"));specific.add_child(baseline)
 	var note=Label.new();note.text="Shared playtest controls · all fighters";note.add_theme_color_override("font_color",Color("dfc384"));specific.add_child(note)
 	var invincible=CheckButton.new();invincible.name="BalanceInvincible";invincible.text="Invincible";invincible.button_pressed=game.tuning.invincible;specific.add_child(invincible)
@@ -74,7 +74,7 @@ func number_row(box: VBoxContainer,row: Array,shared: bool=false):
 		line.tooltip_text={
 			"combo_charge_size":"1× keeps this fighter's original 連擊 charge glow. Visual only; other skills keep their own glow.",
 			"combo_effect_height":"Largest visible 連擊 burst dimension in base fighter heights. The default is one normal slime across. Changes neither damage nor hit area.",
-			"combo_splash_radius":"Base radius around each 連擊 target; 0 hits only that target. Model growth and melee reach bonuses still apply. Keeps the same damage and cover checks."
+			"combo_splash_radius":"Nearby-target search radius for the Explosion card. Base 連擊 keeps normal weapon hits; this setting grants no extra damage without the card. Cover checks still apply."
 		}[row[0]]
 		spin.tooltip_text=line.tooltip_text
 	spin.value=game.tuning[row[0]] if shared else game.balance_value(character_id,row[0]);line.add_child(spin)

@@ -97,6 +97,19 @@ Handle Crowd::spawn(int64_t id,int team,int kind,Vec3 p,double hp,double radius)
     combat.spawned(u);
     ids_[id]=slot;++counts_[team];dirty_=true;++pose_revision_;return u.handle;
 }
+bool Crowd::set_survival_balance(Handle h,const std::vector<float>& values){
+    auto u=unit(h);
+    if(!u||u->team!=0||(values.size()!=6&&values.size()!=7)||
+       std::any_of(values.begin(),values.end(),[](float value){return !std::isfinite(value);}))return false;
+    u->survival_defense=std::clamp(values[0],0.f,.99f);
+    u->survival_move=std::clamp(values[1],.05f,5.f);
+    u->survival_chase_delta=std::clamp(values[2],-10.f,10.f);
+    u->survival_acceleration=std::clamp(values[3],0.f,5.f);
+    u->survival_windup=std::clamp(values[4],.1f,5.f);
+    u->survival_recovery=std::clamp(values[5],.1f,5.f);
+    u->survival_attack_speed=values.size()==7?std::clamp(values[6],.1f,5.f):1.f;
+    return true;
+}
 bool Crowd::set_enemy_scaling(Handle h,double health_scale,double damage_scale){
     auto u=unit(h);
     if(!u||u->team!=0||!std::isfinite(health_scale)||health_scale<=0||!std::isfinite(damage_scale)||damage_scale<=0)return false;
@@ -215,7 +228,7 @@ void Crowd::rest_allies(){
         Unit old=std::move(u);u={};u.handle=old.handle;u.logical_id=old.logical_id;u.team=old.team;u.kind=old.kind;u.hp=old.hp;u.max_hp=old.max_hp;u.radius=old.radius;u.position=old.position;u.yaw=old.yaw;u.guard_post=old.guard_post;u.guard_radius=old.guard_radius;u.alive=true;if(old.shelter_mode==2){u.shelter_mode=2;u.shelter_id=old.shelter_id;u.shelter_exit=old.shelter_exit;}combat.spawned(u);
         if(pet_skin_count(u.kind))u.pose_row=old.pose_row;
         u.pet_mana=old.pet_mana;u.pet_mana_bonus=old.pet_mana_bonus;
-        u.pet_health_bonus=old.pet_health_bonus;u.pet_damage_bonus=old.pet_damage_bonus;
+        u.pet_defense=old.pet_defense;u.pet_health_bonus=old.pet_health_bonus;u.pet_damage_bonus=old.pet_damage_bonus;
         u.pet_move_multiplier=old.pet_move_multiplier;u.pet_attack_multiplier=old.pet_attack_multiplier;
         if(escort_kind(u.kind)){u.dodge_chance=old.dodge_chance;u.counter_chance=old.counter_chance;}
         u.bodyguard_level=old.bodyguard_level;u.bodyguard_bag=old.bodyguard_bag;
@@ -258,6 +271,19 @@ bool Crowd::set_pet_mana(Handle h,double mana){
     auto u=unit(h);
     if(!u||u->team!=1||!escort_kind(u->kind)||!std::isfinite(mana)||mana<0||mana>combat.pet_max_mana()+u->pet_mana_bonus)return false;
     u->pet_mana=mana;return true;
+}
+bool Crowd::set_pet_balance(Handle h,const std::vector<double>& v,bool heal){
+    auto u=unit(h);
+    if(!u||u->team!=1||u->kind!=HOUND_KIND||v.size()!=6||
+       std::any_of(v.begin(),v.end(),[](double x){return !std::isfinite(x);})||
+       v[0]<=0||v[1]<0||v[2]<0||v[2]>1030||v[3]<.1||v[3]>11||v[4]<0||v[5]<1||v[5]>6)return false;
+    u->pet_health_bonus=v[0]-combat.hound_health();u->pet_damage_bonus=v[1]-combat.hound_damage();
+    u->set_max_hp(v[0]);
+    const double mana_bonus=v[2]-combat.pet_max_mana();
+    u->pet_mana=std::clamp(u->pet_mana+mana_bonus-u->pet_mana_bonus,0.,v[2]);u->pet_mana_bonus=mana_bonus;
+    u->pet_attack_multiplier=v[3];u->pet_defense=v[4];u->pet_move_multiplier=v[5];
+    if(heal)u->hp=u->max_hp;
+    return true;
 }
 bool Crowd::set_pet_growth(Handle h,double health_bonus,double damage_bonus){
     auto u=unit(h);
@@ -305,7 +331,7 @@ void Crowd::set_goal(Handle handle,Vec3 goal,float speed){
         int layer=u->support_layer<0?ground.choose_layer(u->position):u->support_layer;
         u->routing=!ground.segment(u->position,goal,u->radius,layer);
     }
-    u->goal=goal;u->move_speed=speed;u->has_goal=true;
+    u->goal=goal;u->move_speed=speed*u->survival_move;u->has_goal=true;
 }
 void Crowd::step(double delta){
     if(!std::isfinite(delta)||delta<=0)return;

@@ -8,6 +8,7 @@ func water_picture(stem:String):
  check(root.get_texture().get_image().save_png(WATER_OUT+stem+".png")==OK,"Rendered "+stem)
 
 func movement_review():
+ var movement_area:String=game.model.falan_area;game.model.falan_area="city"
  var p=game.player;var start=p.position
  p.active_ability.cancel(true);p.set_auto_attack(false);p.set_physics_process(true)
  var move=InputEventAction.new();move.action="move_left";move.pressed=true;Input.parse_input_event(move)
@@ -24,6 +25,7 @@ func movement_review():
  move=InputEventAction.new();move.action="move_left";move.pressed=false;Input.parse_input_event(move)
  await create_timer(.4).timeout
  await water_picture("controls-resting");p.set_physics_process(false)
+ game.model.falan_area=movement_area
 
 func run():
  create_timer(300).timeout.connect(func():printerr("WATER_DRAGON_TIMEOUT");quit(1))

@@ -15,10 +15,10 @@ func run():
 	change_scene_to_file("res://scenes/forest_title.tscn")
 	await settle()
 	var menu_game=current_scene
-	var button=menu_game.find_child("ForestPlay",true,false)
-	check(button!=null,"Title exposes Forest Shrine")
+	var button=menu_game.find_child("ForestEastGateSurvival",true,false)
+	check(button!=null,"Title exposes East Gate Survival")
 	if button==null:finish();return
-	button.pressed.emit();await settle();menu_game.choose_rogue_character(1);await settle()
+	menu_game.begin_arena();await settle();menu_game.choose_rogue_character(1);await settle()
 	var game=current_scene
 	check(game.has_method("place_cell") and game.model.phase=="preparing","Menu entry opens a fresh Forest Shrine settlement")
 	game.start_wave();game.model.rally(true,game.player.position)
@@ -27,7 +27,7 @@ func run():
 	game.restart_area();await settle();game=current_scene
 	check(game.model.wave==0 and game.model.gold==1000000 and not game.model.workforce.held,"Retry restores a fresh economy and clears held rally")
 	game.show_main_menu();await settle()
-	check(current_scene.find_child("ForestPlay",true,false)!=null and paused,"Return reaches the Forest Shrine title")
+	check(current_scene.find_child("ForestEastGateSurvival",true,false)!=null and paused,"Return reaches the Cross Gate title")
 	current_scene.queue_free();current_scene=null;await settle();finish()
 func finish():
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(config_path))

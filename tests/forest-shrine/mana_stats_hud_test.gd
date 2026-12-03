@@ -31,7 +31,7 @@ func mana_checks(p:Hero):
  var spells=p.spell_loadout
  var catalog=spells.Catalog
  for id in catalog.all():
-  if catalog.available(catalog.all()[id]):check(catalog.mana_cost(id)>0,"Active skill has a mana cost: "+id)
+  if catalog.available(catalog.all()[id]):check(catalog.mana_cost(id)==0 if id==catalog.BODYGUARD else catalog.mana_cost(id)>0,"Skill retains its active cost or free Bodyguard reaction: "+id)
  var tap=func():
   spells.number_input(6,true)
   spells.number_input(6,false)
@@ -42,8 +42,8 @@ func mana_checks(p:Hero):
  spells.interrupt();tap.call()
  check(p.mana==0 and spells.current==null,"Interrupted Qi keeps its cost")
  p.tick_mana(4)
- check(p.mana==8,"The player regenerates two mana per second")
- p.mana=49;p.tick_mana(1)
+ check(p.mana==2,"The player regenerates half a mana per second")
+ p.mana=49.75;p.tick_mana(1)
  check(p.mana==50,"Regeneration caps at maximum mana")
  p.mana=0;p.active_ability.start_basic_attack(Vector3.FORWARD)
  check(p.mana==0 and p.active_ability.is_attacking(),"A normal attack works with zero mana")
@@ -55,7 +55,7 @@ func mana_checks(p:Hero):
  p.mana=11;tap.call()
  check(p.active_ability.kagerou_enabled and p.mana==6,"Kagerou spends five to activate")
  p.tick_mana(1)
- check(p.mana==3,"Kagerou drains five while two mana regenerate")
+ check(p.mana==1.5,"Kagerou drains five while half a mana regenerates")
  p.tick_mana(1)
  check(p.mana==0 and not p.active_ability.kagerou_enabled,"Kagerou switches off at zero mana")
  check(spells.equip(p.character_id,"special_6","kazi/qigong"),"Restore Qi to its fixture slot")

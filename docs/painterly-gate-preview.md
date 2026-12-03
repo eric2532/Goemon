@@ -48,3 +48,21 @@ The expanded environment uses per-instance material overrides for procedural bui
 Forest materials retain the original visibility-map inputs, distance haze and near-player canopy cutaway. Newly placed/destroyed structures trigger rebinding; unrelated run revisions do not. Disabling the toggle restores exact original material references, embedded surface bindings, shaders, lighting and scenery. No map, geometry, navigation, collision, character, attack, balance or audio files changed. The previous painterly app is retained as **Goemon Painterly Preview Before Painted Environment.app**; regular **Goemon.app** is untouched.
 
 Validation: `painterly_environment_test.gd` first reproduced nine missing-coverage failures, then passed 17 headless/native checks. `painterly_characters_test.gd` passes 13 checks covering every fighter's materials, geometry, health, position and shared balance settings. Source/native overview, settlement, forest and raised-wall images were inspected. Existing environment/toggle/map and Ninja, Dragoon, Knight and melee-range behavior checks pass. Some older headless combat harnesses report retained resources at exit; their behavioral assertions pass. Independent review found no important issues. Package signature, native release boot, backup hashes and exported-pack validation are recorded in the original project's `build/Other Files/painterly-environment-20261018/verification.json`.
+
+## Windows delivery (2026-12-03)
+
+Use the **Cross Gate Windows** preset for the complete current painterly game,
+with the same resource filters and Cross Gate pet feature as Painterly Preview
+macOS. The Windows release uses x86-64 and the existing Forward+ renderer. Build
+both native extensions with their `build.sh --windows` switches first; set
+`CROSS_GATE_WINDOWS_CXX` to the portable LLVM-MinGW x64 compiler. Both DLLs link
+the C++ runtime statically and retain the existing native owners. Executable
+resource modification is disabled so cross-exporting on macOS does not require
+Wine/rcedit. The game title remains Cross Gate.
+
+Export to a temporary folder outside `build/`, verify the pack's required raw
+catalogs, resources, native DLLs and exclusions, then publish the single Windows
+folder under `build/Other Files/Cross Gate Windows/` and its distribution ZIP
+under `build/Other Files/Cross Gate Windows.zip`. Keep the EXE, PCK and DLLs
+together. **Balance Lab.cmd** starts that same executable with `--balance-lab`;
+normal EXE launch retains the ordinary game menu. No saves are bundled.

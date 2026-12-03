@@ -11,6 +11,9 @@ const Shapes=preload("res://scripts/forest/forest_falan_building_shapes.gd")
 const Art=preload("res://scripts/forest/forest_original_map_art.gd")
 const Paint=preload("res://scripts/forest/forest_coastal_mesh.gd")
 const Harbor=preload("res://scripts/forest/forest_tina_harbor_details.gd")
+const BAR_SOURCE:Image=preload("res://assets/maps/falan/east_region/native_signs/1233156-source.res")
+const SHOP_SOURCE:Image=preload("res://assets/maps/falan/east_region/native_signs/1233168-source.res")
+const HOSPITAL_SOURCE:Image=preload("res://assets/maps/falan/east_region/native_signs/1233167-source.res")
 const GROUPS={
  "room_wall":[11236,11241,11242,11243,11246,11247,11249,11250,15839,15841,15845,16191,16250,16251,16258,16260,16274,16276,16293,16344,16685,16686,16687,16688,16689,16690,16692,16693,16694,16695,16696,16697,16698,16699,16700,16701,16702,16703,16704,16705,16706,16707,16708,16709,16711,16713,16714,16715,16719,16720,16724,16725,16726,16727,16728,16729,16730,16731,16732,16733,16734,16735,16738,16739,16740,16741,16742,16743,16744,16745,16746,16747,16952,16957,16960,16975,16976,17072,17101,17102,17639],
  "pillar":[10463,11248,11583,11584,11586],
@@ -426,6 +429,7 @@ static func tomb(root:Node3D,boxes,serial:int,stone:Material,pale:Material,dark:
    Geo.sphere(root,at+Vector3.UP*.36,Vector3(.23,.13,.23),Fort.material(Color("8e8ca4"),false))
 
 static func sign_mesh(serial:int,g:Dictionary)->Mesh:
+ if serial in [1233156,1233167,1233168]:return bar_sign_mesh(g,serial)
  if serial in Harbor.SIGNS:return Harbor.sign_mesh(serial,g)
  var texture:Texture2D=Art.page_texture(int(g.page))
  var rect=Rect2i(g.rect[0],g.rect[1],g.rect[2],g.rect[3])
@@ -476,6 +480,71 @@ static func sign_mesh(serial:int,g:Dictionary)->Mesh:
  edge.index()
  Parts.rod(edge,Vector3(base,0,base),Vector3(base,maxf(.2,(min_y+max_y)*.5),base),.055)
  return Furniture.finish([front,edge],[Paint.material(texture),Fort.material(Color("795235"),false)])
+
+static func bar_sign_mesh(g:Dictionary,serial:int=1233156)->Mesh:
+ var shop=serial==1233168
+ var hospital=serial==1233167
+ var expected_rgba="02b6b48e8a6f78852da3fc5fe2b2b8962078bc7fc9d7d1b2a34c7588112d06c4"if shop else"3e56e1355db8b14d2aab119b61945c998b5895bfafee0ea2d9dc9b6b059fcd90"if hospital else"6b766b803bda44856e4f1b8226670edc0a2322f4d33df621335d642099ded1d2"
+ assert(g.rgba_sha256==expected_rgba and Vector2(g.origin[0],g.origin[1])==(Vector2(-15,-128)if shop else Vector2(-44,-129)if hospital else Vector2(-46,-130)) and Vector2(g.footprint[0],g.footprint[1])==Vector2.ONE and int(g.ground)==0,"BAR sign must retain its original native drawing and foot")
+ var texture:Texture2D=Art.page_texture(int(g.page));var rect=Rect2i(g.rect[0],g.rect[1],g.rect[2],g.rect[3])
+ # This immutable Image was prepared from the native alpha atlas; mask setup never reads a GPU texture.
+ var image:Image=BAR_SOURCE
+ if hospital:image=HOSPITAL_SOURCE
+ if shop:image=SHOP_SOURCE
+ assert(image.get_meta("source_graphic")==serial and image.get_meta("source_rect")==rect and image.get_meta("source_page")==Art.ROOT+Art.data().pages[int(g.page)] and Vector2(image.get_meta("source_origin"))==Vector2(g.origin[0],g.origin[1])and Vector2(image.get_meta("source_footprint"))==Vector2(g.footprint[0],g.footprint[1]),"Regenerate stale BAR CPU Image provenance")
+ assert(image.get_size()==rect.size and image.get_format()==Image.FORMAT_RGBA8 and not image.has_mipmaps(),"BAR contour requires its exact native RGBA Image")
+ var digest=HashingContext.new();digest.start(HashingContext.HASH_SHA256);digest.update(image.get_data())
+ assert(image.get_meta("rgba_sha256")==g.rgba_sha256 and digest.finish().hex_encode()==g.rgba_sha256,"BAR CPU Image must retain every native RGBA byte")
+ # The board/ornament excludes the pole and its upper hook; those use the existing round primitives.
+ var boundary=PackedVector2Array([Vector2(0,32),Vector2(10,20),Vector2(25,10),Vector2(36,7),Vector2(41,8),Vector2(42,16),Vector2(42,46),Vector2(16,64),Vector2(13,70),Vector2(0,70)])
+ if hospital or shop:
+  for i in boundary.size():boundary[i]-=Vector2(2,1)
+ if shop:
+  for i in boundary.size():boundary[i]=Vector2(59-boundary[i].x,boundary[i].y-1)
+  boundary[7]=Vector2(32,65)
+ var mask=BitMap.new();mask.create_from_image_alpha(image,.35)
+ for y in image.get_height():
+  for x in image.get_width():
+   if not Geometry2D.is_point_in_polygon(Vector2(x,y),boundary):mask.set_bit(x,y,false)
+ var tangent=Vector3.BACK if shop else Vector3.RIGHT;var outward=tangent.cross(Vector3.UP);var turn=Basis(Vector3.UP,-PI*.5)if shop else Basis.IDENTITY
+ var front=Furniture.tool();var reverse=Harbor.structure();var edge=Paint.new([Rect2(rect),-Vector2(g.origin[0],g.origin[1]),Vector2.ONE,0],Art.solid_texture(int(g.page)),.045)
+ var pole=Furniture.tool();var outlines=mask.opaque_to_polygons(Rect2i(Vector2i.ZERO,image.get_size()),.65);var contour_count=0
+ for outline:PackedVector2Array in outlines:
+  if outline.size()<3:continue
+  var profile=PackedVector2Array()
+  for pixel:Vector2 in outline:
+   var across=(pixel.x+float(g.origin[0]))*3./32.-(outward.x+outward.z)*.06
+   profile.append(Vector2(across,(-float(g.origin[1])+((tangent.z-tangent.x)*across+(outward.z-outward.x)*.06)*8.-pixel.y)*.045))
+  var arrays=Shapes.extrude(profile,.12).surface_get_arrays(0);contour_count+=1
+  for i in arrays[Mesh.ARRAY_VERTEX].size():
+   var p:Vector3=turn*arrays[Mesh.ARRAY_VERTEX][i];var local_normal:Vector3=arrays[Mesh.ARRAY_NORMAL][i];var normal:Vector3=turn*local_normal
+   if local_normal.z>.9:
+    var pixel=Vector2(-float(g.origin[0])+(p.x+p.z)*32./3.,-float(g.origin[1])+(p.z-p.x)*8.-p.y/.045)
+    front.set_normal(normal);front.set_uv((Vector2(rect.position)+pixel)/texture.get_size());front.add_vertex(p)
+   elif local_normal.z<-.9:
+    reverse.surface.set_normal(normal);reverse.surface.set_uv(Vector2(p.x,p.y));reverse.surface.set_uv2(reverse.tiles.tina_fence_wood);reverse.surface.add_vertex(p)
+   else:edge.projected_vertex(p,normal,p)
+ assert(contour_count>0,"BAR board must retain a printable native alpha contour")
+ Parts.prepare_primitives()
+ Parts.rod(pole,Vector3(0,1.20,0),Vector3(0,5.445 if shop else 5.49,0),.065)
+ var hook=[Vector2(46,8),Vector2(44,3),Vector2(39,1),Vector2(33,2),Vector2(26,6),Vector2(20,11),Vector2(14,18),Vector2(9,25),Vector2(5,34),Vector2(4,42),Vector2(6,47)]
+ if hospital or shop:
+  for i in hook.size():hook[i]-=Vector2(2,1)
+ if shop:
+  for i in hook.size():hook[i]=Vector2(59-hook[i].x,hook[i].y-1)
+ for i in hook.size()-1:
+  var a=Harbor.sign_point(hook[i],g,tangent)*Vector3(1,.45,1);var b=Harbor.sign_point(hook[i+1],g,tangent)*Vector3(1,.45,1)
+  Parts.rod(pole,a,b,.055)
+ var base=Paint.new([Rect2(rect),-Vector2(g.origin[0],g.origin[1]),Vector2.ONE,0],texture,.045)
+ Harbor.Tina.Parts.kili_round(base,Vector3.ZERO,[Vector2(0,0),Vector2(.43,0),Vector2(.50,.10),Vector2(.46,.28),Vector2(.35,.45),Vector2(.27,.63),Vector2(.27,.89),Vector2(.33,.94),Vector2(.33,1.08),Vector2(.24,1.12),Vector2(.24,1.30),Vector2(.16,1.39),Vector2(0,1.39)])
+ pole.append_from(base.surface.commit(),0,Transform3D.IDENTITY)
+ var metal:ShaderMaterial=Paint.material(texture).duplicate();metal.set_shader_parameter("use_base_texture",false);metal.set_shader_parameter("alpha_cutout",false);metal.set_shader_parameter("original_palette",false);metal.set_shader_parameter("base_color",Color("66716c"));metal.set_shader_parameter("surface_kind",6.)
+ var tools=[front,reverse.surface,edge.surface,pole];var materials=[Paint.material(texture),reverse.material(reverse.texture,true),Paint.material(edge.texture),metal]
+ var result=ArrayMesh.new();var retained=[]
+ for i in tools.size():
+  var arrays:Array=tools[i].commit_to_arrays();result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays);result.surface_set_material(i,materials[i]);retained.append(arrays)
+ result.set_meta("native_bar_sign",serial);result.set_meta("source_rgba_sha256",g.rgba_sha256);result.set_meta("native_bar_source_image",image);result.set_meta("native_bar_arrays",retained);result.set_meta("native_bar_board_boundary",boundary);result.set_meta("native_bar_hook_pixels",hook);result.set_meta("native_bar_board_depth",.12);result.set_meta("native_bar_base",Vector3.ZERO)
+ return result
 
 static func aquatic(root:Node3D,serial:int,wood:Material):
  var green=Fort.material(Color("648046"),false)

@@ -149,7 +149,7 @@ struct BodyguardTest {
    assert(ally->pet_skill==skill&&ally->pet_combo_left==3&&ally->pet_cast_serial==7&&ally->target_handle==source);++checks;
    assert(ally->counter_active==counter&&ally->counter_pending==counter&&ally->counter_source==source);++checks;
    assert(ally->has_goal&&length(ally->goal-before.goal)==0&&length(ally->velocity-before.velocity)==0&&length(ally->pose_velocity-before.pose_velocity)==0&&ally->invuln==before.invuln);++checks;
-   if(skill==2||skill==PET_BEE_FLURRY){assert(combat.pet_sequence_targets_.count(victim)==1);++checks;}
+   assert(combat.pet_sequence_targets_.count(victim)==(skill==PET_BEE_FLURRY?1:0));++checks;
    assert(!protector->action_active&&protector->pet_skill==0&&protector->pet_combo_left==0&&protector->bodyguard_left>0);++checks;
   }
   std::cout<<"BODYGUARD_RESULT checks="<<checks<<" failures=0\n";

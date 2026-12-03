@@ -3,7 +3,7 @@ extends "res://scripts/character_combat.gd"
 const CAST=preload("res://assets/characters/crossgate/ruby/recovery-cast.png")
 const ARRIVAL=preload("res://assets/characters/crossgate/ruby/recovery-ring.png")
 const RING=preload("res://assets/characters/crossgate/ruby/recovery-hoops.png")
-const WINDUP=21.0/60.0
+const WINDUP=preload("res://scripts/spells/skill_effects.gd").CAST_DURATION
 const ARRIVAL_DURATION=40.0/60.0
 const ARRIVAL_TRAVEL=10.0/60.0
 const NUMBER_DURATION=.35
@@ -56,13 +56,13 @@ func start_recovery():
  hero.attack_chain.kazi_combo_streak=0
  ticket=hero.attack_chain.make_ticket("uru/recovery")
  tier=int(ticket.get("skill_rules",{}).get("effect_tier",0))
- cooldown=COOLDOWN_DURATION
+ cooldown=hero.lab_skill("uru/recovery","cooldown",COOLDOWN_DURATION)
  moves_left=0
  last_action={}
  arrival_left=0;ring_left=0;number_left=0
  heal_number.hide()
  cast_left=WINDUP
- cast_speed=hero.spell_loadout.primary_combo_cast_speed()
+ cast_speed=hero.spell_loadout.primary_combo_cast_speed()*hero.lab_skill("uru/recovery","cast_tempo",1.0)
  show_tier(Tiers.recovery(tier).cast,true)
  hero.play_sound("cg_recovery_cast",.8)
 

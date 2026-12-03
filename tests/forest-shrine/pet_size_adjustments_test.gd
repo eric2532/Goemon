@@ -7,7 +7,7 @@ const FITS={
  "Large bats":[2.0,AABB(Vector3(-.4,.15,-.4),Vector3(.8,1.15,.8))],
  "Bees":[.8,AABB(Vector3(-16,24,-17)*BEE_UNIT,Vector3(32,52,34)*BEE_UNIT)],
 }
-func skins()->Array:return range(Pets.COUNT).filter(func(skin):return FITS.has(Pets.category(skin)))
+func skins()->Array:return range(Pets.COUNT).filter(func(skin):return FITS.has(Pets.family(skin)))
 func run():
  var selected=skins()
  check(selected.size()==94,"All 36 bosses, 25 griffins, 12 large bats and 21 bees are covered")
@@ -16,7 +16,7 @@ func run():
  var runtime=load("res://scripts/forest/crowd/army_runtime.gd").new();runtime.configure(null)
  var xl_bats=0
  for skin in selected:
-  var family=Pets.category(skin);var fit:Array=FITS[family];var original:AABB=fit[1]
+  var family=Pets.family(skin);var fit:Array=FITS[family];var original:AABB=fit[1]
   var variant_scale=1.0
   if family in ["Bees","Large bats"]:variant_scale=1.5 if "XL" in Pets.label(skin) else .9
   var expected=AABB(original.position*fit[0]*variant_scale,original.size*fit[0]*variant_scale)

@@ -52,6 +52,7 @@ func run():
  root.size=Vector2i(1280,800);root.set_flag(Window.FLAG_NO_FOCUS,true)
  var doc=load("res://scripts/forest/forest_map_document.gd").new();doc.load_wind_meadow()
  await setup_fixture(doc.data)
+ game.model.falan_area="city" # This fixture compares the two manual town gaits.
  game.set_process(false);game.army_runtime.set_process(false);game.army_runtime.set_physics_process(false)
  game.settings.forest_pet_loadout=[];game.paused=false;game.playing=true
  var p=game.player

@@ -64,7 +64,9 @@ func cast():
  held=true
  var saved=snapshot();restore(hero_state);align_model()
  match spec.method:
-  "summon_cave_bears":hero.game.army_runtime.queue_cave_bears()
+  "summon_cave_bears":
+   hero.game.army_runtime.queue_cave_bears()
+   hero.spell_loadout.start_added_cooldown(Catalog.BEARS)
   "dash":hero.forward_dash.start()
   "sky":hero.sky_strike.request()
   "surge":hero.activate_surge();surge_owned=true
@@ -155,7 +157,8 @@ func step(delta:float)->bool:
   if source_id==13 and controller.controls_motion():
    controller.locomotion.physics_step(delta,Vector3.ZERO,false,false,false,false,controller);controlled=true
   align_model()
-  source_model.animate(delta,0,hero.is_on_floor(),hero.velocity.y,0,hero.attack_heavy,hero.combo,false)
+  if spec.id!=Catalog.COMBO or controller.cast_model()==source_model:
+   source_model.animate(delta,0,hero.is_on_floor(),hero.velocity.y,0,hero.attack_heavy,hero.combo,false)
   if source_id==16:
    for pointer in ["0x9004918","0x90063d8"]:
     if source_model.native_parts.has(pointer):
@@ -218,7 +221,7 @@ func hide_source_geometry():
 
 func can_cast()->bool:
  if not Catalog.weapon_compatible(spec,hero.model):return false
- if spec.id==Catalog.BEARS:return hero.hp>0 and hero.game.has_method("forest_enemy_visible") and is_instance_valid(hero.game.army_runtime) and not hero.game.army_runtime.blocked()
+ if spec.id==Catalog.BEARS:return hero.hp>0 and hero.spell_loadout.added_cooldown_left(Catalog.BEARS)<=0.0 and hero.game.has_method("forest_enemy_visible") and is_instance_valid(hero.game.army_runtime) and not hero.game.army_runtime.blocked()
  if spec.id in [Catalog.COMBO,Catalog.BEE_FLURRY]:return hero.hp>0 and hero.dodge_time<=0 and hero.is_on_floor() and not controller.is_attacking() and controller.combo_cooldown<=0
  if controller is Recovery:return controller.cooldown<=.000001 and hero.hp>0
  if source_id==30 and spec.args[0] in [1,2,3,4] and controller.mode=="attack" and controller.move==spec.args[0]:return true

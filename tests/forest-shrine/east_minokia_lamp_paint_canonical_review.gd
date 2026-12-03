@@ -1,0 +1,4 @@
+extends "res://tests/forest-shrine/east_minokia_posts_canonical_review.gd"
+func review_path()->String:return "res://build/Other Files/Asset Toolkit/Waterfront Screenshot Defects 2026-12-03/Lamp Paint Canonical/"
+func additional_source_paths()->Array:return super.additional_source_paths()+["scripts/forest/forest_east_architecture_posts.gd","res://build/Other Files/Asset Toolkit/Waterfront Screenshot Defects 2026-12-03/post-paint-topology-after.json"]
+func fixture_scope()->String:return "Default43500twenty-one10424lamps after complete-triangle native-paint filtering. Solid stone/metal/glass geometry and all seven weather-vane arrays remain bit-identical. Exact historical Posts Canonical cameras, original source counts/transforms/road/Native/collision/48NPC/travel and accepted scenery retained. No map/layout/Survival changes."

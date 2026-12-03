@@ -12,11 +12,12 @@ const MOON_ID="kazi/moon"
 const MOON_SHOTS=6
 const MOON_DAMAGE=3000.0
 # Classic Kaz's sword clip holds each frame for one client update.
-const MOON_ATTACK_START=28*Moon.TICK
+const MOON_ATTACK_START=preload("res://scripts/spells/skill_effects.gd").CAST_DURATION
 const MOON_SWINGS=[MOON_ATTACK_START+12*Moon.TICK,MOON_ATTACK_START+26*Moon.TICK]
 const MOON_RELEASE=MOON_ATTACK_START+27*Moon.TICK
 const MOON_DURATION=MOON_ATTACK_START+42*Moon.TICK
 const SPIRIT_ID="uru/spirit"
+const Lab=preload("res://scripts/forest/balance_lab_values.gd")
 const SPIRIT_RANGE=192.0
 const SPIRIT_DAMAGE=5000.0
 const SPIRIT_RELEASE=33*Moon.TICK
@@ -27,10 +28,9 @@ const RANGE=48.0
 const KAZI_RANGE_MULTIPLIER=3.0
 const SPEED=30.0
 const DAMAGE=750.0
-const CHARGE=9.0/20.0
-const SHINING=.25
+const CHARGE=preload("res://scripts/spells/skill_effects.gd").CAST_DURATION
 const FOLLOW_THROUGH=.12
-const ELEMENT_CHARGE=11.0/20.0
+const ELEMENT_CHARGE=CHARGE
 const COOLDOWN=5.0
 const EFFECT_SIZE=1.1
 const BASE_DIAMETER=preload("res://scripts/spells/skill_balance.gd").BASE_DIAMETER
@@ -43,6 +43,7 @@ const ELEMENT_CHARGE_BOTTOM=[200,210,216,229,228,229,222,222,223,222,169]
 const ELEMENT_CHARGE_COLORS={"fire":Color(1.0,.43,.12),"ice":Color(.27,.82,1.0),"wind":Color(1.0,.88,.22),"meteor":Color(.48,1.0,.48)}
 var cooldown=0.0
 var charge_left=0.0
+var charge_duration=CHARGE
 var punch_left=0.0
 var cast_speed=1.0
 var ticket:Dictionary={}
@@ -84,7 +85,7 @@ func prepare_projectiles():
  var repeats=hero.model.normal_attack_pattern().contacts.size() if hero.RogueRoster.is_crossgate_fighter(hero.character_id) else 1
  if (punches() or spell_id==MOON_ID) and not Skills.rules_for(hero,spell_id).is_empty():repeats=1
  var cadence=COOLDOWN/5.0 if hero.RogueRoster.uses_crossgate_spells(hero.character_id) and not hero.ai_controlled and spell_id!=MOON_ID else COOLDOWN
- if basic_attack:cadence=ELEMENT_CHARGE+hero.model.normal_attack_pattern().duration/3.0
+ if basic_attack:cadence=11.0/20.0+hero.model.normal_attack_pattern().duration/3.0
  var life=RANGE*range_multiplier()/Moon.SPEED+.5 if spell_id==MOON_ID else Shot.LIFE*range_multiplier() if kind.is_empty() or kind=="wind" else 1.0
  if kind=="ice" and hero.accessory_bonuses.get("ice_hits",3)>3:life=3.0
  var slots=count_*(ceili((life+(count_-1)*.1)/cadence)+1)
@@ -101,7 +102,7 @@ func reset_element_hits():
 func punches()->bool:return spell_id in [ID,MAZE_QI]
 
 func punch_progress()->float:
- if charge_left>0:return (CHARGE-SHINING-charge_left)/(CHARGE-SHINING)
+ if charge_left>0:return -charge_left/charge_duration
  return 2.0-punch_left/FOLLOW_THROUGH
 
 func can_cast()->bool:return not is_attacking() and cooldown<=0 and spirit_targets.is_empty() and hero.hp>0 and hero.dodge_time<=0 and hero.spell_loadout.magic_seal_left<=0
@@ -118,7 +119,7 @@ func start_cast():
  hero.facing=hero.combat_attack_direction()
  ticket=hero.attack_chain.begin(spell_id);ticket.projectile=kind.is_empty() or kind=="wind"
  if not hero.ai_controlled and game.has_method("enemy_near_crosshair"):
-  var reach=SPIRIT_RANGE if spell_id==SPIRIT_ID else RANGE*range_multiplier()
+  var reach=spirit_range() if spell_id==SPIRIT_ID else RANGE*range_multiplier()
   var target:Ninja=game.enemy_near_crosshair(reach+game.camera_rig.camera.global_position.distance_to(hero.global_position))
   if target!=null and hero.global_position.distance_squared_to(target.global_position)>reach*reach:target=null
   if target==null and hero.active_ability.has_method("locked_primary_enemy"):target=hero.active_ability.locked_primary_enemy()
@@ -152,8 +153,10 @@ func start_cast():
   ticket.native_strike_fraction=1.0/native_pattern.contacts.size()
   if ticket.has("magic_result"):ticket.magic_result.pending=0
   charge_left=MOON_ATTACK_START if spell_id==MOON_ID else SPIRIT_RELEASE if spirit else CHARGE if kind.is_empty() else ELEMENT_CHARGE
- cooldown=0.0 if basic_attack else COOLDOWN/cast_speed
- if not basic_attack:cast_speed*=hero.spell_loadout.primary_combo_cast_speed()
+ if basic_attack:charge_left=11.0/20.0
+ charge_duration=charge_left
+ cooldown=0.0 if basic_attack else hero.lab_skill(spell_id,"cooldown",COOLDOWN)/cast_speed
+ if not basic_attack:cast_speed*=hero.spell_loadout.primary_combo_cast_speed()*Lab.skill(hero,spell_id,"cast_tempo",1.0)
  # Frame 6's actual magic flare is 127 pixels tall. The sheet also has stray pixels below it.
  var charge_pixels=165.0 if kind.is_empty() and not spirit else 127.0
  if not kind.is_empty() and ticket.has("skill_rules"):Tiers.sheet(charge_fx,Tiers.elemental_shine(ticket))
@@ -207,9 +210,8 @@ func tick(delta:float):
   tick_moon(delta);return
  charge_left=maxf(0,charge_left-delta*cast_speed)
  if charge_left>0:
-  if punches() and charge_left<=CHARGE-SHINING:charge_fx.hide()
-  elif charge_fx.visible:
-   var frame=(CHARGE-charge_left)*9/SHINING if punches() else (11 if not kind.is_empty() else 9)-charge_left*20.0
+  if charge_fx.visible:
+   var frame=(1.0-charge_left/charge_duration)*(11 if not kind.is_empty() else 9)
    set_charge_frame(frame)
   return
  charge_fx.hide()
@@ -221,7 +223,7 @@ func tick_native_cast(delta:float):
   charge_fx.global_position=hero.global_position if not kind.is_empty() else hero.model.qi_blast_chest()
   charge_left=maxf(0.0,charge_left-delta*cast_speed)
   if charge_left>0:
-   set_charge_frame((CHARGE-charge_left)*20.0 if kind.is_empty() else (ELEMENT_CHARGE-charge_left)*20.0)
+   set_charge_frame((1.0-charge_left/charge_duration)*(11 if spell_id==SPIRIT_ID or not kind.is_empty() else 9))
    return
   charge_fx.hide();punch_left=native_pattern.duration
  if punch_left<=0:return
@@ -261,8 +263,10 @@ func set_charge_frame(source_frame:float):
  else:
   charge_fx.offset.y=float(ORB_CHARGE_BOTTOM[frame])-178.5 if kind.is_empty() else float(ELEMENT_CHARGE_BOTTOM[frame])-204.5
 
+func spirit_range()->float:return SPIRIT_RANGE*Lab.skill(hero,spell_id,"range_scale",1.0)
+
 func range_multiplier()->float:
- return (KAZI_RANGE_MULTIPLIER if hero.RogueRoster.uses_crossgate_spells(hero.character_id) else 1.0)*float(hero.accessory_bonuses.get("range",1.0))
+ return Lab.skill(hero,spell_id,"range_scale",1.0)*(KAZI_RANGE_MULTIPLIER if hero.RogueRoster.uses_crossgate_spells(hero.character_id) else 1.0)*float(hero.accessory_bonuses.get("range",1.0))
 
 func aim_target()->Ninja:
  var reference:WeakRef=ticket.get("aim_target")
@@ -346,7 +350,7 @@ func tick_moon(delta:float):
  moon_elapsed=minf(MOON_DURATION,moon_elapsed+delta+0.00000001)
  charge_left=MOON_DURATION-moon_elapsed
  if moon_elapsed<CHARGE:
-  set_charge_frame(moon_elapsed*20.0)
+  set_charge_frame(moon_elapsed/CHARGE*9.0)
  else:charge_fx.hide()
  for cue in MOON_SWINGS:
   if before<cue and moon_elapsed>=cue:sound("swing")
@@ -397,8 +401,8 @@ func tick_spirit(delta:float):
    if frame!=charge_fx.frame:set_charge_frame(frame)
   elif before+.000001<SPIRIT_RELEASE:
    charge_fx.hide()
-   var focus=focused_target(hero.global_position+Vector3.UP*caster_height()*.5,SPIRIT_RANGE)
-   spirit_targets=[focus] if focus!=null else AttackChain.enemy_candidates(game,hero.global_position,SPIRIT_RANGE)
+   var focus=focused_target(hero.global_position+Vector3.UP*caster_height()*.5,spirit_range())
+   spirit_targets=[focus] if focus!=null else AttackChain.enemy_candidates(game,hero.global_position,spirit_range())
    if is_same(spirit_targets,game.enemies):spirit_targets=spirit_targets.duplicate()
    spirit_index=0
    spirit_ticket=ticket
@@ -407,7 +411,7 @@ func tick_spirit(delta:float):
  advance_spirit_targets()
 
 func release_spirit(preferred:Ninja=null):
- var reach=float(ticket.get("pet_cast_reach",SPIRIT_RANGE))
+ var reach=float(ticket.get("pet_cast_reach",spirit_range()))
  var focus=focused_target(hero.global_position+Vector3.UP*caster_height()*.5,reach) if preferred==null else null
  var candidates=[focus] if focus!=null else AttackChain.enemy_candidates(game,hero.global_position,reach)
  if spirit_targets.is_empty():spirit_ticket=ticket;spirit_index=0
@@ -426,7 +430,7 @@ func advance_spirit_targets():
  var origin=hero.global_position+Vector3.UP*caster_height()*.5
  var pet_cast=spirit_ticket.has("pet_cast_reach")
  if pet_cast:origin=hero.model.qi_blast_chest()
- var reach=float(spirit_ticket.get("pet_cast_reach",SPIRIT_RANGE))
+ var reach=float(spirit_ticket.get("pet_cast_reach",spirit_range()))
  var damage=hero.magic_spell_damage(SPIRIT_DAMAGE)*float(spirit_ticket.get("native_strike_fraction",1.0))
  for i in mini(budget,spirit_targets.size()-spirit_index):
   var enemy=spirit_targets[spirit_index]
@@ -435,7 +439,7 @@ func advance_spirit_targets():
    var point=AttackChain.aim_point(enemy,origin)
    if AttackChain.clear_line(hero,origin,point):
     pool.launch(hero,Spirit,SPIRIT_ID,{"position":origin,"target":enemy,"velocity":origin.direction_to(point)*Spirit.TRAVEL_SPEED,
-     "flight_life":SPIRIT_RANGE/Spirit.TRAVEL_SPEED+.5,"damage":damage,"attack_ticket":spirit_ticket})
+     "flight_life":spirit_range()/Spirit.TRAVEL_SPEED+.5,"damage":damage,"attack_ticket":spirit_ticket})
     continue
   if spirit_ticket.has("magic_result"):spirit_ticket.magic_result.pending-=1
  if spirit_index==spirit_targets.size():spirit_targets=[];spirit_ticket={}

@@ -12,6 +12,7 @@ const FEET_OFFSET_PIXELS=Proportions.CROSSGATE_FEET_PIXELS
 # Rounded ground strides at the shared standing height; source drawings stay intact.
 const WALK_STRIDE=2.8
 const RUN_STRIDE=4.4
+const GLIDE_SPEED_MULTIPLIER=2.0
 const GUARD_CELL=Vector2(100,112)
 const GUARD_ORIGIN=Vector2(50,91)
 const GUARD_ROW={102488:0,109890:1,109891:2,109146:3,
@@ -775,19 +776,23 @@ func animate(delta:float,speed:float,grounded:bool,vertical:float,_attack:float,
  locomotion.actual_speed=Vector2(locomotion_velocity.x,locomotion_velocity.z).length()
  var travel_speed=locomotion.actual_speed if grounded else speed
  var action=1 if travel_speed<=2.5 else 3
- var running=is_instance_valid(combat) and combat.mode=="primary_approach" and combat.state.get("approach_dashing",false)
- if not running and not get_parent().ai_controlled and (not Input.is_action_pressed("sprint") or Input.is_action_pressed("walk_modifier")):
+ var running=is_instance_valid(combat) and combat.mode=="primary_approach"
+ if not running and not get_parent().ai_controlled and not get_parent().running_requested():
   action=1
  if grounded and travel_speed>.1:
   var before=phase
   var stride=(WALK_STRIDE if action==1 else RUN_STRIDE)*global_basis.x.length()
-  phase+=delta*travel_speed/maxf(.001,stride)
+  # Above twice the ordinary gait, cover more ground without fast-forwarding the legs.
+  var cadence_speed=minf(travel_speed,GLIDE_SPEED_MULTIPLIER*float(PrototypeTuning.DEFAULTS["walk_speed" if action==1 else "sprint_speed"]))
+  phase+=delta*cadence_speed/maxf(.001,stride)
   if travel_speed>.25:locomotion.step_events+=floori(phase*2)-floori(before*2)
   phase=fposmod(phase,1.0)
  if is_instance_valid(combat) and combat.mode in ["attack","combined_wait","hurt","dead"]:
   var pose=int(combat.clip) if combat.mode in ["attack","combined_wait"] else 8 if combat.mode=="hurt" else 10
   if pose==6 and (not motions.clips.has("6:0") or (combat.ticket.action!="shin_meditation" and (fighter.strike=="bow" or fighter.get("weapon_skills",false)))):pose=0
-  show_pose(pose,combat.elapsed,false)
+  var pose_time:float=combat.elapsed
+  if pose==6 and motions.clips.has("6:0"):pose_time*=float(motions.clips["6:0"].duration)/combat.duration
+  show_pose(pose,pose_time,false)
  elif get_parent().crossgate_guarding():show_frame(9,"9:%d"%direction(),0)
  elif player_jump and not dodge and (kagerou_tick<0 or kagerou_tick>=KAGEROU_HOME_TICK) and show_jump_pose(grounded,vertical):return
  elif not dodge and kagerou_tick<0 and (beast_cast_left>0 or beast_cast_wait_left>0):
@@ -867,7 +872,7 @@ func animate_spell(delta:float,spell:Node):
  var rate=float(spell.controller.get("cast_speed")) if crossgate else 1.0
  if spell.spec.id=="blademaster/mirror-image":rate=float(spell.controller.ticket.get("shin_cast_speed",1.0))
  if fighter.get("magic","")=="ruby" and crossgate:
-  rate*=float(motions.clips["6:0"].duration)/(spell.controller.CHARGE if spell.controller.kind.is_empty() else spell.controller.ELEMENT_CHARGE)
+  rate*=float(motions.clips["6:0"].duration)/spell.controller.charge_duration
  cast_clock+=delta*rate;show_pose(6,cast_clock,fighter.get("magic","")!="ruby")
  if not spell.busy():cast_owner=null
 func _process(delta:float):

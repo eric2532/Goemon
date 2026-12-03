@@ -8,7 +8,7 @@ const MELEE_ROWS=[["melee_reach","Melee reach ×",.5,10,.05]]
 const COMBO_ROWS=[
 	["combo_charge_size","連擊 · Charge glow ×",.1,5,.1],
 	["combo_effect_height","連擊 · Burst size / base fighter height",.1,10,.1],
-	["combo_splash_radius","連擊 · Splash radius (m)",0,30,.5]
+	["combo_splash_radius","連擊 · Card explosion search radius (m)",0,30,.5]
 ]
 const COMMON_ROWS=[
 	["model_scale","Model size ×",.1,10,.1],

@@ -7,26 +7,8 @@ const FIST_CONTACT=preload("res://assets/audio/crossgate/kazi/cgply10a.wav")
 const BLADE_DANCE_SHOTS=6
 const BladeDance=preload("res://scripts/spells/spell_catalog.gd")
 const Weapon=preload("res://scripts/rogue_roster.gd").MazeWeapon
-const ASSASSINATION="maze_assassination"
-const ASSASSINATION_RANGE=COMBO_START_RANGE*3.0
-const ASSASSINATION_SPEED=2.0
-const ASSASSINATION_MAX_SPEED=20.0
-const ASSASSINATION_FRAME_TIME=COMBO_CHARGE_FRAME_TIME/ASSASSINATION_SPEED
-const ASSASSINATION_CHARGE=COMBO_CHARGE_FRAMES*ASSASSINATION_FRAME_TIME
-const ASSASSINATION_BEAT=30.0/60/ASSASSINATION_SPEED
-const ASSASSINATION_APPEAR=ASSASSINATION_CHARGE+2*ASSASSINATION_BEAT
-const ASSASSINATION_PASS_START=ASSASSINATION_APPEAR+2*ASSASSINATION_BEAT
-const ASSASSINATION_PASS_TIME=16.0/60/ASSASSINATION_SPEED
-const ASSASSINATION_FINISH=ASSASSINATION_PASS_START+ASSASSINATION_PASS_TIME
-const ASSASSINATION_LABEL_TIME=1.15/ASSASSINATION_SPEED
-const ASSASSINATION_MIN_LABEL_TIME=.12
 var throw_release=0.0
 var assassination_enabled=false
-var assassination_rate=1.0
-var assassination_origin=Vector3.ZERO
-var assassination_facing=Vector3.FORWARD
-var assassination_rear=Vector3.ZERO
-var assassination_exit=Vector3.ZERO
 
 func guard_threat()->int:
  if is_attacking() and clip=="7" and elapsed<throw_release:return hero.crossgate_attack_serial
@@ -45,17 +27,14 @@ func prepare_projectiles():
 func input(event:InputEvent):
  if not hero.model.beast_master and not hero.model.gear_external and event.is_action_pressed("equip") and not event.is_echo():
   if hero.model.daggers:start_blade_dance()
-  elif hero.model.maze_weapon==Weapon.KATANA and active and not hero.ai_controlled and not is_attacking() and hero.dodge_time<=0:
-   start_assassination()
   return
  super.input(event)
 
 func use_stance_skill()->bool:
- if not is_instance_valid(hero.ai_target) or hero.ai_target.dead or combo_cooldown>0:return false
- if hero.model.daggers:start_blade_dance()
- else:start_assassination(hero.ai_target)
+ if not hero.model.daggers or not is_instance_valid(hero.ai_target) or hero.ai_target.dead or combo_cooldown>0:return false
+ start_blade_dance()
  if not is_attacking():return false
- combo_cooldown=COMBO_COOLDOWN
+ combo_cooldown=hero.lab_skill("maze/blade-dance","cooldown",COMBO_COOLDOWN)
  return true
 
 func start_blade_dance():
@@ -77,31 +56,8 @@ func start_blade_dance():
  glow.show()
  hero.play_sound("cg_blade_dance_charge",.8,ticket)
 
-func assassinating()->bool:
- return is_attacking() and ticket.get("action","")==ASSASSINATION
-
-func protects_player()->bool:
- return assassinating() or super.protects_player()
-
-func blocks_movement()->bool:
- return assassinating()
-
 func cancel(preserve_power:bool=false):
  if clip=="6":hero.model.combo_glow.hide()
- if assassinating():
-  hero.model.combo_glow.hide()
-  hero.model.clear_kagerou_dodge()
-  var sprite:Sprite3D=hero.model.sprite
-  sprite.show()
-  sprite.modulate.a=1.0
-  sprite.alpha_cut=SpriteBase3D.ALPHA_CUT_DISCARD
-  if marker>=2:
-   var home=Transform3D(hero.global_basis,assassination_origin)
-   if not hero.test_move(home,Vector3.ZERO):
-    hero.global_position=assassination_origin
-  face_dagger(assassination_facing)
-  hero.model.show_pose(0,0.0,false)
-  hero.reset_physics_interpolation()
  if not preserve_power:assassination_enabled=false
  super.cancel(preserve_power)
 
@@ -118,125 +74,13 @@ func swap_weapon():
 
 func set_weapon(weapon:int):
  if weapon==hero.model.maze_weapon:return
- primary_hold_target=null
+ clear_primary_hold()
  stop_primary_approach()
  if clip=="7" and state.has("primary_target"):cancel(true)
  if is_attacking() and clip=="5":cancel(true)
  disable_assassination()
  hero.model.set_maze_weapon(weapon)
  hero.spell_loadout.refresh_numbered_slots()
-
-func start_assassination(target:Ninja=null):
- if hero.model.current_weapon()!="sword":return
- if is_attacking() or mode=="dead" or hero.hp<=0:return
- var hop=next_combo_hop({},ASSASSINATION_RANGE,target,true)
- if hop.is_empty():return
- if not hero.spend_skill_mana("maze/assassination"):return
- prepare_attack_pose(hero.facing)
- ticket=hero.attack_chain.begin(ASSASSINATION)
- ticket.responsive_recoil=true
- ticket.quiet_contact=true
- fire_target=weakref(hop.enemy)
- assassination_origin=hero.global_position
- assassination_facing=hero.facing
- hero.velocity=Vector3.ZERO
- hero.jump_buffer=0.0
- hero.model.clear_kagerou_dodge()
- hero.model.show()
- clip="0"
- hero.model.show_pose(0,0.0,false)
- assassination_rate=hero.attack_chain.maze_assassination_rate
- duration=ASSASSINATION_FINISH/assassination_rate+maxf(ASSASSINATION_MIN_LABEL_TIME,ASSASSINATION_LABEL_TIME/assassination_rate)
- hero.attack_duration=duration;hero.attack_left=duration
- var glow:Sprite3D=hero.model.combo_glow
- ShineTiers.physical_shine(glow,ticket)
- glow.scale=Vector3.ONE*Skills.shine_factor(ticket)
- glow.frame=0
- glow.modulate.a=.35 if game.settings.get("reduced_flashes",false) else 1.0
- glow.show()
- hero.play_sound("cg_assassination_charge",.8,ticket)
-
-func advance_assassination(delta:float):
- elapsed+=delta
- hero.attack_left=maxf(0,duration-elapsed)
- var animation_time=elapsed*assassination_rate
- var sprite:Sprite3D=hero.model.sprite
- var target:Ninja=fire_target.get_ref()
- if marker==0 and animation_time>=ASSASSINATION_CHARGE:
-  marker=1
-  hero.model.combo_glow.hide()
-  sprite.alpha_cut=SpriteBase3D.ALPHA_CUT_DISABLED
-  hero.play_sound("maze_assassination_vanish",.8,ticket)
- if animation_time<ASSASSINATION_APPEAR:
-  if marker==0:hero.model.combo_glow.frame=ShineTiers.charge_frame(ticket,animation_time/ASSASSINATION_FRAME_TIME,9,12)
-  else:
-   sprite.modulate.a=.5
-   sprite.visible=animation_time<ASSASSINATION_CHARGE+ASSASSINATION_BEAT
-  return
- if marker==1:
-  if not is_instance_valid(target) or target.dead:
-   cancel(true)
-   return
-  var hop=next_combo_hop({},ASSASSINATION_RANGE,target,true)
-  if hop.is_empty():
-   cancel(true)
-   return
-  marker=2
-  assassination_rear=hop.position
-  assassination_exit=hop.exit
-  hero.global_position=assassination_rear
-  hero.reset_physics_interpolation()
-  face_dagger(assassination_exit-assassination_rear)
-  hero.model.show_pose(0,0.0,false)
-  sprite.modulate.a=.5
-  sprite.show()
- if marker==2 and animation_time>=ASSASSINATION_APPEAR+ASSASSINATION_BEAT:
-  sprite.modulate.a=1.0
-  sprite.alpha_cut=SpriteBase3D.ALPHA_CUT_DISCARD
- if animation_time<ASSASSINATION_PASS_START:return
- if marker==2:
-  if not is_instance_valid(target) or target.dead:cancel(true);return
-  assassination_exit=combo_pass_exit(assassination_rear,target,(target.global_position-assassination_rear).normalized())
-  if not assassination_exit.is_finite():cancel(true);return
-  marker=3;clip="5"
-  face_dagger(target.global_position-assassination_rear)
-  state.assassination_pattern=hero.model.normal_attack_pattern()
-  state.assassination_contact=0;state.assassination_sound=0;state.assassination_killed=false
-  state.assassination_label=target.global_position+Vector3.UP*2.8
-  sprite.modulate.a=1.0;sprite.alpha_cut=SpriteBase3D.ALPHA_CUT_DISCARD
-  duration=(ASSASSINATION_PASS_START+state.assassination_pattern.duration+ASSASSINATION_PASS_TIME)/assassination_rate+maxf(ASSASSINATION_MIN_LABEL_TIME,ASSASSINATION_LABEL_TIME/assassination_rate)
-  hero.attack_duration=duration
- var attack_time=animation_time-ASSASSINATION_PASS_START
- var pattern:Dictionary=state.assassination_pattern
- if marker==3:
-  hero.model.show_pose(pattern.pose,minf(attack_time,pattern.duration),false)
-  while state.assassination_sound<pattern.sounds.size() and attack_time>=float(pattern.sounds[state.assassination_sound]):
-   state.assassination_sound+=1;hero.play_sound("swing",.8,ticket,shin_sound(false,state.assassination_sound-1))
-  while state.assassination_contact<pattern.contacts.size() and attack_time>=float(pattern.contacts[state.assassination_contact]):
-   state.assassination_contact+=1
-   if not is_instance_valid(target) or target.dead:continue
-   hero.play_sound("maze_assassination_strike",.8,ticket)
-   strike(Vector3.UP,Vector3(0,1,-CUT_REACH),CUT_RADIUS*hero.model.basis.get_scale().x,DAMAGE_SCALE/pattern.contacts.size(),-1.0,Vector3.INF,0,CUT_SWEEP,null,{"target":target,"ticket":ticket})
-   if target.dead and target!=game.get("training_dummy"):
-    state.assassination_killed=true
-    hero.attack_chain.maze_assassination_rate=minf(ASSASSINATION_MAX_SPEED/ASSASSINATION_SPEED,assassination_rate*2.0)
-  if attack_time<pattern.duration:return
-  marker=4;clip="3"
-  face_dagger(assassination_exit-assassination_rear)
-  hero.model.show_kagerou_dash(assassination_exit-assassination_rear)
-  hero.play_sound("maze_assassination_arrive",.8,ticket)
- if marker==4:
-  var travel=attack_time-pattern.duration
-  hero.global_position=assassination_rear.lerp(assassination_exit,clampf(travel/ASSASSINATION_PASS_TIME,0.0,1.0))
-  if travel<ASSASSINATION_PASS_TIME:
-   hero.model.show_pose(3,travel*ASSASSINATION_SPEED,true)
-   return
-  marker=5;clip="0";hero.model.clear_kagerou_dodge();hero.model.show_pose(0,0.0,false)
-  if not state.assassination_killed or game.get("crowd")==null:cancel(true);return
-  var label_time=maxf(ASSASSINATION_MIN_LABEL_TIME,ASSASSINATION_LABEL_TIME/assassination_rate)
-  duration=elapsed+label_time;hero.attack_duration=duration;hero.attack_left=label_time
-  game.crowd.army.presentation.add_effect(ASSASSINATION,state.assassination_label,label_time,2.1*skill_factor("size",ticket))
- if elapsed>=duration:cancel(true)
 
 func is_throwing_kunai()->bool:
  return not hero.model.gear_external and ((clip=="6" and not assassinating()) or clip=="7")
@@ -285,9 +129,6 @@ func lock_dagger_target(selected:Ninja=null):
 func advance_attack(delta:float):
  if hero.model.gear_external:
   super.advance_attack(delta);return
- if assassinating():
-  advance_assassination(delta)
-  return
  if clip=="6":
   elapsed+=delta*float(ticket.get("shin_cast_speed",1.0))
   hero.attack_left=maxf(0,duration-elapsed)
@@ -319,7 +160,7 @@ func face_dagger(direction:Vector3):
  hero.facing=flat.normalized()
  hero.model.rotation.y=atan2(-hero.facing.x,-hero.facing.z)
 
-func dagger_range()->float:return DAGGER_RANGE*hero.pickup_multiplier("range")*float(hero.accessory_bonuses.get("range",1.0))
+func dagger_range()->float:return DAGGER_RANGE*hero.lab_weapon("range_scale",1.0)*hero.pickup_multiplier("range")*float(hero.accessory_bonuses.get("range",1.0))
 
 func throw_dagger():
  var origin=hero.auto_aim_origin()
@@ -335,7 +176,7 @@ func throw_dagger():
 
 func throw_blade_dance():
  var origin:Vector3=hero.auto_aim_origin()
- var reach=dagger_range()
+ var reach=dagger_range()*hero.lab_skill("maze/blade-dance","range_scale",1.0)
  var candidates=[]
  for enemy in AttackChain.enemy_candidates(game,origin,reach):
   if not is_instance_valid(enemy) or enemy.dead:continue
@@ -345,6 +186,7 @@ func throw_blade_dance():
   candidates.append([distance,enemy.get_instance_id(),enemy,offset])
  candidates.sort_custom(func(a,b):return a[1]<b[1] if a[0]==b[0] else a[0]<b[0])
  var volley_ticket=ticket.duplicate()
+ volley_ticket.normal_attack_damage=Skills.scale_skill_damage(hero,250.0)
  var count=0
  for row in candidates:
   var enemy:Ninja=row[2]
@@ -354,7 +196,7 @@ func throw_blade_dance():
   var direction=hero.facing if offset.is_zero_approx() else offset.normalized()
   if count==0:
    face_dagger(direction)
-   combo_cooldown=COMBO_COOLDOWN
+   combo_cooldown=hero.lab_skill("maze/blade-dance","cooldown",COMBO_COOLDOWN)
    hero.play_sound("cg_dagger_throw",.8,ticket)
   launch_dagger(origin,direction,volley_ticket,weakref(enemy))
   count+=1

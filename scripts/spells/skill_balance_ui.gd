@@ -19,6 +19,7 @@ func _ready():
  picker.item_selected.connect(func(index):game.show_skill_balance(from_pause,picker.get_item_metadata(index)))
  var controls=column(Vector2(64,245),"SKILL BASELINE")
  for row in [["level","Run skill level",1,30],["bonus","Manual extra hits / targets",0,96]]:
+  if Skills.Levels.family(skill_id)=="assassination" and row[0]=="bonus":continue
   var line=HBoxContainer.new();controls.add_child(line)
   var label=Label.new();label.text=row[1];label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;label.add_theme_font_size_override("font_size",18);line.add_child(label)
   var spin=SpinBox.new();spin.name="RunSkill_"+row[0];spin.min_value=row[2];spin.max_value=row[3];spin.step=1;spin.custom_minimum_size=Vector2(145,44)
@@ -47,7 +48,7 @@ func _ready():
  baseline.text="Saved size and hit-area adjustments start at 1×. Level growth, food and item bonuses apply separately."
  var count_=Skills.count_spec(skill_id)
  if not count_.is_empty() and not Skills.rules_for(game.player,skill_id).has("count"):baseline.text+="\n%s: %d."%[count_[1],count_[0]]
- if skill_id.ends_with("/combo"):baseline.text+="\n連擊 uses its Character Balance glow, burst height and splash radius as the 1× base."
+ if skill_id.ends_with("/combo"):baseline.text+="\n連擊 repeats normal weapon hits. Character Balance controls its glow, burst size and the Explosion card's search radius."
  baseline.add_theme_font_size_override("font_size",18);help.add_child(baseline)
  var note=Label.new();note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;note.text="Run level and manual extra counts reset on a new run. Spend shared points in I → Skills.\n\nSaved adjustments remain separate and are kept between runs. Extra hit/target adjustments add to the level's count.\n\nItems and special upgrades can modify these values too. Changes apply to new casts. Visual size and physical hit area are independent.";note.add_theme_font_size_override("font_size",18);help.add_child(note)
  game.label_at(self,"Run controls reset on a new run. Saved adjustments are saved automatically.",Vector2(67,763),17,Color("dfc384"))

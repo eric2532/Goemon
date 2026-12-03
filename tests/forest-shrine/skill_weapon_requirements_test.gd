@@ -121,7 +121,7 @@ func run():
  p.select_character(36)
  for weapon in ["unarmed","kunai","sword"]:
   equip_weapon(36,weapon);planted();p.active_ability.start_assassination(army.enemy_target(row.id))
-  check(p.active_ability.assassinating()==(weapon=="sword"),"Assassination requires the active katana")
+  check(p.active_ability.assassinating()==(weapon!="kunai"),"Assassination requires an active melee weapon")
  p.active_ability.cancel(true)
  game.queue_free();current_scene=null;paused=false;await frames(4);DirAccess.remove_absolute(ProjectSettings.globalize_path(cfg))
  print("SKILL_WEAPON_REQUIREMENTS_RESULT checks=%d failures=%d"%[checks,failures]);quit(1 if failures else 0)

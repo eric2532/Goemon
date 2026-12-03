@@ -1,12 +1,13 @@
 extends "res://scripts/level_progression.gd"
 
+const XP_PER_LEVEL=16
 var xp_remainder=0
 
 func reset(_direct_levels:bool=false):
 	super.reset(false)
 	xp_remainder=0
 
-static func xp_required(level:int)->int:return 0 if level>=MAX_LEVEL else 16*level
+static func xp_required(level:int)->int:return 0 if level>=MAX_LEVEL else XP_PER_LEVEL*level
 func kills_required()->int:return xp_required(level)
 
 func award_kills(amount:int=1)->int:

@@ -6,6 +6,7 @@ func run():
  create_timer(240).timeout.connect(func():push_error("Stilt prototype source review timed out");quit(2))
  root.size=Vector2i(1200,900);DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(STILT_OUT))
  var paths=["tests/forest-shrine/east_stilt_compounds_source_review.gd","scripts/forest/forest_east_stilt_compounds.gd","scripts/forest/forest_east_region_art.gd","scripts/forest/forest_coastal_mesh.gd","scripts/forest/forest_falan_building_shapes.gd","scripts/forest/forest_original_map_art.gd","scripts/forest/forest_tina_harbor_details.gd","assets/maps/falan/east_region/stilt_compounds/data.json","assets/maps/falan/east_region/stilt_compounds/1233284-native.png","assets/maps/falan/east_region/stilt_compounds/1233284-front.png","assets/maps/falan/east_region/landmarks/surfaces.png","assets/maps/falan/east_region/landmarks/surfaces.gd","assets/maps/original_crossgate/building-surfaces.png"]
+ paths.append_array(["tools/prepare_east_stilt_compounds.py","assets/maps/falan/east_region/stilt_compounds/1233284-surfaces.png"])
  var before=Sources.snapshot(paths);Maps.Art.load_east();var spec:Dictionary=Cottages.data().graphics["1233284"]
  var mesh=Cottages.mesh(1233284);check(mesh==Cottages.mesh(1233284),"Private stilt geometry is cached")
  check(mesh.get_meta("owner_y_conversions")==1,"Private stilt geometry has one canonical owner conversion")

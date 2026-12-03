@@ -11,7 +11,7 @@ func run():
  game.army_runtime.set_process(false);game.army_runtime.set_physics_process(false)
  var groups={}
  for skin in range(82,Pets.COUNT):
-  var category_=Pets.category(skin)
+  var category_=Pets.family(skin)
   if not groups.has(category_):groups[category_]=[]
   groups[category_].append(skin)
  for category_ in groups:

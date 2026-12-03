@@ -1,6 +1,42 @@
 extends RefCounted
 ## Existing whole tree masters or source-traced limbs; called only at map setup.
 const Base=preload("res://scripts/forest/forest_east_region_art.gd")
+const BRANCH_GRID_CACHE="res://assets/maps/falan/east_region/native_trees/branch-grid-masks.json"
+static var branch_grid_cache:Dictionary={}
+
+static func compact_branch_grid(original:Mesh,g:Dictionary,spec:Dictionary)->Mesh:
+ # Existing appearance preparation only; reviewed masks omit wholly transparent8px cells.
+ if branch_grid_cache.is_empty():
+  branch_grid_cache=JSON.parse_string(FileAccess.get_file_as_string(BRANCH_GRID_CACHE))
+  assert(branch_grid_cache.schema==1 and branch_grid_cache.cell_pixels==8 and branch_grid_cache.vertices_per_cell==12,"Regenerate reviewed East branch-grid cache")
+  for entry:Dictionary in branch_grid_cache.records.values():entry.bits=Marshalls.base64_to_raw(entry.mask)
+ var path=str(spec.get("texture_root",Base.ROOT))+str(int(spec.graphic_id))+"-branches.png"
+ if not branch_grid_cache.records.has(path):return original
+ var entry:Dictionary=branch_grid_cache.records[path]
+ assert(entry.graphic_rgba_sha256==g.rgba_sha256 and entry.size==[g.rect[2],g.rect[3]],"Regenerate branch-grid mask after its original graphic changes")
+ var source:Array=original.get_meta("east_cpu_arrays");assert(source.size()>=3)
+ var fine:Array=source[2];var vertices:PackedVector3Array=fine[Mesh.ARRAY_VERTEX]
+ assert(vertices.size()==int(entry.full_grid_cells)*12 and(fine[Mesh.ARRAY_INDEX]==null or fine[Mesh.ARRAY_INDEX].is_empty()),"Reviewed branch grid must retain its original surface/order")
+ var offsets=[];var bits:PackedByteArray=entry.bits
+ for cell in int(entry.full_grid_cells):
+  if bits[cell>>3]&(1<<(cell&7)):offsets.append(cell*12)
+ assert(offsets.size()==int(entry.retained_cells))
+ var trimmed=fine.duplicate()
+ for channel in Mesh.ARRAY_MAX:
+  if channel==Mesh.ARRAY_INDEX or fine[channel]==null:continue
+  var values=fine[channel]
+  if values.is_empty():continue
+  assert(values.size()%vertices.size()==0)
+  var stride=int(values.size()/vertices.size());var retained=values.slice(0,0)
+  for offset:int in offsets:retained.append_array(values.slice(offset*stride,(offset+12)*stride))
+  trimmed[channel]=retained
+ var result=ArrayMesh.new();var arrays=source.duplicate();arrays[2]=trimmed
+ for surface in original.get_surface_count():
+  result.add_surface_from_arrays(original.surface_get_primitive_type(surface),arrays[surface]);result.surface_set_material(surface,original.surface_get_material(surface))
+ for key in original.get_meta_list():result.set_meta(key,original.get_meta(key))
+ result.set_meta("east_cpu_arrays",arrays);result.custom_aabb=original.get_aabb()
+ result.set_meta("east_branch_grid_compacted",{"source_png_sha256":entry.png_sha256,"source_import_sha256":entry.import_sha256,"original_cells":entry.full_grid_cells,"retained_cells":entry.retained_cells,"original_custom_bound":original.get_aabb()})
+ return result
 
 static func mesh(g:Dictionary,spec:Dictionary)->Mesh:
  if spec.kind=="seasonal_tree":return seasonal(g,spec)

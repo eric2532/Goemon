@@ -18,6 +18,9 @@ static func shine_tier(level:int)->int:
 static func is_ex(ticket:Dictionary)->bool:
  return int(ticket.get("skill_level",1))>=MAX_LEVEL
 
+static func assassination_percent(chance:float)->int:
+ return clampi(roundi(chance*100.0),0,99)
+
 static func stats(id:String,level:int)->Dictionary:
  var n=clampi(level,1,MAX_LEVEL)-1
  var l=n+1
@@ -34,7 +37,7 @@ static func stats(id:String,level:int)->Dictionary:
   "random-shot":return {"damage":.85,"count":l+2}
   "qigong":return {"damage":1.5+.2*n,"count":1+floori(l/2.0),"critical_bonus":10.0*floori(l/10.0),"size":growth,"hit_area":growth}
   "moon":return {"damage":1.4+.15*n,"count":3+floori(l/4.0),"size":growth,"hit_area":growth}
-  "assassination":return {"chance":.25+.75*n/29.0,"size":growth}
+  "assassination":return {"chance":.25+.74*n/29.0,"size":growth}
   "kagerou":return {"chance":.25+.74*n/29.0}
   "mirror-image":return {"damage":.85+.05*n,"count":3+floori(l/5.0)}
   "barrage-shadows":return {"damage":1.0+.01*n,"count":1+floori(l/5.0)}

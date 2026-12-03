@@ -36,6 +36,7 @@ func simultaneous_attacks(skin:int):
  copies.dispose();await frames(3);clear_arena()
 
 func movement_case():
+ var movement_area:String=game.model.falan_area;game.model.falan_area="city"
  var p=game.player;p.active_ability.cancel(true);p.attack_chain.reset();p.position=home;p.velocity=Vector3.ZERO
  check(InputMap.action_get_events("sprint").any(func(event):return event is InputEventKey and event.physical_keycode==KEY_SHIFT),"Shift keeps the normal sprint binding")
  p.set_physics_process(true)
@@ -51,6 +52,7 @@ func movement_case():
  check(p.model.current_clip.begins_with("1:"),"Shift release returns to the source walk")
  Input.action_release("move_forward");await frames(3);p.set_physics_process(false)
  check(walk>0 and sprint>walk and released<sprint,"Walking, sprint press and release use existing player controls")
+ game.model.falan_area=movement_area
  p.position=home;p.velocity=Vector3.ZERO
 
 func run():

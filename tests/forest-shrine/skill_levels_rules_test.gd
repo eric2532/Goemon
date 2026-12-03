@@ -19,7 +19,7 @@ func _initialize():
  check(Rules.family("kazi/qigong")==Rules.family("maze/qigong"),"Qi colors share levels")
  check(is_equal_approx(Rules.stats("shin/sure-strike",30).size,1.29),"Approved size growth is one percent per level")
  check(Rules.stats("shin/double-edge",30).get("hit_area",1.0)==1.0,"Double Edge level growth does not enlarge its impact area")
- check(Rules.stats("kazi/assassination",1).chance==.25 and Rules.stats("kazi/assassination",30).chance==1.0,"Assassination endpoints")
+ check(Rules.assassination_percent(Rules.stats("kazi/assassination",1).chance)==25 and Rules.assassination_percent(Rules.stats("kazi/assassination",30).chance)==99,"Assassination trigger chance rises from 25% to 99%")
  check(Rules.stats("kazi/kagerou",1).chance==.25 and Rules.stats("kazi/kagerou",30).chance==.99,"Dodge endpoints")
  for row in [[1,.20,0],[9,.28,0],[10,.29,1],[18,.37,1],[19,.38,2],[27,.46,2],[28,.47,3],[30,.49,4]]:
   var s=Rules.stats("uru/recovery",row[0])

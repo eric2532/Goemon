@@ -46,6 +46,7 @@ func _after_draw():
  retired.tree_exited.connect(_retired,CONNECT_DEFERRED|CONNECT_ONE_SHOT)
 func _retired():
  # Let deferred render-resource retirement finish before callers start combat.
+ if not is_inside_tree():return
  await get_tree().process_frame
  await RenderingServer.frame_post_draw
  if not is_inside_tree():return

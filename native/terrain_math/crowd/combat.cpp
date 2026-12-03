@@ -1,5 +1,6 @@
 #include "guardian_rules.h"
 #include "combat.h"
+#include "survival_chase.h"
 #include "core.h"
 #include <algorithm>
 #include <numeric>
@@ -71,6 +72,7 @@ bool Combat::configure(KitData data,Crowd* crowd){
         }
     };
     find_directional(data_.hound_attacks,hound_directional_);
+    find_directional(data_.hound_casts,hound_cast_directional_);
     find_directional(data_.bear_attacks,bear_directional_);
     find_directional(data_.slime_attacks,slime_directional_);
     for(size_t i=0;i<data_.soldier_kinds.size();++i){const float* row=data_.soldier_profiles.data()+i*6;soldiers_[data_.soldier_kinds[i]]={true,row[0],row[1],row[2],row[3],row[4],row[5]};}
@@ -155,7 +157,7 @@ bool Combat::rescue(Crowd& crowd,int64_t victim_handle,const Hit& incoming,const
         float distance=horizontal(guard->position,foot);
         if(distance<=12&&std::abs(guard->position.y-foot.y)<=3)candidates.push_back({handle,distance});
     }
-    if(victim&&hero&&hero->id==0&&hero->bodyguard&&hero->hp>0&&hero->targetable&&!hero_rescuing_&&horizontal(hero->foot,foot)<=12&&std::abs(hero->foot.y-foot.y)<=3)
+    if(victim&&hero&&hero->id==0&&hero->bodyguard&&hero->hp>0&&hero->targetable&&!hero_rescuing_&&horizontal(hero->foot,foot)<=hero->bodyguard_reach&&std::abs(hero->foot.y-foot.y)<=3)
         candidates.push_back({0,horizontal(hero->foot,foot)});
     std::sort(candidates.begin(),candidates.end(),[](auto a,auto b){return a.distance!=b.distance?a.distance<b.distance:a.handle<b.handle;});
     auto& ground=crowd.allied_terrain;
@@ -173,21 +175,24 @@ bool Combat::rescue(Crowd& crowd,int64_t victim_handle,const Hit& incoming,const
            length(ground.direct_move(from,landing-from,radius,layer)-landing)>.15f||
            length(ground.direct_move(foot,pushed-foot,victim_radius,victim_layer)-pushed)>.15f)continue;
         const int level=std::clamp(guard?guard->bodyguard_level:hero->bodyguard_level,1,30);
-        if(!guard&&hero_bodyguard_bag_level_!=level){hero_bodyguard_bag_level_=level;hero_bodyguard_bag_=0;}
+        const int custom_chance=guard?-1:hero->bodyguard_chance;
+        if(!guard&&(hero_bodyguard_bag_level_!=level||hero_bodyguard_bag_chance_!=custom_chance)){
+            hero_bodyguard_bag_level_=level;hero_bodyguard_bag_chance_=custom_chance;hero_bodyguard_bag_=0;
+        }
         Unit hero_rng;hero_rng.rng=hero_bodyguard_rng_;
         const double draw=random(guard?*guard:hero_rng);if(!guard)hero_bodyguard_rng_=hero_rng.rng;
         auto& bag=guard?guard->bodyguard_bag:hero_bodyguard_bag_;
         bool activates;
-        if(level==1)activates=bag_draw(bag,3,draw)!=0;
+        if(level==1&&custom_chance<0)activates=bag_draw(bag,3,draw)!=0;
         else{
             int remaining=int(bag&255),successes=int(bag>>8);
-            if(!remaining){remaining=100;successes=49+level;}
+            if(!remaining){remaining=100;successes=custom_chance<0?49+level:custom_chance;}
             activates=std::min(remaining-1,int(draw*remaining))<successes;
             bag=uint64_t(remaining-1)|(uint64_t(successes-int(activates))<<8);
         }
         if(!activates)continue;
         Rescue pending;pending.guard=candidate.handle;pending.from=from;pending.to=landing;pending.hit=incoming;pending.hit.intercepted=true;pending.hit.counter=true;
-        pending.hit.amount*=1-.01*(level-1);
+        pending.hit.amount*=1-(!guard&&hero->bodyguard_defense>=0?hero->bodyguard_defense:.01*(level-1));
         pending.external=external;pending.external.kind=EXTERNAL_DAMAGE;pending.external.external_kind=0;pending.external.target_id=0;
         pending.external.source_id=incoming.source_id;pending.external.amount=pending.hit.amount;pending.external.projectile=incoming.projectile;
         pending.external.direction=incoming.direction;pending.external.magical=incoming.magical;pending.external.intercepted=true;
@@ -702,11 +707,13 @@ HitResult Combat::hit(Crowd& crowd,int64_t handle,const Hit& incoming){
     if(incoming.amount<=0||(!incoming.intercepted&&u->invuln>0)||(u->kind==8&&u->team==1&&u->landing_attack&&u->action_active))return result;
     double amount=knight&&u->buff_left>0?std::round(incoming.amount*.5):incoming.amount;
     if(guarded)amount*=.25;
+    if(u->team==0&&incoming.source_id!=u->logical_id)amount*=1-u->survival_defense;
     if(ruby_boss(*u)&&u->ruby_holy_left>0){amount*=.5*(1-random(*u));zombie_cue(*u,RUBY_WARD_BLOCK,RUBY_HOLY_SHIELD,u->ruby_holy_left);}
     if(boss&&u->action!=107){
         auto& state=skullpions_[handle];state.armor+=std::min(incoming.heavy?amount:amount*.15,u->max_hp*.01);amount*=.15;
         if(state.armor>=u->max_hp*.08){state.armor=0;boss_enter(*u,7,u->position);}
     }
+    if(u->team==1&&u->kind==HOUND_KIND)amount*=100./(100.+u->pet_defense);
     double damage=amount*(u->team==1?data_.damage_taken_multiplier:1)/(u->avatar_left>0?1.3:1);
     if(reckless)damage*=1.25;
     if(guardian(*u)&&u->action_active&&(u->guardian_tech==104||u->guardian_tech==105))damage*=u->guardian_tech==104?1.25:1.30;
@@ -918,7 +925,7 @@ const ExternalTarget* Combat::external_target(const Unit& unit) const{
 }
 const Unit* Combat::pet_sequence_target(Crowd& crowd,const Unit& u,Unit& corpse) const{
     auto live=crowd.unit(u.target_handle);
-    if(u.pet_skill!=2&&u.pet_skill!=PET_BEE_FLURRY)return live;
+    if(u.pet_skill!=PET_BEE_FLURRY)return live;
     if(live){
         pet_sequence_targets_[u.handle]={live->handle,live->logical_id,live->position,live->yaw,live->kind,live->pose_row,false,live->body_scale};
         return live;
@@ -1249,13 +1256,15 @@ void Combat::attack_started(const Unit& unit){
 }
 const float* Combat::pet_timeline(const Unit& unit) const{
     int direction=unit.hound_attack_direction<0?4:unit.hound_attack_direction;
-    const auto& attacks=unit.kind==SLIME_KIND?data_.slime_attacks:unit.kind==BEAR_KIND?data_.bear_attacks:data_.hound_attacks;
+    const auto& attacks=unit.kind==SLIME_KIND?data_.slime_attacks:unit.kind==BEAR_KIND?data_.bear_attacks:
+        unit.team==1&&pet_ranged_skill(unit.pet_skill)&&!data_.hound_casts.empty()?data_.hound_casts:data_.hound_attacks;
     return attacks.data()+(unit.pose_row*8+direction)*HOUND_TIMELINE_STRIDE;
 }
 void Combat::pet_cue(const Unit& unit,int sound,double tick){
     sound%=10000;
     if(sound==0)return;
     Event event;event.kind=STATUS_EVENT;event.source_id=unit.logical_id;event.unit_kind=unit.kind;
+    event.source_sound=pet_skin_count(unit.kind)>0&&sound!=HOUND_BLINK_CUE;
     event.position=unit.position;event.action_index=sound==HOUND_BLINK_CUE?HOUND_BLINK_CUE:HOUND_CUE_BASE+sound;event.source_tick=tick;emit(event);
 }
 bool Combat::crowd_melee_enemy(const Unit& u) const{
@@ -1295,7 +1304,8 @@ void Combat::begin(Unit& unit){
     attack_started(unit);
     if(pet_skin_count(unit.kind)){
         // Select the source gesture and its sounds together, once per attack.
-        if(unit.kind==SLIME_KIND?slime_directional_[unit.pose_row]:unit.kind==BEAR_KIND?bear_directional_[unit.pose_row]:hound_directional_[unit.pose_row]){
+        const bool casting=unit.kind==HOUND_KIND&&unit.team==1&&pet_ranged_skill(unit.pet_skill)&&!data_.hound_casts.empty();
+        if(unit.kind==SLIME_KIND?slime_directional_[unit.pose_row]:unit.kind==BEAR_KIND?bear_directional_[unit.pose_row]:casting?hound_cast_directional_[unit.pose_row]:hound_directional_[unit.pose_row]){
             int octant=int(std::round(std::remainder(hound_camera_yaw_-unit.yaw,2*M_PI)*4/M_PI));
             unit.hound_attack_direction=(octant+9)%8;
         }
@@ -1303,14 +1313,14 @@ void Combat::begin(Unit& unit){
         if(attack[2]==0)pet_cue(unit,int(attack[3]),0);
     }
 }
-void Combat::pet_skill_event(Crowd& crowd,const Unit& u,EventKind kind){
+void Combat::pet_skill_event(Crowd& crowd,const Unit& u,EventKind kind,double source_tick){
     const auto* timeline=pet_timeline(u);int contacts=0;
     for(int i=0;i<int(timeline[1]);++i)if(companion_contact_cue(int(timeline[3+i*2])))++contacts;
     Event event;event.kind=kind;event.source_id=u.logical_id;event.ticket_id=u.handle;
     Unit corpse;if(auto target=pet_sequence_target(crowd,u,corpse))event.target_id=target->logical_id;
     event.projectile_id=u.pet_cast_serial;event.action_index=u.pet_skill;event.team=1;event.unit_kind=u.kind;
     event.position=u.position;event.direction=rotated_y({0,0,-1},u.yaw);
-    event.amount=u.pet_skill==PET_BEE_FLURRY?1.0:1.0/std::max(1,contacts);event.source_tick=u.attack_tick/30;emit(event);
+    event.amount=u.pet_skill==PET_BEE_FLURRY?1.0:1.0/std::max(1,contacts);event.source_tick=(source_tick>=0?source_tick:u.attack_tick)/30;emit(event);
 }
 bool Combat::pet_flurry_ready(Crowd& crowd,const Unit& u) const{
     if(u.kind!=HOUND_KIND||u.beast_pet_attacks>=0||u.hound_order==HOUND_HOLD||u.pet_cooldowns[PET_BEE_FLURRY-1]>0||u.pet_mana+1e-8<pet_skill_cost(PET_BEE_FLURRY))return false;
@@ -1878,7 +1888,13 @@ void Combat::before_move(Crowd& crowd,double delta){
         const bool arena_slime=data_.slime_approach_boost&&u.kind==SLIME_KIND;
         const bool player_approach=u.external_kind==0&&!u.target_handle&&u.kind!=4&&u.kind!=17&&u.kind!=18&&
             !habaru_boss(u)&&!zombie_boss(u)&&!grave_boss(u)&&!ruby_boss(u)&&!undersea_boss(u);
-        if(player_approach){
+        const float survival_base=u.kind==SLIME_KIND&&u.pose_row>=0&&size_t(u.pose_row)<data_.survival_chase_speeds.size()?data_.survival_chase_speeds[u.pose_row]:0;
+        if(survival_base>0){
+            // Original contact, facing, wind-up and target selection still decide when to attack.
+            if(reach){u.has_goal=false;u.move_speed=0;continue;}
+            const float stop=profile.range*(geometry?geometry[6]:1);
+            speed=survival_chase_speed(std::max(.05f,survival_base+u.survival_chase_delta),horizontal(u.position,foot),stop,player_approach&&profile.range<8,u.survival_acceleration);
+        }else if(player_approach){
             // Count close pursuits once per tick; distant arrivals do not create their own slowdown.
             float crowding=std::clamp(float(nearby_hero_pursuers_-1)/9.f,0.f,1.f);
             float nearby=(arena_slime?1.5f:1.f)*(1-.65f*crowding);
@@ -1889,6 +1905,7 @@ void Combat::before_move(Crowd& crowd,double delta){
             float approach=std::clamp((horizontal(u.position,foot)-40.f)/80.f,0.f,1.f);
             speed*=1+2*approach*approach*(3-2*approach);
         }
+        if(survival_base<=0&&u.survival_chase_delta!=0)speed=std::max(.05f,speed+u.survival_chase_delta);
         crowd.set_goal(u.handle,u.target_goal,speed);
     }
     // Multiple Codes in one frame coalesce to one retarget pass. A later Code
@@ -1975,6 +1992,25 @@ void Combat::deliver(Crowd& crowd,const Unit& unit,double amount,bool projectile
         external_hit(crowd,event);
     }
 }
+// Warp the clock around the first and last contact while leaving the active hit window intact.
+double survival_attack_ticks(const Unit& u,const float* timeline,double ticks){
+    if(!timeline||(u.survival_windup==1&&u.survival_recovery==1))return ticks;
+    double first=timeline[0],last=first;
+    bool found=false;
+    for(int i=0;i<int(timeline[1]);++i){
+        int cue=int(timeline[3+i*2]);
+        const bool contact=u.kind==HOUND_KIND?companion_contact_cue(cue):
+            (cue>=10000?companion_contact_cue(cue):(cue==135||cue==138||cue==164||cue==165));
+        if(!contact)continue;
+        last=timeline[2+i*2];if(!found){first=last;found=true;}
+    }
+    double tick=u.phase_tick;
+    const double wind=std::min(ticks,std::max(0.0,first-tick)*u.survival_windup);
+    tick+=wind/u.survival_windup;ticks-=wind;
+    const double active=std::min(ticks,std::max(0.0,last-tick));
+    tick+=active;ticks-=active;
+    return tick+ticks/u.survival_recovery-u.phase_tick;
+}
 void Combat::advance(Crowd& crowd,Unit& u,double delta){
     const bool starting=u.just_started;
     if(starting){u.just_started=false;if(!pet_skin_count(u.kind)||pet_timeline(u)[2]!=0)return;}
@@ -1982,6 +2018,7 @@ void Combat::advance(Crowd& crowd,Unit& u,double delta){
     const bool guard_break=u.handle==enemy_guard_break_owner_;
     const bool hound_edge=double_edge&&u.kind==HOUND_KIND;
     double remaining=starting?0:delta*(double_edge?22:30);
+    if(u.team==0&&pet_skin_count(u.kind))remaining=survival_attack_ticks(u,pet_timeline(u),remaining);
     while(u.action_active&&(starting||remaining>1e-9)){
         const auto& kit=soldiers_[u.kind].kit;
         int phase=u.soldier_phase;
@@ -2012,8 +2049,8 @@ void Combat::advance(Crowd& crowd,Unit& u,double delta){
                 if(u.team==1&&u.kind==HOUND_KIND&&u.pet_skill){
                     if(pet_ranged_skill(u.pet_skill)){
                         const auto* enemy=crowd.unit(u.target_handle);
-                        if(enemy&&pet_ranged_contact(crowd,u,*enemy))pet_skill_event(crowd,u,PET_SKILL_CONTACT);
-                    }else if(melee_contact(crowd,u))pet_skill_event(crowd,u,PET_SKILL_CONTACT);
+                        if(enemy&&pet_ranged_contact(crowd,u,*enemy))pet_skill_event(crowd,u,PET_SKILL_CONTACT,start+tick);
+                    }else if(melee_contact(crowd,u))pet_skill_event(crowd,u,PET_SKILL_CONTACT,start+tick);
                     continue;
                 }
                 u.light_recoil_grace=0;
@@ -2208,11 +2245,11 @@ void Combat::advance_enemy_charge(Crowd& crowd,Unit& u,double dt){
     const bool can_hit=hero&&hero->targetable&&hero->hp>0&&!hero->evading;
     const float speed=ENEMY_CHARGE_SPEED*u.slow_factor;
     if(u.action==ENEMY_CHARGE_RECOVERY){
-        if((u.action_time+=dt)+1e-8>=ENEMY_CHARGE_RECOVERY_TIME){u.action_active=false;u.action=u.kind==4?100:data_.actions[0];u.action_time=0;}
+        if((u.action_time+=dt*u.survival_attack_speed)+1e-8>=ENEMY_CHARGE_RECOVERY_TIME){u.action_active=false;u.action=u.kind==4?100:data_.actions[0];u.action_time=0;}
         return;
     }
     if(u.action==ENEMY_CHARGE_WINDUP){
-        u.action_time+=dt*u.attack_slow_factor;
+        u.action_time+=dt*u.attack_slow_factor*u.survival_attack_speed;
         u.phase_tick=std::min(5.0,8*u.action_time);
         if(u.action_time+1e-8>=ENEMY_CHARGE_WINDUP_TIME){u.action=ENEMY_CHARGE_RUSH;u.action_time=0;}
     }else{
@@ -2230,7 +2267,7 @@ void Combat::advance_enemy_charge(Crowd& crowd,Unit& u,double dt){
     }
     if(!can_hit||u.primary_hit||speed<=0||u.attack_slow_factor<=0)return;
     const bool windup=u.action==ENEMY_CHARGE_WINDUP;
-    const double windup_left=windup?(ENEMY_CHARGE_WINDUP_TIME-u.action_time)/u.attack_slow_factor:0;
+    const double windup_left=windup?(ENEMY_CHARGE_WINDUP_TIME-u.action_time)/(u.attack_slow_factor*u.survival_attack_speed):0;
     const double rush_left=ENEMY_CHARGE_RUSH_TIME-(windup?0:u.action_time);
     if(windup_left>.55)return;
     const float crossing=charge_contact(u,*hero,u.position,u.position+u.dash_direction*float(speed*rush_left));
@@ -2249,7 +2286,7 @@ void Combat::warn_melee(Crowd& crowd,const Unit& u,double delta){
     if(u.action==ZOMBIE_CHARGE||u.action==GRAVE_EARTH_WARNING){
         const float radius=u.action==ZOMBIE_CHARGE?ZOMBIE_BLAST_RADIUS:8.f;
         if(horizontal(u.position,hero.foot)<=radius&&std::abs(u.position.y-hero.foot.y)<=(u.action==ZOMBIE_CHARGE?5.f:1.f))
-            warn_hero(crowd,u.logical_id,u.position,(u.action==ZOMBIE_CHARGE?ZOMBIE_FUSE:1.2)-u.action_time-delta);
+            warn_hero(crowd,u.logical_id,u.position,((u.action==ZOMBIE_CHARGE?ZOMBIE_FUSE:1.2)-u.action_time)/u.survival_attack_speed-delta);
         return;
     }
     if(u.target_handle||u.external_kind!=0||u.external_target!=0||u.attack_slow_factor<=0)return;
@@ -2260,11 +2297,11 @@ void Combat::warn_melee(Crowd& crowd,const Unit& u,double delta){
             for(int i=0;i<int(timeline[1]);++i){
                 int cue=int(timeline[3+i*2]);
                 bool contact=u.kind==HOUND_KIND?companion_contact_cue(cue):(cue>=10000?companion_contact_cue(cue):(cue==135||cue==138||cue==164||cue==165));
-                if(contact&&timeline[2+i*2]>u.phase_tick+1e-8){ticks=timeline[2+i*2]-u.phase_tick;break;}
+                if(contact&&timeline[2+i*2]>u.phase_tick+1e-8){ticks=(timeline[2+i*2]-u.phase_tick)*(u.primary_hit?1:u.survival_windup);break;}
             }
         }else ticks=soldiers_[u.kind].kit[u.soldier_phase==MELEE_B?6:5]-u.phase_tick;
     }
-    const double seconds=ticks/((u.kind==HOUND_KIND&&u.action==HABARU_DOUBLE_EDGE?22:30)*u.attack_slow_factor)-delta;
+    const double seconds=ticks/((u.kind==HOUND_KIND&&u.action==HABARU_DOUBLE_EDGE?22:30)*u.attack_slow_factor*u.survival_attack_speed)-delta;
     if(seconds>0&&seconds<=.55&&melee_contact(crowd,u))warn_hero(crowd,u.logical_id,u.position,seconds);
 }
 void Combat::warn_projectile(Crowd& crowd,const Projectile& shot){
@@ -2292,22 +2329,22 @@ void Combat::after_move(Crowd& crowd,double delta){
         if(u.team==0&&enemy_charge_action(u.action)){advance_enemy_charge(crowd,u,u.live_delta);continue;}
         if(u.action==ENEMY_GUARD_BREAK_WINDUP){
             if(u.stun<=0){
-                u.action_time+=u.live_delta*u.attack_slow_factor;
+                u.action_time+=u.live_delta*u.attack_slow_factor*u.survival_attack_speed/u.survival_windup;
                 if(u.action_time+1e-8>=ENEMY_GUARD_BREAK_TIME)begin(u);
             }
             continue;
         }
-        const double attack_delta=u.live_delta*(u.team==1&&u.kind==HOUND_KIND?u.pet_attack_multiplier:1);
+        const double attack_delta=u.live_delta*(u.team==1&&u.kind==HOUND_KIND?u.pet_attack_multiplier:u.survival_attack_speed);
         if(u.pet_skill==PET_BEE_FLURRY){advance_pet_flurry(crowd,u,attack_delta);continue;}
         warn_melee(crowd,u,delta);
         if(u.counter_active){advance_counter(crowd,u,attack_delta);continue;}
-        if(u.action==UNDERSEA_MEDITATION||u.action==UNDERSEA_HAZE){undersea_support(u,u.live_delta);continue;}
-        if(u.action==UNDERSEA_QIGONG){undersea_qigong(crowd,u,delta);continue;}
-        if(u.action==ZOMBIE_CHARGE){zombie_explode(crowd,u,delta);continue;}
-        if(u.action==GUARDIAN_CAST){if(u.live_delta>0&&u.stun<=0)guardian_spell(crowd,u,u.live_delta);continue;}
-        if(ruby_spell_action(u.action)){if(u.live_delta>0&&u.stun<=0)ruby_spell(crowd,u,u.live_delta);continue;}
+        if(u.action==UNDERSEA_MEDITATION||u.action==UNDERSEA_HAZE){undersea_support(u,attack_delta);continue;}
+        if(u.action==UNDERSEA_QIGONG){undersea_qigong(crowd,u,delta*u.survival_attack_speed);continue;}
+        if(u.action==ZOMBIE_CHARGE){zombie_explode(crowd,u,delta*u.survival_attack_speed);continue;}
+        if(u.action==GUARDIAN_CAST){if(u.live_delta>0&&u.stun<=0)guardian_spell(crowd,u,attack_delta);continue;}
+        if(ruby_spell_action(u.action)){if(u.live_delta>0&&u.stun<=0)ruby_spell(crowd,u,attack_delta);continue;}
         if(u.action==GRAVE_EARTH_WARNING){
-            u.action_time+=delta;
+            u.action_time+=delta*u.survival_attack_speed;
             if(u.action_time>=1.2){
                 zombie_cue(u,GRAVE_EARTH_IMPACT,8.0);
                 boss_area(crowd,u,u.position,8.0f/data_.enemy_size,23.0,float(M_PI),false,true);
@@ -2402,12 +2439,12 @@ bool Combat::pet_contact_goal(Crowd& crowd,const Unit& u,const Unit& enemy,Vec3&
     Vec3 away=length(preferred)>.001f?preferred:u.position-enemy.position;away.y=0;away=normalized(away);
     if(length(away)<.001f)away={0,0,1};
     Unit probe;probe.team=u.team;probe.kind=u.kind;probe.pose_row=u.pose_row;probe.target_handle=enemy.handle;
-    if(direct_landing)probe.body_scale=u.body_scale;
+    probe.body_scale=u.body_scale;
     for(float angle:{0.f,1.0471976f,-1.0471976f,2.0943952f,-2.0943952f,float(M_PI)}){
         if(!direct_landing&&angle==float(M_PI))break;
         Vec3 side=rotated_y(away,angle);
         Vec3 contact=enemy_contact(enemy,enemy.position+side*100+Vec3{0,1,0});
-        for(float stand:{u.radius+.15f,u.radius*.7f}){
+        for(float stand:{u.radius+.15f,u.radius*.7f,u.radius*.35f,0.f}){
             Vec3 point=contact+side*stand;point.y=float(ground.height(point.x,point.z,layer));
             if(!finite(point)||std::abs(point.y-enemy.position.y)>=5||!ground.clear(point,u.radius,layer))continue;
             Vec3 toward=enemy.position-point;probe.position=point;probe.yaw=std::atan2(-toward.x,-toward.z);
@@ -2456,12 +2493,18 @@ void Combat::land_beast_pet_rushes(Crowd& crowd){
 }
 bool Combat::pet_surround_goal(Crowd& crowd,Unit& u,const Unit& enemy,Vec3& goal){
     auto& approach=hound_approaches_[uint32_t(u.handle)];
+    if(approach.count==1&&approach.target==enemy.handle){
+        approach.ready=pet_contact_goal(crowd,u,enemy,goal);
+        if(approach.ready){approach.goal=goal;approach.anchor=enemy.position;}
+        return approach.ready;
+    }
     if(approach.count<2||approach.target!=enemy.handle)return false;
     auto& ground=crowd.allied_terrain;int layer=u.support_layer<0?ground.choose_layer(u.position):u.support_layer;
     if(layer<0)return false;
     float stand=(u.radius+.35f)/std::sin(float(M_PI/approach.count));
     Vec3 waiting;bool has_waiting=false;
     Unit probe;probe.team=u.team;probe.kind=u.kind;probe.pose_row=u.pose_row;probe.target_handle=enemy.handle;
+    probe.body_scale=u.body_scale;
     auto first=std::lower_bound(hound_approach_units_.begin(),hound_approach_units_.end(),enemy.handle,[&](uint32_t slot,int64_t target){return hound_approaches_[slot].target<target;});
     for(int attempt=0;attempt<12;++attempt){
         int offset=(attempt+1)/2*(attempt%2?1:-1);
@@ -2526,7 +2569,12 @@ int64_t Combat::guard_enemy(Crowd& crowd,Unit& u,float escort_radius,const std::
     auto eligible=[&](const Unit& other){
         if(other.hp<=0||!inside(other))return false;
         if(summon_landing)return pet_contact_goal(crowd,u,other,*summon_landing,{},true);
-        if((ranged_slots&&pet_ranged_contact(crowd,u,other))||crowd.allied_terrain.reachable(from,other.position,u.radius,layer))return true;
+        if(ranged_slots&&pet_ranged_contact(crowd,u,other))return true;
+        // A reachable root does not establish melee contact with a hovering body.
+        if(escort&&!(hound_order_==HOUND_ATTACK&&hound_focus_target_==other.handle)){
+            Vec3 goal;return pet_contact_goal(crowd,u,other,goal);
+        }
+        if(crowd.allied_terrain.reachable(from,other.position,u.radius,layer))return true;
         Vec3 goal;return escort&&pet_contact_goal(crowd,u,other,goal);
     };
     if(escort&&hound_order_==HOUND_ATTACK&&hound_focus_target_){
@@ -2561,8 +2609,7 @@ int64_t Combat::guard_enemy(Crowd& crowd,Unit& u,float escort_radius,const std::
     std::sort(target_candidates_.begin(),target_candidates_.end(),[&](const TargetCandidate& a,const TargetCandidate& b){return a.priority!=b.priority?a.priority>b.priority:a.distance!=b.distance?a.distance<b.distance:crowd.unit(a.handle)->logical_id<crowd.unit(b.handle)->logical_id;});
     for(auto candidate:target_candidates_){
         auto other=crowd.unit(candidate.handle);
-        const bool reachable=summon_landing?eligible(*other):crowd.allied_terrain.reachable(from,other->position,u.radius,layer)||
-            (ranged_slots&&pet_ranged_contact(crowd,u,*other));
+        const bool reachable=eligible(*other);
         if(reachable){
             if(escort&&candidate.handle!=u.target_handle){
                 auto old=std::find(hound_claims_.begin(),hound_claims_.end(),u.target_handle);
@@ -2798,7 +2845,6 @@ void Combat::hound_guard(Crowd& crowd,Unit& u,double dt){
         Unit corpse;auto foe=pet_sequence_target(crowd,u,corpse);
         if(!u.action_active||!foe||foe->hp<=0){
             u.action_active=false;
-            if(foe==&corpse&&u.pet_combo_left>0){pet_begin(crowd,u);return;}
             Handle next=u.pet_combo_left>0?guard_enemy(crowd,u,32,&u.action_hits):0;
             if(!next&&u.pet_combo_left>0)next=guard_enemy(crowd,u,32);
             if(next){u.target_handle=next;pet_begin(crowd,u);return;}
@@ -2971,7 +3017,7 @@ void Combat::hound_guard(Crowd& crowd,Unit& u,double dt){
             goal=contact-normalized(contact-u.position)*(u.radius*.7f);
         }
         auto& approach=hound_approaches_[uint32_t(u.handle)];bool surrounding=false;
-        if(approach.count>1&&approach.target==enemy->handle){
+        if(approach.count>=1&&approach.target==enemy->handle){
             if(!approach.ready||refresh||horizontal(approach.anchor,enemy->position)>.5f)surrounding=pet_surround_goal(crowd,u,*enemy,goal);
             else {goal=approach.goal;surrounding=true;}
         }

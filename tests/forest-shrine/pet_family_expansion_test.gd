@@ -12,19 +12,19 @@ func run():
  game.set_process(false);game.army_runtime.set_process(false);game.army_runtime.set_physics_process(false)
  game.player.position=Vector3(-150,0,127);game.player.position.y=game.model.surface_height(-150,127)
  var army=game.army_runtime;var groups={}
- for i in range(82,Pets.COUNT):
+ for i in Pets.COUNT:
   if not Pets.listed(i):continue
   var category_=Pets.category(i)
   if not groups.has(category_):groups[category_]=[]
   groups[category_].append(i)
- check(groups.size()==22,"All reviewed pet families, including A/S and sponsor rewards, are selectable")
+ check(Pets.RACES.all(func(race):return groups.has(race)),"All twelve source races include the original and recovered pets")
  for character in game.player.RogueRoster.CROSSGATE:
   game.player.select_character(character);game.show_pet_loadout();await frames()
   check(game.pet_loadout_panel.cards.size()==Pets.COUNT and game.pet_loadout_panel.category_picker.item_count==Pets.categories().size(),"Expanded selection works for Cross Gate fighter "+str(character))
   game.close_pet_loadout();await frames()
  game.player.select_character(34)
  press_p(true);await frames();var panel=game.pet_loadout_panel
- check(panel.cards.size()==Pets.COUNT and panel.cards.all(func(c):return c.icon!=null),"Every existing and new skin has a picker image")
+ check(panel.cards.size()==Pets.COUNT and range(Pets.COUNT).all(func(i):return not Pets.listed(i) or panel.cards[i].icon!=null),"Every existing and new skin has a picker image")
  check(panel.category_picker.item_count==Pets.categories().size(),"Family selector includes all families and the existing effects filter")
  var first_pack:Array[String]=[]
  for category_ in groups:
@@ -56,7 +56,7 @@ func run():
  game.crowd.army.presentation.tick(1.0);game.crowd.present_army(army.render_snapshot(),[]);await capture("mixed-families")
  times.sort();print("EXPANSION_PACK_METRICS pages=",prepared.size()+1," total_pages=",Pets.motions().pages," step_p95_ms=",times[170]," step_max_ms=",times[-1])
  var effects:Array[String]=[]
- for i in range(82,Pets.COUNT):
+ for i in Pets.COUNT:
   if Pets.effect(i) and effects.size()<5:effects.append(Pets.key(i))
  check(game.save_pet_loadout(effects),"Special/event appearance pack saves")
  army.queue_hounds();arrive();check(population()==5,"Five simultaneous effect variants use the same lifecycle")

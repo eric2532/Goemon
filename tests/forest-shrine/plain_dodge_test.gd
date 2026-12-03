@@ -16,7 +16,9 @@ func backstep_boots():
   check(game.save_equipment_loadouts({owner:{"accessory:1":"accessory:21884"}},{},{}),"Equip Backstep Boots for %d"%id)
   var start:Vector3=p.position;var facing:Vector3=p.facing;var health:float=p.hp
   game.update_character_tuning(id,"counter_chance",100)
+  p.mana=p.max_mana-5.
   key();key(false)
+  check(p.mana==p.max_mana,"A successful equipped backstep caps its MP reward at maximum for %d"%id)
   var travel:Vector3=p.model.kagerou_step*p.model.KAGEROU_BACK_TICKS
   if id==p.RogueRoster.KAZI_ID:ordinary_distance=travel.length()
   check(p.timed_dodge.reacting and travel.dot(facing)<0 and p.invuln>0,"Boots start a protected backward step without a warning for %d"%id)
@@ -98,6 +100,11 @@ func run():
  for id in p.RogueRoster.CROSSGATE:
   await settle(id);p.select_character(id)
   check(not p.timed_dodge.shadow_counter_enabled,"Shadow counter is dormant by default for %d"%id)
+  p.mana=5.;p.tick_mana(2.)
+  check(p.mana==6.,"Passive recovery restores 0.5 MP per second for %d"%id)
+  p.mana=5.
+  key();key(false)
+  check(p.mana==5.,"An unprompted Space earns no MP for %d"%id)
   var evade=InputEventKey.new();evade.physical_keycode=KEY_C;evade.pressed=true;root.push_input(evade,true)
   evade.pressed=false;root.push_input(evade,true)
   check(p.dodge_time==0 and p.invuln==0 and not p.timed_dodge.reacting,"C grants no evade or protection for %d"%id)
@@ -121,7 +128,11 @@ func run():
   if id==p.RogueRoster.SHIN_ID:
    p.active_ability.start_basic_attack(p.facing,enemy)
    check(p.active_ability.is_attacking(),"Shin starts a sword attack while a real warning is active")
+  p.mana=5.
   var start:Vector3=p.position;key();key(false)
+  check(p.mana==15.,"A successful Space dodge immediately restores 10 MP for %d"%id)
+  key();key(false);key(true,true);key(false)
+  check(p.mana==15.,"Repeated Space and key echoes cannot duplicate MP for %d"%id)
   check(game.last_sound_voice.get_meta("kind","")=="cg_kagerou_dodge","The accepted dodge plays its existing retreat cue for %d"%id)
   if id==p.RogueRoster.SHIN_ID:
    check(p.timed_dodge.reacting and not p.active_ability.is_attacking() and p.dodge_time==0,"Timed Space cancels Shin's attack and uses the timed step")

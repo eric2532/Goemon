@@ -7,7 +7,7 @@ import sys
 import wave
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/characters/crossgate/hounds"
@@ -98,6 +98,42 @@ def index_frame(image, ox, oy, palette, palettes, unique):
     texture = (image.size, indices)
     unique.setdefault(texture, None)
     return (texture, ox, oy, len(palettes)), palette
+
+
+def index_source_frame(cg, key, clip, frame_index, palette, palettes, unique, ground_shift=0):
+    """Remap the original indexed pixels in Pillow without expanding per-pixel Python tuples."""
+    ident, pack, _ = cg.actor(key)
+    graphic, dx, dy, _ = clip['frames'][frame_index]
+    pixels, embedded, (x, y, width, height) = cg.graphic_data(pack, graphic)
+    colors = ((cg.actor_palette(pack, ident) if clip['high'] else None) or embedded
+              or cg.external_palette(clip['palette'] if clip['flags'] & 4 else 0))
+    image = ImageOps.flip(Image.frombytes('L', (width, height), pixels))
+    x += dx; y += dy
+    if clip['flags'] & 1:
+        image = ImageOps.mirror(image); x = -x - width
+    if clip['flags'] & 2:
+        image = ImageOps.flip(image); y = -y - height
+    counts = image.histogram()
+    used = sorted({(*colors[index], 255) for index, count in enumerate(counts)
+                   if count and 0 < index < len(colors)})
+    if len(palette) + sum(color not in palette for color in used) > 256:
+        palettes.append(list(palette)); palette = {(0, 0, 0, 0): 0}
+    for color in used:
+        palette.setdefault(color, len(palette))
+    lookup = [palette[(*colors[index], 255)] if count and 0 < index < len(colors) else 0
+              for index, count in enumerate(counts)]
+    target = list(palette)
+    assert all(target[lookup[index]] == ((*colors[index], 255) if 0 < index < len(colors) else (0, 0, 0, 0))
+               for index, count in enumerate(counts) if count)
+    image = image.point(lookup)
+    bounds = image.getbbox()
+    if bounds:
+        x += bounds[0]; y += bounds[1]; image = image.crop(bounds)
+    else:
+        image = Image.new('L', (1, 1))
+    texture = (image.size, image.tobytes())
+    unique.setdefault(texture, None)
+    return (texture, x, y - ground_shift, len(palettes)), palette
 
 
 def write_atlas(out, unique, palettes, clip_table, frame_table, page_size, table_width, grouped=False):
@@ -212,10 +248,13 @@ def recover(source):
         else:
             dest.write_bytes(path.read_bytes())
         sounds[sound_id] = dict(spec, goemon_file=str(dest.relative_to(ROOT)))
-    (OUT / "motions.json").write_text(json.dumps({
+    data={
         "variants": variants, "pages": pages, "table_width": TABLE_WIDTH,
         "clip_count": len(clip_table), "frame_count": len(frame_table), "timelines": timelines, "sounds": sounds, "substitutions": substitutions,
-    }, separators=(",", ":")) + "\n")
+    }
+    from crossgate_pet_clocks import apply_source_clock_fixes
+    apply_source_clock_fixes(data,cg,cg_sounds)
+    (OUT / "motions.json").write_text(json.dumps(data,separators=(",", ":")) + "\n")
     print(f"{len(variants)} variants, {len(frame_table)} frame references, {len(unique)} exact indexed frames, {pages} atlas layers.")
 
 

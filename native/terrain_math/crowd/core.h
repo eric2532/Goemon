@@ -48,6 +48,8 @@ struct Unit {
     double joint_until=0,joint_base=0,joint_paid=0;
     double enemy_health_scale=1,enemy_damage_scale=1;
     float body_scale=1;
+    float survival_defense=0,survival_move=1,survival_chase_delta=0,survival_acceleration=1;
+    float survival_windup=1,survival_recovery=1,survival_attack_speed=1;
     mutable std::array<float,7> scaled_geometry{};
     std::array<double,2> ruby_ward_left{};
     std::array<int,2> ruby_ward{},ruby_ward_hits{};
@@ -93,7 +95,7 @@ struct Unit {
     int pet_group_mask=0;
     uint64_t pet_skill_bag=0;
     double pet_mana=0;
-    double pet_health_bonus=0,pet_damage_bonus=0;
+    double pet_health_bonus=0,pet_damage_bonus=0,pet_defense=0;
     double pet_move_multiplier=1,pet_attack_multiplier=1,pet_mana_bonus=0;
     std::array<double,PET_SKILL_COUNT> pet_cooldowns{};
     Vec3 pet_flurry_origin,pet_flurry_side;
@@ -165,6 +167,7 @@ public:
     void finish_step();
     void configure(int capacity,int team_limit);
     Handle spawn(int64_t logical_id,int team,int kind,Vec3 position,double hp,double radius);
+    bool set_survival_balance(Handle handle,const std::vector<float>& values);
     bool set_enemy_scaling(Handle handle,double health_scale,double damage_scale);
     bool set_body_scale(Handle handle,float scale);
     bool set_enemy_escort(Handle handle,Handle leader,int slot);
@@ -179,6 +182,7 @@ public:
     bool set_pet_bodyguard_level(Handle handle,int level);
     bool set_pet_skill_ready(Handle handle,int mask);
     bool set_pet_mana(Handle handle,double mana);
+    bool set_pet_balance(Handle handle,const std::vector<double>& values,bool heal);
     bool set_pet_growth(Handle handle,double health_bonus,double damage_bonus);
     bool set_pet_training(Handle handle,double movement,double attack,double mana_bonus,bool heal);
     bool set_pet_skill_groups(Handle handle,int mask);

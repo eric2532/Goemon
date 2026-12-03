@@ -11,7 +11,7 @@ func run():
  for i in 4:await process_frame
  game.player.select_character(34);game.set_process(false);game.paused=true;paused=true
  game.army_runtime.set_process(false);game.army_runtime.set_physics_process(false)
- var skins=range(Pets.COUNT).filter(func(skin):return Pets.category(skin)==reward_category())
+ var skins=range(Pets.COUNT).filter(func(skin):return Pets.family(skin)==reward_category())
  check(skins.size()==reward_count(),"Every verified "+reward_category()+" reward appearance is prepared")
  for page in range(0,skins.size(),8):
   for state_ in [80,81,82,18]:

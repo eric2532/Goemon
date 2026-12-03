@@ -1,7 +1,6 @@
 extends "res://tests/forest-shrine/pet_attack_skills_test.gd"
 const Catalog=preload("res://scripts/spells/spell_catalog.gd")
-const Skills=preload("res://scripts/spells/skill_balance.gd")
-const REVIEW="res://build/Other Files/Overkill/"
+const REVIEW="res://build/Other Files/Asset Toolkit/Combo Retarget/Sequence Cleanup/"
 var victims:Array[int]=[]
 var samples:Array[int]=[]
 func overkill_step(_dt:float=DT):
@@ -19,9 +18,10 @@ func settle(id:int):
  if is_instance_valid(game.player.active_ability):game.player.active_ability.cancel(true)
  game.army_runtime.clear();game.model.enemies.clear();game.army_runtime.refresh_kits()
  game.player.select_character(id);fresh()
- var p=game.player;p.position=home;p.hp=p.max_hp;p.dodge_time=0;p.impact_pause=0
+ var p=game.player;p.position=home;p.hp=p.max_hp;p.mana=p.max_mana;p.dodge_time=0;p.impact_pause=0
  p.active_ability.clear_cooldowns();game.paused=false;game.ordinary_pause=false
  game.update_character_tuning(id,"critical_chance",0)
+ game.update_character_tuning(id,"accuracy",100)
  game.update_character_tuning(id,"combo_splash_radius",0)
  await driver.advance(25,overkill_step)
 func player_case(id:int,bee:bool,original:bool=false):
@@ -40,9 +40,12 @@ func player_case(id:int,bee:bool,original:bool=false):
  check(kit.is_attacking(),"Fighter %d starts the sequence"%id)
  var expected=5 if bee else int(kit.skill_count(kit.SHIN_COMBO_LIMIT if kit.cast_model().fighter.get("weapon_skills",false) else kit.COMBO_LIMIT,kit.ticket))
  var held=false;var middle=false
+ var contacted=false
  for frame in 700:
   await driver.advance(1,overkill_step)
-  if not held and is_instance_valid(enemy) and enemy.dead and kit.is_attacking():
+  if not contacted and not victims.is_empty():
+   contacted=true;nodes=get_node_count();resources=Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)
+  if bee and not held and is_instance_valid(enemy) and enemy.dead and kit.is_attacking():
    held=true
    nodes=get_node_count();resources=Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)
    check(enemy.sequence_users==1 and not army.valid(handle) and enemy.collision_layer==0,"Lethal contact retires native combat immediately while retaining the body")
@@ -52,8 +55,8 @@ func player_case(id:int,bee:bool,original:bool=false):
   if held and not middle and id==34 and victims.size()==3:
    middle=true;await picture("%s-overkill"%["bee" if bee else "combo"])
   if not kit.is_attacking():break
- var count_=expected
- check(held and victims.size()==count_ and victims.all(func(victim):return victim==target_id),"Fighter %d finishes all %d %s contacts on the defeated target (got %d)"%[id,count_,"bee" if bee else "combo",victims.size()])
+ var count_=expected if bee else 1
+ check((held if bee else contacted) and victims.size()==count_ and victims.all(func(victim):return victim==target_id),"Fighter %d uses %d %s contacts on its only target (got %d)"%[id,count_,"bee" if bee else "combo",victims.size()])
  check(game.kills-kills==1,"Overkill awards exactly one kill")
  check(not kit.is_attacking() and kit.combo_cooldown>0,"Full sequence ends with its cooldown")
  if bee:check(p.global_position.distance_to(start)<.03,"Bee returns to its original position")
@@ -63,6 +66,7 @@ func player_case(id:int,bee:bool,original:bool=false):
  check(get_node_count()<=nodes and Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)<=resources,"Warmed impacts and cleanup release their nodes and resources")
 func pet_case(skill:String):
  var p=game.player;var army=game.army_runtime
+ game.update_character_tuning(Catalog.Roster.KAZI_ID,"accuracy",100)
  p.spell_loadout.interrupt()
  if is_instance_valid(p.active_ability):p.active_ability.cancel(true)
  p.position=home+Vector3.RIGHT*50
@@ -71,20 +75,31 @@ func pet_case(skill:String):
  var ids=[];var kills:int=game.kills
  for skin in skins:
   var at:Vector3=army.unit_state(army.handles[army.HOUND_ID-skin]).position
-  var enemy=spawn(at-home+Vector3.FORWARD*3,1);enemy.freeze_for(1000);ids.append(enemy.forest_id)
+  var enemy=spawn(at-home+Vector3.FORWARD*3);enemy.freeze_for(1000);ids.append(enemy.forest_id)
  victims.clear();army.event_log.clear()
+ var weakened={}
  for frame in 500:
   await driver.advance(1,advance)
+  # Let the native MP-saving rule commit the skill before making its target weak.
+  for event in army.event_log:
+   if event.kind!="pet_skill_started" or weakened.has(event.target_id):continue
+   var handle:int=army.handles.get(int(event.target_id),0)
+   var row:Dictionary=army.unit_state(handle)
+   if not row.is_empty() and row.hp>1:
+    army.apply_hit(handle,{"amount":row.hp-1.0,"accuracy":100.0})
+    weakened[event.target_id]=true
   game.crowd.army.presentation.tick(DT)
   if frame==55:await picture("pets-"+skill.get_file())
  var contacts=army.event_log.filter(func(event):return event.kind=="pet_skill_contact")
- var count_=5 if skill==Pets.Spells.BEE_FLURRY else 3
- for skin in skins:
-  var source=army.HOUND_ID-skin
-  var own=contacts.filter(func(event):return event.source_id==source)
-  var expected=count_ if skill==Pets.Spells.BEE_FLURRY else int(Skills.effective(army.pet_skills.casters[Pets.key(skin)],skill,"count"))*Pets.attack_pattern(skin).contacts.size()
-  check(own.size()==expected and own.all(func(event):return event.target_id==own[0].target_id),"Pet %d completes %d contacts on its one defeated target (got %d)"%[skin,expected,own.size()])
- check(game.kills-kills==5 and ids.all(func(id):return victims.count(id)>1),"Five simultaneous casters finish overkill without extra deaths")
+ if skill==Pets.Spells.BEE_FLURRY:
+  for skin in skins:
+   var source=army.HOUND_ID-skin
+   var own=contacts.filter(func(event):return event.source_id==source)
+   check(own.size()==5 and own.all(func(event):return event.target_id==own[0].target_id),"Pet %d keeps its five Bee Flurry contacts"%skin)
+ else:
+  check(contacts.all(func(event):return ids.has(event.target_id)),"Companion combos stay on the prepared living targets")
+  check(skins.all(func(skin):return army.unit_state(army.handles[army.HOUND_ID-skin]).get("pet_sequence",false)==false),"Companion combos finish when no living target remains")
+ check(game.kills-kills==5 and ids.all(func(id):return victims.count(id)>1 if skill==Pets.Spells.BEE_FLURRY else victims.count(id)==1),"Five simultaneous casters deliver each death once")
  check(game.crowd.army.presentation.corpses.is_empty(),"Pet completion releases all corpse records")
 func cancellation_case():
  await settle(34)

@@ -4,6 +4,13 @@ cd "${0:A:h}"
 mkdir -p bin
 stage="$(mktemp -d /tmp/ed-psx-renderer.XXXXXX)"
 trap 'rm -rf "$stage"' EXIT
+if [[ "${1:-}" == "--windows" ]]; then
+  compiler="${CROSS_GATE_WINDOWS_CXX:-x86_64-w64-mingw32-clang++}"
+  "$compiler" -std=c++17 -O3 -ffp-contract=off -fno-fast-math -fvisibility=hidden \
+    -shared -static -pthread binding.cpp rasterizer.cpp -o "$stage/ed_psx_renderer.windows.x86_64.dll"
+  mv "$stage/ed_psx_renderer.windows.x86_64.dll" bin/ed_psx_renderer.windows.x86_64.dll
+  exit 0
+fi
 if [[ "${1:-}" == "--web" ]]; then
   em++ -std=c++17 -O3 -fvisibility=hidden \
     -pthread -sSIDE_MODULE=2 -sWASM_BIGINT -sSUPPORT_LONGJMP=wasm -Wl,--export=ed_psx_renderer_init \

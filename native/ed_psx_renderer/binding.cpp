@@ -84,7 +84,12 @@ void deinitialize(void*,GDExtensionInitializationLevel level) {
  if(level==GDEXTENSION_INITIALIZATION_SCENE) {unregister_class(library,&class_name);release(class_name);release(parent_name);}
 }
 }
-extern "C" __attribute__((visibility("default"))) GDExtensionBool ed_psx_renderer_init(GDExtensionInterfaceGetProcAddress get_proc,GDExtensionClassLibraryPtr lib,GDExtensionInitialization* init) {
+#ifdef _WIN32
+#define CROSS_GATE_EXPORT __declspec(dllexport)
+#else
+#define CROSS_GATE_EXPORT __attribute__((visibility("default")))
+#endif
+extern "C" CROSS_GATE_EXPORT GDExtensionBool ed_psx_renderer_init(GDExtensionInterfaceGetProcAddress get_proc,GDExtensionClassLibraryPtr lib,GDExtensionInitialization* init) {
  library=lib;
  #define LOAD(variable,type,symbol) variable=reinterpret_cast<type>(get_proc(symbol));if(!variable)return false
  LOAD(name_new,GDExtensionInterfaceStringNameNewWithUtf8Chars,"string_name_new_with_utf8_chars");

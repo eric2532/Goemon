@@ -133,6 +133,7 @@ func run():
   if not shots.is_empty():break
  check(shots.size()==1 and shots[0].kind=="crossgate_boomerang","Actual left click releases the original boomerang (shots %d, mode %s)"%[shots.size(),p.active_ability.mode])
  pool.release_owner(p);p.active_ability.cancel(true)
+ var movement_area:String=game.model.falan_area;game.model.falan_area="city"
  var move=InputEventAction.new();move.action="move_left";move.pressed=true;Input.parse_input_event(move)
  await create_timer(.35).timeout
  check(p.model.current_clip.begins_with("1:"),"Original boomerang walks using the native movement pose")
@@ -145,6 +146,7 @@ func run():
  await create_timer(.25).timeout
  check(p.model.current_clip.begins_with("1:"),"Releasing Shift resumes the walking pose")
  move=InputEventAction.new();move.action="move_left";move.pressed=false;Input.parse_input_event(move);p.set_physics_process(false)
+ game.model.falan_area=movement_area
  game.show_equipment_hub();await frames(3)
  check("weapon:boomerang" in game.equipment_hub.available_items() and "weapon:water-dragon-boomerang" in game.equipment_hub.available_items(),"Equipment exposes distinct original and 水龍 items")
  await picture("original-and-water-equipment")

@@ -1,0 +1,1823 @@
+{
+  "variants": [
+    {
+      "id": 119994,
+      "key": "ch1:459",
+      "clips": [
+        {
+          "action": 0,
+          "direction": 0,
+          "source_index": 0,
+          "duration_ms": 2500,
+          "frames": 21,
+          "sounds": []
+        },
+        {
+          "action": 0,
+          "direction": 1,
+          "source_index": 1,
+          "duration_ms": 2500,
+          "frames": 21,
+          "sounds": []
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "source_index": 2,
+          "duration_ms": 2500,
+          "frames": 21,
+          "sounds": []
+        },
+        {
+          "action": 0,
+          "direction": 3,
+          "source_index": 3,
+          "duration_ms": 2500,
+          "frames": 21,
+          "sounds": []
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "source_index": 4,
+          "duration_ms": 2500,
+          "frames": 21,
+          "sounds": []
+        },
+        {
+          "action": 0,
+          "direction": 5,
+          "source_index": 5,
+          "duration_ms": 2500,
+          "frames": 21,
+          "sounds": []
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "source_index": 6,
+          "duration_ms": 2500,
+          "frames": 21,
+          "sounds": []
+        },
+        {
+          "action": 0,
+          "direction": 7,
+          "source_index": 7,
+          "duration_ms": 2500,
+          "frames": 21,
+          "sounds": []
+        },
+        {
+          "action": 3,
+          "direction": 0,
+          "source_index": 16,
+          "duration_ms": 450,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 3,
+          "direction": 1,
+          "source_index": 17,
+          "duration_ms": 450,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 3,
+          "direction": 2,
+          "source_index": 18,
+          "duration_ms": 450,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 3,
+          "direction": 3,
+          "source_index": 19,
+          "duration_ms": 450,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 3,
+          "direction": 4,
+          "source_index": 20,
+          "duration_ms": 450,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 3,
+          "direction": 5,
+          "source_index": 21,
+          "duration_ms": 450,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 3,
+          "direction": 6,
+          "source_index": 22,
+          "duration_ms": 450,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 3,
+          "direction": 7,
+          "source_index": 23,
+          "duration_ms": 450,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 5,
+          "direction": 0,
+          "source_index": 24,
+          "duration_ms": 1500,
+          "frames": 20,
+          "sounds": [
+            {
+              "id": 296,
+              "file": "sounds/v2monex1.wav",
+              "frame": 0,
+              "flag": 296,
+              "atMs": 0.0
+            },
+            {
+              "id": 318,
+              "file": "sounds/v2mon191.wav",
+              "frame": 11,
+              "flag": 318,
+              "atMs": 825.0
+            },
+            {
+              "id": 0,
+              "frame": 16,
+              "flag": 10000,
+              "atMs": 1200.0,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 5,
+          "direction": 1,
+          "source_index": 25,
+          "duration_ms": 1500,
+          "frames": 20,
+          "sounds": [
+            {
+              "id": 296,
+              "file": "sounds/v2monex1.wav",
+              "frame": 0,
+              "flag": 296,
+              "atMs": 0.0
+            },
+            {
+              "id": 318,
+              "file": "sounds/v2mon191.wav",
+              "frame": 11,
+              "flag": 318,
+              "atMs": 825.0
+            },
+            {
+              "id": 0,
+              "frame": 16,
+              "flag": 10000,
+              "atMs": 1200.0,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 5,
+          "direction": 2,
+          "source_index": 26,
+          "duration_ms": 1500,
+          "frames": 20,
+          "sounds": [
+            {
+              "id": 296,
+              "file": "sounds/v2monex1.wav",
+              "frame": 0,
+              "flag": 296,
+              "atMs": 0.0
+            },
+            {
+              "id": 318,
+              "file": "sounds/v2mon191.wav",
+              "frame": 11,
+              "flag": 318,
+              "atMs": 825.0
+            },
+            {
+              "id": 0,
+              "frame": 16,
+              "flag": 10000,
+              "atMs": 1200.0,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 5,
+          "direction": 3,
+          "source_index": 27,
+          "duration_ms": 1500,
+          "frames": 20,
+          "sounds": [
+            {
+              "id": 296,
+              "file": "sounds/v2monex1.wav",
+              "frame": 0,
+              "flag": 296,
+              "atMs": 0.0
+            },
+            {
+              "id": 318,
+              "file": "sounds/v2mon191.wav",
+              "frame": 11,
+              "flag": 318,
+              "atMs": 825.0
+            },
+            {
+              "id": 0,
+              "frame": 16,
+              "flag": 10000,
+              "atMs": 1200.0,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 5,
+          "direction": 4,
+          "source_index": 28,
+          "duration_ms": 1500,
+          "frames": 20,
+          "sounds": [
+            {
+              "id": 296,
+              "file": "sounds/v2monex1.wav",
+              "frame": 0,
+              "flag": 296,
+              "atMs": 0.0
+            },
+            {
+              "id": 318,
+              "file": "sounds/v2mon191.wav",
+              "frame": 11,
+              "flag": 318,
+              "atMs": 825.0
+            },
+            {
+              "id": 0,
+              "frame": 16,
+              "flag": 10000,
+              "atMs": 1200.0,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 5,
+          "direction": 5,
+          "source_index": 29,
+          "duration_ms": 1500,
+          "frames": 20,
+          "sounds": [
+            {
+              "id": 296,
+              "file": "sounds/v2monex1.wav",
+              "frame": 0,
+              "flag": 296,
+              "atMs": 0.0
+            },
+            {
+              "id": 318,
+              "file": "sounds/v2mon191.wav",
+              "frame": 11,
+              "flag": 318,
+              "atMs": 825.0
+            },
+            {
+              "id": 0,
+              "frame": 16,
+              "flag": 10000,
+              "atMs": 1200.0,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 5,
+          "direction": 6,
+          "source_index": 30,
+          "duration_ms": 1500,
+          "frames": 20,
+          "sounds": [
+            {
+              "id": 296,
+              "file": "sounds/v2monex1.wav",
+              "frame": 0,
+              "flag": 296,
+              "atMs": 0.0
+            },
+            {
+              "id": 318,
+              "file": "sounds/v2mon191.wav",
+              "frame": 11,
+              "flag": 318,
+              "atMs": 825.0
+            },
+            {
+              "id": 0,
+              "frame": 16,
+              "flag": 10000,
+              "atMs": 1200.0,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 5,
+          "direction": 7,
+          "source_index": 31,
+          "duration_ms": 1500,
+          "frames": 20,
+          "sounds": [
+            {
+              "id": 296,
+              "file": "sounds/v2monex1.wav",
+              "frame": 0,
+              "flag": 296,
+              "atMs": 0.0
+            },
+            {
+              "id": 318,
+              "file": "sounds/v2mon191.wav",
+              "frame": 11,
+              "flag": 318,
+              "atMs": 825.0
+            },
+            {
+              "id": 0,
+              "frame": 16,
+              "flag": 10000,
+              "atMs": 1200.0,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 8,
+          "direction": 0,
+          "source_index": 40,
+          "duration_ms": 800,
+          "frames": 4,
+          "sounds": []
+        },
+        {
+          "action": 8,
+          "direction": 1,
+          "source_index": 41,
+          "duration_ms": 800,
+          "frames": 4,
+          "sounds": []
+        },
+        {
+          "action": 8,
+          "direction": 2,
+          "source_index": 42,
+          "duration_ms": 800,
+          "frames": 4,
+          "sounds": []
+        },
+        {
+          "action": 8,
+          "direction": 3,
+          "source_index": 43,
+          "duration_ms": 800,
+          "frames": 4,
+          "sounds": []
+        },
+        {
+          "action": 8,
+          "direction": 4,
+          "source_index": 44,
+          "duration_ms": 800,
+          "frames": 4,
+          "sounds": []
+        },
+        {
+          "action": 8,
+          "direction": 5,
+          "source_index": 45,
+          "duration_ms": 800,
+          "frames": 4,
+          "sounds": []
+        },
+        {
+          "action": 8,
+          "direction": 6,
+          "source_index": 46,
+          "duration_ms": 800,
+          "frames": 4,
+          "sounds": []
+        },
+        {
+          "action": 8,
+          "direction": 7,
+          "source_index": 47,
+          "duration_ms": 800,
+          "frames": 4,
+          "sounds": []
+        },
+        {
+          "action": 10,
+          "direction": 0,
+          "source_index": 56,
+          "duration_ms": 1000,
+          "frames": 13,
+          "sounds": []
+        },
+        {
+          "action": 10,
+          "direction": 1,
+          "source_index": 57,
+          "duration_ms": 1000,
+          "frames": 13,
+          "sounds": []
+        },
+        {
+          "action": 10,
+          "direction": 2,
+          "source_index": 58,
+          "duration_ms": 1000,
+          "frames": 13,
+          "sounds": []
+        },
+        {
+          "action": 10,
+          "direction": 3,
+          "source_index": 59,
+          "duration_ms": 1000,
+          "frames": 13,
+          "sounds": []
+        },
+        {
+          "action": 10,
+          "direction": 4,
+          "source_index": 60,
+          "duration_ms": 1000,
+          "frames": 13,
+          "sounds": []
+        },
+        {
+          "action": 10,
+          "direction": 5,
+          "source_index": 61,
+          "duration_ms": 1000,
+          "frames": 13,
+          "sounds": []
+        },
+        {
+          "action": 10,
+          "direction": 6,
+          "source_index": 62,
+          "duration_ms": 1000,
+          "frames": 13,
+          "sounds": []
+        },
+        {
+          "action": 10,
+          "direction": 7,
+          "source_index": 63,
+          "duration_ms": 1000,
+          "frames": 13,
+          "sounds": []
+        },
+        {
+          "action": 1,
+          "direction": 0,
+          "source_index": 8,
+          "duration_ms": 900,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 1,
+          "direction": 1,
+          "source_index": 9,
+          "duration_ms": 900,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 1,
+          "direction": 2,
+          "source_index": 10,
+          "duration_ms": 900,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 1,
+          "direction": 3,
+          "source_index": 11,
+          "duration_ms": 900,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 1,
+          "direction": 4,
+          "source_index": 12,
+          "duration_ms": 900,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 1,
+          "direction": 5,
+          "source_index": 13,
+          "duration_ms": 900,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 1,
+          "direction": 6,
+          "source_index": 14,
+          "duration_ms": 900,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 1,
+          "direction": 7,
+          "source_index": 15,
+          "duration_ms": 900,
+          "frames": 12,
+          "sounds": []
+        },
+        {
+          "action": 6,
+          "direction": 0,
+          "source_index": 32,
+          "duration_ms": 1500,
+          "frames": 17,
+          "sounds": [
+            {
+              "id": 0,
+              "frame": 10,
+              "flag": 10000,
+              "atMs": 882.3529411764706,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 6,
+          "direction": 1,
+          "source_index": 33,
+          "duration_ms": 1500,
+          "frames": 17,
+          "sounds": [
+            {
+              "id": 0,
+              "frame": 10,
+              "flag": 10000,
+              "atMs": 882.3529411764706,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 6,
+          "direction": 2,
+          "source_index": 34,
+          "duration_ms": 1500,
+          "frames": 17,
+          "sounds": [
+            {
+              "id": 0,
+              "frame": 10,
+              "flag": 10000,
+              "atMs": 882.3529411764706,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 6,
+          "direction": 3,
+          "source_index": 35,
+          "duration_ms": 1500,
+          "frames": 17,
+          "sounds": [
+            {
+              "id": 0,
+              "frame": 10,
+              "flag": 10000,
+              "atMs": 882.3529411764706,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 6,
+          "direction": 4,
+          "source_index": 36,
+          "duration_ms": 1500,
+          "frames": 17,
+          "sounds": [
+            {
+              "id": 0,
+              "frame": 10,
+              "flag": 10000,
+              "atMs": 882.3529411764706,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 6,
+          "direction": 5,
+          "source_index": 37,
+          "duration_ms": 1500,
+          "frames": 17,
+          "sounds": [
+            {
+              "id": 0,
+              "frame": 10,
+              "flag": 10000,
+              "atMs": 882.3529411764706,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 6,
+          "direction": 6,
+          "source_index": 38,
+          "duration_ms": 1500,
+          "frames": 17,
+          "sounds": [
+            {
+              "id": 0,
+              "frame": 10,
+              "flag": 10000,
+              "atMs": 882.3529411764706,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 6,
+          "direction": 7,
+          "source_index": 39,
+          "duration_ms": 1500,
+          "frames": 17,
+          "sounds": [
+            {
+              "id": 0,
+              "frame": 10,
+              "flag": 10000,
+              "atMs": 882.3529411764706,
+              "silent": true
+            }
+          ]
+        },
+        {
+          "action": 9,
+          "direction": 0,
+          "source_index": 48,
+          "duration_ms": 0,
+          "frames": 1,
+          "sounds": []
+        },
+        {
+          "action": 9,
+          "direction": 1,
+          "source_index": 49,
+          "duration_ms": 0,
+          "frames": 1,
+          "sounds": []
+        },
+        {
+          "action": 9,
+          "direction": 2,
+          "source_index": 50,
+          "duration_ms": 0,
+          "frames": 1,
+          "sounds": []
+        },
+        {
+          "action": 9,
+          "direction": 3,
+          "source_index": 51,
+          "duration_ms": 0,
+          "frames": 1,
+          "sounds": []
+        },
+        {
+          "action": 9,
+          "direction": 4,
+          "source_index": 52,
+          "duration_ms": 0,
+          "frames": 1,
+          "sounds": []
+        },
+        {
+          "action": 9,
+          "direction": 5,
+          "source_index": 53,
+          "duration_ms": 0,
+          "frames": 1,
+          "sounds": []
+        },
+        {
+          "action": 9,
+          "direction": 6,
+          "source_index": 54,
+          "duration_ms": 0,
+          "frames": 1,
+          "sounds": []
+        },
+        {
+          "action": 9,
+          "direction": 7,
+          "source_index": 55,
+          "duration_ms": 0,
+          "frames": 1,
+          "sounds": []
+        }
+      ],
+      "attack_directions": [
+        [
+          {
+            "id": 296,
+            "file": "sounds/v2monex1.wav",
+            "frame": 0,
+            "flag": 296,
+            "atMs": 0.0,
+            "contact": false
+          },
+          {
+            "id": 318,
+            "file": "sounds/v2mon191.wav",
+            "frame": 11,
+            "flag": 318,
+            "atMs": 825.0,
+            "contact": false
+          },
+          {
+            "id": 0,
+            "frame": 16,
+            "flag": 10000,
+            "atMs": 1200.0,
+            "silent": true,
+            "contact": true
+          }
+        ],
+        [
+          {
+            "id": 296,
+            "file": "sounds/v2monex1.wav",
+            "frame": 0,
+            "flag": 296,
+            "atMs": 0.0,
+            "contact": false
+          },
+          {
+            "id": 318,
+            "file": "sounds/v2mon191.wav",
+            "frame": 11,
+            "flag": 318,
+            "atMs": 825.0,
+            "contact": false
+          },
+          {
+            "id": 0,
+            "frame": 16,
+            "flag": 10000,
+            "atMs": 1200.0,
+            "silent": true,
+            "contact": true
+          }
+        ],
+        [
+          {
+            "id": 296,
+            "file": "sounds/v2monex1.wav",
+            "frame": 0,
+            "flag": 296,
+            "atMs": 0.0,
+            "contact": false
+          },
+          {
+            "id": 318,
+            "file": "sounds/v2mon191.wav",
+            "frame": 11,
+            "flag": 318,
+            "atMs": 825.0,
+            "contact": false
+          },
+          {
+            "id": 0,
+            "frame": 16,
+            "flag": 10000,
+            "atMs": 1200.0,
+            "silent": true,
+            "contact": true
+          }
+        ],
+        [
+          {
+            "id": 296,
+            "file": "sounds/v2monex1.wav",
+            "frame": 0,
+            "flag": 296,
+            "atMs": 0.0,
+            "contact": false
+          },
+          {
+            "id": 318,
+            "file": "sounds/v2mon191.wav",
+            "frame": 11,
+            "flag": 318,
+            "atMs": 825.0,
+            "contact": false
+          },
+          {
+            "id": 0,
+            "frame": 16,
+            "flag": 10000,
+            "atMs": 1200.0,
+            "silent": true,
+            "contact": true
+          }
+        ],
+        [
+          {
+            "id": 296,
+            "file": "sounds/v2monex1.wav",
+            "frame": 0,
+            "flag": 296,
+            "atMs": 0.0,
+            "contact": false
+          },
+          {
+            "id": 318,
+            "file": "sounds/v2mon191.wav",
+            "frame": 11,
+            "flag": 318,
+            "atMs": 825.0,
+            "contact": false
+          },
+          {
+            "id": 0,
+            "frame": 16,
+            "flag": 10000,
+            "atMs": 1200.0,
+            "silent": true,
+            "contact": true
+          }
+        ],
+        [
+          {
+            "id": 296,
+            "file": "sounds/v2monex1.wav",
+            "frame": 0,
+            "flag": 296,
+            "atMs": 0.0,
+            "contact": false
+          },
+          {
+            "id": 318,
+            "file": "sounds/v2mon191.wav",
+            "frame": 11,
+            "flag": 318,
+            "atMs": 825.0,
+            "contact": false
+          },
+          {
+            "id": 0,
+            "frame": 16,
+            "flag": 10000,
+            "atMs": 1200.0,
+            "silent": true,
+            "contact": true
+          }
+        ],
+        [
+          {
+            "id": 296,
+            "file": "sounds/v2monex1.wav",
+            "frame": 0,
+            "flag": 296,
+            "atMs": 0.0,
+            "contact": false
+          },
+          {
+            "id": 318,
+            "file": "sounds/v2mon191.wav",
+            "frame": 11,
+            "flag": 318,
+            "atMs": 825.0,
+            "contact": false
+          },
+          {
+            "id": 0,
+            "frame": 16,
+            "flag": 10000,
+            "atMs": 1200.0,
+            "silent": true,
+            "contact": true
+          }
+        ],
+        [
+          {
+            "id": 296,
+            "file": "sounds/v2monex1.wav",
+            "frame": 0,
+            "flag": 296,
+            "atMs": 0.0,
+            "contact": false
+          },
+          {
+            "id": 318,
+            "file": "sounds/v2mon191.wav",
+            "frame": 11,
+            "flag": 318,
+            "atMs": 825.0,
+            "contact": false
+          },
+          {
+            "id": 0,
+            "frame": 16,
+            "flag": 10000,
+            "atMs": 1200.0,
+            "silent": true,
+            "contact": true
+          }
+        ]
+      ],
+      "fall_duration": 1.0,
+      "label": "垂釣黑色鯉龍王",
+      "category": "精靈族",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -4.18515245076923,
+        1.2717314076923076,
+        -3.1388643380769228,
+        4.18515245076923,
+        6.994522742307692,
+        3.1388643380769228
+      ],
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_records": [
+        "ch1:459"
+      ],
+      "source_confirmation": "Every reference frame has exact source silhouette and bounded palette/dither correspondence; original client colours retained, not exact GIF RGBA.",
+      "source_evidence": {
+        "manifest": "Category Review/elf-palette-correspondence.json",
+        "references": [
+          {
+            "key": "ch1:459",
+            "id": 119994,
+            "reference": 17,
+            "pet_numbers": [
+              "11777"
+            ],
+            "names": [
+              "垂釣黑色鯉龍王"
+            ],
+            "image_sha256": "f50a2e7513ca2ab1f25ab469cb5eadbb45e91d5bf149b54d0ecad10beb0dd8f7",
+            "reference_url": "https://cdn.gamerch.com/contents/wiki/3759/entry/q4ydK2SF.gif",
+            "full_reference_coverage": true,
+            "coverage": [
+              {
+                "reference_frame": 0,
+                "source_clip": 4,
+                "source_frame": 0,
+                "mirrored": false,
+                "max_rgb_channel_error": 66,
+                "rgb_rms_error": 5.120359238024246,
+                "mean_rgb_error": 2.726711009341039
+              },
+              {
+                "reference_frame": 1,
+                "source_clip": 4,
+                "source_frame": 1,
+                "mirrored": false,
+                "max_rgb_channel_error": 66,
+                "rgb_rms_error": 5.176658429380987,
+                "mean_rgb_error": 2.735540838852097
+              },
+              {
+                "reference_frame": 2,
+                "source_clip": 4,
+                "source_frame": 2,
+                "mirrored": false,
+                "max_rgb_channel_error": 60,
+                "rgb_rms_error": 5.136070320680035,
+                "mean_rgb_error": 2.7366027809094327
+              },
+              {
+                "reference_frame": 3,
+                "source_clip": 4,
+                "source_frame": 3,
+                "mirrored": false,
+                "max_rgb_channel_error": 82,
+                "rgb_rms_error": 5.16112868098523,
+                "mean_rgb_error": 2.7034480113527404
+              },
+              {
+                "reference_frame": 4,
+                "source_clip": 4,
+                "source_frame": 4,
+                "mirrored": false,
+                "max_rgb_channel_error": 81,
+                "rgb_rms_error": 5.1383942410330565,
+                "mean_rgb_error": 2.7160379183594507
+              },
+              {
+                "reference_frame": 5,
+                "source_clip": 4,
+                "source_frame": 5,
+                "mirrored": false,
+                "max_rgb_channel_error": 81,
+                "rgb_rms_error": 5.152134864885352,
+                "mean_rgb_error": 2.734903240848683
+              },
+              {
+                "reference_frame": 6,
+                "source_clip": 4,
+                "source_frame": 6,
+                "mirrored": false,
+                "max_rgb_channel_error": 56,
+                "rgb_rms_error": 5.1263426551283215,
+                "mean_rgb_error": 2.715815931941222
+              },
+              {
+                "reference_frame": 7,
+                "source_clip": 4,
+                "source_frame": 7,
+                "mirrored": false,
+                "max_rgb_channel_error": 63,
+                "rgb_rms_error": 5.079407907361186,
+                "mean_rgb_error": 2.685554914406617
+              },
+              {
+                "reference_frame": 8,
+                "source_clip": 4,
+                "source_frame": 8,
+                "mirrored": false,
+                "max_rgb_channel_error": 77,
+                "rgb_rms_error": 5.059588266624275,
+                "mean_rgb_error": 2.650689329556185
+              },
+              {
+                "reference_frame": 9,
+                "source_clip": 4,
+                "source_frame": 9,
+                "mirrored": false,
+                "max_rgb_channel_error": 62,
+                "rgb_rms_error": 4.8739736901957755,
+                "mean_rgb_error": 2.613479496548924
+              },
+              {
+                "reference_frame": 10,
+                "source_clip": 4,
+                "source_frame": 10,
+                "mirrored": false,
+                "max_rgb_channel_error": 62,
+                "rgb_rms_error": 4.934464700995225,
+                "mean_rgb_error": 2.6598787614795456
+              },
+              {
+                "reference_frame": 11,
+                "source_clip": 4,
+                "source_frame": 11,
+                "mirrored": false,
+                "max_rgb_channel_error": 76,
+                "rgb_rms_error": 4.837919569324337,
+                "mean_rgb_error": 2.6318233375868423
+              },
+              {
+                "reference_frame": 12,
+                "source_clip": 4,
+                "source_frame": 12,
+                "mirrored": false,
+                "max_rgb_channel_error": 65,
+                "rgb_rms_error": 4.972509273198613,
+                "mean_rgb_error": 2.656069567666526
+              },
+              {
+                "reference_frame": 13,
+                "source_clip": 4,
+                "source_frame": 13,
+                "mirrored": false,
+                "max_rgb_channel_error": 64,
+                "rgb_rms_error": 4.958106205786289,
+                "mean_rgb_error": 2.63748031496063
+              },
+              {
+                "reference_frame": 14,
+                "source_clip": 4,
+                "source_frame": 14,
+                "mirrored": false,
+                "max_rgb_channel_error": 65,
+                "rgb_rms_error": 4.917473229063395,
+                "mean_rgb_error": 2.6378188398232245
+              },
+              {
+                "reference_frame": 15,
+                "source_clip": 4,
+                "source_frame": 15,
+                "mirrored": false,
+                "max_rgb_channel_error": 73,
+                "rgb_rms_error": 5.013727972948953,
+                "mean_rgb_error": 2.6446327092702995
+              },
+              {
+                "reference_frame": 16,
+                "source_clip": 4,
+                "source_frame": 16,
+                "mirrored": false,
+                "max_rgb_channel_error": 73,
+                "rgb_rms_error": 4.900155403304833,
+                "mean_rgb_error": 2.606761071775649
+              },
+              {
+                "reference_frame": 17,
+                "source_clip": 4,
+                "source_frame": 17,
+                "mirrored": false,
+                "max_rgb_channel_error": 65,
+                "rgb_rms_error": 5.002312731570969,
+                "mean_rgb_error": 2.6549609810479375
+              },
+              {
+                "reference_frame": 18,
+                "source_clip": 4,
+                "source_frame": 18,
+                "mirrored": false,
+                "max_rgb_channel_error": 71,
+                "rgb_rms_error": 5.031955351990867,
+                "mean_rgb_error": 2.6840394295302015
+              },
+              {
+                "reference_frame": 19,
+                "source_clip": 4,
+                "source_frame": 19,
+                "mirrored": false,
+                "max_rgb_channel_error": 49,
+                "rgb_rms_error": 4.89047052414204,
+                "mean_rgb_error": 2.6316327970646345
+              },
+              {
+                "reference_frame": 20,
+                "source_clip": 4,
+                "source_frame": 20,
+                "mirrored": false,
+                "max_rgb_channel_error": 74,
+                "rgb_rms_error": 5.070408825835676,
+                "mean_rgb_error": 2.701615811873332
+              }
+            ],
+            "source_decode_gaps": []
+          }
+        ]
+      },
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Provisional existing blue Gyarados fit preserved: all800 original frames share alpha, source origins and clocks. Original BlueCG world size unverified.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -146,
+            -117,
+            72,
+            -13
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 10,
+          "bounds": [
+            -142,
+            -107,
+            80,
+            -6
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 20,
+          "bounds": [
+            -147,
+            -117,
+            72,
+            -15
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -113,
+            -108,
+            66,
+            -13
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 10,
+          "bounds": [
+            -110,
+            -106,
+            62,
+            -7
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 20,
+          "bounds": [
+            -114,
+            -107,
+            66,
+            -13
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -43,
+            -104,
+            42,
+            -14
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 10,
+          "bounds": [
+            -43,
+            -119,
+            36,
+            -5
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 20,
+          "bounds": [
+            -43,
+            -104,
+            42,
+            -13
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "ground_shift": 0,
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "source_key": "ch1:459",
+      "pet_number": "11777",
+      "pet_profile": {
+        "name": "垂釣黑色鯉龍王",
+        "published_name": "垂钓黑色鲤龙王",
+        "pet_number": "11777",
+        "reference": "https://wiki.biligame.com/bluecg/垂钓黑色鲤龙王",
+        "page_id": 4499,
+        "revision": 24885,
+        "modified": "2025-06-03T14:41:36Z",
+        "fields": {
+          "编号": "11777",
+          "卡片等级": "",
+          "宠物图片": "垂钓黑色鲤龙王.gif",
+          "宠物名称": "垂钓黑色鲤龙王",
+          "种族": "精灵族",
+          "地属性": "20",
+          "水属性": "80",
+          "火属性": "0",
+          "风属性": "0",
+          "体力档": "42",
+          "力量档": "23",
+          "强度档": "17",
+          "速度档": "23",
+          "魔法档": "10",
+          "总档": "115",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "不可骑乘",
+          "技能栏": "9",
+          "一级获得方式": "2024暑期活动-[[盛夏捕获祭]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "motion_key": "ch1:459",
+      "source_pet_data": {
+        "file": "godot/assets/exploration/pet-data.json",
+        "identity": "unresolved",
+        "default": "",
+        "classicBirthSkills": [],
+        "profiles": [],
+        "selected_pet_number": "11777",
+        "archived_pet_profile": {
+          "name": "垂釣黑色鯉龍王",
+          "published_name": "垂钓黑色鲤龙王",
+          "pet_number": "11777",
+          "reference": "https://wiki.biligame.com/bluecg/垂钓黑色鲤龙王",
+          "page_id": 4499,
+          "revision": 24885,
+          "modified": "2025-06-03T14:41:36Z",
+          "fields": {
+            "编号": "11777",
+            "卡片等级": "",
+            "宠物图片": "垂钓黑色鲤龙王.gif",
+            "宠物名称": "垂钓黑色鲤龙王",
+            "种族": "精灵族",
+            "地属性": "20",
+            "水属性": "80",
+            "火属性": "0",
+            "风属性": "0",
+            "体力档": "42",
+            "力量档": "23",
+            "强度档": "17",
+            "速度档": "23",
+            "魔法档": "10",
+            "总档": "115",
+            "一级倍率": "",
+            "命中": "",
+            "闪躲": "",
+            "必杀": "",
+            "反击": "",
+            "抗毒": "",
+            "抗昏睡": "",
+            "抗石化": "",
+            "抗酒醉": "",
+            "抗混乱": "",
+            "抗遗忘": "",
+            "骑乘速度": "不可骑乘",
+            "技能栏": "9",
+            "一级获得方式": "2024暑期活动-[[盛夏捕获祭]]",
+            "盗窃物图片": "",
+            "盗窃物名称": "",
+            "等级": "",
+            "类型": "",
+            "属性": "",
+            "描述": "",
+            "其他": "",
+            "魔物分布": "暂无魔物分布数据",
+            "改造1": "",
+            "改造2": "",
+            "改造3": "",
+            "改造4": "",
+            "改造5": "",
+            "觉醒1": "",
+            "觉醒2": "",
+            "觉醒3": "",
+            "觉醒4": "",
+            "觉醒5": ""
+          },
+          "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+        }
+      },
+      "behavior_basis": "Existing native Goemon acquisition, equipped skill loadouts and commands; original turn-based server AI is not recovered client behavior. This selectable pet-number identity preserves its archived stats/innates as source facts; gameplay uses existing Goemon combat stats and shared equipped skills. Original server formulas and innate behavior are not implemented as source-identical.",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_elf_recovery_002/portraits.png",
+      "portrait_cell": 0
+    }
+  ],
+  "pages": 8,
+  "actions": [
+    0,
+    3,
+    5,
+    8,
+    10,
+    1,
+    2,
+    6,
+    9,
+    4,
+    7
+  ],
+  "table_width": 512,
+  "clip_count": 88,
+  "frame_count": 800,
+  "timelines": [
+    45.0,
+    3,
+    0.0,
+    20296,
+    24.75,
+    20318,
+    36.0,
+    10000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    45.0,
+    3,
+    0.0,
+    20296,
+    24.75,
+    20318,
+    36.0,
+    10000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    45.0,
+    3,
+    0.0,
+    20296,
+    24.75,
+    20318,
+    36.0,
+    10000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    45.0,
+    3,
+    0.0,
+    20296,
+    24.75,
+    20318,
+    36.0,
+    10000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    45.0,
+    3,
+    0.0,
+    20296,
+    24.75,
+    20318,
+    36.0,
+    10000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    45.0,
+    3,
+    0.0,
+    20296,
+    24.75,
+    20318,
+    36.0,
+    10000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    45.0,
+    3,
+    0.0,
+    20296,
+    24.75,
+    20318,
+    36.0,
+    10000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    45.0,
+    3,
+    0.0,
+    20296,
+    24.75,
+    20318,
+    36.0,
+    10000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "sounds": {
+    "296": {
+      "file": "sounds/v2monex1.wav",
+      "source": "NewClient.7z/bin/se/v2monex1.wav",
+      "sha256": "112a66ac70abeb2bc0d3bcee2f917972282ba024519f1cc4813fcb7b79fcaad2",
+      "pcmSha256": "713de4004e90260e8c8e03b2128d468b866ed82505db99af277a6fa8582265c7",
+      "channels": 1,
+      "sampleWidth": 2,
+      "sampleRate": 22050,
+      "frames": 23769,
+      "goemon_file": "assets/audio/crossgate/bluecg_elf_recovery_002/v2monex1.wav"
+    },
+    "318": {
+      "file": "sounds/v2mon191.wav",
+      "source": "NewClient.7z/bin/se/v2mon191.wav",
+      "sha256": "fff60a57d3adc538118315daf50af4fc5649ea6a32bf9703137d675d8a832eb5",
+      "pcmSha256": "73f858f2eff2ae479ad32c3b16f3c22ff092b5453b5273840d3e574a6ef5a6ad",
+      "channels": 1,
+      "sampleWidth": 2,
+      "sampleRate": 22050,
+      "frames": 23036,
+      "goemon_file": "assets/audio/crossgate/bluecg_elf_recovery_002/v2mon191.wav"
+    }
+  },
+  "source_stream_extensions": [
+    {
+      "magic": "db03",
+      "length": 26188,
+      "sha256": "54797b8cff4adeb21566c77797246865ae5b5584faf1250767103a9350e22acc",
+      "proof": "build/Other Files/Asset Toolkit/Blue Cross Gate Pets/dragon-391529-intact-duplicate-proof.json"
+    }
+  ],
+  "timeline_stride": 42
+}

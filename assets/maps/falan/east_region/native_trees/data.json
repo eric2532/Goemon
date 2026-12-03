@@ -5736,7 +5736,7 @@
     "assets/maps/original_crossgate/university/catalog.json": "3fb16095671047cec17293370fbed92825ae1c0f023d120dfb6af256f9aea518",
     "assets/maps/falan/sokia/fixed/catalog.json": "f48e550e36117b96cc5ca02912fc16c38f803843c38c75834e93c0ecc9d5bf39",
     "assets/maps/original_crossgate/elsa/catalog.json": "27dd26c1d446649ac34df80d0dcc94bf812a5932a7fe9fc7794b513f87230861",
-    "assets/maps/original_crossgate/east/catalog.json": "e9d6bd892ae87d44cd771be9ce6356e3ab45fc697542b7ecade8922f97f0ff52"
+    "assets/maps/original_crossgate/east/catalog.json": "554a2dbae3de1aaae3b05f5bde293c5c5d01054f5f68cc1d8efd3fa85379e0bc"
   },
   "scope": "Private source-fit candidate. East object-layer only after existing contextual owners. No source planes, navigation, colliders, actors, shared masters or original paint changed."
 }

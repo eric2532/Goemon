@@ -159,11 +159,12 @@ func _ready():
   icon(CURRENT_STATS[i],Rect2(400,y,18,18),CURRENT_TITLES[i])
   var value=text("",427,y-1,149,true,PAPER,13);value.mouse_filter=Control.MOUSE_FILTER_PASS;value.tooltip_text=CURRENT_TITLES[i];value.accessibility_name=CURRENT_TITLES[i];values.append(value)
  text("PER LEVEL",20,379,90,false,GOLD,10)
- var bonuses=[["vitality","+20"],["attack","+3%"],["magic_power","+3%"],["defense","+2"],["magic_defense","+2"],["point","+1"]]
- for i in bonuses.size():
+ var gain_icons=["vitality","attack","magic_power","defense","magic_defense","point"]
+ for i in Progression.SHARED_LEVEL_KEYS.size():
   var x=116+i*78
-  icon(bonuses[i][0],Rect2(x,377,20,20),"Automatic bonus per level")
-  text(bonuses[i][1],x+27,378,60,false,PAPER,13)
+  var gain=game.model.team_progression.level_gain_text(Progression.SHARED_LEVEL_KEYS[i])
+  icon(gain_icons[i],Rect2(x,377,20,20),gain+" per level")
+  text(gain,x+27,378,60,false,PAPER,13)
  skills_content=Control.new();panel.add_child(skills_content);content=skills_content
  for i in 6:
   var x=20+(i%3)*190;var y=134+(i/3)*120
@@ -216,7 +217,7 @@ func make_equipment_stats():
  icon("point",Rect2(16,73,24,24),"Points for character stat upgrades")
  point_label=text("",49,69,74,false,GOLD,23);text("AVAILABLE STAT POINTS",122,77,202,false,GOLD,11)
  content=null
- pet_growth_note=text("HP, MP and attack grow with each level.",16,77,308,false,GOLD,12);pet_growth_note.hide()
+ pet_growth_note=text("Stats grow from each pet’s saved level gains.",16,77,308,false,GOLD,12);pet_growth_note.hide()
  fill(Rect2(16,106,308,1),Color("485055"))
  overview_content=Control.new();overview_content.name="CombatStats";panel.add_child(overview_content);content=overview_content
  var order=[0,2,3,5,10,1,4,6,7,8,9,11]
@@ -277,6 +278,7 @@ func make_equipment_stats():
   ["speed","dodge_chance","Move","Base move speed before escort/catch-up adjustments"],
   ["contacts","attack","Hits","Contacts in the recovered attack sequence"],
   ["duration","attack_speed","Duration","Recovered attack animation duration in seconds"],
+  ["defense","defense","Defense","Incoming damage is multiplied by 100 / (100 + Defense)"],
  ]
  for i in rows.size():
   var x=16+(i%2)*160;var y=191+(i/2)*34;var row=rows[i]
@@ -325,7 +327,7 @@ func refresh_attack_damage(p:Hero):
  var primary:String=p.accessory_bonuses.get("primary","")
  if p.RogueRoster.is_crossgate_fighter(p.character_id):
   if p.model.beast_master:
-   amount=Skills.BASIC_ATTACK_DAMAGE*p.base_character_attack_multiplier()
+   amount=(Skills.BASIC_ATTACK_DAMAGE+p.level_attack_bonus())*p.base_character_attack_multiplier()
    unit="Dagger";defense_note="before enemy defense"
   elif primary=="fire":
    var id="kazi/fire"
@@ -375,6 +377,7 @@ func refresh_pet_stats():
   pet_state.text+=" · %s / %d XP"%[String.num(pet_profile.xp,1),pet_profile.xp_required] if pet_profile.xp_required>0 else " · MAX LEVEL"
   pet_values.damage.text="%.1f"%pet_profile.damage;pet_values.contacts.text=str(pet_profile.contacts)
   pet_values.duration.text="%.2fs"%pet_profile.duration;pet_values.speed.text="%.1f"%pet_profile.speed
+  pet_values.defense.text="%.1f"%pet_profile.get("defense",0.0)
   pet_values.attack_speed.text="%.1f×"%pet_profile.attack_speed
   pet_values.dodge_chance.text="%.0f%%"%(100*pet_profile.dodge_chance)
   pet_values.counter_chance.text="%.0f%%"%(100*pet_profile.counter_chance)
@@ -400,7 +403,7 @@ func refresh():
  point_label.text=str(progression.stat_points)
  var index=0
  for id in Progression.STAT_NAMES:
-  ranks[index].text=str(progression.stat_ranks[id]);ranks[index].mouse_filter=Control.MOUSE_FILTER_PASS;ranks[index].tooltip_text="Points spent: %d\nFood boosts (this run): %d"%[progression.stat_ranks[id],progression.food_ranks.get(id,0)];buttons[id].disabled=progression.stat_points<=0 or (id in ["critical_chance","dodge_chance","counter_chance"] and p.combat_tuning(id)>=100);index+=1
+  ranks[index].text=str(progression.stat_ranks[id]);ranks[index].mouse_filter=Control.MOUSE_FILTER_PASS;ranks[index].tooltip_text="Points spent: %d\nFood boosts (20 sec): %d"%[progression.stat_ranks[id],progression.food_ranks.get(id,0)];buttons[id].disabled=progression.stat_points<=0 or (id in ["critical_chance","dodge_chance","counter_chance"] and p.combat_tuning(id)>=100);index+=1
  var totals=[p.max_hp,p.health_regeneration(),p.damage_multiplier(),p.magic_damage_multiplier(),p.attack_speed_multiplier(),progression.stat_defense()+p.extra_defense(),100*(1-progression.stat_incoming_multiplier(p.extra_defense())),p.combat_tuning("critical_chance"),p.effective_dodge_chance(),p.combat_tuning("counter_chance"),progression.stat_magic_defense()+p.extra_defense(true),p.combat_tuning("accuracy")]
  for i in values.size():
   values[i].text=CURRENT_FORMATS[i]%totals[i];values[i].accessibility_description=values[i].text
@@ -410,7 +413,8 @@ func refresh():
   totals[3]=p.base_magic_damage()
   totals[4]*=100.0
   for i in overview_values:
-   overview_values[i].text=OVERVIEW_FORMATS[i]%roundi(totals[i]);overview_values[i].accessibility_description=overview_values[i].text
+   overview_values[i].text="%s / sec"%String.num(totals[i],2).trim_suffix(".0") if i==1 else OVERVIEW_FORMATS[i]%roundi(totals[i])
+   overview_values[i].accessibility_description=overview_values[i].text
   return
  skill_ids=Skills.active_slots(p)
  var slots=p.spell_loadout.slots_for(p.character_id)

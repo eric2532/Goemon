@@ -40,7 +40,7 @@ func run():
  driver=load("res://tests/forest-shrine/physics_step_driver.gd").new();driver.process_mode=Node.PROCESS_MODE_ALWAYS;root.add_child(driver)
  root.title="Goemon Character and Enemy Balance Verification";root.grab_focus()
  game.show_settings(false);await settle();await capture_menu("settings")
- check(control("EnemyBalanceButton")!=null,"Settings exposes Enemy Balance beside Character Balance")
+ check(control("EnemyBalanceButton")==null and control("CharacterBalanceButton")==null,"Settings hides both legacy balance editors")
  for id in Balance.Roster.PLAYABLE_IDS:
   game.show_character_balance(false,id);await settle()
   check(control("BalanceCharacter").item_count==Balance.Roster.PLAYABLE_IDS.size() and control("Balance_jump_height")!=null,"Fighter %d has jump height in the balance editor"%id)
@@ -80,7 +80,7 @@ func run():
  game.show_enemy_balance(false,18);await capture_menu("enemy-balance")
  var escape=InputEventAction.new();escape.action="pause";escape.pressed=true
  game._input(escape);await settle()
- check(control("EnemyBalanceButton")!=null,"Escape returns Enemy Balance to Settings")
+ check(control("SoundStudioButton")!=null,"Escape returns Enemy Balance to Settings")
  game.resume();game.start_wave();game.model.waves.spawn_clock=100000
  check(game.model.balance.enemy_profiles==game.core_balance.enemy_profiles,"The next wave applies AI profiles")
  var payload=Kits.from_model(game.model)

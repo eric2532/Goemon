@@ -131,7 +131,7 @@ int main(){
    }
    c.combat.clear_events();if(started&&c.unit(h)->pet_skill==0)break;
   }
-  assert(hit.size()==1&&contacts==16);++checks;
+  assert(hit.size()==8&&contacts==8);++checks;
   c.combat.set_targets({},0,0,HOUND_HOLD,1);c.step(1.0/hz);
   assert(c.unit(h)->pet_combo_left==0&&c.unit(h)->pet_skill==0);++checks;
  }

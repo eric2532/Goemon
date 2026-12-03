@@ -61,6 +61,7 @@ func accessory_picture(stem:String):
  check(root.get_texture().get_image().save_png(ACCESSORY_OUT+stem+".png")==OK,"Captured "+stem)
 
 func measured_speed(sprinting:bool)->float:
+ var movement_area:String=game.model.falan_area;game.model.falan_area="city"
  var p=game.player
  reset_case();p.smoke_mode=true;p.smoke_move=Vector2.RIGHT
  if sprinting:Input.action_press("sprint")
@@ -69,6 +70,7 @@ func measured_speed(sprinting:bool)->float:
   await physics_frame
  var speed=Vector2(p.velocity.x,p.velocity.z).length()
  Input.action_release("sprint");p.smoke_move=Vector2.ZERO;p.velocity=Vector3.ZERO
+ game.model.falan_area=movement_area
  return speed
 
 func speed_shoes():

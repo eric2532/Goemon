@@ -704,35 +704,35 @@
       ],
       "source_foot_samples": [
         [
-          33,
-          390
+          175,
+          412
         ],
         [
-          120,
-          339
+          259,
+          337
         ],
         [
-          -94,
-          314
+          39,
+          325
         ]
       ],
       "fitted_foot_ring_center_xz": [
-        -6.6968885490679195,
-        0.2254394792382917
+        -2.0260773646333106,
+        7.92667280671693
       ],
       "floor_center_pixel": [
-        16.97120992181732,
-        307.3786242264497
+        148.9396847155586,
+        331.62200137080197
       ],
-      "floor_level_pixels": 54,
+      "floor_level_pixels": 75,
       "body": {
         "base": [
-          16.97120992181732,
-          253.3786242264497
+          148.9396847155586,
+          256.62200137080197
         ],
-        "level_pixels": 54,
-        "height_pixels": 92,
-        "diameter": 205,
+        "level_pixels": 75,
+        "height_pixels": 71,
+        "diameter": 224,
         "material": "timber",
         "window": "tree_window",
         "profile": [
@@ -756,8 +756,8 @@
       },
       "roof": {
         "base": [
-          16.97120992181732,
-          161.3786242264497
+          148.9396847155586,
+          185.62200137080197
         ],
         "level_pixels": 146,
         "height_pixels": 112,
@@ -796,103 +796,141 @@
       },
       "pilings": [
         [
-          33,
-          390
+          175,
+          412
         ],
         [
-          120,
-          339
+          259,
+          337
         ],
         [
-          -94,
-          314
+          39,
+          325
         ]
       ],
       "stairs": {
         "near": [
           [
-            -103,
-            352
+            27,
+            366
           ],
           [
-            -88,
-            368
+            59,
+            386
           ]
         ],
         "far": [
           [
-            -69,
-            299
+            60,
+            316
           ],
           [
-            -46,
-            316
+            93,
+            337
           ]
         ],
-        "height_pixels": 54,
+        "height_pixels": 75,
         "steps": 7
       },
       "finial_outline": [
         [
-          16,
-          -3
+          157,
+          0
         ],
         [
-          27,
-          -1
+          174,
+          13
         ],
         [
-          38,
-          15
+          173,
+          34
         ],
         [
-          49,
-          21
+          188,
+          45
         ],
         [
-          52,
-          40
+          188,
+          65
         ],
         [
-          41,
+          171,
+          69
+        ],
+        [
+          171,
+          83
+        ],
+        [
+          149,
+          79
+        ],
+        [
+          133,
+          70
+        ],
+        [
+          121,
+          64
+        ],
+        [
+          112,
           53
         ],
         [
-          52,
-          67
+          105,
+          58
         ],
         [
-          35,
-          82
+          98,
+          52
         ],
         [
-          -1,
-          74
+          105,
+          42
         ],
         [
-          -17,
-          53
+          114,
+          23
         ],
         [
-          -8,
-          35
+          123,
+          22
         ],
         [
-          2,
-          33
+          129,
+          28
         ],
         [
-          9,
-          21
+          139,
+          18
+        ],
+        [
+          149,
+          2
         ]
       ],
+      "surface_paint_crops": {
+        "gold_petals": [
+          85,
+          137,
+          213,
+          265
+        ],
+        "green_helmet": [
+          145,
+          37,
+          174,
+          73
+        ]
+      },
       "water_alpha_pixels_removed_from_paint": 22253,
       "native_rgb_crop_sha256": "135b5191f74d1b202b1815b97df23100efb849ea091d1c96ca19fa964f57f9cd",
       "front_rgba_sha256": "8f17cdf5a1f36cbfb52ed273138a8ae6c3b4ae62b9c5f1a7fda46a44966eb11a"
     }
   },
   "status": "Private one-form source-angle candidate; no runtime dispatch or BG skip.",
-  "source_contract_sha256": "85910661b79918522e49111579e305e9160c03bac7588243a9fba38a63a4e47d",
+  "source_contract_sha256": "dd722c0aa53bc653bd509064990431317fa59b0b98f08953080fd544506449b9",
   "reuse": [
     "Existing EastArt round_body curved profiles and closed caps",
     "Existing Coastal/Harbor turned timber and stairs primitives",
@@ -901,7 +939,7 @@
   ],
   "inferred": [
     "A circular support ring is fitted to three manually observed native foot pixels; hidden rear piling and round depth remain inferred.",
-    "54pixel loft floor, body/eave heights, curved roof rings, seven closed treads and hidden back joinery are measured reconstruction candidates, not recovered 3D.",
+    "75pixel loft floor, body/eave heights, curved roof rings, seven closed treads and hidden back joinery are measured reconstruction candidates, not recovered 3D.",
     "This prototype changes no floor/nav/warp/collider and cannot certify physical stair traversal.",
     "The gold-only paint alpha omits blue water. All retained RGB comes from the untouched native layered source; no slate-roof masking rule is inferred."
   ]

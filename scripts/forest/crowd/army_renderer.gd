@@ -144,6 +144,8 @@ func pose_sample(s:Dictionary,index:int)->Color:
   var speed=Vector2(velocity.x,velocity.z).length()
   var attacking=action in [1,Habaru.DOUBLE_EDGE] or (kind==Roles.SLIME and (action==Zombie.DRAIN or action==Zombie.CHARGE or action==Grave.EARTH_WARNING or Ruby.spell_action(action) or Falken.spell_action(action) or action==Habaru.COUNTER))
   var clip=2 if attacking else 3 if action==6 else 0 if speed<=.1 else 5 if speed<2 else 1
+  var pet_cast=kind==Roles.GATEKEEPER_HOUND and action==785
+  if pet_cast:clip=2
   var flash:float=s.flash_left[index]
   var hurt_time=0.0
   if kind==Roles.SLIME:
@@ -153,11 +155,11 @@ func pose_sample(s:Dictionary,index:int)->Color:
   if action==780:clip=7
   if action==13 or action==Habaru.BRACE:clip=6
   if kind==Roles.GATEKEEPER_HOUND and action==Habaru.DOUBLE_EDGE:clip=7
-  if s.status[index]&1:clip=3;hurt_time=s.ice_time[index] if s.has("ice_time") else 0.0
+  if s.status[index]&1:clip=3;pet_cast=false;hurt_time=s.ice_time[index] if s.has("ice_time") else 0.0
   var coating=(.25-ice*.125 if ice<0 else ice*.125) if ice!=0 else 0.0
   var attack_clip=clip in [2,7]
   var enemy_guard=clip==6 and (s.status[index]&16)!=0 and s.teams[index]==0
-  return Color(s.pose_rows[index],clip+(8 if s.status[index]&1 else 0)+(s.action_indices[index]*16 if attack_clip else 0)+(256 if enemy_guard else 0)+coating,time if attack_clip or enemy_guard else (hurt_time if clip==3 else s.pose_time[index]),flash)
+  return Color(s.pose_rows[index],clip+(8 if s.status[index]&1 else 0)+(s.action_indices[index]*16 if attack_clip else 0)+(256 if enemy_guard else 0)+(512 if pet_cast else 0)+coating,time if attack_clip or enemy_guard else (hurt_time if clip==3 else s.pose_time[index]),flash)
  if Soldier.supports(kind):
   if s.pose_rows[index]>=0:return Color(s.pose_rows[index],ice,0,s.flash_left[index])
   var clip="";var source={"variant":kind,"soldier_tick":time*30,"soldier_pose_tick":s.pose_time[index]*30,"velocity":s.pose_velocities[index],"walk_phase":s.walk_phase[index]}

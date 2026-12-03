@@ -110,7 +110,7 @@ static func obstacles(placements:Array=Data.FORTIFICATIONS)->Array[AABB]:
  result.append_array(junctions().bounds)
  return result
 
-static func build(root:Node3D,ground:ShaderMaterial,placements:Array=Data.FORTIFICATIONS,bridge_visibility:Callable=Callable()):
+static func build(root:Node3D,ground:ShaderMaterial,placements:Array=Data.FORTIFICATIONS,bridge_visibility:Callable=Callable(),finish_foundations:bool=false):
  var features=Node3D.new()
  features.name="ArchivedFalanFortifications"
  root.add_child(features)
@@ -123,8 +123,9 @@ static func build(root:Node3D,ground:ShaderMaterial,placements:Array=Data.FORTIF
   var serial:int=row[1]
   if not groups.has(serial):groups[serial]=[]
   groups[serial].append(Transform3D(Basis.IDENTITY,Court.point(row[0])))
- for serial in groups:Parts.batch(features,serial,groups[serial])
- Geo.mesh(features,junctions().mesh,Vector3.ZERO,null).name="SourceMasonryReturns"
+ for serial in groups:Parts.batch(features,serial,groups[serial],finish_foundations)
+ var returns=Geo.mesh(features,junctions().mesh,Vector3.ZERO,null);returns.name="SourceMasonryReturns"
+ if finish_foundations:returns.set_surface_override_material(1,Parts.foundation_material())
  for box in obstacles(placements):Art.solid(features,box.get_center(),box.size,1,"stone").set_meta("city_fortification_body",true)
  if ground!=null:bridges(features,boxes,ground,stone,coping,base,bridge_visibility)
  boxes.build(features)

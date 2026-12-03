@@ -1,9 +1,20 @@
 extends RefCounted
-## Private wall-embedded variants. No canonical scenery dispatch.
+## Source54is published; the other embedded wall variants remain private.
 const Base=preload("res://scripts/forest/forest_east_carved_pier_study.gd")
 const IDS=[1230052,1230054,1230055,1230056]
 const INFERRED_FRONT54="res://assets/maps/falan/east_region/carved_pier_study/inferred-1230054-front-v1.png"
+const PROFILES="res://assets/maps/falan/east_region/carved_pier_study/inferred-profiles.json"
 static var meshes:Dictionary={}
+static var profile_rows:Dictionary={}
+
+static func rows(serial:int)->Array[Vector3]:
+ if not profile_rows.has(serial):
+  var record:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(PROFILES)).graphics[str(serial)]
+  assert(record.source_rgba_sha256==Base.Measurements.data().graphics[str(serial)].source_rgba_sha256,"Embedded profile keeps its exact native variant")
+  var prepared:Array[Vector3]=[]
+  for row:Array in record.rows:prepared.append(Vector3(row[0],row[1],row[2]))
+  profile_rows[serial]=prepared
+ return profile_rows[serial]
 
 static func relief(image:Image,g:Dictionary,p:Vector3,tag:Vector2,face:int)->float:
  if face not in[0,1,2]:return 0.
@@ -39,7 +50,7 @@ static func sculpt(serial:int,model:Mesh,g:Dictionary,graphic:Dictionary)->Mesh:
  var result=ArrayMesh.new();result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays);result.surface_set_material(0,Base.stone_surface());result.set_meta("east_cpu_arrays",[arrays]);result.set_meta("source_flat_points",flat);return result
 
 static func ring(serial:int,y:float)->Array[Vector3]:
- var row=Base.extent(Base.ROWS,y)
+ var row=Base.extent(rows(serial),y)
  var points=Base.Profiles.ring(Vector2(row.x,row.z),y,Vector3.ZERO,.2)
  var outer=Base.Profiles.ring(Vector2(1.4,1.4),y,Vector3.ZERO,.2)
  # Native52 has a planar left infill;54/55 a planar right infill;
@@ -50,7 +61,7 @@ static func ring(serial:int,y:float)->Array[Vector3]:
  return points
 
 static func shape(serial:int)->Mesh:
- var raw=Base.dense_profile(Base.ROWS)
+ var raw=Base.dense_profile(rows(serial))
  var arrays:Array=raw.get_meta("east_cpu_arrays")[0]
  var points:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX].duplicate()
  var tags:PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV2]
@@ -103,8 +114,9 @@ static func mesh(serial:int,graphic:Dictionary)->Mesh:
   var replacement=ArrayMesh.new();replacement.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,inferred)
   paint=Base.Source.material(texture).duplicate();paint.set_shader_parameter("original_palette",false);replacement.surface_set_material(0,paint);replacement.set_meta("east_cpu_arrays",[inferred]);skin=replacement
  var result=Base.East.combine([body,skin]);result.set_meta("source_rgba_sha256",g.source_rgba_sha256);result.set_meta("private_embedded_pier",serial)
+ result.set_meta("embedded_profile_source",PROFILES)
  result.set_meta("inferred_details",["Unseen wall depth, hidden masonry and shallow carving up to0.15source units are inferred from original references.","Original observed paint remains unchanged on an owned lit material; plain infill stays planar. No canonical dispatch or whole-room acceptance."])
  if serial==1230054:
   result.set_meta("inferred_front_paint",INFERRED_FRONT54)
-  result.set_meta("inferred_details",["The1230054visible front uses a new inferred higher-resolution paint derivative, with unchanged original source pixels retained as reference; added grain and interpreted ornament are not recovered original art or verified writing.","Source footprint/projection and source-guided shallow geometry remain unchanged. Hidden masonry and relief depth are inferred; no canonical dispatch or whole-room acceptance."])
+  result.set_meta("inferred_details",["The1230054visible front uses a new inferred higher-resolution paint derivative, with unchanged original source pixels retained as reference; added grain and interpreted ornament are not recovered original art or verified writing.","Source footprint/projection and source-guided shallow geometry remain unchanged. Hidden masonry and relief depth are inferred. Only54is published; other embedded forms and whole-room appearance remain unfinished."])
  meshes[serial]=result;return result

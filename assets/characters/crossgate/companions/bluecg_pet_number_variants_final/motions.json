@@ -1,0 +1,6068 @@
+{
+  "shared_forms": true,
+  "variants": [
+    {
+      "category": "人型系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -0.9480179584615386,
+        0.2312238923076923,
+        -0.7110134688461539,
+        0.9480179584615386,
+        4.913507711538462,
+        0.7110134688461539
+      ],
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -16,
+            -77,
+            19,
+            6
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 4,
+          "bounds": [
+            -16,
+            -77,
+            21,
+            6
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 7,
+          "bounds": [
+            -16,
+            -77,
+            19,
+            6
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -21,
+            -75,
+            24,
+            6
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 4,
+          "bounds": [
+            -21,
+            -73,
+            26,
+            6
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 7,
+          "bounds": [
+            -21,
+            -75,
+            24,
+            6
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -22,
+            -69,
+            19,
+            4
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 4,
+          "bounds": [
+            -22,
+            -68,
+            19,
+            4
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 7,
+          "bounds": [
+            -21,
+            -69,
+            19,
+            4
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "ground_shift": 0,
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_015/portraits.png",
+      "portrait_cell": 13,
+      "source_group": "ch1",
+      "id": 104992,
+      "key": "ch1:399#pet-10962",
+      "label": "幸運兔寶",
+      "base_form": "ch1:399",
+      "source_key": "ch1:399",
+      "motion_key": "ch1:399",
+      "pet_number": "10962",
+      "pet_profile": {
+        "name": "幸運兔寶",
+        "published_name": "幸运兔宝",
+        "pet_number": "10962",
+        "reference": "https://wiki.biligame.com/bluecg/幸运兔宝",
+        "page_id": 3682,
+        "revision": 25109,
+        "modified": "2025-06-03T14:45:27Z",
+        "fields": {
+          "编号": "10962",
+          "卡片等级": "",
+          "宠物图片": "幸运兔宝.gif",
+          "宠物名称": "幸运兔宝",
+          "种族": "人形系",
+          "地属性": "40",
+          "水属性": "0",
+          "火属性": "0",
+          "风属性": "60",
+          "体力档": "22",
+          "力量档": "8",
+          "强度档": "19",
+          "速度档": "35",
+          "魔法档": "41",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "可骑乘",
+          "技能栏": "8",
+          "一级获得方式": "2020复活节-[[复活节彩蛋]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "[[R幸运兔宝]]",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "10962"
+      },
+      "source_records": [
+        "ch1:399"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "野獸系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.5029553,
+        0.057805973076923076,
+        -1.127216475,
+        1.5029553,
+        4.104224088461539,
+        1.127216475
+      ],
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -32,
+            -60,
+            38,
+            10
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 6,
+          "bounds": [
+            -32,
+            -59,
+            39,
+            10
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 11,
+          "bounds": [
+            -32,
+            -61,
+            38,
+            10
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -34,
+            -63,
+            31,
+            9
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 6,
+          "bounds": [
+            -33,
+            -63,
+            31,
+            9
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 11,
+          "bounds": [
+            -34,
+            -63,
+            31,
+            9
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -20,
+            -57,
+            21,
+            5
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 6,
+          "bounds": [
+            -23,
+            -56,
+            24,
+            5
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 11,
+          "bounds": [
+            -19,
+            -57,
+            21,
+            5
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "ground_shift": 0,
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "source_group": "ex",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_041/portraits.png",
+      "portrait_cell": 17,
+      "id": 116347,
+      "key": "ex:1520#pet-11909",
+      "label": "米格露R",
+      "base_form": "ex:1520",
+      "source_key": "ex:1520",
+      "motion_key": "ex:1520",
+      "pet_number": "11909",
+      "pet_profile": {
+        "name": "米格露R",
+        "published_name": "米格露R",
+        "pet_number": "11909",
+        "reference": "https://wiki.biligame.com/bluecg/米格露R",
+        "page_id": 6322,
+        "revision": 28570,
+        "modified": "2025-10-20T09:16:28Z",
+        "fields": {
+          "编号": "11909",
+          "宠物图片": "米格露R.gif",
+          "宠物名称": "米格露R",
+          "种族": "野兽系",
+          "地属性": "0",
+          "水属性": "0",
+          "火属性": "90",
+          "风属性": "10",
+          "体力档": "42",
+          "力量档": "27",
+          "强度档": "24",
+          "速度档": "22",
+          "魔法档": "10",
+          "总档": "125",
+          "骑乘速度": "110",
+          "技能栏": "8",
+          "一级获得方式": "[[火焰鼠银币]]-米格露R召唤书"
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "11909"
+      },
+      "source_records": [
+        "ex:1520"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "野獸系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -2.081015030769231,
+        0,
+        -1.560761273076923,
+        2.081015030769231,
+        3.4683583846153847,
+        1.560761273076923
+      ],
+      "ground_shift": 10,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -39,
+            -40,
+            62,
+            16
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 18,
+          "bounds": [
+            -38,
+            -41,
+            63,
+            16
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 36,
+          "bounds": [
+            -39,
+            -40,
+            62,
+            16
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -32,
+            -39,
+            58,
+            21
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 18,
+          "bounds": [
+            -32,
+            -39,
+            59,
+            21
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 36,
+          "bounds": [
+            -32,
+            -39,
+            58,
+            21
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -27,
+            -40,
+            30,
+            20
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 18,
+          "bounds": [
+            -27,
+            -40,
+            30,
+            20
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 36,
+          "bounds": [
+            -27,
+            -40,
+            30,
+            20
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_003/portraits.png",
+      "portrait_cell": 13,
+      "source_group": "pet",
+      "id": 107010,
+      "key": "ex:760#pet-10212",
+      "label": "覺醒的地底龜",
+      "base_form": "ex:760",
+      "source_key": "ex:760",
+      "motion_key": "ex:760",
+      "pet_number": "10212",
+      "pet_profile": {
+        "name": "覺醒的地底龜",
+        "published_name": "觉醒的地底龟",
+        "pet_number": "10212",
+        "reference": "https://wiki.biligame.com/bluecg/觉醒的地底龟",
+        "page_id": 2932,
+        "revision": 26282,
+        "modified": "2025-06-03T15:05:44Z",
+        "fields": {
+          "编号": "10212",
+          "卡片等级": "",
+          "宠物图片": "觉醒的地底龟.gif",
+          "宠物名称": "觉醒的地底龟",
+          "种族": "野兽系",
+          "地属性": "50",
+          "水属性": "0",
+          "火属性": "0",
+          "风属性": "50",
+          "体力档": "27",
+          "力量档": "42",
+          "强度档": "27",
+          "速度档": "20",
+          "魔法档": "9",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "105",
+          "技能栏": "8",
+          "一级获得方式": "2020复活节-[[复活节彩蛋]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "10212"
+      },
+      "source_records": [
+        "ex:760"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "野獸系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -2.081015030769231,
+        0,
+        -1.560761273076923,
+        2.081015030769231,
+        3.4683583846153847,
+        1.560761273076923
+      ],
+      "ground_shift": 10,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -39,
+            -40,
+            62,
+            16
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 18,
+          "bounds": [
+            -38,
+            -41,
+            63,
+            16
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 36,
+          "bounds": [
+            -39,
+            -40,
+            62,
+            16
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -32,
+            -39,
+            58,
+            21
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 18,
+          "bounds": [
+            -32,
+            -39,
+            59,
+            21
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 36,
+          "bounds": [
+            -32,
+            -39,
+            58,
+            21
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -27,
+            -40,
+            30,
+            20
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 18,
+          "bounds": [
+            -27,
+            -40,
+            30,
+            20
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 36,
+          "bounds": [
+            -27,
+            -40,
+            30,
+            20
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_003/portraits.png",
+      "portrait_cell": 13,
+      "source_group": "pet",
+      "id": 107010,
+      "key": "ex:760#pet-11855",
+      "label": "改造地底龜",
+      "base_form": "ex:760",
+      "source_key": "ex:760",
+      "motion_key": "ex:760",
+      "pet_number": "11855",
+      "pet_profile": {
+        "name": "改造地底龜",
+        "published_name": "改造地底龟",
+        "pet_number": "11855",
+        "reference": "https://wiki.biligame.com/bluecg/改造地底龟",
+        "page_id": 6033,
+        "revision": 27931,
+        "modified": "2025-08-26T08:53:27Z",
+        "fields": {
+          "编号": "11855",
+          "卡片等级": "",
+          "宠物图片": "觉醒的地底龟.gif",
+          "宠物名称": "改造地底龟",
+          "种族": "野兽系",
+          "地属性": "80",
+          "水属性": "0",
+          "火属性": "0",
+          "风属性": "20",
+          "体力档": "41",
+          "力量档": "29",
+          "强度档": "28",
+          "速度档": "18",
+          "魔法档": "9",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "70~105",
+          "技能栏": "8",
+          "一级获得方式": "携带[[地底龟]]与[[甲壳利刃]]到法兰城(195,66)和裘瑟贝对话进行改造。",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "11855"
+      },
+      "source_records": [
+        "ex:760"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "野獸系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.9422806953846152,
+        0,
+        -1.4567105215384613,
+        1.9422806953846152,
+        3.75738825,
+        1.4567105215384613
+      ],
+      "ground_shift": 10,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -45,
+            -46,
+            59,
+            19
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 24,
+          "bounds": [
+            -45,
+            -47,
+            58,
+            19
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 47,
+          "bounds": [
+            -45,
+            -45,
+            59,
+            19
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -38,
+            -44,
+            46,
+            25
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 24,
+          "bounds": [
+            -38,
+            -44,
+            48,
+            24
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 47,
+          "bounds": [
+            -38,
+            -44,
+            46,
+            25
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -32,
+            -45,
+            34,
+            20
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 24,
+          "bounds": [
+            -32,
+            -45,
+            34,
+            20
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 47,
+          "bounds": [
+            -32,
+            -45,
+            34,
+            20
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_003/portraits.png",
+      "portrait_cell": 14,
+      "source_group": "pet",
+      "id": 107011,
+      "key": "ex:761#pet-10213",
+      "label": "覺醒的海底龜",
+      "base_form": "ex:761",
+      "source_key": "ex:761",
+      "motion_key": "ex:761",
+      "pet_number": "10213",
+      "pet_profile": {
+        "name": "覺醒的海底龜",
+        "published_name": "觉醒的海底龟",
+        "pet_number": "10213",
+        "reference": "https://wiki.biligame.com/bluecg/觉醒的海底龟",
+        "page_id": 2933,
+        "revision": 26311,
+        "modified": "2025-06-03T15:06:13Z",
+        "fields": {
+          "编号": "10213",
+          "卡片等级": "",
+          "宠物图片": "觉醒的海底龟.gif",
+          "宠物名称": "觉醒的海底龟",
+          "种族": "野兽系",
+          "地属性": "50",
+          "水属性": "50",
+          "火属性": "0",
+          "风属性": "0",
+          "体力档": "28",
+          "力量档": "40",
+          "强度档": "25",
+          "速度档": "24",
+          "魔法档": "8",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "105",
+          "技能栏": "8",
+          "一级获得方式": "2020复活节-[[复活节彩蛋]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "10213"
+      },
+      "source_records": [
+        "ex:761"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "野獸系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.9422806953846152,
+        0,
+        -1.4567105215384613,
+        1.9422806953846152,
+        3.75738825,
+        1.4567105215384613
+      ],
+      "ground_shift": 10,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -45,
+            -46,
+            59,
+            19
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 24,
+          "bounds": [
+            -45,
+            -47,
+            58,
+            19
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 47,
+          "bounds": [
+            -45,
+            -45,
+            59,
+            19
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -38,
+            -44,
+            46,
+            25
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 24,
+          "bounds": [
+            -38,
+            -44,
+            48,
+            24
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 47,
+          "bounds": [
+            -38,
+            -44,
+            46,
+            25
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -32,
+            -45,
+            34,
+            20
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 24,
+          "bounds": [
+            -32,
+            -45,
+            34,
+            20
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 47,
+          "bounds": [
+            -32,
+            -45,
+            34,
+            20
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_003/portraits.png",
+      "portrait_cell": 14,
+      "source_group": "pet",
+      "id": 107011,
+      "key": "ex:761#pet-11856",
+      "label": "改造海底龜",
+      "base_form": "ex:761",
+      "source_key": "ex:761",
+      "motion_key": "ex:761",
+      "pet_number": "11856",
+      "pet_profile": {
+        "name": "改造海底龜",
+        "published_name": "改造海底龟",
+        "pet_number": "11856",
+        "reference": "https://wiki.biligame.com/bluecg/改造海底龟",
+        "page_id": 6034,
+        "revision": 27930,
+        "modified": "2025-08-26T08:53:21Z",
+        "fields": {
+          "编号": "11856",
+          "卡片等级": "",
+          "宠物图片": "觉醒的海底龟.gif",
+          "宠物名称": "改造海底龟",
+          "种族": "野兽系",
+          "地属性": "80",
+          "水属性": "20",
+          "火属性": "0",
+          "风属性": "0",
+          "体力档": "36",
+          "力量档": "34",
+          "强度档": "26",
+          "速度档": "21",
+          "魔法档": "8",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "70~105",
+          "技能栏": "8",
+          "一级获得方式": "携带[[海底龟]]与[[甲壳利刃]]和[[流星]]到法兰城(195,66)和裘瑟贝对话进行改造。",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "11856"
+      },
+      "source_records": [
+        "ex:761"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "野獸系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.6185672461538463,
+        0,
+        -1.2139254346153847,
+        1.6185672461538463,
+        3.2949404653846153,
+        1.2139254346153847
+      ],
+      "ground_shift": 7,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -39,
+            -39,
+            47,
+            16
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 29,
+          "bounds": [
+            -39,
+            -38,
+            47,
+            16
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 58,
+          "bounds": [
+            -39,
+            -39,
+            47,
+            16
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -32,
+            -38,
+            38,
+            21
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 29,
+          "bounds": [
+            -32,
+            -38,
+            38,
+            21
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 58,
+          "bounds": [
+            -32,
+            -38,
+            38,
+            21
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -27,
+            -40,
+            30,
+            17
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 29,
+          "bounds": [
+            -27,
+            -40,
+            30,
+            17
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 58,
+          "bounds": [
+            -27,
+            -40,
+            30,
+            17
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_003/portraits.png",
+      "portrait_cell": 15,
+      "source_group": "pet",
+      "id": 107012,
+      "key": "ex:762#pet-10214",
+      "label": "覺醒的火焰龜",
+      "base_form": "ex:762",
+      "source_key": "ex:762",
+      "motion_key": "ex:762",
+      "pet_number": "10214",
+      "pet_profile": {
+        "name": "覺醒的火焰龜",
+        "published_name": "觉醒的火焰龟",
+        "pet_number": "10214",
+        "reference": "https://wiki.biligame.com/bluecg/觉醒的火焰龟",
+        "page_id": 2934,
+        "revision": 26315,
+        "modified": "2025-06-03T15:06:17Z",
+        "fields": {
+          "编号": "10214",
+          "卡片等级": "",
+          "宠物图片": "觉醒的火焰龟.gif",
+          "宠物名称": "觉醒的火焰龟",
+          "种族": "野兽系",
+          "地属性": "0",
+          "水属性": "50",
+          "火属性": "50",
+          "风属性": "0",
+          "体力档": "32",
+          "力量档": "37",
+          "强度档": "22",
+          "速度档": "27",
+          "魔法档": "7",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "105",
+          "技能栏": "8",
+          "一级获得方式": "2020复活节-[[复活节彩蛋]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "10214"
+      },
+      "source_records": [
+        "ex:762"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "野獸系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.6185672461538463,
+        0,
+        -1.2139254346153847,
+        1.6185672461538463,
+        3.2949404653846153,
+        1.2139254346153847
+      ],
+      "ground_shift": 7,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -39,
+            -39,
+            47,
+            16
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 29,
+          "bounds": [
+            -39,
+            -38,
+            47,
+            16
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 58,
+          "bounds": [
+            -39,
+            -39,
+            47,
+            16
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -32,
+            -38,
+            38,
+            21
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 29,
+          "bounds": [
+            -32,
+            -38,
+            38,
+            21
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 58,
+          "bounds": [
+            -32,
+            -38,
+            38,
+            21
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -27,
+            -40,
+            30,
+            17
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 29,
+          "bounds": [
+            -27,
+            -40,
+            30,
+            17
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 58,
+          "bounds": [
+            -27,
+            -40,
+            30,
+            17
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_003/portraits.png",
+      "portrait_cell": 15,
+      "source_group": "pet",
+      "id": 107012,
+      "key": "ex:762#pet-11857",
+      "label": "改造火焰龜",
+      "base_form": "ex:762",
+      "source_key": "ex:762",
+      "motion_key": "ex:762",
+      "pet_number": "11857",
+      "pet_profile": {
+        "name": "改造火焰龜",
+        "published_name": "改造火焰龟",
+        "pet_number": "11857",
+        "reference": "https://wiki.biligame.com/bluecg/改造火焰龟",
+        "page_id": 6035,
+        "revision": 27929,
+        "modified": "2025-08-26T08:53:16Z",
+        "fields": {
+          "编号": "11857",
+          "卡片等级": "",
+          "宠物图片": "觉醒的火焰龟.gif",
+          "宠物名称": "改造火焰龟",
+          "种族": "野兽系",
+          "地属性": "0",
+          "水属性": "80",
+          "火属性": "20",
+          "风属性": "0",
+          "体力档": "24",
+          "力量档": "6",
+          "强度档": "18",
+          "速度档": "35",
+          "魔法档": "42",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "70~105",
+          "技能栏": "8",
+          "一级获得方式": "携带[[火焰龟]]与[[甲壳利刃]]和[[流星]]到法兰城(195,66)和裘瑟贝对话进行改造。",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "11857"
+      },
+      "source_records": [
+        "ex:762"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "野獸系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.872913527692308,
+        0,
+        -1.4046851457692309,
+        1.872913527692308,
+        3.815194223076923,
+        1.4046851457692309
+      ],
+      "ground_shift": 10,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -44,
+            -45,
+            55,
+            19
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 27,
+          "bounds": [
+            -44,
+            -45,
+            55,
+            19
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 54,
+          "bounds": [
+            -45,
+            -44,
+            55,
+            19
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -38,
+            -44,
+            43,
+            24
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 27,
+          "bounds": [
+            -38,
+            -44,
+            43,
+            24
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 54,
+          "bounds": [
+            -38,
+            -44,
+            43,
+            25
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -32,
+            -46,
+            34,
+            20
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 27,
+          "bounds": [
+            -32,
+            -46,
+            34,
+            20
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 54,
+          "bounds": [
+            -32,
+            -45,
+            34,
+            20
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_003/portraits.png",
+      "portrait_cell": 16,
+      "source_group": "pet",
+      "id": 107013,
+      "key": "ex:763#pet-10215",
+      "label": "覺醒的硬殼龜",
+      "base_form": "ex:763",
+      "source_key": "ex:763",
+      "motion_key": "ex:763",
+      "pet_number": "10215",
+      "pet_profile": {
+        "name": "覺醒的硬殼龜",
+        "published_name": "觉醒的硬壳龟",
+        "pet_number": "10215",
+        "reference": "https://wiki.biligame.com/bluecg/觉醒的硬壳龟",
+        "page_id": 2935,
+        "revision": 26322,
+        "modified": "2025-06-03T15:06:25Z",
+        "fields": {
+          "编号": "10215",
+          "卡片等级": "",
+          "宠物图片": "觉醒的硬壳龟.gif",
+          "宠物名称": "觉醒的硬壳龟",
+          "种族": "野兽系",
+          "地属性": "0",
+          "水属性": "0",
+          "火属性": "50",
+          "风属性": "50",
+          "体力档": "31",
+          "力量档": "36",
+          "强度档": "27",
+          "速度档": "25",
+          "魔法档": "6",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "105",
+          "技能栏": "8",
+          "一级获得方式": "2020复活节-[[复活节彩蛋]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "10215"
+      },
+      "source_records": [
+        "ex:763"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "野獸系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.872913527692308,
+        0,
+        -1.4046851457692309,
+        1.872913527692308,
+        3.815194223076923,
+        1.4046851457692309
+      ],
+      "ground_shift": 10,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -44,
+            -45,
+            55,
+            19
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 27,
+          "bounds": [
+            -44,
+            -45,
+            55,
+            19
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 54,
+          "bounds": [
+            -45,
+            -44,
+            55,
+            19
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -38,
+            -44,
+            43,
+            24
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 27,
+          "bounds": [
+            -38,
+            -44,
+            43,
+            24
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 54,
+          "bounds": [
+            -38,
+            -44,
+            43,
+            25
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -32,
+            -46,
+            34,
+            20
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 27,
+          "bounds": [
+            -32,
+            -46,
+            34,
+            20
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 54,
+          "bounds": [
+            -32,
+            -45,
+            34,
+            20
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_003/portraits.png",
+      "portrait_cell": 16,
+      "source_group": "pet",
+      "id": 107013,
+      "key": "ex:763#pet-11858",
+      "label": "改造硬殼龜",
+      "base_form": "ex:763",
+      "source_key": "ex:763",
+      "motion_key": "ex:763",
+      "pet_number": "11858",
+      "pet_profile": {
+        "name": "改造硬殼龜",
+        "published_name": "改造硬壳龟",
+        "pet_number": "11858",
+        "reference": "https://wiki.biligame.com/bluecg/改造硬壳龟",
+        "page_id": 6036,
+        "revision": 27928,
+        "modified": "2025-08-26T08:45:41Z",
+        "fields": {
+          "编号": "11858",
+          "卡片等级": "",
+          "宠物图片": "觉醒的硬壳龟.gif",
+          "宠物名称": "改造硬壳龟",
+          "种族": "野兽系",
+          "地属性": "0",
+          "水属性": "0",
+          "火属性": "20",
+          "风属性": "80",
+          "体力档": "40",
+          "力量档": "36",
+          "强度档": "25",
+          "速度档": "17",
+          "魔法档": "7",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "70-105",
+          "技能栏": "8",
+          "一级获得方式": "携带[[硬壳龟]]与[[甲壳利刃]]和[[流星]]到法兰城(195,66)和裘瑟贝对话进行改造。",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "11858"
+      },
+      "source_records": [
+        "ex:763"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "人型系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.6648120246153846,
+        0,
+        -1.2486090184615384,
+        1.6648120246153846,
+        4.219836034615384,
+        1.2486090184615384
+      ],
+      "ground_shift": 3,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -20,
+            -59,
+            54,
+            14
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 22,
+          "bounds": [
+            -19,
+            -62,
+            53,
+            11
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 43,
+          "bounds": [
+            -20,
+            -62,
+            52,
+            10
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -24,
+            -54,
+            38,
+            17
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 22,
+          "bounds": [
+            -24,
+            -64,
+            35,
+            15
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 43,
+          "bounds": [
+            -21,
+            -60,
+            37,
+            13
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -39,
+            -52,
+            38,
+            15
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 22,
+          "bounds": [
+            -39,
+            -65,
+            39,
+            13
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 43,
+          "bounds": [
+            -39,
+            -59,
+            39,
+            12
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_005/portraits.png",
+      "portrait_cell": 9,
+      "source_group": "pet",
+      "id": 107800,
+      "key": "ex:808#pet-12254",
+      "label": "二覺醒大型半獸人",
+      "base_form": "ex:808",
+      "source_key": "ex:808",
+      "motion_key": "ex:808",
+      "pet_number": "12254",
+      "pet_profile": {
+        "name": "二覺醒大型半獸人",
+        "published_name": "二觉醒大型半兽人",
+        "pet_number": "12254",
+        "reference": "https://wiki.biligame.com/bluecg/二觉醒大型半兽人",
+        "page_id": 28248,
+        "revision": 54587,
+        "modified": "2026-10-30T09:21:52Z",
+        "fields": {
+          "编号": "12254",
+          "卡片等级": "",
+          "宠物图片": "二觉醒大型半兽人.gif",
+          "宠物名称": "二觉醒大型半兽人",
+          "种族": "人形系",
+          "种族2": "",
+          "地属性": "80",
+          "水属性": "20",
+          "火属性": "0",
+          "风属性": "0",
+          "体力档": "44",
+          "力量档": "35",
+          "强度档": "25",
+          "速度档": "15",
+          "魔法档": "11",
+          "总档": "130",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "110",
+          "技能栏": "8",
+          "一级获得方式": "集齐[[兽人的沙铃]]OPQR四种，双击任一可将[[觉醒的大型半兽人]]变为[[二觉醒大型半兽人]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "12254"
+      },
+      "source_records": [
+        "ex:808"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "人型系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.8035463600000001,
+        0,
+        -1.35265977,
+        1.8035463600000001,
+        4.855701738461538,
+        1.35265977
+      ],
+      "ground_shift": 18,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -20,
+            -59,
+            65,
+            16
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 22,
+          "bounds": [
+            -19,
+            -62,
+            64,
+            17
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 43,
+          "bounds": [
+            -20,
+            -62,
+            64,
+            14
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -24,
+            -54,
+            38,
+            30
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 22,
+          "bounds": [
+            -27,
+            -64,
+            35,
+            31
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 43,
+          "bounds": [
+            -26,
+            -60,
+            37,
+            28
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -39,
+            -52,
+            38,
+            28
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 22,
+          "bounds": [
+            -39,
+            -65,
+            39,
+            28
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 43,
+          "bounds": [
+            -39,
+            -59,
+            39,
+            26
+          ]
+        }
+      ],
+      "scale_review_flags": [
+        "large upward floor correction; review feet/effects in game"
+      ],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_005/portraits.png",
+      "portrait_cell": 10,
+      "source_group": "pet",
+      "id": 107801,
+      "key": "ex:809#pet-12255",
+      "label": "二次覺醒豬鬼",
+      "base_form": "ex:809",
+      "source_key": "ex:809",
+      "motion_key": "ex:809",
+      "pet_number": "12255",
+      "pet_profile": {
+        "name": "二次覺醒豬鬼",
+        "published_name": "二次觉醒猪鬼",
+        "pet_number": "12255",
+        "reference": "https://wiki.biligame.com/bluecg/二次觉醒猪鬼",
+        "page_id": 28230,
+        "revision": 54569,
+        "modified": "2026-10-30T08:57:02Z",
+        "fields": {
+          "编号": "12255",
+          "卡片等级": "",
+          "宠物图片": "二次觉醒猪鬼.gif",
+          "宠物名称": "二次觉醒猪鬼",
+          "种族": "人形系",
+          "种族2": "",
+          "地属性": "0",
+          "水属性": "80",
+          "火属性": "20",
+          "风属性": "0",
+          "体力档": "36",
+          "力量档": "40",
+          "强度档": "21",
+          "速度档": "23",
+          "魔法档": "10",
+          "总档": "130",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "110",
+          "技能栏": "8",
+          "一级获得方式": "集齐[[兽人的沙铃]]OPQR四种，双击任一可将[[觉醒的猪鬼]]变为[[二次觉醒猪鬼]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "12255"
+      },
+      "source_records": [
+        "ex:809"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "人型系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.6648120246153846,
+        0,
+        -1.2486090184615384,
+        1.6648120246153846,
+        4.219836034615384,
+        1.2486090184615384
+      ],
+      "ground_shift": 3,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -20,
+            -59,
+            54,
+            14
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 22,
+          "bounds": [
+            -19,
+            -62,
+            53,
+            11
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 43,
+          "bounds": [
+            -20,
+            -62,
+            52,
+            10
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -24,
+            -54,
+            38,
+            17
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 22,
+          "bounds": [
+            -24,
+            -64,
+            35,
+            15
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 43,
+          "bounds": [
+            -22,
+            -60,
+            37,
+            13
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -40,
+            -52,
+            38,
+            15
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 22,
+          "bounds": [
+            -40,
+            -65,
+            40,
+            13
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 43,
+          "bounds": [
+            -39,
+            -59,
+            38,
+            12
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_005/portraits.png",
+      "portrait_cell": 11,
+      "source_group": "pet",
+      "id": 107802,
+      "key": "ex:810#pet-12256",
+      "label": "二次覺醒鋼鬼",
+      "base_form": "ex:810",
+      "source_key": "ex:810",
+      "motion_key": "ex:810",
+      "pet_number": "12256",
+      "pet_profile": {
+        "name": "二次覺醒鋼鬼",
+        "published_name": "二次觉醒钢鬼",
+        "pet_number": "12256",
+        "reference": "https://wiki.biligame.com/bluecg/二次觉醒钢鬼",
+        "page_id": 28231,
+        "revision": 54570,
+        "modified": "2026-10-30T08:57:03Z",
+        "fields": {
+          "编号": "12256",
+          "卡片等级": "",
+          "宠物图片": "二次觉醒钢鬼.gif",
+          "宠物名称": "二次觉醒钢鬼",
+          "种族": "人形系",
+          "种族2": "",
+          "地属性": "0",
+          "水属性": "0",
+          "火属性": "80",
+          "风属性": "20",
+          "体力档": "34",
+          "力量档": "43",
+          "强度档": "22",
+          "速度档": "22",
+          "魔法档": "9",
+          "总档": "130",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "110",
+          "技能栏": "8",
+          "一级获得方式": "集齐[[兽人的沙铃]]OPQR四种，双击任一可将[[觉醒的钢鬼]]变为[[二次觉醒钢鬼]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "12256"
+      },
+      "source_records": [
+        "ex:810"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "人型系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.8266687492307694,
+        0,
+        -1.370001561923077,
+        1.8266687492307694,
+        4.855701738461538,
+        1.370001561923077
+      ],
+      "ground_shift": 18,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -20,
+            -59,
+            65,
+            16
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 22,
+          "bounds": [
+            -19,
+            -62,
+            64,
+            17
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 43,
+          "bounds": [
+            -21,
+            -62,
+            64,
+            14
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -24,
+            -54,
+            38,
+            30
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 22,
+          "bounds": [
+            -27,
+            -64,
+            35,
+            31
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 43,
+          "bounds": [
+            -26,
+            -60,
+            37,
+            28
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -39,
+            -52,
+            38,
+            28
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 22,
+          "bounds": [
+            -40,
+            -65,
+            40,
+            28
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 43,
+          "bounds": [
+            -39,
+            -59,
+            40,
+            26
+          ]
+        }
+      ],
+      "scale_review_flags": [
+        "large upward floor correction; review feet/effects in game"
+      ],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_005/portraits.png",
+      "portrait_cell": 12,
+      "source_group": "pet",
+      "id": 107803,
+      "key": "ex:811#pet-12257",
+      "label": "二次覺醒半獸人",
+      "base_form": "ex:811",
+      "source_key": "ex:811",
+      "motion_key": "ex:811",
+      "pet_number": "12257",
+      "pet_profile": {
+        "name": "二次覺醒半獸人",
+        "published_name": "二次觉醒半兽人",
+        "pet_number": "12257",
+        "reference": "https://wiki.biligame.com/bluecg/二次觉醒半兽人",
+        "page_id": 28232,
+        "revision": 54571,
+        "modified": "2026-10-30T08:57:12Z",
+        "fields": {
+          "编号": "12257",
+          "卡片等级": "",
+          "宠物图片": "二次觉醒半兽人.gif",
+          "宠物名称": "二次觉醒半兽人",
+          "种族": "人形系",
+          "种族2": "",
+          "地属性": "20",
+          "水属性": "0",
+          "火属性": "0",
+          "风属性": "80",
+          "体力档": "38",
+          "力量档": "39",
+          "强度档": "21",
+          "速度档": "24",
+          "魔法档": "8",
+          "总档": "130",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "110",
+          "技能栏": "8",
+          "一级获得方式": "集齐[[兽人的沙铃]]OPQR四种，双击任一可将[[觉醒的半兽人]]变为[[二次觉醒半兽人]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "12257"
+      },
+      "source_records": [
+        "ex:811"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "Skeleton warriors",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 0.9509852216748772,
+      "body": [
+        -0.765,
+        0.0,
+        -0.675,
+        0.765,
+        2.79,
+        0.675
+      ],
+      "portrait_path": "res://assets/characters/crossgate/companions/skeleton_warriors/portraits.png",
+      "portrait_cell": 18,
+      "id": 110922,
+      "key": "joy-ex:43#pet-12032",
+      "label": "二次覺醒劇毒骷髏",
+      "base_form": "joy-ex:43",
+      "source_key": "joy-ex:43",
+      "motion_key": "joy-ex:43",
+      "pet_number": "12032",
+      "pet_profile": {
+        "name": "二次覺醒劇毒骷髏",
+        "published_name": "二次觉醒剧毒骷髅",
+        "pet_number": "12032",
+        "reference": "https://wiki.biligame.com/bluecg/二次觉醒剧毒骷髅",
+        "page_id": 7464,
+        "revision": 31518,
+        "modified": "2026-03-22T14:09:32Z",
+        "fields": {
+          "编号": "12032",
+          "卡片等级": "",
+          "宠物图片": "二次觉醒剧毒骷髅.gif",
+          "宠物名称": "二次觉醒剧毒骷髅",
+          "种族": "不死系",
+          "种族2": "金属系",
+          "地属性": "0",
+          "水属性": "90",
+          "火属性": "0",
+          "风属性": "10",
+          "体力档": "39",
+          "力量档": "44",
+          "强度档": "22",
+          "速度档": "15",
+          "魔法档": "10",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "110",
+          "技能栏": "8",
+          "一级获得方式": "携带1级[[改造剧毒骷髅]]使用[[腐朽的首饰]]OPQR后得到",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "可使用[[冥界之珠]]将种族改为金属系。",
+          "魔物分布": "",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "12032"
+      },
+      "source_records": [
+        "joy-ex:43"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "植物系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.3410985753846154,
+        0.3468358384615384,
+        -1.0058239315384614,
+        1.3410985753846154,
+        4.913507711538461,
+        1.0058239315384614
+      ],
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -24,
+            -73,
+            31,
+            6
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 4,
+          "bounds": [
+            -24,
+            -73,
+            31,
+            6
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 7,
+          "bounds": [
+            -24,
+            -72,
+            31,
+            6
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -26,
+            -76,
+            32,
+            4
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 4,
+          "bounds": [
+            -31,
+            -78,
+            34,
+            4
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 7,
+          "bounds": [
+            -25,
+            -75,
+            32,
+            4
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -28,
+            -73,
+            33,
+            3
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 4,
+          "bounds": [
+            -39,
+            -74,
+            43,
+            2
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 7,
+          "bounds": [
+            -27,
+            -72,
+            32,
+            3
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "ground_shift": 0,
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "source_group": "joy",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_023/portraits.png",
+      "portrait_cell": 21,
+      "id": 104683,
+      "key": "joy:532#pet-10537",
+      "label": "熏衣草葉靈",
+      "base_form": "joy:532",
+      "source_key": "joy:532",
+      "motion_key": "joy:532",
+      "pet_number": "10537",
+      "pet_profile": {
+        "name": "熏衣草葉靈",
+        "published_name": "熏衣草叶灵",
+        "pet_number": "10537",
+        "reference": "https://wiki.biligame.com/bluecg/熏衣草叶灵",
+        "page_id": 3257,
+        "revision": 33687,
+        "modified": "2026-06-06T09:59:16Z",
+        "fields": {
+          "编号": "10537",
+          "卡片等级": "",
+          "宠物图片": "魔叶灵.gif",
+          "宠物名称": "熏衣草叶灵",
+          "种族": "植物系",
+          "地属性": "20",
+          "水属性": "80",
+          "火属性": "0",
+          "风属性": "0",
+          "体力档": "32",
+          "力量档": "43",
+          "强度档": "21",
+          "速度档": "20",
+          "魔法档": "11",
+          "总档": "127",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "可骑乘",
+          "技能栏": "8",
+          "一级获得方式": "[[魔物交换]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "天生技:[[剧毒攻击]]",
+          "觉醒1": "[[山桃花叶灵]]",
+          "觉醒2": "[[水仙花叶灵]]",
+          "觉醒3": "[[郁金香叶灵]]",
+          "觉醒4": "[[杜鹃花叶灵]]",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "10537"
+      },
+      "source_records": [
+        "joy:532"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "灰熊厲害",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 0.5478095944259508,
+      "body": [
+        -0.64,
+        0,
+        -0.57,
+        0.64,
+        1.9,
+        0.57
+      ],
+      "ground_shift": 14,
+      "portrait_path": "res://assets/characters/crossgate/companions/bear_challenge_s/portraits.png",
+      "portrait_cell": 10,
+      "id": 101610,
+      "key": "original:2917#pet-115",
+      "label": "嚇人箱",
+      "base_form": "original:2917",
+      "source_key": "original:2917",
+      "motion_key": "original:2917",
+      "pet_number": "115",
+      "pet_profile": {
+        "name": "嚇人箱",
+        "published_name": "吓人箱",
+        "pet_number": "115",
+        "reference": "https://wiki.biligame.com/bluecg/吓人箱",
+        "page_id": 2408,
+        "revision": 24801,
+        "modified": "2025-06-03T14:40:13Z",
+        "fields": {
+          "编号": "115",
+          "卡片等级": "2级普卡",
+          "宠物图片": "改造吓人箱.gif",
+          "宠物名称": "吓人箱",
+          "种族": "金属系",
+          "地属性": "0",
+          "水属性": "0",
+          "火属性": "20",
+          "风属性": "80",
+          "体力档": "11",
+          "力量档": "26",
+          "强度档": "26",
+          "速度档": "11",
+          "魔法档": "31",
+          "总档": "105",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "116",
+          "技能栏": "9",
+          "一级获得方式": "[[黄金迷宫]]",
+          "盗窃物图片": "盗窃物115.gif",
+          "盗窃物名称": "希望的宝箱",
+          "等级": "Lv.5",
+          "类型": "不明",
+          "属性": "使用后可以随机获得其它怪物的偷窃品",
+          "描述": "宝箱中出现了宝箱",
+          "其他": "",
+          "魔物分布": "",
+          "改造1": "[[改造吓人箱]]",
+          "改造2": "[[修雷丁格]]",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "115"
+      },
+      "source_records": [
+        "original:2917"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "灰熊厲害",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 0.5478095944259508,
+      "body": [
+        -0.64,
+        0,
+        -0.57,
+        0.64,
+        1.9,
+        0.57
+      ],
+      "ground_shift": 14,
+      "portrait_path": "res://assets/characters/crossgate/companions/bear_challenge_s/portraits.png",
+      "portrait_cell": 10,
+      "id": 101610,
+      "key": "original:2917#pet-11221",
+      "label": "改造嚇人箱",
+      "base_form": "original:2917",
+      "source_key": "original:2917",
+      "motion_key": "original:2917",
+      "pet_number": "11221",
+      "pet_profile": {
+        "name": "改造嚇人箱",
+        "published_name": "改造吓人箱",
+        "pet_number": "11221",
+        "reference": "https://wiki.biligame.com/bluecg/改造吓人箱",
+        "page_id": 3941,
+        "revision": 25364,
+        "modified": "2025-06-03T14:49:54Z",
+        "fields": {
+          "编号": "11221",
+          "卡片等级": "",
+          "宠物图片": "改造吓人箱.gif",
+          "宠物名称": "改造吓人箱",
+          "种族": "金属系",
+          "地属性": "0",
+          "水属性": "0",
+          "火属性": "30",
+          "风属性": "70",
+          "体力档": "24",
+          "力量档": "36",
+          "强度档": "26",
+          "速度档": "26",
+          "魔法档": "13",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "116",
+          "技能栏": "8",
+          "一级获得方式": "[[欢乐拉霸机]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "11221"
+      },
+      "source_records": [
+        "original:2917"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "金屬系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.0405075153846155,
+        0,
+        -0.7803806365384615,
+        1.0405075153846155,
+        3.4105524115384616,
+        0.7803806365384615
+      ],
+      "ground_shift": 2,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -18,
+            -47,
+            20,
+            12
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 60,
+          "bounds": [
+            -18,
+            -47,
+            20,
+            12
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 119,
+          "bounds": [
+            -18,
+            -47,
+            20,
+            12
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -28,
+            -46,
+            28,
+            16
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 60,
+          "bounds": [
+            -28,
+            -46,
+            28,
+            16
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 119,
+          "bounds": [
+            -28,
+            -46,
+            28,
+            16
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -23,
+            -39,
+            22,
+            10
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 60,
+          "bounds": [
+            -23,
+            -39,
+            22,
+            10
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 119,
+          "bounds": [
+            -23,
+            -39,
+            22,
+            10
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_002/portraits.png",
+      "portrait_cell": 12,
+      "source_group": "pet",
+      "id": 101611,
+      "key": "original:2918#pet-11222",
+      "label": "改造兔耳嚇人箱",
+      "base_form": "original:2918",
+      "source_key": "original:2918",
+      "motion_key": "original:2918",
+      "pet_number": "11222",
+      "pet_profile": {
+        "name": "改造兔耳嚇人箱",
+        "published_name": "改造兔耳吓人箱",
+        "pet_number": "11222",
+        "reference": "https://wiki.biligame.com/bluecg/改造兔耳吓人箱",
+        "page_id": 3942,
+        "revision": 25346,
+        "modified": "2025-06-03T14:49:36Z",
+        "fields": {
+          "编号": "11222",
+          "卡片等级": "",
+          "宠物图片": "改造兔耳吓人箱.gif",
+          "宠物名称": "改造兔耳吓人箱",
+          "种族": "金属系",
+          "地属性": "0",
+          "水属性": "30",
+          "火属性": "70",
+          "风属性": "0",
+          "体力档": "25",
+          "力量档": "34",
+          "强度档": "23",
+          "速度档": "32",
+          "魔法档": "11",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "116",
+          "技能栏": "8",
+          "一级获得方式": "[[欢乐拉霸机]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "11222"
+      },
+      "source_records": [
+        "original:2918"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "金屬系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.0405075153846155,
+        0,
+        -0.7803806365384615,
+        1.0405075153846155,
+        3.4105524115384616,
+        0.7803806365384615
+      ],
+      "ground_shift": 2,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -18,
+            -47,
+            20,
+            12
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 44,
+          "bounds": [
+            -18,
+            -47,
+            20,
+            12
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 88,
+          "bounds": [
+            -18,
+            -47,
+            20,
+            12
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -28,
+            -46,
+            28,
+            16
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 44,
+          "bounds": [
+            -28,
+            -46,
+            28,
+            16
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 88,
+          "bounds": [
+            -28,
+            -46,
+            28,
+            16
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -23,
+            -39,
+            22,
+            10
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 44,
+          "bounds": [
+            -23,
+            -39,
+            22,
+            10
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 88,
+          "bounds": [
+            -23,
+            -39,
+            22,
+            10
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_002/portraits.png",
+      "portrait_cell": 14,
+      "source_group": "pet",
+      "id": 101613,
+      "key": "original:2920#pet-11224",
+      "label": "改造藍魔嚇人箱",
+      "base_form": "original:2920",
+      "source_key": "original:2920",
+      "motion_key": "original:2920",
+      "pet_number": "11224",
+      "pet_profile": {
+        "name": "改造藍魔嚇人箱",
+        "published_name": "改造蓝魔吓人箱",
+        "pet_number": "11224",
+        "reference": "https://wiki.biligame.com/bluecg/改造蓝魔吓人箱",
+        "page_id": 3944,
+        "revision": 25536,
+        "modified": "2025-06-03T14:52:53Z",
+        "fields": {
+          "编号": "11224",
+          "卡片等级": "",
+          "宠物图片": "改造蓝魔吓人箱.gif",
+          "宠物名称": "改造蓝魔吓人箱",
+          "种族": "金属系",
+          "地属性": "40",
+          "水属性": "60",
+          "火属性": "0",
+          "风属性": "0",
+          "体力档": "20",
+          "力量档": "17",
+          "强度档": "28",
+          "速度档": "29",
+          "魔法档": "32",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "116",
+          "技能栏": "8",
+          "一级获得方式": "[[欢乐拉霸机]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "11224"
+      },
+      "source_records": [
+        "original:2920"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "金屬系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.0405075153846155,
+        0,
+        -0.7803806365384615,
+        1.0405075153846155,
+        3.4105524115384616,
+        0.7803806365384615
+      ],
+      "ground_shift": 2,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -18,
+            -47,
+            20,
+            12
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 60,
+          "bounds": [
+            -23,
+            -51,
+            19,
+            12
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 119,
+          "bounds": [
+            -18,
+            -47,
+            20,
+            12
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -28,
+            -46,
+            28,
+            16
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 60,
+          "bounds": [
+            -31,
+            -50,
+            27,
+            16
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 119,
+          "bounds": [
+            -28,
+            -46,
+            28,
+            16
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -23,
+            -39,
+            22,
+            10
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 60,
+          "bounds": [
+            -23,
+            -44,
+            22,
+            10
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 119,
+          "bounds": [
+            -23,
+            -39,
+            22,
+            10
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_002/portraits.png",
+      "portrait_cell": 16,
+      "source_group": "pet",
+      "id": 101615,
+      "key": "original:2922#pet-11226",
+      "label": "改造純白嚇人箱",
+      "base_form": "original:2922",
+      "source_key": "original:2922",
+      "motion_key": "original:2922",
+      "pet_number": "11226",
+      "pet_profile": {
+        "name": "改造純白嚇人箱",
+        "published_name": "改造纯白吓人箱",
+        "pet_number": "11226",
+        "reference": "https://wiki.biligame.com/bluecg/改造纯白吓人箱",
+        "page_id": 3946,
+        "revision": 30673,
+        "modified": "2026-01-07T03:13:55Z",
+        "fields": {
+          "编号": "11226",
+          "卡片等级": "",
+          "宠物图片": "改造纯白吓人箱.gif",
+          "宠物名称": "改造纯白吓人箱",
+          "种族": "金属系",
+          "地属性": "0",
+          "水属性": "0",
+          "火属性": "50",
+          "风属性": "50",
+          "体力档": "21",
+          "力量档": "12",
+          "强度档": "19",
+          "速度档": "30",
+          "魔法档": "43",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "116",
+          "技能栏": "9",
+          "一级获得方式": "[[欢乐拉霸机]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "11226"
+      },
+      "source_records": [
+        "original:2922"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "Lizard warriors",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 0.5601063829787235,
+      "body": [
+        -0.81,
+        0.0,
+        -0.7200000000000001,
+        0.81,
+        2.7,
+        0.7200000000000001
+      ],
+      "portrait_path": "res://assets/characters/crossgate/companions/lizard_warriors/portraits.png",
+      "portrait_cell": 0,
+      "source_clock_correction": "Explicit source 10000..19999 impact flags; prior sound-only/legacy impacts corrected. See crossgate_pet_source_clock_fixes.json.",
+      "id": 101700,
+      "key": "original:2931#pet-12186",
+      "label": "進化蜥蜴戰士",
+      "base_form": "original:2931",
+      "source_key": "original:2931",
+      "motion_key": "original:2931",
+      "pet_number": "12186",
+      "pet_profile": {
+        "name": "進化蜥蜴戰士",
+        "published_name": "进化蜥蜴战士",
+        "pet_number": "12186",
+        "reference": "https://wiki.biligame.com/bluecg/进化蜥蜴战士",
+        "page_id": 26039,
+        "revision": 52123,
+        "modified": "2026-09-02T09:09:30Z",
+        "fields": {
+          "编号": "12186",
+          "卡片等级": "",
+          "宠物图片": "进化蜥蜴战士.gif",
+          "宠物名称": "进化蜥蜴战士",
+          "种族": "野兽系",
+          "种族2": "",
+          "地属性": "80",
+          "水属性": "0",
+          "火属性": "0",
+          "风属性": "20",
+          "体力档": "42",
+          "力量档": "30",
+          "强度档": "24",
+          "速度档": "21",
+          "魔法档": "10",
+          "总档": "127",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "75~105",
+          "技能栏": "8",
+          "一级获得方式": "携带1级捕捉的[[蜥蜴战士]]与[[蜥蜴之斧]]到[[法兰城]](195,66)和'''裘瑟贝'''对话进行改造。",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "可使用[[正义之心特性卷轴]]习得特性：[[正义之心]]",
+          "魔物分布": "",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "12186"
+      },
+      "source_records": [
+        "original:2931"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "Lizard warriors",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 0.5601063829787235,
+      "body": [
+        -0.81,
+        0.0,
+        -0.7200000000000001,
+        0.81,
+        2.7,
+        0.7200000000000001
+      ],
+      "portrait_path": "res://assets/characters/crossgate/companions/lizard_warriors/portraits.png",
+      "portrait_cell": 1,
+      "source_clock_correction": "Explicit source 10000..19999 impact flags; prior sound-only/legacy impacts corrected. See crossgate_pet_source_clock_fixes.json.",
+      "id": 101701,
+      "key": "original:2932#pet-12187",
+      "label": "進化蜥蜴鬥士",
+      "base_form": "original:2932",
+      "source_key": "original:2932",
+      "motion_key": "original:2932",
+      "pet_number": "12187",
+      "pet_profile": {
+        "name": "進化蜥蜴鬥士",
+        "published_name": "进化蜥蜴斗士",
+        "pet_number": "12187",
+        "reference": "https://wiki.biligame.com/bluecg/进化蜥蜴斗士",
+        "page_id": 26040,
+        "revision": 52122,
+        "modified": "2026-09-02T09:09:23Z",
+        "fields": {
+          "编号": "12187",
+          "卡片等级": "",
+          "宠物图片": "进化蜥蜴斗士.gif",
+          "宠物名称": "进化蜥蜴斗士",
+          "种族": "野兽系",
+          "种族2": "",
+          "地属性": "20",
+          "水属性": "80",
+          "火属性": "0",
+          "风属性": "0",
+          "体力档": "27",
+          "力量档": "5",
+          "强度档": "17",
+          "速度档": "33",
+          "魔法档": "45",
+          "总档": "127",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "75~105",
+          "技能栏": "8",
+          "一级获得方式": "携带1级捕捉的[[蜥蜴斗士]]与[[蜥蜴之斧]]和1颗[[流星]]到[[法兰城]](195,66)和'''裘瑟贝'''对话进行改造95%概率获得。",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "可使用[[正义之心特性卷轴]]习得特性：[[正义之心]]",
+          "魔物分布": "",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "12187"
+      },
+      "source_records": [
+        "original:2932"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "Lizard warriors",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 0.5601063829787235,
+      "body": [
+        -0.81,
+        0.0,
+        -0.7200000000000001,
+        0.81,
+        2.7,
+        0.7200000000000001
+      ],
+      "portrait_path": "res://assets/characters/crossgate/companions/lizard_warriors/portraits.png",
+      "portrait_cell": 2,
+      "source_clock_correction": "Explicit source 10000..19999 impact flags; prior sound-only/legacy impacts corrected. See crossgate_pet_source_clock_fixes.json.",
+      "id": 101702,
+      "key": "original:2933#pet-12188",
+      "label": "進化蜥蜴武士",
+      "base_form": "original:2933",
+      "source_key": "original:2933",
+      "motion_key": "original:2933",
+      "pet_number": "12188",
+      "pet_profile": {
+        "name": "進化蜥蜴武士",
+        "published_name": "进化蜥蜴武士",
+        "pet_number": "12188",
+        "reference": "https://wiki.biligame.com/bluecg/进化蜥蜴武士",
+        "page_id": 26041,
+        "revision": 52121,
+        "modified": "2026-09-02T09:09:13Z",
+        "fields": {
+          "编号": "12188",
+          "卡片等级": "",
+          "宠物图片": "进化蜥蜴武士.gif",
+          "宠物名称": "进化蜥蜴武士",
+          "种族": "野兽系",
+          "种族2": "",
+          "地属性": "0",
+          "水属性": "20",
+          "火属性": "80",
+          "风属性": "0",
+          "体力档": "39",
+          "力量档": "39",
+          "强度档": "27",
+          "速度档": "14",
+          "魔法档": "8",
+          "总档": "127",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "75~105",
+          "技能栏": "8",
+          "一级获得方式": "携带1级捕捉的[[蜥蜴武士]]与[[蜥蜴之斧]]和1颗[[流星]]到[[法兰城]](195,66)和'''裘瑟贝'''对话进行改造95%概率获得。",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "可使用[[正义之心特性卷轴]]习得特性：[[正义之心]]",
+          "魔物分布": "",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "12188"
+      },
+      "source_records": [
+        "original:2933"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "Lizard warriors",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 0.5601063829787235,
+      "body": [
+        -0.81,
+        0.0,
+        -0.7200000000000001,
+        0.81,
+        2.7,
+        0.7200000000000001
+      ],
+      "portrait_path": "res://assets/characters/crossgate/companions/lizard_warriors/portraits.png",
+      "portrait_cell": 3,
+      "source_clock_correction": "Explicit source 10000..19999 impact flags; prior sound-only/legacy impacts corrected. See crossgate_pet_source_clock_fixes.json.",
+      "id": 101703,
+      "key": "original:2934#pet-12189",
+      "label": "進化獵豹蜥蜴",
+      "base_form": "original:2934",
+      "source_key": "original:2934",
+      "motion_key": "original:2934",
+      "pet_number": "12189",
+      "pet_profile": {
+        "name": "進化獵豹蜥蜴",
+        "published_name": "进化猎豹蜥蜴",
+        "pet_number": "12189",
+        "reference": "https://wiki.biligame.com/bluecg/进化猎豹蜥蜴",
+        "page_id": 26042,
+        "revision": 52120,
+        "modified": "2026-09-02T09:09:07Z",
+        "fields": {
+          "编号": "12189",
+          "卡片等级": "",
+          "宠物图片": "进化猎豹蜥蜴.gif",
+          "宠物名称": "进化猎豹蜥蜴",
+          "种族": "野兽系",
+          "种族2": "",
+          "地属性": "0",
+          "水属性": "0",
+          "火属性": "20",
+          "风属性": "80",
+          "体力档": "34",
+          "力量档": "41",
+          "强度档": "19",
+          "速度档": "23",
+          "魔法档": "10",
+          "总档": "127",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "75~105",
+          "技能栏": "8",
+          "一级获得方式": "携带1级捕捉的[[猎豹蜥蜴]]与[[蜥蜴之斧]]和1颗[[流星]]到[[法兰城]](195,66)和'''裘瑟贝'''对话进行改造95%概率获得。",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "可使用[[正义之心特性卷轴]]习得特性：[[正义之心]]",
+          "魔物分布": "",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "12189"
+      },
+      "source_records": [
+        "original:2934"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "昆蟲系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -0.8324060123076923,
+        0.11561194615384615,
+        -0.6243045092307692,
+        0.8324060123076923,
+        3.526164357692308,
+        0.6243045092307692
+      ],
+      "ground_shift": 0,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -12,
+            -47,
+            30,
+            4
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 3,
+          "bounds": [
+            -12,
+            -54,
+            30,
+            1
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 5,
+          "bounds": [
+            -12,
+            -50,
+            30,
+            4
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -15,
+            -48,
+            24,
+            8
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 3,
+          "bounds": [
+            -10,
+            -53,
+            25,
+            6
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 5,
+          "bounds": [
+            -12,
+            -50,
+            24,
+            9
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -11,
+            -51,
+            16,
+            10
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 3,
+          "bounds": [
+            -18,
+            -51,
+            9,
+            10
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 5,
+          "bounds": [
+            -13,
+            -50,
+            11,
+            11
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_006/portraits.png",
+      "portrait_cell": 14,
+      "source_group": "pet",
+      "id": 113688,
+      "key": "puk2:323#pet-720",
+      "label": "耶誕靴怪",
+      "base_form": "puk2:323",
+      "source_key": "puk2:323",
+      "motion_key": "puk2:323",
+      "pet_number": "720",
+      "pet_profile": {
+        "name": "耶誕靴怪",
+        "published_name": "耶诞靴怪",
+        "pet_number": "720",
+        "reference": "https://wiki.biligame.com/bluecg/耶诞靴怪",
+        "page_id": 2681,
+        "revision": 26134,
+        "modified": "2025-06-03T15:03:15Z",
+        "fields": {
+          "编号": "720",
+          "卡片等级": "4级银卡",
+          "宠物图片": "耶诞靴怪.gif",
+          "宠物名称": "耶诞靴怪",
+          "种族": "昆虫系",
+          "地属性": "0",
+          "水属性": "50",
+          "火属性": "50",
+          "风属性": "0",
+          "体力档": "21",
+          "力量档": "5",
+          "强度档": "13",
+          "速度档": "33",
+          "魔法档": "43",
+          "总档": "115",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "110",
+          "技能栏": "10",
+          "一级获得方式": "2020圣诞-[[圣诞树的礼物]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "",
+          "改造1": "[[改造耶诞靴怪]]",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "720"
+      },
+      "source_records": [
+        "puk2:323"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "野獸系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -2.774686707692308,
+        0,
+        -2.0810150307692306,
+        2.774686707692308,
+        5.8384032807692305,
+        2.0810150307692306
+      ],
+      "ground_shift": 5,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -93,
+            -92,
+            74,
+            8
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 2,
+          "bounds": [
+            -91,
+            -92,
+            73,
+            8
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 3,
+          "bounds": [
+            -93,
+            -93,
+            73,
+            8
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -55,
+            -85,
+            61,
+            15
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 2,
+          "bounds": [
+            -59,
+            -86,
+            63,
+            15
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 3,
+          "bounds": [
+            -58,
+            -85,
+            62,
+            15
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -37,
+            -85,
+            37,
+            21
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 2,
+          "bounds": [
+            -40,
+            -86,
+            40,
+            21
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 3,
+          "bounds": [
+            -39,
+            -86,
+            39,
+            21
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_006/portraits.png",
+      "portrait_cell": 22,
+      "source_group": "pet",
+      "id": 110382,
+      "key": "puk2:52#pet-10150",
+      "label": "改造鐵獅",
+      "base_form": "puk2:52",
+      "source_key": "puk2:52",
+      "motion_key": "puk2:52",
+      "pet_number": "10150",
+      "pet_profile": {
+        "name": "改造鐵獅",
+        "published_name": "改造铁狮",
+        "pet_number": "10150",
+        "reference": "https://wiki.biligame.com/bluecg/改造铁狮",
+        "page_id": 2870,
+        "revision": 25556,
+        "modified": "2025-06-03T14:53:13Z",
+        "fields": {
+          "编号": "10150",
+          "卡片等级": "",
+          "宠物图片": "改造铁狮.gif",
+          "宠物名称": "改造铁狮",
+          "种族": "野兽系",
+          "地属性": "0",
+          "水属性": "0",
+          "火属性": "60",
+          "风属性": "40",
+          "体力档": "27",
+          "力量档": "40",
+          "强度档": "21",
+          "速度档": "30",
+          "魔法档": "7",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "100",
+          "技能栏": "8",
+          "一级获得方式": "2018复活节-[[复活节彩蛋]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "10150"
+      },
+      "source_records": [
+        "puk2:52"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "Recovered pets",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -2.5665852046153845,
+        2.5434628153846153,
+        -1.9249389034615383,
+        2.5665852046153845,
+        10.231657234615385,
+        1.9249389034615383
+      ],
+      "ground_shift": 0,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -50,
+            -187,
+            36,
+            -35
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 10,
+          "bounds": [
+            -29,
+            -165,
+            28,
+            -22
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 20,
+          "bounds": [
+            -45,
+            -171,
+            31,
+            -46
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -46,
+            -168,
+            66,
+            -36
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 10,
+          "bounds": [
+            -34,
+            -142,
+            71,
+            -14
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 20,
+          "bounds": [
+            -40,
+            -152,
+            71,
+            -34
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -101,
+            -170,
+            44,
+            -37
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 10,
+          "bounds": [
+            -105,
+            -151,
+            52,
+            -8
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 20,
+          "bounds": [
+            -109,
+            -155,
+            54,
+            -18
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_008/portraits.png",
+      "portrait_cell": 18,
+      "source_group": "pet",
+      "id": 110506,
+      "key": "puk3:1#pet-10424",
+      "label": "R德魯依之鬼",
+      "base_form": "puk3:1",
+      "source_key": "puk3:1",
+      "motion_key": "puk3:1",
+      "pet_number": "10424",
+      "pet_profile": {
+        "name": "R德魯依之鬼",
+        "published_name": "R德鲁依之鬼",
+        "pet_number": "10424",
+        "reference": "https://wiki.biligame.com/bluecg/R德鲁依之鬼",
+        "page_id": 7850,
+        "revision": 32044,
+        "modified": "2026-04-11T15:52:16Z",
+        "fields": {
+          "编号": "10424",
+          "卡片等级": "",
+          "宠物图片": "R德鲁伊之鬼.gif",
+          "宠物名称": "R德鲁依之鬼",
+          "种族": "不死系",
+          "地属性": "20",
+          "水属性": "80",
+          "火属性": "0",
+          "风属性": "0",
+          "体力档": "21",
+          "力量档": "31",
+          "强度档": "17",
+          "速度档": "40",
+          "魔法档": "16",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "不可骑乘",
+          "技能栏": "7",
+          "一级获得方式": "猎杀任务[[百鬼夜行物语]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "10424"
+      },
+      "source_records": [
+        "puk3:1"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "Recovered pets",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -2.5665852046153845,
+        2.5434628153846153,
+        -1.9249389034615383,
+        2.5665852046153845,
+        10.231657234615385,
+        1.9249389034615383
+      ],
+      "ground_shift": 0,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -50,
+            -187,
+            36,
+            -35
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 10,
+          "bounds": [
+            -29,
+            -165,
+            28,
+            -22
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 20,
+          "bounds": [
+            -45,
+            -171,
+            31,
+            -46
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -46,
+            -168,
+            66,
+            -36
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 10,
+          "bounds": [
+            -34,
+            -142,
+            71,
+            -14
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 20,
+          "bounds": [
+            -40,
+            -152,
+            71,
+            -34
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -101,
+            -170,
+            44,
+            -37
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 10,
+          "bounds": [
+            -105,
+            -151,
+            52,
+            -8
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 20,
+          "bounds": [
+            -109,
+            -155,
+            54,
+            -18
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_008/portraits.png",
+      "portrait_cell": 18,
+      "source_group": "pet",
+      "id": 110506,
+      "key": "puk3:1#pet-12132",
+      "label": "覺醒的德魯依之鬼",
+      "base_form": "puk3:1",
+      "source_key": "puk3:1",
+      "motion_key": "puk3:1",
+      "pet_number": "12132",
+      "pet_profile": {
+        "name": "覺醒的德魯依之鬼",
+        "published_name": "觉醒的德鲁依之鬼",
+        "pet_number": "12132",
+        "reference": "https://wiki.biligame.com/bluecg/觉醒的德鲁依之鬼",
+        "page_id": 7806,
+        "revision": 31992,
+        "modified": "2026-04-11T08:59:34Z",
+        "fields": {
+          "编号": "12132",
+          "卡片等级": "",
+          "宠物图片": "觉醒的德鲁依之鬼.gif",
+          "宠物名称": "觉醒的德鲁依之鬼",
+          "种族": "不死系",
+          "种族2": "",
+          "地属性": "0",
+          "水属性": "100",
+          "火属性": "0",
+          "风属性": "0",
+          "体力档": "31",
+          "力量档": "7",
+          "强度档": "16",
+          "速度档": "31",
+          "魔法档": "40",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "115",
+          "技能栏": "8",
+          "一级获得方式": "携带1级[[德鲁依之鬼]]，集齐[[魔法布料]]WXYZ双击任一个可以获得觉醒的德鲁依之鬼",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "12132"
+      },
+      "source_records": [
+        "puk3:1"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "精靈族",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -2.497218036923077,
+        1.0405075153846153,
+        -1.8729135276923077,
+        2.497218036923077,
+        7.167940661538461,
+        1.8729135276923077
+      ],
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -33,
+            -127,
+            38,
+            -8
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 3,
+          "bounds": [
+            -38,
+            -102,
+            54,
+            9
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 6,
+          "bounds": [
+            -39,
+            -117,
+            40,
+            -6
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -61,
+            -118,
+            47,
+            -13
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 3,
+          "bounds": [
+            -29,
+            -92,
+            81,
+            14
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 6,
+          "bounds": [
+            -65,
+            -123,
+            34,
+            -10
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -69,
+            -83,
+            74,
+            -18
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 3,
+          "bounds": [
+            -64,
+            -79,
+            61,
+            -7
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 6,
+          "bounds": [
+            -52,
+            -102,
+            58,
+            -15
+          ]
+        }
+      ],
+      "scale_review_flags": [
+        "variable idle silhouette/effects; manual body fit needed"
+      ],
+      "ground_shift": 0,
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "source_group": "puk3",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_034/portraits.png",
+      "portrait_cell": 17,
+      "id": 109784,
+      "key": "puk3:727#pet-10732",
+      "label": "奧特森",
+      "base_form": "puk3:727",
+      "source_key": "puk3:727",
+      "motion_key": "puk3:727",
+      "pet_number": "10732",
+      "pet_profile": {
+        "name": "奧特森",
+        "published_name": "奥特森",
+        "pet_number": "10732",
+        "reference": "https://wiki.biligame.com/bluecg/奥特森",
+        "page_id": 6079,
+        "revision": 27998,
+        "modified": "2025-08-29T14:55:13Z",
+        "fields": {
+          "编号": "10732",
+          "卡片等级": "",
+          "宠物图片": "猫头夜鹰.gif",
+          "宠物名称": "奥特森",
+          "种族": "飞行系",
+          "地属性": "50",
+          "水属性": "0",
+          "火属性": "50",
+          "风属性": "0",
+          "体力档": "32",
+          "力量档": "43",
+          "强度档": "15",
+          "速度档": "25",
+          "魔法档": "10",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "不可骑乘",
+          "技能栏": "8",
+          "一级获得方式": "2018/3/14～2018/9/06[[火焰鼠币兑换]]",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "10732"
+      },
+      "source_records": [
+        "puk3:727"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "飛行系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -2.3353613123076924,
+        0.5780597307692308,
+        -1.751520984230769,
+        2.3353613123076924,
+        4.104224088461538,
+        1.751520984230769
+      ],
+      "ground_shift": 0,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -40,
+            -61,
+            24,
+            0
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 2,
+          "bounds": [
+            -43,
+            -62,
+            19,
+            6
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 3,
+          "bounds": [
+            -41,
+            -65,
+            60,
+            9
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -46,
+            -60,
+            63,
+            -6
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 2,
+          "bounds": [
+            -58,
+            -63,
+            59,
+            -6
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 3,
+          "bounds": [
+            -28,
+            -63,
+            47,
+            16
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -77,
+            -58,
+            73,
+            -14
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 2,
+          "bounds": [
+            -85,
+            -59,
+            79,
+            -15
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 3,
+          "bounds": [
+            -33,
+            -61,
+            32,
+            19
+          ]
+        }
+      ],
+      "scale_review_flags": [
+        "variable idle silhouette/effects; manual body fit needed"
+      ],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_008/portraits.png",
+      "portrait_cell": 23,
+      "source_group": "pet",
+      "id": 110509,
+      "key": "v3:269#pet-10229",
+      "label": "改造韋伯蝙蝠",
+      "base_form": "v3:269",
+      "source_key": "v3:269",
+      "motion_key": "v3:269",
+      "pet_number": "10229",
+      "pet_profile": {
+        "name": "改造韋伯蝙蝠",
+        "published_name": "改造韦伯蝙蝠",
+        "pet_number": "10229",
+        "reference": "https://wiki.biligame.com/bluecg/改造韦伯蝙蝠",
+        "page_id": 2949,
+        "revision": 27786,
+        "modified": "2025-08-11T14:50:08Z",
+        "fields": {
+          "编号": "10229",
+          "卡片等级": "",
+          "宠物图片": "韦伯蝙蝠.gif",
+          "宠物名称": "改造韦伯蝙蝠",
+          "种族": "野兽系",
+          "地属性": "0",
+          "水属性": "0",
+          "火属性": "70",
+          "风属性": "30",
+          "体力档": "27",
+          "力量档": "43",
+          "强度档": "20",
+          "速度档": "25",
+          "魔法档": "10",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "108",
+          "技能栏": "8",
+          "一级获得方式": "携带[[韦伯蝙蝠]]与[[夜明砂]]到法兰城(195,66)和裘瑟贝对话进行改造。",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "10229"
+      },
+      "source_records": [
+        "v3:269"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "飛行系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -2.3353613123076924,
+        0.5780597307692308,
+        -1.751520984230769,
+        2.3353613123076924,
+        4.104224088461538,
+        1.751520984230769
+      ],
+      "ground_shift": 0,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -40,
+            -61,
+            24,
+            0
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 2,
+          "bounds": [
+            -43,
+            -62,
+            19,
+            6
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 3,
+          "bounds": [
+            -41,
+            -65,
+            60,
+            9
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -46,
+            -60,
+            63,
+            -6
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 2,
+          "bounds": [
+            -58,
+            -63,
+            59,
+            -6
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 3,
+          "bounds": [
+            -28,
+            -63,
+            47,
+            16
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -77,
+            -58,
+            73,
+            -14
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 2,
+          "bounds": [
+            -85,
+            -59,
+            79,
+            -15
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 3,
+          "bounds": [
+            -33,
+            -61,
+            32,
+            19
+          ]
+        }
+      ],
+      "scale_review_flags": [
+        "variable idle silhouette/effects; manual body fit needed"
+      ],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_008/portraits.png",
+      "portrait_cell": 22,
+      "source_group": "pet",
+      "id": 110510,
+      "key": "v3:270#pet-10228",
+      "label": "改造歐比爾蝙蝠",
+      "base_form": "v3:270",
+      "source_key": "v3:270",
+      "motion_key": "v3:270",
+      "pet_number": "10228",
+      "pet_profile": {
+        "name": "改造歐比爾蝙蝠",
+        "published_name": "改造欧比尔蝙蝠",
+        "pet_number": "10228",
+        "reference": "https://wiki.biligame.com/bluecg/改造欧比尔蝙蝠",
+        "page_id": 2948,
+        "revision": 27785,
+        "modified": "2025-08-11T14:49:50Z",
+        "fields": {
+          "编号": "10228",
+          "卡片等级": "",
+          "宠物图片": "欧比尔蝙蝠.gif",
+          "宠物名称": "改造欧比尔蝙蝠",
+          "种族": "野兽系",
+          "地属性": "0",
+          "水属性": "70",
+          "火属性": "30",
+          "风属性": "0",
+          "体力档": "37",
+          "力量档": "37",
+          "强度档": "20",
+          "速度档": "20",
+          "魔法档": "11",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "108",
+          "技能栏": "8",
+          "一级获得方式": "携带[[欧比尔蝙蝠]]与[[夜明砂]]到法兰城(195,66)和裘瑟贝对话进行改造。",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "10228"
+      },
+      "source_records": [
+        "v3:270"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "飛行系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -2.3353613123076924,
+        0.5780597307692308,
+        -1.751520984230769,
+        2.3353613123076924,
+        4.104224088461538,
+        1.751520984230769
+      ],
+      "ground_shift": 0,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -40,
+            -61,
+            24,
+            0
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 2,
+          "bounds": [
+            -43,
+            -62,
+            19,
+            6
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 3,
+          "bounds": [
+            -41,
+            -65,
+            60,
+            9
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -46,
+            -60,
+            63,
+            -6
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 2,
+          "bounds": [
+            -58,
+            -63,
+            59,
+            -6
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 3,
+          "bounds": [
+            -28,
+            -63,
+            47,
+            16
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -77,
+            -58,
+            73,
+            -14
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 2,
+          "bounds": [
+            -85,
+            -59,
+            79,
+            -15
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 3,
+          "bounds": [
+            -33,
+            -61,
+            32,
+            19
+          ]
+        }
+      ],
+      "scale_review_flags": [
+        "variable idle silhouette/effects; manual body fit needed"
+      ],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_008/portraits.png",
+      "portrait_cell": 21,
+      "source_group": "pet",
+      "id": 110511,
+      "key": "v3:271#pet-10227",
+      "label": "改造尤拉蝙蝠",
+      "base_form": "v3:271",
+      "source_key": "v3:271",
+      "motion_key": "v3:271",
+      "pet_number": "10227",
+      "pet_profile": {
+        "name": "改造尤拉蝙蝠",
+        "published_name": "改造尤拉蝙蝠",
+        "pet_number": "10227",
+        "reference": "https://wiki.biligame.com/bluecg/改造尤拉蝙蝠",
+        "page_id": 2947,
+        "revision": 27784,
+        "modified": "2025-08-11T14:49:34Z",
+        "fields": {
+          "编号": "10227",
+          "卡片等级": "",
+          "宠物图片": "尤拉蝙蝠.gif",
+          "宠物名称": "改造尤拉蝙蝠",
+          "种族": "野兽系",
+          "地属性": "70",
+          "水属性": "30",
+          "火属性": "0",
+          "风属性": "0",
+          "体力档": "32",
+          "力量档": "38",
+          "强度档": "20",
+          "速度档": "25",
+          "魔法档": "10",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "108",
+          "技能栏": "8",
+          "一级获得方式": "携带[[尤拉蝙蝠]]与[[夜明砂]]到法兰城(195,66)和裘瑟贝对话进行改造。",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "10227"
+      },
+      "source_records": [
+        "v3:271"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "飛行系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -2.312238923076923,
+        0.5202537576923076,
+        -1.7341791923076921,
+        2.312238923076923,
+        4.104224088461538,
+        1.7341791923076921
+      ],
+      "ground_shift": 0,
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -40,
+            -61,
+            24,
+            1
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 2,
+          "bounds": [
+            -43,
+            -62,
+            19,
+            7
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 3,
+          "bounds": [
+            -41,
+            -65,
+            59,
+            10
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -47,
+            -60,
+            63,
+            -6
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 2,
+          "bounds": [
+            -58,
+            -63,
+            59,
+            -5
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 3,
+          "bounds": [
+            -28,
+            -63,
+            47,
+            17
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -77,
+            -58,
+            73,
+            -13
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 2,
+          "bounds": [
+            -85,
+            -59,
+            79,
+            -15
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 3,
+          "bounds": [
+            -34,
+            -61,
+            33,
+            19
+          ]
+        }
+      ],
+      "scale_review_flags": [
+        "variable idle silhouette/effects; manual body fit needed"
+      ],
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_009/portraits.png",
+      "portrait_cell": 0,
+      "source_group": "pet",
+      "id": 110512,
+      "key": "v3:272#pet-10230",
+      "label": "改造歐圖蝙蝠",
+      "base_form": "v3:272",
+      "source_key": "v3:272",
+      "motion_key": "v3:272",
+      "pet_number": "10230",
+      "pet_profile": {
+        "name": "改造歐圖蝙蝠",
+        "published_name": "改造欧图蝙蝠",
+        "pet_number": "10230",
+        "reference": "https://wiki.biligame.com/bluecg/改造欧图蝙蝠",
+        "page_id": 2950,
+        "revision": 27787,
+        "modified": "2025-08-11T14:50:28Z",
+        "fields": {
+          "编号": "10230",
+          "卡片等级": "",
+          "宠物图片": "欧图蝙蝠.gif",
+          "宠物名称": "改造欧图蝙蝠",
+          "种族": "野兽系",
+          "地属性": "30",
+          "水属性": "0",
+          "火属性": "0",
+          "风属性": "70",
+          "体力档": "42",
+          "力量档": "27",
+          "强度档": "22",
+          "速度档": "23",
+          "魔法档": "11",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "108",
+          "技能栏": "8",
+          "一级获得方式": "携带[[欧图蝙蝠]]与[[夜明砂]]到法兰城(195,66)和裘瑟贝对话进行改造。",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "10230"
+      },
+      "source_records": [
+        "v3:272"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    },
+    {
+      "category": "飛行系",
+      "effect": false,
+      "xl": false,
+      "visual_scale": 1.0,
+      "body": [
+        -1.6879344138461538,
+        1.0983134884615384,
+        -1.2659508103846153,
+        1.6879344138461538,
+        5.0869256307692305,
+        1.2659508103846153
+      ],
+      "missing_audio": [],
+      "missing_actions": [],
+      "source_gaps": [],
+      "archival_gaps": [],
+      "scale_status": "provisional",
+      "scale_basis": "Existing hound source-pixel density (.0375 * HOUND_SCALE); not evidence of original world size.",
+      "idle_body_samples": [
+        {
+          "direction": 3,
+          "frame": 0,
+          "bounds": [
+            -14,
+            -81,
+            36,
+            -9
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 4,
+          "bounds": [
+            -22,
+            -81,
+            35,
+            -7
+          ]
+        },
+        {
+          "direction": 3,
+          "frame": 7,
+          "bounds": [
+            -11,
+            -80,
+            36,
+            -10
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 0,
+          "bounds": [
+            -35,
+            -78,
+            45,
+            -10
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 4,
+          "bounds": [
+            -38,
+            -78,
+            44,
+            -9
+          ]
+        },
+        {
+          "direction": 4,
+          "frame": 7,
+          "bounds": [
+            -32,
+            -78,
+            45,
+            -11
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 0,
+          "bounds": [
+            -36,
+            -78,
+            37,
+            -9
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 4,
+          "bounds": [
+            -31,
+            -77,
+            32,
+            -8
+          ]
+        },
+        {
+          "direction": 5,
+          "frame": 7,
+          "bounds": [
+            -37,
+            -77,
+            38,
+            -10
+          ]
+        }
+      ],
+      "scale_review_flags": [],
+      "ground_shift": 0,
+      "source_ground_shift": 0,
+      "ground_fit_status": "provisional; original source origin retained in provenance",
+      "source_group": "v3",
+      "portrait_path": "res://assets/characters/crossgate/companions/bluecg_remaining_027/portraits.png",
+      "portrait_cell": 4,
+      "id": 104767,
+      "key": "v3:629#pet-10870",
+      "label": "熏風丘比特R",
+      "base_form": "v3:629",
+      "source_key": "v3:629",
+      "motion_key": "v3:629",
+      "pet_number": "10870",
+      "pet_profile": {
+        "name": "熏風丘比特R",
+        "published_name": "熏风丘比特R",
+        "pet_number": "10870",
+        "reference": "https://wiki.biligame.com/bluecg/熏风丘比特R",
+        "page_id": 3590,
+        "revision": 25875,
+        "modified": "2025-06-03T14:58:49Z",
+        "fields": {
+          "编号": "10870",
+          "卡片等级": "",
+          "宠物图片": "熏风丘比特.gif",
+          "宠物名称": "熏风丘比特R",
+          "种族": "飞行系",
+          "地属性": "20",
+          "水属性": "0",
+          "火属性": "0",
+          "风属性": "80",
+          "体力档": "35",
+          "力量档": "39",
+          "强度档": "19",
+          "速度档": "22",
+          "魔法档": "10",
+          "总档": "125",
+          "一级倍率": "",
+          "命中": "",
+          "闪躲": "",
+          "必杀": "",
+          "反击": "",
+          "抗毒": "",
+          "抗昏睡": "",
+          "抗石化": "",
+          "抗酒醉": "",
+          "抗混乱": "",
+          "抗遗忘": "",
+          "骑乘速度": "110",
+          "技能栏": "8",
+          "一级获得方式": "2025白色情人节大礼包",
+          "盗窃物图片": "",
+          "盗窃物名称": "",
+          "等级": "",
+          "类型": "",
+          "属性": "",
+          "描述": "",
+          "其他": "闪躲10",
+          "魔物分布": "暂无魔物分布数据",
+          "改造1": "",
+          "改造2": "",
+          "改造3": "",
+          "改造4": "",
+          "改造5": "",
+          "觉醒1": "",
+          "觉醒2": "",
+          "觉醒3": "",
+          "觉醒4": "",
+          "觉醒5": ""
+        },
+        "archived_source": "/Users/eric/Desktop/Projects_Codex/Magic Power/research/pet-stats-remaining-20261030/bwiki-rows.json"
+      },
+      "source_confirmation": "Independently published pet number sharing independently matched source artwork",
+      "source_evidence": {
+        "manifest": "pet-number-variant-manifest.json",
+        "pet_number": "10870"
+      },
+      "source_records": [
+        "v3:629"
+      ],
+      "behavior_basis": "Existing native Cross Gate acquisition, combat stats, equipped skills and commands. Archived per-pet data is source evidence; original server formulas and innate behavior are not implemented as source-identical."
+    }
+  ]
+}

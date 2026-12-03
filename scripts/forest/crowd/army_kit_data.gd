@@ -19,25 +19,29 @@ const East=preload("res://scripts/forest/crowd/east_region_sprites.gd")
 const Sites=preload("res://assets/maps/falan/freyja_destinations_data.gd")
 const STATUS={"frozen":1,"slow":2,"stunned":4,"invulnerable":8,"guard":16,"buff":32,"untargetable":64}
 static func from_model(model:RefCounted,damage_taken_multiplier:float=1.0,game:Node=null)->Dictionary:
+ if is_instance_valid(game):model.team_progression.pet_defaults=game.settings.get("forest_pet_balance",{})
+ var survival:Dictionary=model.get_meta("survival_combat",{})
+ var combat_floor:int=survival.get("floor",model.falan_floor)
+ var combat_bank:Script=survival.get("bank")
  var roles=preload("res://scripts/forest/forest_enemy_roles.gd")
  var kinds=PackedInt32Array(roles.NATIVE_TYPES);var profiles=PackedFloat32Array()
- var bear_cave:bool=model.falan_floor==Habaru.ROOM or Sites.VENOA_BEARS.has(model.falan_floor)
- var habaru_passage:bool=Habaru.SLIME_CELLS.has(model.falan_floor)
- var zombie:bool=Sites.ZOMBIE_FORMATIONS.has(model.falan_floor)
- var captain:bool=model.falan_floor==Captain.ROOM or model.falan_floor>=14017 and model.falan_floor<=14039
- var tina_flowers:bool=model.falan_floor in [32193,32194]
- var grave:bool=model.falan_floor==Grave.ROOM
- var ruby:bool=model.falan_floor==Ruby.ROOM or model.falan_floor in Prayer.FLOORS
- var falken:bool=Falken.Route.owns(model.falan_floor)
- var undersea:bool=Undersea.PATROLS.has(model.falan_floor)
- var snow:bool=preload("res://scripts/forest/crowd/snow_region_sprites.gd").owns(model.falan_floor)
- var university:bool=University.owns(model.falan_floor)
- var eastern:bool=East.owns_model(model)
- var elsa:bool=preload("res://scripts/forest/crowd/elsa_region_sprites.gd").owns(model.falan_floor)
- var frontier:bool=not model.waves.patrol_posts.is_empty() or preload("res://scripts/forest/forest_south_kili_population.gd").encounters_own(model) or eastern
- var cursed:bool=Winter.Decree.floor_number(model.falan_floor)>0
- var beast:bool=Winter.Recovered.Beast.owns(model.falan_floor)
- var use_slimes:bool=bear_cave or habaru_passage or zombie or captain or tina_flowers or grave or ruby or falken or undersea or model.waves.crossgate_pet_test or frontier or cursed or beast or snow or university or elsa
+ var bear_cave:bool=combat_floor==Habaru.ROOM or Sites.VENOA_BEARS.has(combat_floor)
+ var habaru_passage:bool=Habaru.SLIME_CELLS.has(combat_floor)
+ var zombie:bool=Sites.ZOMBIE_FORMATIONS.has(combat_floor)
+ var captain:bool=combat_floor==Captain.ROOM or combat_floor>=14017 and combat_floor<=14039
+ var tina_flowers:bool=combat_floor in [32193,32194]
+ var grave:bool=combat_floor==Grave.ROOM
+ var ruby:bool=combat_floor==Ruby.ROOM or combat_floor in Prayer.FLOORS
+ var falken:bool=Falken.Route.owns(combat_floor)
+ var undersea:bool=Undersea.PATROLS.has(combat_floor)
+ var snow:bool=preload("res://scripts/forest/crowd/snow_region_sprites.gd").owns(combat_floor)
+ var university:bool=University.owns(combat_floor)
+ var eastern:bool=combat_bank==East if not survival.is_empty() else East.owns_model(model)
+ var elsa:bool=preload("res://scripts/forest/crowd/elsa_region_sprites.gd").owns(combat_floor)
+ var frontier:bool=combat_bank==Patrols if not survival.is_empty() else not model.waves.patrol_posts.is_empty() or preload("res://scripts/forest/forest_south_kili_population.gd").encounters_own(model) or eastern
+ var cursed:bool=Winter.Decree.floor_number(combat_floor)>0
+ var beast:bool=Winter.Recovered.Beast.owns(combat_floor)
+ var use_slimes:bool=not survival.is_empty() or bear_cave or habaru_passage or zombie or captain or tina_flowers or grave or ruby or falken or undersea or model.waves.crossgate_pet_test or frontier or cursed or beast or snow or university or elsa
  if use_slimes:kinds.append(roles.SLIME)
  for kind in kinds:
   var stats:Dictionary=roles.stats(kind) if kind in [roles.GATEKEEPER_HOUND,roles.CAVE_BEAR] else model.waves.role_stats(kind)
@@ -58,6 +62,7 @@ static func from_model(model:RefCounted,damage_taken_multiplier:float=1.0,game:N
   if cursed and kind==roles.SLIME:stats.merge(Cursed.STATS,true)
   if beast and kind==roles.SLIME:stats.merge(Beast.STATS,true)
   if eastern and kind==roles.SLIME:stats.merge(East.STATS,true)
+  if combat_bank!=null and kind==roles.SLIME:stats.merge(combat_bank.STATS,true)
   for key in ["hp","speed","damage","range","turn_speed","stride"]:profiles.append(stats[key])
  var boss:Dictionary=model.waves.role_stats(4)
  var enemy_size:float=model.balance.enemy_size_mult
@@ -81,33 +86,39 @@ static func from_model(model:RefCounted,damage_taken_multiplier:float=1.0,game:N
  result.pet_ranged_reach=Pets.RANGED_REACH
  result.bear_attacks=expanded_timelines(PackedFloat32Array(Habaru.motions().timelines))
  result.hound_attacks=PackedFloat32Array(Pets.motions().timelines)
- if model.falan_floor in Winter.SNOW_FLOORS:
-  result.snow_patrol_skins=PackedInt32Array(Winter.creature_keys(model.falan_floor).map(func(key):return Pets.skin(key)))
+ result.hound_casts=PackedFloat32Array(Pets.motions().get("cast_timelines",[]))
+ if combat_floor in Winter.SNOW_FLOORS:
+  result.snow_patrol_skins=PackedInt32Array(Winter.creature_keys(combat_floor).map(func(key):return Pets.skin(key)))
  result.cave_sprites=Habaru if bear_cave or habaru_passage else Zombie if zombie else Captain if captain else Grave if grave else Ruby if ruby else Falken if falken else Undersea if undersea else model.waves.patrol_source if frontier else Cursed if cursed else Beast if beast else null
  if snow:result.cave_sprites=preload("res://scripts/forest/crowd/snow_region_sprites.gd")
  if university:result.cave_sprites=University
  if elsa:result.cave_sprites=preload("res://scripts/forest/crowd/elsa_region_sprites.gd")
- if model.falan_floor in [11000,11001,11002]:result.cave_sprites=preload("res://scripts/forest/crowd/venoa_route_sprites.gd")
+ if combat_floor in [11000,11001,11002]:result.cave_sprites=preload("res://scripts/forest/crowd/venoa_route_sprites.gd")
  if tina_flowers:result.cave_sprites=preload("res://scripts/forest/crowd/tina_creatures.gd")
  # Match Waves.setup: an explicit East owner supplies the whole prepared native bank.
  if eastern:result.cave_sprites=East
+ if combat_bank!=null:result.cave_sprites=combat_bank
  var dimensions=preload("res://scripts/forest/crowd/pet_dimensions.gd")
- result.enemy_charge=dimensions.exploring(model)
+ result.enemy_charge=not survival.is_empty() or dimensions.exploring(model)
+ if not survival.is_empty():result.survival_chase_speeds=survival.get("speeds",PackedFloat32Array())
  result.map_enemy_scale=roles.MAP_ENEMY_SCALE
- result.pet_geometry=dimensions.geometry(result.cave_sprites,dimensions.exploring(model),roles.MAP_ENEMY_SCALE)
- result.undersea_boss=model.falan_floor==Undersea.SOKIA
+ result.pet_geometry=dimensions.geometry(result.cave_sprites,not survival.is_empty() or dimensions.exploring(model),roles.MAP_ENEMY_SCALE)
+ result.undersea_boss=combat_floor==Undersea.SOKIA
  result.slime_approach_boost=model.terrain_detail==model.Arena.ID and model.waves.crossgate_pet_test
- result.slime_guard=use_slimes and (result.cave_sprites in [null,Patrols,preload("res://scripts/forest/crowd/shalena_sprites.gd"),preload("res://scripts/forest/crowd/snow_region_sprites.gd"),preload("res://scripts/forest/crowd/elsa_region_sprites.gd"),preload("res://scripts/forest/crowd/sokia_region_sprites.gd"),University,East,Undersea] or habaru_passage or model.falan_floor==Habaru.ROOM)
- result.zombie_boss=model.falan_floor==Zombie.FINAL
+ result.slime_guard=use_slimes and (result.cave_sprites in [null,Patrols,preload("res://scripts/forest/crowd/shalena_sprites.gd"),preload("res://scripts/forest/crowd/snow_region_sprites.gd"),preload("res://scripts/forest/crowd/elsa_region_sprites.gd"),preload("res://scripts/forest/crowd/sokia_region_sprites.gd"),University,East,Undersea] or habaru_passage or combat_floor==Habaru.ROOM)
+ result.zombie_boss=combat_floor==Zombie.FINAL
  result.grave_boss=grave
- result.ruby_boss=model.falan_floor==Ruby.ROOM
- result.cursed_guardian=Winter.Decree.GUARDIAN_FLOORS.find(model.falan_floor)+1
- result.falken_boss=model.falan_floor==Falken.ROOM
- result.habaru_bears=model.falan_floor==Habaru.ROOM
+ result.ruby_boss=combat_floor==Ruby.ROOM
+ result.cursed_guardian=Winter.Decree.GUARDIAN_FLOORS.find(combat_floor)+1
+ result.falken_boss=combat_floor==Falken.ROOM
+ result.habaru_bears=combat_floor==Habaru.ROOM
  if result.cave_sprites!=null:result.slime_attacks=result.cave_sprites.timelines()
  elif use_slimes:result.slime_attacks=PackedFloat32Array(preload("res://scripts/forest/crowd/slime_sprites.gd").motions().timelines)
  if result.has("slime_attacks"):
-  result.slime_attacks=expanded_timelines(result.slime_attacks,int(result.cave_sprites.motions().get("timeline_stride",28 if ruby or tina_flowers or undersea else 32 if frontier or snow or university or elsa or model.falan_floor in [11000,11001,11002] else 28)) if result.cave_sprites!=null else 28,dimensions.CAVE_SKINS)
+  if not survival.is_empty():
+   var motions:Dictionary=result.cave_sprites.motions()
+   result.slime_attacks=expanded_timelines(result.slime_attacks,int(motions.get("timeline_stride",motions.timelines.size()/(motions.variants.size()*8))),dimensions.CAVE_SKINS)
+  else:result.slime_attacks=expanded_timelines(result.slime_attacks,int(result.cave_sprites.motions().get("timeline_stride",28 if ruby or tina_flowers or undersea else 32 if frontier or snow or university or elsa or combat_floor in [11000,11001,11002] else 28)) if result.cave_sprites!=null else 28,dimensions.CAVE_SKINS)
  var pose_meta=PackedInt32Array();var pose_rows=PackedInt32Array();var enemy_kits=PackedFloat32Array();var contact_ends=PackedFloat32Array()
  for kind in kinds:
   if kind in [roles.GATEKEEPER_HOUND,roles.SLIME,roles.CAVE_BEAR]:

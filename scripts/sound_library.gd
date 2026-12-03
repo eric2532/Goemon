@@ -414,6 +414,8 @@ static func original_for(id: int,slot: String)->AudioStream:
 	var crossgate=Roster.crossgate_profile(id)
 	if not crossgate.is_empty():
 		if slot=="maze_assassination_vanish":return preload("res://assets/audio/crossgate/maze/cgsys10b.wav")
+		if slot=="maze_assassination_arrive":return KAZ_KAGEROU_DODGE
+		if slot=="maze_assassination_strike":return preload("res://assets/audio/crossgate/maze/assassination-strike.wav")
 		if slot in ["step","land"]:return shared_default_for(id,slot)
 		if Roster.is_crossgate_archer(id) and CROSSGATE_BOW_SOUNDS.has(slot):return CROSSGATE_BOW_SOUNDS[slot]
 		if crossgate.get("weapon","")=="axe" and slot in ["swing","hit"]:return shin_weapon_sound("axe",0,slot=="hit")
@@ -421,7 +423,7 @@ static func original_for(id: int,slot: String)->AudioStream:
 		if slot=="cg_kagerou_dodge":return KAZ_KAGEROU_DODGE
 		if slot in ["cg_shin_meditation","cg_shin_meditation_heal"] or (crossgate.get("weapon_skills",false) and slot=="cg_shin_counter"):
 			id=Roster.SHIN_ID
-		elif crossgate.get("throwing",false) and slot in ["maze_assassination_vanish","maze_assassination_arrive","maze_assassination_strike","cg_dagger_throw","coin_hit"]:
+		elif crossgate.get("throwing",false) and slot in ["cg_dagger_throw","coin_hit"]:
 			id=Roster.MAZE_ID
 		else:id=int(crossgate.get("audio",id))
 	if id==34 and slot=="cg_moon_release":return preload("res://assets/audio/crossgate/kazi/cgefc17.wav")

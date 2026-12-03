@@ -289,6 +289,10 @@ func dispatch_events()->void:
    if collect_stats:
     event_gaps+=maxi(0,event.serial-last_event_serial-1);observed_counts[kind]=int(observed_counts.get(kind,0))+1
    last_event_serial=event.serial
+   if kind=="status" and event.get("source_sound",false):
+    presentation_events.append(event)
+    if record_events:event_log.append(event)
+    continue
    if kind=="status" and int(event.get("action_index",0)) in [6010,6011]:
     var moving_id=int(event.source_id) if event.action_index==6010 else int(event.target_id)
     if moving_id==0:
@@ -448,7 +452,7 @@ func dispatch_events()->void:
        game.award_team_kill(event.xp_reward_tenths,int(event.source_id),int(event.target_id))
       if event.source_id==0 and not ticket.get("tower",false) and not ticket.get("allied",false):
        if not game.has_method("award_team_kill"):game.player.award_kill()
-       if game.player.hp>0:game.player.hp=minf(game.player.max_hp,game.player.hp+9)
+       if game.player.hp>0:game.player.hp=minf(game.player.max_hp,game.player.hp+game.player.lab_character("health_on_kill",9.0))
     "external_damage":
      match int(event.external_kind):
       0:

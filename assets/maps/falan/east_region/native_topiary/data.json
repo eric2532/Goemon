@@ -1,0 +1,67 @@
+{
+  "appearances": [
+    10464
+  ],
+  "graphics": {
+    "10464": {
+      "origin": [
+        -28,
+        -73
+      ],
+      "size": [
+        56,
+        96
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "rgba_sha256": "9f6546b5aeb0a55b2846f1781046f44b9bc274f9333c6bdea38018181a4d8d37",
+      "foot_pixel": [
+        28,
+        85
+      ],
+      "base_registration": "Inferred centre from the observed brick front point and0.84m square body. Original cell/origin retained.",
+      "crowns": [
+        {
+          "name": "umbrella",
+          "rect": [
+            0,
+            0,
+            54,
+            32
+          ],
+          "depth_to_width": 0.65,
+          "soft_column": false
+        },
+        {
+          "name": "leafy_column",
+          "rect": [
+            14,
+            16,
+            42,
+            78
+          ],
+          "depth_to_width": 0.72,
+          "soft_column": true
+        }
+      ],
+      "native_leaf_mean_linear": [
+        0.05964212434977483,
+        0.24319828029670468,
+        0.05461387540401236
+      ],
+      "native_brick_rgb": [
+        0.3687411196362603,
+        0.3292412617220801,
+        0.20750213128729753
+      ],
+      "native_rim_rgb": [
+        0.9370161977834612,
+        0.9248081841432225,
+        0.8361125319693095
+      ],
+      "shape": "Ivy-covered narrow masonry column with a broad leafy top, visible brick plinth and pale stone rim. No exposed wood or tree roots; the earlier root interpretation was incorrect."
+    }
+  }
+}

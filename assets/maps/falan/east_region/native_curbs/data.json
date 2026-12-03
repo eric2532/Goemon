@@ -1,0 +1,83 @@
+{
+  "graphics": {
+    "10627": {
+      "page": 3,
+      "rect": [
+        1214,
+        2,
+        60,
+        90
+      ],
+      "origin": [
+        -28,
+        -65
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "ground": 0,
+      "family": "",
+      "pack": "original",
+      "row": 7510,
+      "rgba_sha256": "4374626b4904092a66a3e6d553ac4a2c271a405cd9da84315d932244a02d93ea"
+    },
+    "10628": {
+      "page": 3,
+      "rect": [
+        1278,
+        2,
+        60,
+        90
+      ],
+      "origin": [
+        -28,
+        -66
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "ground": 0,
+      "family": "",
+      "pack": "original",
+      "row": 7511,
+      "rgba_sha256": "a60136c82ceea5caf076aec12fdef3f325d2f4e74a4e9b517fbf019b4a0d4048"
+    }
+  },
+  "paint_source": 10628,
+  "paint_source_atlas": "atlas-3.png",
+  "paint_source_rgba_sha256": "a60136c82ceea5caf076aec12fdef3f325d2f4e74a4e9b517fbf019b4a0d4048",
+  "rectification_quads": {
+    "masonry": [
+      24,
+      43,
+      24,
+      82,
+      51,
+      65,
+      51,
+      26
+    ],
+    "coping": [
+      16,
+      26,
+      24,
+      32,
+      36,
+      25,
+      28,
+      19
+    ]
+  },
+  "atlas_size": [
+    256,
+    128
+  ],
+  "atlas_sha256": "16947cbadaab7a797ca332207df4f1fee6cfc7bd0093c29508daf59e1929da41",
+  "scope": "Private UV-only test. Exact current parapet geometry. Initial runtime scope must be43500PG1only.",
+  "limits": [
+    "The Court parapet silhouette remains approximate; this test isolates the full-sprite cap UV error.",
+    "The unseen masonry surfaces reuse the same native visible brick and coping samples."
+  ]
+}

@@ -36,6 +36,7 @@ struct Event {
     bool intercepted=false,magical=false;
     int unit_kind=0,team=0,external_kind=-1,action_index=0;
     int joint_count=0;double joint_total=0;
+    bool source_sound=false;
 };
 struct ProjectileCast {bool confirmed=false;int64_t owner=0;uint64_t rng=1;double critical=0;};
 struct Projectile {
@@ -62,7 +63,8 @@ struct ExternalTarget {int64_t id=0;int kind=0;Vec3 foot;double hp=0;bool target
     int64_t attack_serial=0;Vec3 attack_facing;float attack_reach=0;
     bool guarding=false,evading=false;
     bool bodyguard=false;
-    int bodyguard_level=1;
+    int bodyguard_level=1,bodyguard_chance=-1;
+    double bodyguard_defense=-1,bodyguard_reach=12;
     Vec3 pet_formation_facing;std::vector<int64_t> pet_formation_ids;
     bool combined_player_attacking=false;
     bool body_bounds() const{return kind==0&&maximum.x>minimum.x&&maximum.y>minimum.y&&maximum.z>minimum.z;}
@@ -74,6 +76,7 @@ public:
     bool begin_enemy_arrival(Crowd& crowd,int64_t handle);
     bool queue_beast_pet_attacks(Crowd& crowd,int64_t handle,int64_t count);
     double evasion_chance(const Unit& unit) const;
+    double hound_damage() const {return data_.hound_damage;}
     double pet_max_mana() const {return data_.pet_mana;}
     double hound_health() const {return data_.hound_hp>0?data_.hound_hp:soldiers_[HOUND_KIND].hp;}
     void retired(int64_t handle){skullpions_.erase(handle);pet_sequence_targets_.erase(handle);}
@@ -117,7 +120,7 @@ private:
     std::vector<Rescue> rescues_;
     std::vector<int64_t> bodyguards_;
     uint64_t hero_bodyguard_bag_=0,hero_bodyguard_rng_=8191;
-    int hero_bodyguard_bag_level_=1;
+    int hero_bodyguard_bag_level_=1,hero_bodyguard_bag_chance_=-1;
     bool hero_rescuing_=false;
     bool rescue(Crowd& crowd,int64_t victim,const Hit& hit,const Event& external);
     void external_hit(Crowd& crowd,Event event);
@@ -206,6 +209,7 @@ private:
     KitData data_;
     Vec3 pet_query_padding_{};
     std::array<bool,HOUND_SKINS> hound_directional_{};
+    std::array<bool,HOUND_SKINS> hound_cast_directional_{};
     std::array<bool,5> bear_directional_{};
     std::array<bool,SLIME_SKINS> slime_directional_{};
     double hound_camera_yaw_=0,hound_player_speed_=0;
@@ -263,7 +267,7 @@ private:
     int pet_ranged_slots(const Unit& unit) const;
     bool pet_ranged_contact(Crowd& crowd,const Unit& unit,const Unit& enemy) const;
     bool pet_combo_blink(Crowd& crowd,Unit& unit);
-    void pet_skill_event(Crowd& crowd,const Unit& unit,EventKind kind);
+    void pet_skill_event(Crowd& crowd,const Unit& unit,EventKind kind,double source_tick=-1);
     double pet_skill_cost(int skill) const {return data_.pet_skill_costs.empty()?0:data_.pet_skill_costs[skill-1];}
     void regen_pet_mana(Unit& unit,double delta);
     void choose_target(Crowd& crowd,Unit& unit);

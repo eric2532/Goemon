@@ -2,6 +2,7 @@ extends RefCounted
 ## Reusable character bodies backed by the one native army owner.
 const Kit=preload("res://scripts/warcraft_kit.gd")
 const Skills=preload("res://scripts/spells/skill_balance.gd")
+const MAX_TUNED_SHADOWS=64
 var hero:Hero
 var handles:Array[int]=[]
 var bodies:Array=[]
@@ -20,17 +21,31 @@ func _init(caster:Hero,count:int=Kit.MIRROR_COUNT,barrage:bool=false):
 
 func skill_id()->String:return "lancelot/barrage-shadows" if shadow_barrage else "blademaster/mirror-image"
 
+func duration()->float:return hero.lab_skill(skill_id(),"status_seconds",Kit.MIRROR_TIME)
+
 func required_count()->int:
  return int(Skills.effective(hero,skill_id(),"count")) if hero.RogueRoster.is_crossgate_fighter(hero.character_id) else Kit.MIRROR_COUNT
+
+func has_survival_overlap_upgrade()->bool:
+ var progress=hero.team_progression
+ return shadow_barrage and progress!=null and progress.survival_card_upgrades and (progress.stat_max_mana_bonus()>0.0
+  or progress.stat_mana_regeneration()>0.0 or progress.skill_upgrade_bonuses.has("mana:"+skill_id())
+  or progress.skill_upgrade_bonuses.has("cooldown:"+skill_id()))
 
 func prepare_count():
  var count=required_count()
  # Prepare every group that can overlap at the normal cast cadence.
  if shadow_barrage:
-  if hero.accessory_bonuses.get("barrage_shadows_max",0)>0 or hero.game.settings.get("disable_character_cooldowns",false):
-   var mana_cost=Skills.Catalog.mana_cost(skill_id())
-   count*=floori((hero.max_mana+hero.MANA_REGEN*Kit.MIRROR_TIME)/mana_cost)
-  else:count*=ceili(Kit.MIRROR_TIME/Kit.MIRROR_COOLDOWN)
+  var baseline=0.0 if hero.accessory_bonuses.get("barrage_shadows_max",0)>0 else Kit.MIRROR_COOLDOWN
+  var cooldown=hero.lab_skill(skill_id(),"cooldown",baseline)
+  var overlap:float
+  if cooldown<=0 or hero.ignores_character_cooldowns():
+   var mana_cost=maxf(1.0,hero.skill_mana_cost(skill_id()))
+   overlap=maxf(1.0,floorf((hero.max_mana+hero.mana_regeneration()*duration())/mana_cost))
+  else:overlap=ceilf(duration()/cooldown)
+  var capacity=count*overlap
+  if has_survival_overlap_upgrade() or not hero.LabBalance.values_for(hero.game).is_empty():capacity=minf(capacity,maxi(count,MAX_TUNED_SHADOWS))
+  count=int(capacity)
  while bodies.size()<count:make_body(hero.character_id,true)
 func make_body(character:int,assault_copy:bool=false):
  var body=load("res://scripts/forest/crowd/mirror_body.gd").new()
@@ -106,6 +121,7 @@ func cast()->bool:
  for slot in bodies.size():
   if not bodies[slot].leased:slots.append(slot)
   if slots.size()==count:break
+ if slots.size()<count and has_survival_overlap_upgrade():return false
  # A live cooldown-setting change can exceed the overlap prepared at setup.
  while slots.size()<count:
   slots.append(bodies.size());make_body(hero.character_id,true)
@@ -143,9 +159,9 @@ func cast()->bool:
   if not runtime.native.set_mirror(handle,body.actions.size(),speed,reach,approach):return abort_cast(slots,i+1,previous_size)
   if body.spell_reach>0:runtime.native.set_mirror_spell_reach(handle,minf(body.spell_reach,200.0))
  for slot in slots:
-  if shadow_barrage:shadow_lifetimes[slot]=Kit.MIRROR_TIME
+  if shadow_barrage:shadow_lifetimes[slot]=duration()
   runtime.presentation_events.append({"kind":"hound_summon","position":bodies[slot].global_position})
- left=Kit.MIRROR_TIME
+ left=duration()
  if not runtime.mirror_action.is_connected(_action):runtime.mirror_action.connect(_action)
  if not runtime.mirrors_advanced.is_connected(tick):runtime.mirrors_advanced.connect(tick)
  return true

@@ -102,8 +102,8 @@ func press_key(key: Key):
 	await process_frame
 
 func capture_tina():
-	if not await begin("ForestPlay"):
-		fail("Arena did not open before Tina travel")
+	if not await begin("ForestEastGateSurvival"):
+		fail("East Gate Survival did not open before Tina travel")
 		return
 	game.show_title()
 	if not choose_mode("ForestFalan"):
@@ -142,11 +142,11 @@ func run():
 	if "--tina" in OS.get_cmdline_user_args():
 		await capture_tina()
 		return
-	if not await begin("ForestPlay"):
-		fail("The Arena did not enter combat")
+	if not await begin("ForestEastGateSurvival"):
+		fail("East Gate Survival did not enter combat")
 		return
-	report["title_to_arena_seconds"] = (Time.get_ticks_usec() - started) / 1000000.0
-	await capture("arena")
+	report["title_to_survival_seconds"] = (Time.get_ticks_usec() - started) / 1000000.0
+	await capture("east-gate-survival")
 	game.show_title()
 	if not choose_mode("ForestFalan") or Tour.area(game.model) != "city":
 		fail("Adventure did not spawn in Falan")

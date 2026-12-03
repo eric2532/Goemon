@@ -178,8 +178,7 @@ func take_hit(amount:float,direction:Vector3,heavy:bool,ticket:Dictionary={}):
   var row:Dictionary=game.model.enemies.get(forest_id,{})
   var cave_boss=(row.has("grave_slot") and row.skin in [0,2]) or row.get("ruby_slot",-1)==0 or row.get("undersea_slot",-1)==0 or (row.has("falken_slot") and row.skin==0)
   if not cave_boss and row.get("zombie_slot",-1)!=0 and (not row.has("venoa_bear_slot") or row.get("skin")!=runtime.Habaru.VENOA_BOSS_SKIN):
-   if not ticket.has("assassination_success"):ticket.assassination_success=randf()<float(ticket.get("skill_chance",1.0))
-   if ticket.assassination_success:amount=maxf(amount,runtime.unit_state(handle).get("hp",hp))
+   if ticket.get("assassination_success",false):amount=maxf(amount,runtime.unit_state(handle).get("hp",hp))
  var source_id=int(source.get("gate_id")) if ticket.get("allied",false) and is_instance_valid(source) and source.get("gate_id")!=null else 0
  var attribution=ticket.duplicate();attribution.critical=critical
  if ticket.has("sure_strike_size"):

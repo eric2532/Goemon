@@ -17,14 +17,24 @@ ROWS = [[1.40, 0, 1.40], [1.40, .18, 1.40], [1.25, .30, 1.25],
         [1.40, 6.42, 1.40], [1.40, 6.70, 1.40]]
 
 
-def ring(row):
+def ring(row, serial):
     x, y, z = row
-    return [(-x, y, -z + .2), (-x, y, z - .2), (-x + .2, y, z),
-            (x - .2, y, z), (x, y, z - .2), (x, y, -z + .2),
-            (x - .2, y, -z), (-x + .2, y, -z)]
+    points = [(-x, y, -z + .2), (-x, y, z - .2), (-x + .2, y, z),
+              (x - .2, y, z), (x, y, z - .2), (x, y, -z + .2),
+              (x - .2, y, -z), (-x + .2, y, -z)]
+    # Match the embedded owner's unchanged straight infill, rather than fitting
+    # an unconstrained freestanding column and exposing its body at the joins.
+    fixed = {1230052: (0, 7), 1230054: (3, 4),
+             1230055: (3, 4), 1230056: (0, 7, 3, 4)}.get(serial, ())
+    outer = [(-1.4, y, -1.2), (-1.4, y, 1.2), (-1.2, y, 1.4),
+             (1.2, y, 1.4), (1.4, y, 1.2), (1.4, y, -1.2),
+             (1.2, y, -1.4), (-1.2, y, -1.4)]
+    for corner in fixed:
+        points[corner] = outer[corner]
+    return points
 
 
-def outline(rows, bounds, sample_rows):
+def outline(rows, bounds, sample_rows, serial):
     # Same source-camera calibration as the existing fitted profile. Fixed cap
     # and foot extrema set its width/height; no new runtime fitting is introduced.
     width, height = bounds[2] - bounds[0], bounds[3] - bounds[1]
@@ -35,7 +45,7 @@ def outline(rows, bounds, sample_rows):
     shift_y = bounds[1] + cap_extent * 8 * scale + 6.7 * vertical
     points = [[((x + z) * (32 / 3) * scale + shift_x,
                 (z - x) * 8 * scale - y * vertical + shift_y)
-               for x, y, z in ring(row)] for row in rows]
+               for x, y, z in ring(row, serial)] for row in rows]
     edges = []
     for level, current in enumerate(points):
         for i in range(8):
@@ -53,7 +63,7 @@ def outline(rows, bounds, sample_rows):
     return result
 
 
-def fit(image, bounds):
+def fit(image, bounds, serial):
     samples, targets = [], []
     for y in range(bounds[1] + 2, bounds[3] - 2, 3):
         xs = [x for x in range(image.width) if image.getpixel((x, y))[3] >= 128]
@@ -65,7 +75,7 @@ def fit(image, bounds):
     def score(candidate, penalty=True):
         if any(x < .65 or z < .65 or x + z > 2.8 + 1e-8 for x, _, z in candidate):
             return math.inf
-        actual = outline(candidate, bounds, samples)
+        actual = outline(candidate, bounds, samples, serial)
         error = sum((a - c) ** 2 + (b - d) ** 2
                     for (a, b), (c, d) in zip(actual, targets)) / (2 * len(samples))
         if penalty:
@@ -93,7 +103,7 @@ def fit(image, bounds):
     return rows, dict(samples=len(samples), baseline_rms_pixels=math.sqrt(before),
                       candidate_rms_pixels=math.sqrt(score(rows, False)),
                       source_rows=list(zip(samples, targets)),
-                      proposed_rows=list(zip(samples, outline(rows, bounds, samples))))
+                      proposed_rows=list(zip(samples, outline(rows, bounds, samples, serial))))
 
 
 def main():
@@ -110,14 +120,16 @@ def main():
         x, y, w, h = g['rect']
         image = pages[g['page']].crop((x, y, x + w, y + h))
         assert hashlib.sha256(image.tobytes()).hexdigest() == measured['source_rgba_sha256']
-        rows, report = fit(image, measured['bounds'])
+        rows, report = fit(image, measured['bounds'], serial)
+        assert report['candidate_rms_pixels'] <= report['baseline_rms_pixels']
         graphics[key] = dict(rows=rows, source_rgba_sha256=measured['source_rgba_sha256'])
         reports[key] = report
         print(serial, 'outline RMS', round(report['baseline_rms_pixels'], 3),
               '->', round(report['candidate_rms_pixels'], 3), flush=True)
     graphics['1230056'] = dict(rows=ROWS, source_rgba_sha256=measures['graphics']['1230056']['source_rgba_sha256'])
-    result = dict(scope='Private inferred3Dprofiles from unchanged native alpha outlines. '
-                  'The51proposal is not used by its published master.56retains the straight infill form.',
+    result = dict(scope='Private inferred3Dprofiles from unchanged native alpha outlines, '
+                  'with exact embedded straight-infill constraints. The51proposal is not '
+                  'used by its published master.56retains the straight infill form.',
                   source_catalog_sha256=hashlib.sha256(catalog_path.read_bytes()).hexdigest(), graphics=graphics)
     OUT.write_text(json.dumps(result, indent=2) + '\n')
     REPORT.mkdir(parents=True, exist_ok=True)

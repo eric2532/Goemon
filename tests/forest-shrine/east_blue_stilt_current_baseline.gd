@@ -1,0 +1,2 @@
+extends "res://tests/forest-shrine/east_blue_stilt_maps_review.gd"
+func review_path()->String:return "res://build/Other Files/Asset Toolkit/East Gate Region/Stilt Compounds/Blue Current Baseline 2026-12-03/"

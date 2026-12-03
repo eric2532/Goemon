@@ -147,7 +147,7 @@ static func candidates(game)->Array:
   var runtime:int=maps.runtime_id(target)
   # Poka stands below the level-gated ledge; its upper stair cannot replace his player-side transfer.
   var below_ledge=int(row.source)==36003 and str(row.actor)=="306085"
-  var expected_arrival:Vector2=region.source_point(target,landing,model.falan_area)
+  var expected_arrival:Vector2=region.source_point(target,landing)
   if not below_ledge and model.get_meta("falan_links",[]).any(func(link):
    if int(link.get("floor",link.get("site",-1)))!=runtime or link.at.distance_squared_to(at)>=9.*9. or restricted(link):return false
    # A same-map door may return to the near side of a wall instead of crossing the quest barrier.

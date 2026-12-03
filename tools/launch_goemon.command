@@ -71,7 +71,7 @@ else
 fi
 zsystem flock -u "$GOEMON_IMPORT_FD"
 
-GOEMON_USER_ARGS=(--painterly-preview)
+GOEMON_USER_ARGS=(--painterly-preview --balance-lab)
 if [[ "$GOEMON_SESSION" == play ]]; then
   print "Playing the latest Goemon source with painterly scenery."
   print -r -- "$$" > "$GOEMON_LOGS/game.pid"

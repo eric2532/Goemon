@@ -553,7 +553,7 @@ static func exterior_forts(root:Node3D,forts:Array,area:String):
   if area=="south_gate":serial={10640:10641,10641:10640}.get(serial,serial)
   if not groups.has(serial):groups[serial]=[]
   groups[serial].append(Transform3D(Basis(Vector3.UP,FRAMES[area].get_rotation()),row[1].origin))
- for serial in groups:CityForts.Parts.batch(root,serial,groups[serial])
+ for serial in groups:CityForts.Parts.batch(root,serial,groups[serial],area=="east_gate")
 
 static func city_forts(area:String)->Array:
  if not FRAMES.has(area):return []
@@ -578,7 +578,7 @@ static func city_vista(parent:Node3D,world,layout:Dictionary,ground:ShaderMateri
  parent.add_child(root)
  var defenses=city_forts(area)
  if layout.is_empty():
-  CityForts.build(root,null,defenses)
+  CityForts.build(root,null,defenses,Callable(),area=="east_gate")
   return
  var cached:Dictionary=model.get_meta("city_vista_source",{})
  if cached.get("layout",{})!=layout:
@@ -612,7 +612,7 @@ static func city_vista(parent:Node3D,world,layout:Dictionary,ground:ShaderMateri
   Residual.clipping(mat,model.terrain,true)
   if root.is_ancestor_of(node):
    mat.set_shader_parameter("adjoining_city_layer",true);mat.set_shader_parameter("map_frame",root.transform.affine_inverse())
- CityForts.build(root,material,defenses,func(at):return from_city(area,at).y<end)
+ CityForts.build(root,material,defenses,func(at):return from_city(area,at).y<end,area=="east_gate")
  world.mount_city_scenery(root,view,layout,true)
  var tour=load("res://scripts/forest/forest_falan_tour.gd")
  preload("res://scripts/forest/forest_falan_streets.gd").build(root,view,tour.NPCS.AREAS.city)

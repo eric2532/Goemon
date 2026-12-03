@@ -28,6 +28,19 @@ static var EastMouseStatue:Script
 static var EastNature:Script
 static var EastMousePiers:Script
 static var EastCarvedPier:Script
+static var EastEmbeddedCarved:Script
+static var EastMinokiaVanes:Script
+static var EastMinokiaStable:Script
+static var EastMinokiaShed:Script
+static var EastMinokiaLamps:Script
+static var EastMinokiaPlanters:Script
+static var EastNativeHedges:Script
+static var EastHedgeVariants:Script
+static var EastNativeGateways:Script
+static var EastNativeNoticeboards:Script
+static var EastNativeTopiary:Script
+static var EastNativeBrickPiers:Script
+static var EastNativeCurbs:Script
 const Beast=preload("res://scripts/forest/forest_beast_maps.gd")
 const SHALENA_SOUTH=51031
 const SHALENA_NORTH=51032
@@ -100,6 +113,10 @@ static func outdoor(id:int)->bool:return source_id(id) in OUTDOORS or generated(
 static func cave(id:int)->bool:return owns(id) and not outdoor(id) and not (id>=59500 and id<59800) and not Art.data().maps.get(path_for(id),{}).get("inferred_roofless",false)
 
 static func ceiling_height(id:int)->float:
+ if source_id(id)==44000:
+  if EastNativeGateways==null:EastNativeGateways=load("res://scripts/forest/forest_east_native_gateways.gd")
+  # The original carved gateway proves headroom above the generic8.5m cave lid.
+  return maxf(8.5,EastNativeGateways.mesh(10047,Art.data().graphics["10047"]).get_aabb().end.y+1.5)
  if source_id(id)==33608:
   if EastMouseStatue==null:EastMouseStatue=load("res://scripts/forest/forest_east_mouse_statue.gd")
   # The native giant proves indoor headroom above its reconstructed source-sized body.
@@ -376,6 +393,10 @@ static func porch_floors(placements:Array,raw:PackedByteArray,size_:Vector2i)->A
 
 static func build(root:Node3D,id:int,seed_:int=0)->Array[AABB]:
  var row=state(id,seed_)
+ var stilt=load("res://scripts/forest/forest_east_stilt_backgrounds.gd").new(row)if source_id(id)==43500 else null
+ var blue_stilt=load("res://scripts/forest/forest_east_blue_stilt_backgrounds.gd").new(row)if source_id(id)==43500 else null
+ var green_tower_stilt=load("res://scripts/forest/forest_east_green_tower_backgrounds.gd").new(row)if source_id(id)==43500 else null
+ var red_stilt=load("res://scripts/forest/forest_east_red_stilt_backgrounds.gd").new(row)if source_id(id)==43500 else null
  var mouse_statue=null
  if source_id(id)==33608:
   if EastMouseStatue==null:EastMouseStatue=load("res://scripts/forest/forest_east_mouse_statue.gd")
@@ -417,6 +438,14 @@ static func build(root:Node3D,id:int,seed_:int=0)->Array[AABB]:
  for placement in art.placements:
   var serial:int=placement[3];var g:Dictionary=Art.data().graphics[str(serial)]
   var cell:Vector2i=placement[5];var pos=Vector3(origin.x+cell.x*3,0,origin.y+cell.y*3)
+  if stilt!=null and placement[4]<cells and stilt.owns_background(cell+crop(id).position,serial):
+   floor_placements+=1;total+=1;continue
+  if blue_stilt!=null and placement[4]<cells and blue_stilt.owns_background(cell+crop(id).position,serial):
+   total+=1;continue
+  if green_tower_stilt!=null and placement[4]<cells and green_tower_stilt.owns_background(cell+crop(id).position,serial):
+   floor_placements+=1;total+=1;continue
+  if red_stilt!=null and placement[4]<cells and red_stilt.owns_background(cell+crop(id).position,serial):
+   floor_placements+=1;total+=1;continue
   if mouse_statue!=null and placement[4]<cells and mouse_statue.replaces_background(cell+crop(id).position,serial):
    total+=1;continue
   if id==31954 and EastCastle.skip(31954,int(placement[4]>=cells),cell+crop(id).position,serial):
@@ -463,6 +492,91 @@ static func build(root:Node3D,id:int,seed_:int=0)->Array[AABB]:
   if not sokia_fixed.is_empty() and family=="rock" and serial in sokia_fixed.void_cliffs:
    total+=1;continue
   var source_cell=cell+crop(id).position
+  if placement[4]>=cells and eastern and serial in [10466,10469,10470,10471]:
+   if EastHedgeVariants==null:EastHedgeVariants=load("res://scripts/forest/forest_east_hedge_variants.gd")
+   if EastHedgeVariants.owns(source_id(id),serial):
+    var key=Vector2i(serial,35)
+    if not groups.has(key):groups[key]=[EastHedgeVariants.mesh(serial,g),[]]
+    groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+    continue
+  if placement[4]>=cells and eastern and serial in [10465,10467,10468]:
+   if EastNativeHedges==null:EastNativeHedges=load("res://scripts/forest/forest_east_native_hedges.gd")
+   if EastNativeHedges.owns(source_id(id),serial):
+    var key=Vector2i(serial,34)
+    if not groups.has(key):groups[key]=[EastNativeHedges.mesh(serial,g),[]]
+    groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+    continue
+  if placement[4]>=cells and eastern and serial in [10427,10452,10453]:
+   if EastMinokiaPlanters==null:EastMinokiaPlanters=load("res://scripts/forest/forest_east_minokia_planters.gd")
+   if EastMinokiaPlanters.owns(source_id(id),serial):
+    var key=Vector2i(serial,33)
+    if not groups.has(key):groups[key]=[EastMinokiaPlanters.mesh(serial,g),[]]
+    groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+    continue
+  if source_id(id)==43500 and placement[4]>=cells and serial in [10424,10627,10628,10632,10718,10719,10720,10721,1233156,1233167,1233168]:
+   var key=Vector2i(serial,27)
+   if not groups.has(key):
+    var repaired:Mesh
+    if serial==10424:
+     if EastMinokiaLamps==null:EastMinokiaLamps=load("res://scripts/forest/forest_east_minokia_lamps.gd")
+     repaired=EastMinokiaLamps.mesh(g)
+    elif serial==10632:repaired=Forms.mesh(serial,"bank",g,Art.solid_texture(int(g.page)))
+    elif serial in [10718,10719,10720,10721]:
+     if EastMinokiaVanes==null:EastMinokiaVanes=load("res://scripts/forest/forest_east_minokia_weather_vanes.gd")
+     repaired=EastMinokiaVanes.mesh(serial,g)
+    elif serial in [1233156,1233167,1233168]:repaired=Forms.mesh(serial,"detail_sign",g,Art.solid_texture(int(g.page)))
+    else:
+     if EastNativeCurbs==null:EastNativeCurbs=load("res://scripts/forest/forest_east_native_curbs.gd")
+     repaired=EastNativeCurbs.mesh(serial,g)
+    groups[key]=[repaired,[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
+  if blue_stilt!=null and placement[4]>=cells and blue_stilt.owns_roof(source_cell,serial):
+   var key=Vector2i(serial,29)
+   if not groups.has(key):groups[key]=[blue_stilt.Cottages.mesh(serial),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
+  if green_tower_stilt!=null and placement[4]>=cells and green_tower_stilt.owns_roof(source_cell,serial):
+   var key=Vector2i(serial,32)
+   if not groups.has(key):groups[key]=[green_tower_stilt.Cottages.mesh(serial),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
+  if red_stilt!=null and placement[4]>=cells and red_stilt.owns_roof(source_cell,serial):
+   var key=Vector2i(serial,28)
+   if not groups.has(key):groups[key]=[red_stilt.Cottages.mesh(serial),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
+  if stilt!=null and placement[4]>=cells and stilt.owns_roof(source_cell,serial):
+   var key=Vector2i(serial,26)
+   if not groups.has(key):groups[key]=[stilt.Cottages.mesh(serial),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
+  if placement[4]>=cells and eastern and serial==10463:
+   if EastNativeBrickPiers==null:EastNativeBrickPiers=load("res://scripts/forest/forest_east_native_brick_piers.gd")
+   if source_id(id) in EastNativeBrickPiers.SOURCES:
+    var key=Vector2i(serial,39)
+    if not groups.has(key):groups[key]=[EastNativeBrickPiers.mesh(g),[]]
+    groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+    continue
+  if placement[4]>=cells and eastern and serial==10464 and source_id(id) in [33500,46010,51002]:
+   if EastNativeTopiary==null:EastNativeTopiary=load("res://scripts/forest/forest_east_native_topiary.gd")
+   var key=Vector2i(serial,38)
+   if not groups.has(key):groups[key]=[EastNativeTopiary.mesh(serial,g),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
+  if placement[4]>=cells and eastern and serial in [10413,10415,10416]:
+   if EastNativeNoticeboards==null:EastNativeNoticeboards=load("res://scripts/forest/forest_east_native_noticeboards.gd")
+   if EastNativeNoticeboards.owns(source_id(id),serial):
+    var key=Vector2i(serial,37)
+    if not groups.has(key):groups[key]=[EastNativeNoticeboards.mesh(serial,g),[]]
+    groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+    continue
+  if placement[4]>=cells and eastern and source_id(id) in [43000,43500,44000] and serial in [10047,10048]:
+   if EastNativeGateways==null:EastNativeGateways=load("res://scripts/forest/forest_east_native_gateways.gd")
+   var key=Vector2i(serial,36)
+   if not groups.has(key):groups[key]=[EastNativeGateways.mesh(serial,g),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
   if placement[4]>=cells and eastern and serial==10075:
    # This native drawing is the complete purple Magic Shop, not a tree.
    if EastArchitecture==null:EastArchitecture=load("res://scripts/forest/forest_east_classic_architecture.gd")
@@ -489,6 +603,20 @@ static func build(root:Node3D,id:int,seed_:int=0)->Array[AABB]:
    if EastLektalRoof==null:EastLektalRoof=load("res://scripts/forest/forest_east_lektal_roof.gd")
    var key=Vector2i(serial,19)
    if not groups.has(key):groups[key]=[EastLektalRoof.mesh(serial,g),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
+  if placement[4]>=cells and source_id(id)==43500 and serial==11082:
+   var key=Vector2i(serial,30)
+   if not groups.has(key):
+    if EastMinokiaStable==null:EastMinokiaStable=load("res://scripts/forest/forest_east_minokia_stable.gd")
+    groups[key]=[EastMinokiaStable.mesh(g),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
+  if placement[4]>=cells and source_id(id)==43500 and serial==11083:
+   var key=Vector2i(serial,31)
+   if not groups.has(key):
+    if EastMinokiaShed==null:EastMinokiaShed=load("res://scripts/forest/forest_east_minokia_shed.gd")
+    groups[key]=[EastMinokiaShed.mesh(g),[]]
    groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
    continue
   if placement[4]>=cells and eastern and EastArt.owns(source_id(id),serial):
@@ -617,6 +745,12 @@ static func build(root:Node3D,id:int,seed_:int=0)->Array[AABB]:
    if not groups.has(key):groups[key]=[EastCarvedPier.mesh(serial,g),[]]
    groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
    continue
+  if placement[4]>=cells and source_id(id) in EastIndex.FIXED and serial==1230054:
+   if EastEmbeddedCarved==null:EastEmbeddedCarved=load("res://scripts/forest/forest_east_embedded_carved_piers.gd")
+   var key=Vector2i(serial,25)
+   if not groups.has(key):groups[key]=[EastEmbeddedCarved.mesh(serial,g),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
   if family=="flowers":
    flowers.append(Transform3D(Basis.IDENTITY.scaled(Vector3.ONE*.65),pos));total+=1
    continue
@@ -738,6 +872,10 @@ static func build(root:Node3D,id:int,seed_:int=0)->Array[AABB]:
   var chunk_origin=Vector3(batch_key.y*GROUND_CHUNK,0,batch_key.z*GROUND_CHUNK) if batch_key is Vector3i else Vector3.ZERO
   var ground_batch=Geo.mesh(root,mesh,chunk_origin,ground_materials[page]);ground_batch.name="RecoveredShalenaGround"
   ground_batch.set_meta("original_ground_batch",true)
+ if stilt!=null:stilt.build(root,row)
+ if red_stilt!=null:red_stilt.build(root,row)
+ if blue_stilt!=null:blue_stilt.build(root,row)
+ if green_tower_stilt!=null:green_tower_stilt.build(root,row)
  for key in groups:
   var serial:int=key.x if key is Vector2i else key
   var chunks={};var span=Forms.Boxes.CHUNK_SIZE
@@ -813,6 +951,9 @@ static func build(root:Node3D,id:int,seed_:int=0)->Array[AABB]:
  var boundary_top=maxf(8.5,float(steps.data(59530).steps.grid.heights.max())+8.5) if entry_steps else 8.5
  var collisions=boundaries(root,row.bits,size_,origin,row.raw,bottom,boundary_top)
  if source_id(id)==31900:load("res://scripts/forest/forest_east_prop_camera.gd").apply(root,31900,row)
+ elif source_id(id)==43500:
+  var camera_proof=load("res://scripts/forest/forest_east_stilt_camera.gd").apply(root,43500,row)
+  assert(not camera_proof.has("error"),"Exact Minokia fence-camera source contract changed: "+str(camera_proof))
  Art.finish_page_uploads()
  return collisions
 

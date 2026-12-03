@@ -3,6 +3,7 @@ extends RefCounted
 const Source=preload("res://scripts/forest/forest_coastal_mesh.gd")
 const Meadow=preload("res://scripts/forest/forest_wind_meadow_assets.gd")
 const Fit=preload("res://scripts/forest/forest_falan_proportions.gd")
+const RuinsHybrid=preload("res://scripts/forest/forest_falan_ruins_hybrid.gd")
 const TrialEntrance=preload("res://scripts/forest/forest_elsa_trial_entrance.gd")
 const ROOT="res://assets/maps/falan/elsa/scenery/"
 const PIXEL_HEIGHT=.045
@@ -641,6 +642,7 @@ static func banyan(g:Dictionary,shape:Dictionary)->Mesh:
 static func build_props(root:Node3D,id:int,origin:Vector2):
  if props.is_empty():props=JSON.parse_string(FileAccess.get_file_as_string("res://assets/maps/falan/elsa/props/data.json"))
  TrialEntrance.build(root,id,origin)
+ RuinsHybrid.build(root,id,origin)
  ground_infill(root,id,origin)
  var batches={};var floors={};var span=48.
  var placements:Array=props.maps.get(str(id),[]).filter(func(p):return not p.get("empty_cut",false) and not props.groups[p.group].get("floor_only",false))
@@ -658,7 +660,7 @@ static func build_props(root:Node3D,id:int,origin:Vector2):
   if not batches.has(key):batches[key]=[]
   batches[key].append(at)
  for key in batches:
-  var token:String=key[0];var cache="prop:"+token;var row:Dictionary=props.groups[token]
+  var token:String=key[0];var cache="prop:"+token+(":ruins" if RuinsHybrid.has_fit(id,token) else "");var row:Dictionary=props.groups[token]
   var surface:Dictionary={}
   if row.has("source_surface"):
    surface=source_surface_spec(row.source_surface.path,id);cache+=":"+str(surface.get("background_template",""))
@@ -666,7 +668,9 @@ static func build_props(root:Node3D,id:int,origin:Vector2):
    var page=int(row.page)
    if not prop_textures.has(page):prop_textures[page]=[load("res://assets/maps/falan/elsa/props/atlas-%d.png"%page),load("res://assets/maps/falan/elsa/props/solid-%d.png"%page)]
    var g={"rect":row.rect,"origin":row.origin,"cut":[row.master],"edges":row.edges}
-   if row.has("tree"):
+   if id==59510 and token=="175":meshes[cache]=RuinsHybrid.fragment(g)
+   elif RuinsHybrid.has_fit(id,token):meshes[cache]=RuinsHybrid.fitted_fragment(token,g,prop_textures[page])
+   elif row.has("tree"):
     var model=ArrayMesh.new()
     for box in row.tree.boxes:
      var piece=fitted_model(row.tree.model,g,Rect2(box[0],box[1],box[2]-box[0],box[3]-box[1]))
@@ -686,6 +690,7 @@ static func build_props(root:Node3D,id:int,origin:Vector2):
   node.multimesh=MultiMesh.new();node.multimesh.transform_format=MultiMesh.TRANSFORM_3D;node.multimesh.mesh=meshes[cache];node.multimesh.instance_count=batches[key].size()
   for i in batches[key].size():node.multimesh.set_instance_transform(i,Transform3D(Basis.IDENTITY,batches[key][i]-at))
   node.set_meta("source_graphic",int(row.master));root.add_child(node)
+  if id==59510 and token=="152":node.visible=false
  for placement in props.maps.get(str(id),[]):
   if not placement.has("ground_cells"):continue
   var row:Dictionary=props.groups[placement.group];var page=int(row.page)

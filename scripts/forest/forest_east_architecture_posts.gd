@@ -21,9 +21,18 @@ static func full_lamp(g:Dictionary,texture:Texture2D)->Mesh:
  var front=Source.new([Rect2(0,0,g.size[0],g.size[1]),-Vector2(g.origin[0],g.origin[1]),Vector2.ONE,0],texture,.045)
  for slot in result.get_surface_count():
   var arrays=result.surface_get_arrays(slot);var indices=arrays[Mesh.ARRAY_INDEX];var indexed=indices is PackedInt32Array and not indices.is_empty()
-  for j in (indices.size() if indexed else arrays[Mesh.ARRAY_VERTEX].size()):
-   var i=indices[j] if indexed else j;var p:Vector3=arrays[Mesh.ARRAY_VERTEX][i];var n:Vector3=arrays[Mesh.ARRAY_NORMAL][i]
-   if n.dot(Vector3(-1,0,1))>.01:front.projected_vertex(p+n*.005,n,p)
+  var count_=indices.size()if indexed else arrays[Mesh.ARRAY_VERTEX].size()
+  assert(count_%3==0,"Lamp paint consumes complete solid triangles")
+  for first in range(0,count_,3):
+   var facing=true
+   for corner in 3:
+    var i=indices[first+corner]if indexed else first+corner
+    facing=facing and arrays[Mesh.ARRAY_NORMAL][i].dot(Vector3(-1,0,1))>.01
+   if not facing:continue
+   # Filtering individual vertices stitches unrelated curved faces into long fins.
+   for corner in 3:
+    var i=indices[first+corner]if indexed else first+corner;var p:Vector3=arrays[Mesh.ARRAY_VERTEX][i];var n:Vector3=arrays[Mesh.ARRAY_NORMAL][i]
+    front.projected_vertex(p+n*.005,n,p)
  var native=front.finish();result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,native.surface_get_arrays(0));result.surface_set_material(result.get_surface_count()-1,native.surface_get_material(0))
  return result
 

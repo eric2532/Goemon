@@ -26,6 +26,17 @@ var model
 var falan_crossing_position=Vector2.INF
 var explorer_helpers
 var explorer_npcs
+const LabValues=preload("res://scripts/forest/balance_lab_values.gd")
+var balance_lab_path=LabValues.PRESETS
+const LAB_LAYOUT_META=["forest_custom_layout","falan_venture","falan_exit","freyja_site_return"]
+var balance_lab_uses_cooldowns=false
+var balance_lab_values:Dictionary={}:
+	set(values):
+		balance_lab_values=values
+		balance_lab_uses_cooldowns=values.keys().any(func(group):
+			return (group.begins_with("skill/") or group.begins_with("weapon_skill/")) and values[group].has("cooldown"))
+var balance_lab_trial:Dictionary={}
+var east_gate_survival
 var explore_access
 var explorer_clock=preload("res://scripts/forest/forest_explorer_clock.gd").new()
 var army_runtime:Node
@@ -85,6 +96,19 @@ var boss_music_left=0.0
 var battle_music_probe=0.0
 var music_resume_stream:AudioStream
 var music_resume_position=0.0
+
+func player_auto_runs()->bool:
+	var area:String=model.falan_area
+	var regions=FalanTour.Regions
+	if area in ["city","castle"] or regions.Sites.VILLAGES.has(area):return false
+	var at=Vector2(player.position.x,player.position.z)/model.falan_scale
+	if regions.village_contains(area,at):return false
+	if area=="interior":
+		var source:int=FalanTour.Indoor.Original.source_id(model.falan_floor)
+		# Original town districts include their homes, shops and day/night variants.
+		return not (source>=1000 and source<5000 or source==59520)
+	return true
+
 func _ready():
 	if OS.has_feature("web"):
 		preload("res://scripts/forest/preparation_skin.gd").install_web_font_fallback()
@@ -97,10 +121,19 @@ func _ready():
 	InputMap.action_erase_events("surge")
 	if not InputMap.has_action("rally_workers"):
 		InputMap.add_action("rally_workers");var key=InputEventKey.new();key.physical_keycode=KEY_V;InputMap.action_add_event("rally_workers",key)
-	load_settings();setup_audio()
+	balance_lab_trial=get_tree().get_meta("balance_lab_trial",{}).duplicate(true) if not launch_to_title else {}
+	if not balance_lab_trial.is_empty():settings_path=balance_lab_trial.get("settings_path",settings_path)
+	load_settings()
+	if not launch_to_title and get_tree().get_meta("east_gate_survival_retry",false):
+		balance_lab_values=active_survival_balance() if balance_lab_trial.is_empty() else balance_lab_trial.values
+	if not balance_lab_trial.is_empty():configure_lab_loadout()
+	setup_audio()
 	sound_library=SoundLibrary.new();sound_library.game=self;add_child(sound_library)
 	ComboEnergy.warmup();SkySmoke.warmup();EdoFireExplosion.warmup()
-	model=ForestModel.new();run_seed=90824 if smoke_test else int(Time.get_ticks_usec())%2147483647;model.reset(run_seed,core_balance,active_forest_map(),false)
+	model=ForestModel.new()
+	run_seed=int(balance_lab_trial.get("seed",90824)) if not balance_lab_trial.is_empty() else (90824 if smoke_test else int(Time.get_ticks_usec())%2147483647)
+	if not balance_lab_trial.is_empty():begin_balance_trial_log()
+	model.reset(run_seed,core_balance,active_forest_map(),false)
 	model.team_progression.cards_enabled=settings.forest_level_up_cards
 	painterly_preview=bool(get_tree().get_meta("forest_painterly_preview",OS.has_feature("painterly_preview") or "--painterly-preview" in OS.get_cmdline_user_args()))
 	world=ForestWorld.new();world.model=model;world.painterly_preview_enabled=painterly_preview;world.defer_map=launch_to_title;world.process_mode=Node.PROCESS_MODE_PAUSABLE;add_child(world)
@@ -108,11 +141,12 @@ func _ready():
 	player=Hero.new();player.warm_legacy_roster=false;player.game=self;player.room_ladder=world.habaru_ladder;player.position=FalanTour.spawn(model,PLAYER_SPAWN_CELL);player.process_mode=Node.PROCESS_MODE_PAUSABLE;add_child(player)
 	world.apply_player_scenery_passage()
 	var default_fighter:int=player.RogueRoster.KAZI_ID
-	selected_rogue_id=int(get_tree().get_meta("forest_fighter",default_fighter))
+	selected_rogue_id=int(get_tree().get_meta("forest_fighter",default_fighter)) if balance_lab_trial.is_empty() else int(balance_lab_trial.character)
 	if selected_rogue_id==player.RogueRoster.MAZE_ID:settings.kaz_skin=KazSkins.MAZE
 	if player.RogueRoster.gallery_id(selected_rogue_id) not in player.RogueRoster.selection_ids():selected_rogue_id=default_fighter
-	selected_rogue_id=player.RogueRoster.skin_character(selected_rogue_id,settings)
-	get_tree().set_meta("forest_fighter",selected_rogue_id)
+	if balance_lab_trial.is_empty():
+		selected_rogue_id=player.RogueRoster.skin_character(selected_rogue_id,settings)
+		get_tree().set_meta("forest_fighter",selected_rogue_id)
 	player.team_progression=model.team_progression
 	player.select_character(selected_rogue_id);player.progression.reset(false);player.refresh_max_health();player.hp=player.max_hp;player.mana=player.max_mana;player.soft_target=false
 	checkpoint=player.position
@@ -148,11 +182,21 @@ func _ready():
 	exploration_loot=preload("res://scripts/forest/exploration_loot.gd").new();exploration_loot.game=self;add_child(exploration_loot)
 	explorer_npcs=preload("res://scripts/forest/forest_explorer_npcs.gd").new();explorer_npcs.game=self;add_child(explorer_npcs)
 	explore_access=preload("res://scripts/forest/forest_explore_access.gd").new();explore_access.game=self;add_child(explore_access)
+	east_gate_survival=preload("res://scripts/forest/east_gate_survival.gd").new();east_gate_survival.game=self;add_child(east_gate_survival)
+	if model.terrain_detail==ForestModel.EastSurvivalTerrain.ID:east_gate_survival.setup()
 	if model.has_elevation():
 		var frame=preparation_map_frame();pan=frame.pan;preparation_size=frame.size
 	rogue_view.set_enabled(false);rogue_feedback.set_enabled(false);set_phase_view()
-	if launch_to_title:show_title()
+	if launch_to_title:
+		show_title()
+		if LabValues.enabled() and get_tree().has_meta("balance_lab_return"):
+			get_tree().remove_meta("balance_lab_return")
+			show_balance_lab()
 	combat_warmup=preload("res://scripts/forest/forest_combat_warmup.gd").new();add_child(combat_warmup)
+	if get_tree().get_meta("east_gate_survival_retry",false):
+		get_tree().remove_meta("east_gate_survival_retry")
+		player.position=model.world_point(Vector2.ZERO,.15);checkpoint=player.position
+		start_wave.call_deferred()
 func toggle_painterly_preview():
 	painterly_preview=not painterly_preview
 	get_tree().set_meta("forest_painterly_preview",painterly_preview)
@@ -165,12 +209,18 @@ func dungeon_boss_nearby()->bool:
 	var boss=actors.get(model.waves.dungeon_boss_id)
 	return is_instance_valid(boss) and not boss.dead and boss.hp>0 and boss.global_position.distance_squared_to(player.global_position)<32.0*32.0
 func crosshair_aim_enabled()->bool:return true
-func enemy_near_crosshair(max_distance:float,padding:float=CHASE_CLICK_PADDING,native_only:bool=false)->Ninja:
+func enemy_near_crosshair(max_distance:float,padding:float=CHASE_CLICK_PADDING,native_only:bool=false,screen_padding:float=0.0)->Ninja:
 	var camera:Camera3D=camera_rig.camera
 	var center=crosshair_screen_position()
 	var direction=camera.project_ray_normal(center)
 	var origin=crosshair_ray_start(camera.project_ray_origin(center),direction)
-	chase_click_shape.size=Vector3(2.0*padding,2.0*padding+CHASE_CLICK_HEADROOM,max_distance)
+	# Convert the small screen allowance at each target's depth, not a fixed world radius.
+	var pixel_width=camera.project_position(center+Vector2.RIGHT,1.0).distance_to(camera.project_position(center,1.0))
+	var screen_width=screen_padding*get_viewport().get_visible_rect().size.y/800.0*pixel_width
+	var perspective=camera.projection==Camera3D.PROJECTION_PERSPECTIVE
+	var far_depth=-camera.to_local(origin+direction*max_distance).z
+	var query_padding=padding+screen_width*(maxf(camera.near,far_depth) if perspective else 1.0)
+	chase_click_shape.size=Vector3(2.0*query_padding,2.0*query_padding+CHASE_CLICK_HEADROOM,max_distance)
 	var basis=Basis.looking_at(direction,camera.global_basis.y)
 	var query=PhysicsShapeQueryParameters3D.new()
 	query.shape=chase_click_shape
@@ -189,6 +239,10 @@ func enemy_near_crosshair(max_distance:float,padding:float=CHASE_CLICK_PADDING,n
 		var point=AttackChain.contact_point(enemy,origin+direction*depth,anchor)
 		depth=(point-origin).dot(direction)
 		if depth<=0.0 or depth>max_distance:continue
+		if screen_padding>0.0:
+			var target_padding=padding+screen_width*(maxf(camera.near,-camera.to_local(point).z) if perspective else 1.0)
+			var miss=basis.transposed()*(point-origin-direction*depth)
+			if absf(miss.x)>target_padding or miss.y>target_padding or miss.y< -target_padding-CHASE_CLICK_HEADROOM:continue
 		var score=camera.unproject_position(anchor).distance_squared_to(center)
 		var worse_match=depth>=best_depth if is_equal_approx(score,best_score) else score>=best_score
 		if worse_match or not AttackChain.clear_line(self,origin,point):continue
@@ -232,7 +286,7 @@ func _sync_camera_mouse(capture_from_click:bool=false)->bool:
 	if not is_inside_tree():return false
 	var live=model!=null and playing and model.phase=="wave" and not paused and not get_tree().paused and not ordinary_pause and not settings_open and not transitioning and not rogue_roster_open and is_instance_valid(player) and player.hp>0 and camera_focused
 	if not live and is_instance_valid(player) and player.active_ability!=null:
-		if player.RogueRoster.is_crossgate_fighter(player.character_id):player.active_ability.primary_hold_target=null
+		if player.RogueRoster.is_crossgate_fighter(player.character_id):player.active_ability.clear_primary_hold()
 		elif player.character_id==player.RogueRoster.MASTER_CHIEF_ID:player.active_ability.cancel()
 	if is_instance_valid(camera_rig) and camera_rig.has_method("sync_character_view"):camera_rig.sync_character_view()
 	# Browsers only allow pointer lock during a user gesture.
@@ -332,6 +386,17 @@ func set_phase_view():
 		camera_rig.camera.projection=Camera3D.PROJECTION_PERSPECTIVE
 		camera_rig.distance=settings.forest_camera_distance
 		camera_rig.reset_follow();camera_rig.current_distance=camera_rig.combat_distance();camera_rig._process(0)
+	elif is_instance_valid(east_gate_survival) and east_gate_survival.enabled() and model.phase in ["victory","defeat"]:
+		won=model.phase=="victory"
+		var first:int=east_gate_survival.first_wave_index()+1
+		var last:int=east_gate_survival.last_wave_index()+1
+		var detail:String="Wave %d / %d · %s · %d enemies defeated"%[model.wave,last,east_gate_survival.encounters[east_gate_survival.index].name,kills]
+		if won:
+			if first==1 and last==east_gate_survival.encounters.size():detail="All %d boss waves cleared"%last
+			elif first==last:detail="Wave %d cleared"%first
+			else:detail="Waves %d–%d cleared"%[first,last]
+			detail+=" · Final weapon collected."
+		forest_ui.show_overlay("EAST GATE SURVIVED" if won else "EAST GATE · RUN OVER",detail,false)
 	elif model.phase=="victory":
 		for target in enemy_objectives:
 			if not target.castle_ruins.is_empty():target.castle_ruins.collapse.process_mode=Node.PROCESS_MODE_ALWAYS
@@ -430,6 +495,13 @@ func _preparation_zoom_input(event:InputEvent,editor:bool=false)->bool:
 		zoom.call(-event.delta.y*.25,event.position);return true
 	return false
 func start_wave():
+	if is_instance_valid(east_gate_survival) and east_gate_survival.enabled():
+		if model.phase=="preparing":
+			prepare_survival_fighter()
+			if east_gate_survival.begin():
+				set_phase_view()
+				if not balance_lab_trial.is_empty():run_balance_trial_action.call_deferred()
+		return
 	if not playing or ordinary_pause or rogue_roster_open or (is_instance_valid(map_editor) and map_editor.active):return
 	ensure_map_visuals()
 	if model.phase=="preparing":
@@ -909,7 +981,9 @@ func show_rogue_roster(starting: bool=false):
 func choose_rogue_character(id: int):
 	if not rogue_roster_open or id not in player.RogueRoster.selection_ids():return
 	id=Hero.RogueRoster.skin_character(id,settings)
-	selected_rogue_id=id;get_tree().set_meta("forest_fighter",id);player.select_character(id)
+	selected_rogue_id=id
+	if balance_lab_trial.is_empty():get_tree().set_meta("forest_fighter",id)
+	player.select_character(id)
 	var starting=rogue_pick_start
 	rogue_roster_open=false;rogue_pick_start=false;clear_menu();forest_ui.show()
 	if roster_from_equipment:
@@ -997,7 +1071,7 @@ func save_equipment_loadouts(value:Dictionary,skill_items:Dictionary,cosmetics:D
 		apply_skin_loadout(character)
 	var selected=Hero.RogueRoster.skin_character(player.character_id,settings)
 	if selected!=player.character_id:player.select_character(selected)
-	get_tree().set_meta("forest_fighter",player.character_id)
+	if balance_lab_trial.is_empty():get_tree().set_meta("forest_fighter",player.character_id)
 	preload("res://scripts/forest/equipment.gd").apply(player)
 	if is_instance_valid(explorer_helpers) and explorer_helpers.legendary_heroes!=null:
 		for recruit in explorer_helpers.legendary_heroes.bodies:
@@ -1036,11 +1110,14 @@ func resume():
 	_sync_camera_mouse()
 func award_team_kill(reward_tenths:int=10,source_id:int=0,enemy_id:int=0):
 	if not playing or paused or transitioning or model.phase!="wave":return
-	var gained=model.team_progression.award_enemy(reward_tenths)
+	var progression=model.team_progression
+	var points_before:int=progression.stat_points
+	var gained=progression.award_enemy(reward_tenths)
 	var pets_leveled:bool=army_runtime.award_pet_kill(source_id,reward_tenths,enemy_id)
 	if gained>0:
 		if player.hp>0:player.refresh_max_health(true)
-		toast("Level %d · +%d %s · Q: Equipment / Upgrades"%[model.team_progression.level,gained,"point" if gained==1 else "points"])
+		var points:int=progression.stat_points-points_before
+		toast("Level %d · +%d %s · Q: Equipment / Upgrades"%[progression.level,points,"point" if points==1 else "points"])
 	if gained>0 or pets_leveled:sound("team_level_up",.8)
 func show_pet_loadout():
 	if is_instance_valid(pet_loadout_panel) or is_instance_valid(status_panel) or ((not playing or ordinary_pause) and not is_instance_valid(equipment_hub)) or settings_open or rogue_roster_open or transitioning or is_instance_valid(team_upgrade_picker) or map_editor.active or model.phase not in ["wave","preparing"] or player.hp<=0:return
@@ -1123,8 +1200,9 @@ func skill_card_pet(target:String)->String:
 func skill_card_targets()->Array[String]:
 	var targets:Array[String]=[]
 	var families:Dictionary={}
+	var progression=model.team_progression
 	for id in SkillBalance.active_slots(player):
-		if id.is_empty() or SkillBalance.rules_for(player,id).is_empty() or skill_card_level(id)>=SkillBalance.Levels.MAX_LEVEL:continue
+		if id.is_empty() or SkillBalance.rules_for(player,id).is_empty() or not progression.skill_card_available(id,skill_card_level(id),SkillBalance.Levels.MAX_LEVEL):continue
 		var family=SkillBalance.Levels.family(id)
 		if families.has(family):continue
 		families[family]=true;targets.append(id)
@@ -1132,13 +1210,89 @@ func skill_card_targets()->Array[String]:
 		for id in SkillPets.skill_slots(settings.forest_pet_skills,pet_key):
 			if not id.is_empty() and not SkillBalance.Levels.stats(id,1).is_empty():
 				var target:String=id+"|"+pet_key
-				if skill_card_level(target)<SkillBalance.Levels.MAX_LEVEL:targets.append(target)
+				if progression.skill_card_available(target,skill_card_level(target),SkillBalance.Levels.MAX_LEVEL):targets.append(target)
 	return targets
+
+func skill_upgrade_targets()->Array[String]:
+	var progression=model.team_progression
+	var targets:Array[String]=[]
+	if not player.uses_mana():return targets
+	for id in SkillBalance.active_slots(player):
+		if id.is_empty() or not SkillBalance.can_use_equipped_skill(player,id):continue
+		var skill=LabValues.canonical_skill(id)
+		if not SkillBalance.all().has(skill):continue
+		for kind in SkillBalance.UPGRADE_KINDS:
+			var target:String=kind+":"+skill
+			if not target in targets and progression.skill_upgrade_available(target,skill_upgrade_runtime_value(target)):
+				targets.append(target)
+	return targets
+
+func skill_upgrade_runtime_value(target:String)->float:
+	var progression=model.team_progression
+	var kind:String=progression.skill_upgrade_type(target)
+	var id:String=progression.skill_upgrade_id(target)
+	if kind=="explosion":return float(progression.skill_upgrade_bonuses.get(target,0.0))
+	if kind=="mana":return player.skill_mana_cost(id)
+	var base=SkillBalance.cooldown_baseline(id,player.accessory_bonuses)
+	return 0.0 if base<0.0 or player.ignores_character_cooldowns() else player.lab_skill(id,"cooldown",base)
+
+func skill_upgrade_display(target:String,rarity:int)->String:
+	var progression=model.team_progression
+	var before=skill_upgrade_runtime_value(target)
+	if progression.skill_upgrade_type(target)=="explosion":
+		var gain=progression.skill_upgrade_gain(progression.balance_cards,target,rarity)
+		return "Explosion +%d\n%d → %d extra targets / hit"%[int(gain),int(before),int(before+gain)]
+	var after=maxf(0.0,before-progression.skill_upgrade_gain(progression.balance_cards,target,rarity))
+	var unit="MP" if progression.skill_upgrade_type(target)=="mana" else "s"
+	return "%s → %s %s"%[String.num(before,3).trim_suffix(".0"),String.num(after,3).trim_suffix(".0"),unit]
+
+func roll_team_upgrade():
+	var progression=model.team_progression
+	var stats:Array[String]=[]
+	for id in progression.stat_card_ids(progression.survival_card_upgrades):
+		if id.ends_with("_chance") and player.combat_tuning(id)>=100:continue
+		if id=="attack_speed" and player.attack_speed_multiplier()>=player.ATTACK_SPEED_CAP:continue
+		stats.append(id)
+	var targets=skill_card_targets()
+	targets.append_array(skill_upgrade_targets())
+	progression.roll_offer(targets,stats)
+	if not balance_lab_trial.is_empty():
+		var names=PackedStringArray()
+		for i in progression.offer.size():
+			var target:String=progression.offer[i]
+			if target.begins_with("stat/"):
+				var stat=target.trim_prefix("stat/")
+				var card:Dictionary=progression.stat_card(stat)
+				var next_rank:int=int(progression.stat_card_ranks.get(stat,0))+1
+				names.append("%s +%s%s"%[card.title,String.num(progression.stat_card_rank_gain(progression.balance_cards,stat,next_rank),3),card.get("unit","")])
+			else:
+				var rarity:int=progression.offer_rarities[i]
+				if progression.skill_upgrade_type(target)!="level":
+					var skill:String=progression.skill_upgrade_id(target)
+					names.append("%s %s · %s"%[progression.RARITIES[rarity],SkillBalance.all()[skill].name,skill_upgrade_display(target,rarity)])
+					continue
+				var next=mini(progression.skill_card_max(target,SkillBalance.Levels.MAX_LEVEL),skill_card_level(target)+progression.skill_card_gain(progression.balance_cards,target,rarity))
+				var pet=skill_card_pet(target)
+				var owner="" if pet.is_empty() else " · "+SkillPets.display_name(SkillPets.skin(pet),settings.forest_pet_names)
+				names.append("%s %s%s Lv %d → %d"%[progression.RARITIES[rarity],SkillBalance.all()[target.get_slice("|",0)].name,owner,skill_card_level(target),next])
+		record_balance_trial("cards","Level %d offers · %s"%[progression.choice_level()," | ".join(names) if not names.is_empty() else "No eligible cards. XP and stat points retained."])
+
+func card_stat_runtime_value(stat:String)->float:
+	match stat:
+		"attack":return SkillBalance.basic_damage({},player)
+		"attack_speed":return player.attack_speed_multiplier()
+		"vitality":return player.max_hp
+		"max_mana":return player.max_mana
+		"mana_regen":return player.mana_regeneration()
+		"health_regen":return player.health_regeneration()
+		"defense":return model.team_progression.stat_defense()+player.extra_defense()
+		"magic_defense":return model.team_progression.stat_magic_defense()+player.extra_defense(true)
+		_:return player.combat_tuning(stat)
 
 func show_team_upgrade():
 	var progression=model.team_progression
 	if progression.pending()<=0 or player.hp<=0 or is_instance_valid(team_upgrade_picker):return
-	if progression.offer.is_empty():progression.roll_offer(skill_card_targets())
+	if progression.offer.is_empty():roll_team_upgrade()
 	if progression.offer.is_empty():
 		progression.skip_offers();return
 	ordinary_pause=true;paused=true;get_tree().paused=true;Engine.time_scale=1
@@ -1150,15 +1304,41 @@ func show_team_upgrade():
 func choose_team_upgrade(id:String,offered_level:int)->bool:
 	var progression=model.team_progression
 	if not is_instance_valid(team_upgrade_picker) or model.phase not in ["wave","preparing"] or not progression.can_choose(id,offered_level):return false
-	var skill=id.get_slice("|",0)
-	var pet_key=skill_card_pet(id)
-	var gain:int=progression.CARD_LEVELS[progression.offer_rarities[progression.offer.find(id)]]
-	var next=mini(SkillBalance.Levels.MAX_LEVEL,skill_card_level(id)+gain)
-	if pet_key.is_empty():
-		if not SkillBalance.set_level(player,skill,next):return false
-	else:set_pet_skill_level(pet_key,skill,next)
+	var stat=id.trim_prefix("stat/") if id.begins_with("stat/") else ""
+	var utility:bool=progression.skill_upgrade_type(id)!="level"
+	var utility_text:=""
+	if utility:
+		var rarity:int=progression.offer_rarities[progression.offer.find(id)]
+		utility_text=skill_upgrade_display(id,rarity)
+	var before:float=progression.stat_card_bonus(stat) if not stat.is_empty() else 0.0 if utility else skill_card_level(id)
+	var actual_before:float=card_stat_runtime_value(stat) if not balance_lab_trial.is_empty() and not stat.is_empty() else 0.0
+	if stat.is_empty() and not utility:
+		var skill=id.get_slice("|",0)
+		var pet_key=skill_card_pet(id)
+		var gain:int=progression.skill_card_gain(progression.balance_cards,id,progression.offer_rarities[progression.offer.find(id)])
+		var next=mini(progression.skill_card_max(id,SkillBalance.Levels.MAX_LEVEL),int(before)+gain)
+		if pet_key.is_empty():
+			if not SkillBalance.set_level(player,skill,next):return false
+		else:set_pet_skill_level(pet_key,skill,next)
 	progression.choose(id,offered_level)
-	if progression.pending()>0:progression.roll_offer(skill_card_targets())
+	if id=="stat/vitality":player.refresh_max_health(true)
+	if id=="stat/max_mana":player.refresh_max_mana(true)
+	if id in ["stat/max_mana","stat/mana_regen"] or (utility and progression.skill_upgrade_id(id)==SkillBalance.Catalog.BARRAGE_SHADOWS):
+		prepare_survival_shadow_pool()
+	if not balance_lab_trial.is_empty():
+		if utility:
+			record_balance_trial("cards","Picked %s · %s"%[SkillBalance.all()[progression.skill_upgrade_id(id)].name,utility_text])
+		elif stat.is_empty():
+			var pet=skill_card_pet(id)
+			var owner="" if pet.is_empty() else " · "+SkillPets.display_name(SkillPets.skin(pet),settings.forest_pet_names)
+			record_balance_trial("cards","Picked %s%s · Lv %d → %d"%[SkillBalance.all()[id.get_slice("|",0)].name,owner,int(before),skill_card_level(id)])
+		else:
+			var card:Dictionary=progression.stat_card(stat)
+			var unit:String="×" if stat=="attack_speed" else "%" if stat.ends_with("_chance") else " HP" if stat=="vitality" else card.get("unit","")
+			record_balance_trial("cards","Picked %s · gameplay %s → %s%s · card bonus %s → %s%s"%[
+				card.title,String.num(actual_before,3),String.num(card_stat_runtime_value(stat),3),unit,
+				String.num(before,3),String.num(progression.stat_card_bonus(stat),3),card.get("unit","")])
+	if progression.pending()>0:roll_team_upgrade()
 	if not progression.offer.is_empty():team_upgrade_picker.refresh()
 	else:
 		progression.skip_offers()
@@ -1166,9 +1346,32 @@ func choose_team_upgrade(id:String,offered_level:int)->bool:
 		ordinary_pause=false;paused=model.phase!="wave";get_tree().paused=paused;_sync_camera_mouse()
 	forest_ui.sync()
 	return true
+
+func prepare_survival_shadow_pool():
+	if not model.team_progression.survival_card_upgrades or not is_instance_valid(player.active_ability):return
+	var mirrors=player.active_ability.get("mirrors")
+	if mirrors!=null and mirrors.shadow_barrage and mirrors.has_survival_overlap_upgrade():mirrors.prepare_count()
+
+func switch_balance_trial():
+	if balance_lab_trial.is_empty():return
+	var next=balance_lab_trial.duplicate(true)
+	next.stock=not next.stock
+	next.values={} if next.stock else next.draft
+	get_tree().set_meta("balance_lab_trial",next)
+	restart_area()
+
 func restart_area():
+	if is_instance_valid(east_gate_survival) and east_gate_survival.enabled():
+		get_tree().set_meta("east_gate_survival_retry",true)
 	get_tree().paused=false;get_tree().change_scene_to_file.call_deferred("res://scenes/forest_shrine.tscn")
 func show_main_menu():
+	if not balance_lab_trial.is_empty():
+		var saved_layout:Dictionary=balance_lab_trial.get("return_layout",{})
+		for key in LAB_LAYOUT_META:
+			if saved_layout.has(key):get_tree().set_meta(key,saved_layout[key])
+			else:get_tree().remove_meta(key)
+		get_tree().remove_meta("balance_lab_trial")
+		get_tree().set_meta("balance_lab_return",true)
 	get_tree().paused=false
 	get_tree().change_scene_to_file.call_deferred("res://scenes/forest_title.tscn")
 func defeat():
@@ -1257,6 +1460,12 @@ func apply_music_setting():
 	super.apply_music_setting()
 
 func _tick_battle_music(delta:float):
+	if is_instance_valid(east_gate_survival) and east_gate_survival.enabled():
+		var key=east_gate_survival.music_key()
+		var changed=(battle_music_left>0)!=(key=="b0") or (boss_music_left>0)!=(key=="b1")
+		battle_music_left=1. if key=="b0" else 0.;boss_music_left=1. if key=="b1" else 0.
+		if changed:sync_area_music()
+		return
 	# Probe the native spatial index after integration, never the whole army.
 	var was_battle=battle_music_left>0
 	var was_boss=boss_music_left>0
@@ -1282,9 +1491,13 @@ func _tick_battle_music(delta:float):
 
 func sync_area_music():
 	var at=Vector2(player.position.x,player.position.z)/model.falan_scale
-	var stream:AudioStream=AreaMusic.STREAMS.get(AreaMusic.key(FalanTour.area(model),model.falan_floor,at))
+	var survival=is_instance_valid(east_gate_survival) and east_gate_survival.enabled()
+	var stream:AudioStream=AreaMusic.STREAMS.get(AreaMusic.key("east_gate" if survival else FalanTour.area(model),model.falan_floor,at))
 	var encounter=model.phase=="wave" and (boss_music_left>0 or battle_music_left>0)
-	if encounter:stream=AreaMusic.STREAMS.b1 if boss_music_left>0 else AreaMusic.STREAMS.b0
+	if survival:
+		var key=east_gate_survival.music_key()
+		stream=AreaMusic.STREAMS[key];encounter=key in ["b0","b1"]
+	elif encounter:stream=AreaMusic.STREAMS.b1 if boss_music_left>0 else AreaMusic.STREAMS.b0
 	if music.stream==stream:return
 	if encounter and music.stream!=AreaMusic.STREAMS.b0 and music.stream!=AreaMusic.STREAMS.b1:
 		music_resume_stream=music.stream;music_resume_position=music.get_playback_position()
@@ -1335,7 +1548,7 @@ func show_settings(from_pause: bool):
 	var cards=CheckButton.new()
 	cards.name="ForestLevelUpCardsToggle"
 	cards.text="Level-up Cards"
-	cards.tooltip_text="Choose a skill upgrade when your character levels up. Character XP and earned upgrades stay when cards are off."
+	cards.tooltip_text="Choose a skill or stat upgrade when your character levels up. Character XP and earned upgrades stay when cards are off."
 	cards.position=Vector2(710,549);cards.size=Vector2(390,48)
 	cards.add_theme_font_size_override("font_size",20)
 	cards.button_pressed=settings.forest_level_up_cards
@@ -1360,6 +1573,7 @@ func load_settings():
 		model.team_progression.cards_enabled=settings.forest_level_up_cards
 	apply_forest_view_settings()
 func save_settings()->Error:
+	if not balance_lab_trial.is_empty():return OK
 	settings.explorer_hour=explorer_clock.hour
 	return super.save_settings()
 func _exit_tree():
@@ -1400,10 +1614,128 @@ func show_view_settings(from_pause: bool):
 	var root=menu_base();root.get_child(0).color.a=.22
 	var controls=preload("res://scripts/forest/forest_view_settings.gd").new();controls.game=self;controls.from_pause=from_pause;root.add_child(controls)
 func show_lab():
-	show_settings(playing)
-	show_character_balance(playing)
+	if not playing and LabValues.enabled():show_balance_lab()
+
+func show_balance_lab():
+	if playing or not LabValues.enabled():return
+	var root=menu_base()
+	var lab=preload("res://scripts/forest/balance_lab_ui.gd").new()
+	lab.game=self
+	root.add_child(lab)
+
+func launch_balance_trial(recipe:Dictionary):
+	if playing or not LabValues.enabled():return
+	var trial=recipe.duplicate(true)
+	trial.seed=90824
+	trial.settings_path=settings_path
+	trial.return_layout={}
+	for key in LAB_LAYOUT_META:
+		if get_tree().has_meta(key):
+			trial.return_layout[key]=get_tree().get_meta(key)
+			get_tree().remove_meta(key)
+	get_tree().set_meta("balance_lab_trial",trial)
+	get_tree().set_meta("east_gate_survival_retry",true)
+	get_tree().paused=false
+	get_tree().change_scene_to_file.call_deferred("res://scenes/forest_shrine.tscn")
+
+func begin_balance_trial_log():
+	var tree=get_tree()
+	var last:Dictionary=tree.get_meta(LabValues.TRIAL_LOG,{})
+	if not last.is_empty():tree.set_meta(LabValues.PREVIOUS_TRIAL_LOG,last)
+	tree.set_meta(LabValues.TRIAL_LOG,{"heading":"%s · Wave %d · Seed %d"%[
+		"Stock" if balance_lab_trial.get("stock",false) else "Draft",
+		balance_lab_trial.get("wave_start",balance_lab_trial.get("wave",1)),run_seed],"events":[]})
+
+func record_balance_trial(channel:String,message:String):
+	if balance_lab_trial.is_empty() or not is_inside_tree():return
+	var report:Dictionary=get_tree().get_meta(LabValues.TRIAL_LOG,{})
+	if report.is_empty():return
+	var events:Array=report.events
+	if events.size()>=300:events.pop_front()
+	events.append({"channel":channel,"message":message})
+
+func run_balance_trial_action():
+	if balance_lab_trial.is_empty() or model.phase!="wave":return
+	var food:String=balance_lab_trial.get("food","")
+	if not food.is_empty() and not exploration_loot.spawn_test_food(food):
+		record_balance_trial("food","Could not spawn the requested food.")
+	if balance_lab_trial.get("test_card_offer",false):
+		var progress=model.team_progression
+		var needed:int=roundi((progress.kills_required()-progress.experience())*10.0)
+		if needed>0:
+			record_balance_trial("cards","Test granted %s XP to trigger the next real level-up."%String.num(needed/10.0,1))
+			award_team_kill(needed)
+			show_team_upgrade()
+		else:record_balance_trial("cards","The fighter is at maximum level.")
+
+func configure_lab_loadout():
+	var gear=preload("res://scripts/forest/equipment.gd")
+	var roster=Hero.RogueRoster
+	var id:int=balance_lab_trial.character
+	var gallery:int=roster.gallery_id(id)
+	if gallery==roster.KAZI_ID:
+		settings.kaz_skin=KazSkins.MAZE if id==roster.MAZE_ID else (KazSkins.DEFAULT if settings.kaz_skin==KazSkins.MAZE else settings.kaz_skin)
+	var owner:String=gear.character_key(id)
+	var slots:Dictionary=settings.gear_loadouts.get(owner,{}).duplicate() if balance_lab_trial.get("saved_gear",false) else {}
+	var item:String=balance_lab_trial.weapon
+	if item in gear.CHEST_WEAPONS and item not in settings.chest_swords:settings.chest_swords.append(item)
+	if not item.is_empty():
+		slots["1"]=item
+		slots.active_weapon="1"
+	settings.gear_loadouts[owner]=slots
+	var spell_key:String=roster.loadout_key(id,settings)
+	var assigned:Dictionary=balance_lab_trial.skills.duplicate()
+	for action in assigned.keys():
+		if not gear.Spells.all().has(assigned[action]):assigned.erase(action)
+	settings.spell_loadouts[spell_key]=assigned
+	settings.disable_character_cooldowns=false
+
+func balance_value(id:int,key:String)->float:
+	if key=="attack_speed" and not balance_lab_values.is_empty() and Hero.RogueRoster.is_crossgate_fighter(id):
+		return LabValues.attack_speed_percent(balance_lab_values)/100.0
+	return LabValues.character(self,id,key,super.balance_value(id,key))
+
+func prepare_survival_fighter():
+	var progress=model.team_progression
+	progress.set_survival_balance(balance_lab_values,player.character_id)
+	var level_:int=balance_lab_trial.get("level",int(progress.balance_overrides.get("starting_level",1)))
+	if not balance_lab_values.is_empty() or not balance_lab_trial.is_empty():
+		progress.prepare_balance_start(level_)
+		var model_scale:float=player.combat_tuning("model_scale")
+		if not is_equal_approx(player.model.scale.x,model_scale):
+			player.model.scale=Vector3.ONE*model_scale
+			player._fit_character_capsule()
+		if not balance_lab_trial.is_empty():
+			progress.prepare_card_trial(balance_lab_trial.get("card_ranks",{}))
+			if balance_lab_trial.get("test_card_offer",false):progress.cards_enabled=true
+			for id in balance_lab_trial.skills.values():
+				SkillBalance.set_level(player,id,int(balance_lab_trial.skill_level))
+			if not balance_lab_trial.get("card_skill_ranks",{}).is_empty():
+				load("res://scripts/forest/balance_lab_cards.gd").prepare_skill_trial(self,balance_lab_trial)
+			exploration_loot.rng.seed=run_seed+"balance-lab-loot".hash()
+		player.refresh_max_health()
+		player.refresh_max_mana()
+		prepare_survival_shadow_pool()
+		player.hp=clampf(float(progress.balance_overrides.get("starting_hp_fraction",1.0))*player.max_hp,1.0,player.max_hp)
+		player.mana=clampf(float(progress.balance_overrides.get("starting_mana_fraction",1.0))*player.max_mana,0.0,player.max_mana)
+
+func active_survival_balance()->Dictionary:
+	var values=LabValues.active(balance_lab_path)
+	if values.is_empty():return values
+	return preload("res://scripts/forest/balance_lab_catalog.gd").new(self).sanitize(values)
+
+func begin_east_gate_survival():
+	if playing:return
+	for key in ["forest_custom_layout","falan_venture","falan_exit","freyja_site_return"]:get_tree().remove_meta(key)
+	balance_lab_values=active_survival_balance()
+	begin_forest(ForestModel.EastSurvivalTerrain.layout())
+	east_gate_survival.setup()
+	player.position=model.world_point(Vector2.ZERO,.15);player.reset_physics_interpolation();checkpoint=player.position
+	camera_rig.yaw=PI/6.0
+
 func begin_arena():
 	if playing:return
+	balance_lab_values={}
 	# Returning from the city must not reuse its exploration layout for the arena.
 	for key in ["forest_custom_layout","falan_venture","falan_exit","freyja_site_return"]:
 		get_tree().remove_meta(key)
@@ -1431,6 +1763,7 @@ func begin_forest(layout:Dictionary={}):
 
 func begin_saved_falan(path:String):
 	if playing:return
+	balance_lab_values={}
 	var document=MapDocument.new(false)
 	# The adventure uses its validated linked layouts, never the editor's wrapper world.
 	var error=document.read_file(path,false)
@@ -1486,6 +1819,7 @@ func show_building_balance():
 	show_core_balance(true,true)
 
 func active_forest_map()->Dictionary:
+	if get_tree().get_meta("east_gate_survival_retry",false):return ForestModel.EastSurvivalTerrain.layout()
 	var layout=get_tree().get_meta("forest_custom_layout",{})
 	if layout is Dictionary and not layout.is_empty() and MapDocument.validate(layout).is_empty():return layout.duplicate(true)
 	var document=MapDocument.new()
@@ -1561,7 +1895,7 @@ func preview_forest_map(layout: Dictionary,preview: bool=true,reuse_world:bool=f
 	elif not keep_runner:
 		player.position=FalanTour.spawn(model,PLAYER_SPAWN_CELL)
 		player.team_progression=model.team_progression
-		player.progression.reset(false);player.refresh_max_health();player.hp=player.max_hp;player.mana=player.max_mana;player.confusion_left=0;player.clear_cursed_afflictions();won=false;checkpoint=player.position
+		player.progression.reset(false);player.refresh_max_health();player.refresh_max_mana();player.hp=player.max_hp;player.mana=player.max_mana;player.confusion_left=0;player.clear_cursed_afflictions();won=false;checkpoint=player.position
 	player.team_progression=model.team_progression
 	if not keep_runner:player.double_edge_left=0.0;player.double_edge_penalty=0.0
 	player.spell_loadout.prepare()

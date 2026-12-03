@@ -1,0 +1,164 @@
+{
+  "appearances": [
+    10413,
+    10415,
+    10416
+  ],
+  "graphics": {
+    "10413": {
+      "origin": [
+        -15,
+        -57
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "size": [
+        44,
+        68
+      ],
+      "visible": [
+        0,
+        0,
+        44,
+        68
+      ],
+      "source_rgba_sha256": "023bf9c34757ba63f043a33f1ca618ef6e553646ac1b79bf0c98f42c5598281a",
+      "removed_review_shadow_pixels": 96,
+      "source_axis": "z",
+      "master": "forest_falan_street_details.prepare",
+      "feet_pixels": [
+        [
+          6.0,
+          54
+        ],
+        [
+          24.0,
+          67
+        ]
+      ],
+      "foot_sample_rects": [
+        [
+          3,
+          40,
+          11,
+          61
+        ],
+        [
+          20,
+          55,
+          30,
+          68
+        ]
+      ],
+      "fit": "Visible foot contact colors and structural top; remaining checkerboard shadows/transparent poster padding never set scale.",
+      "native_board_width_pixels": 31,
+      "native_poster_width_pixels": 29
+    },
+    "10415": {
+      "origin": [
+        -23,
+        -85
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "size": [
+        60,
+        99
+      ],
+      "visible": [
+        0,
+        0,
+        41,
+        99
+      ],
+      "source_rgba_sha256": "8acdfb244a0081bb66955de73986500aed438fba51b27ff69b6997d0cf85acad",
+      "removed_review_shadow_pixels": 68,
+      "source_axis": "z",
+      "master": "forest_falan_street_details.prepare",
+      "feet_pixels": [
+        [
+          5.380952380952381,
+          76
+        ],
+        [
+          36.38095238095238,
+          97
+        ]
+      ],
+      "foot_sample_rects": [
+        [
+          0,
+          66,
+          12,
+          84
+        ],
+        [
+          29,
+          84,
+          44,
+          99
+        ]
+      ],
+      "fit": "Visible foot contact colors and structural top; remaining checkerboard shadows/transparent poster padding never set scale."
+    },
+    "10416": {
+      "origin": [
+        -16,
+        -84
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "size": [
+        64,
+        98
+      ],
+      "visible": [
+        0,
+        0,
+        53,
+        98
+      ],
+      "source_rgba_sha256": "0f040d6b4c66d5c166e087a59aa37b0263573c4acc2849f0d01450d63e759a85",
+      "removed_review_shadow_pixels": 161,
+      "source_axis": "x",
+      "master": "forest_falan_street_details.prepare",
+      "feet_pixels": [
+        [
+          3.380952380952381,
+          97
+        ],
+        [
+          34.36363636363637,
+          76
+        ]
+      ],
+      "foot_sample_rects": [
+        [
+          0,
+          85,
+          11,
+          98
+        ],
+        [
+          29,
+          64,
+          44,
+          82
+        ]
+      ],
+      "fit": "Visible foot contact colors and structural top; remaining checkerboard shadows/transparent poster padding never set scale."
+    }
+  },
+  "source_hashes": {
+    "tools/prepare_east_native_noticeboards.py": "c862dc67f29ff58482ef33817c24a158567a58be1f93f03259852b7c694c8bc6",
+    "build/Other Files/Asset Toolkit/East Gate Region/region-checklist.json": "7c44ffba9794130c39fcc49bdbf9e6a7b203e6f5c833038aa055dd0029ffc298",
+    "assets/maps/original_crossgate/east/catalog.json": "554a2dbae3de1aaae3b05f5bde293c5c5d01054f5f68cc1d8efd3fa85379e0bc"
+  },
+  "scope": "Whole existing Falan wood/metal boards; source-specific orientation and visible bounds. No original pixel, footprint, placement, collision or route edit."
+}

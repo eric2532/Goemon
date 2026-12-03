@@ -54,10 +54,10 @@ func run():
  var path=game.settings_path;game.settings_path="user://missing-axe-folder/save.cfg";loot.open_nearest()
  check(game.settings.sword_upgrades.is_empty() and loot.slots[0].active,"Failed axe upgrade save rolls back and preserves chest")
  game.settings_path=path;loot.open_nearest()
- check(game.settings.sword_upgrades.get("weapon:AX018")==1 and Gear.item_data("weapon:AX018",game.settings).effects.attack==165,"Duplicate axe adds 10% original ATK")
+ check(game.settings.sword_upgrades.get("weapon:AX018")==1 and Gear.item_data("weapon:AX018",game.settings).effects.attack==143,"Duplicate axe adds 10% original ATK")
  game.settings.sword_upgrades={};game.save_settings()
  var base_crit=p.combat_tuning("critical_chance")
- var rows=[["AX018",3,150,30],["AX013",4,300,30],["AX024",8,500,0]]
+ var rows=[["AX018",3,130,30],["AX013",4,280,30],["AX024",8,480,0]]
  for row in rows:
   equip_sword("weapon:"+row[0]);reset_case()
   check(Gear.ITEMS["weapon:"+row[0]].level==row[1] and p.accessory_bonuses.attack==row[2],"Exact axe level and ATK "+row[0])
@@ -72,8 +72,8 @@ func run():
    check(misses==15,"Axe accuracy penalty gives exactly 15 misses per 100-marble bag")
  game.settings.weapon_slot_unlocks[Gear.character_key(37)]=2
  equip_sword("weapon:AX018","weapon:AX024")
- check(p.accessory_bonuses.attack==150 and p.accessory_bonuses.critical_chance==30 and not p.accessory_bonuses.has("axe_sure_strike"),"Inactive carried axe adds no ATK, critical chance or on-hit effect")
- check(Gear.cycle(p) and p.accessory_bonuses.attack==500 and p.combat_tuning("critical_chance")==base_crit and p.combat_tuning("accuracy")==-10,"Z switches axe stats and applies Accuracy penalty once")
+ check(p.accessory_bonuses.attack==130 and p.accessory_bonuses.critical_chance==30 and not p.accessory_bonuses.has("axe_sure_strike"),"Inactive carried axe adds no ATK, critical chance or on-hit effect")
+ check(Gear.cycle(p) and p.accessory_bonuses.attack==480 and p.combat_tuning("critical_chance")==base_crit and p.combat_tuning("accuracy")==-10,"Z switches axe stats and applies Accuracy penalty once")
  var enemy_balance=preload("res://scripts/forest/enemy_balance.gd")
  check(enemy_balance.sanitized({"20":{"dodge_chance":125}},[20])["20"].dodge_chance==100 and enemy_balance.sanitized({"20":{"dodge_chance":NAN}},[20]).is_empty(),"Enemy Dodge tuning clamps valid values and rejects nonfinite values")
  outfit([],"axe");check(p.combat_tuning("accuracy")==-10,"Generic axe also has the penalty")

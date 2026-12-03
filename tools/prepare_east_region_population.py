@@ -451,7 +451,7 @@ def native_page_index(folder=ROOT / "assets/characters/crossgate/east_region"):
     path.write_text(json.dumps(data, separators=(",", ":")) + "\n")
 
 
-def stage_native_refresh(skins, destination):
+def stage_native_refresh(skins, destination, source_fit_rebinds=None):
     """Rebind cached rows after an upstream repack; preserve every combat/size row."""
     folder = ROOT / 'assets/characters/crossgate/east_region'
     before = (folder / 'frames.bin').read_bytes()
@@ -461,6 +461,8 @@ def stage_native_refresh(skins, destination):
     table = list(struct.iter_unpack('<4f', before)); output = bytearray(before)
     palette = Image.open(folder / 'palette.png').convert('RGBA')
     paths = list(manifest['atlas_paths']); changed = set(); reports = []
+    source_fit_rebinds = source_fit_rebinds or {}
+    appended_palettes = {}
     for skin in skins:
         assert 'source_body_pixels' not in records[skin], 'Direct original-source art must not be refreshed from its body-fit reference'
         source = manifest['variant_sources'][skin]
@@ -468,6 +470,10 @@ def stage_native_refresh(skins, destination):
         upstream = ROOT / 'assets/characters/crossgate' / source['bank']
         data = json.loads((upstream / 'motions.json').read_text())
         raw = (upstream / 'frames.bin').read_bytes()
+        rebind = source_fit_rebinds.get(skin)
+        if rebind:
+            assert all(sha((upstream / name).read_bytes()) == expected for name, expected in rebind.items()), 'Upstream source-fit version changed'
+            assert data['variants'][source['skin']]['standing_height'] == manifest['variants'][skin]['standing_height'], 'Keep the authored world-height contract'
         rows_ = list(struct.iter_unpack('<4f', raw)); source_skin = int(source['skin'])
         assert data['variants'][source_skin]['id'] == manifest['variants'][skin]['id']
         page_paths = data.get('atlas_paths', [f'res://{upstream.relative_to(ROOT)}/atlas-{i}.png' for i in range(data['pages'])])
@@ -482,23 +488,42 @@ def stage_native_refresh(skins, destination):
             for direction in range(8):
                 clip = table[(skin * len(manifest['actions']) + action_index) * 8 + direction]
                 source_clip = rows_[(source_skin * len(data['actions']) + data['actions'].index(action)) * 8 + direction]
-                assert clip[1:] == source_clip[1:], 'Frame count, duration and pixel scale must stay exact'
+                assert clip[1:3] == source_clip[1:3], 'Frame count and duration must stay exact'
+                if rebind:
+                    clip_row = (skin * len(manifest['actions']) + action_index) * 8 + direction
+                    output[clip_row * 16:(clip_row + 1) * 16] = struct.pack('<4f', *clip[:3], source_clip[3])
+                    changed.add(clip_row)
+                else:
+                    assert clip[3] == source_clip[3], 'Pixel scale repair needs a hash-pinned source-fit rebind'
                 for offset in range(int(clip[1])):
                     frame, source_frame = int(clip[0]) + offset, int(source_clip[0]) + offset
                     rect, placement = rows_[data['clip_count'] + source_frame * 2:data['clip_count'] + source_frame * 2 + 2]
                     old = table[manifest['clip_count'] + frame * 2 + 1]
-                    assert placement[:2] == old[:2], 'Refresh must not move original anchors'
-                    assert color_row(source_palette, int(placement[3])) == color_row(palette, int(old[3])), 'Palette repair needs separate review'
+                    target_palette = old[3]
+                    if rebind:
+                        token = (source['bank'], int(placement[3]))
+                        if token not in appended_palettes:
+                            assert palette.width == 256, 'Source-fit append requires the linear palette bank'
+                            appended_palettes[token] = palette.height
+                            expanded = Image.new('RGBA', (256, palette.height + 1))
+                            expanded.paste(palette, (0, 0))
+                            expanded.paste(Image.frombytes('RGBA', (256, 1), color_row(source_palette, token[1])), (0, palette.height))
+                            palette = expanded
+                        target_palette = appended_palettes[token]
+                    else:
+                        assert placement[:2] == old[:2], 'Refresh must not move original anchors'
+                        assert color_row(source_palette, int(placement[3])) == color_row(palette, int(old[3])), 'Palette repair needs separate review'
                     path = page_paths[int(placement[2])]
                     if path not in paths: paths.append(path)
                     page = paths.index(path); pages.add(page); frames.add(frame)
                     row = manifest['clip_count'] + frame * 2
-                    output[row * 16:(row + 2) * 16] = struct.pack('<8f', *rect, *placement[:2], page, old[3])
+                    output[row * 16:(row + 2) * 16] = struct.pack('<8f', *rect, *placement[:2], page, target_palette)
                     changed.update([row, row + 1])
         manifest['skin_pages'][skin] = sorted(pages)
         reports.append(dict(skin=skin, id=manifest['variants'][skin]['id'], upstream=source,
                             clips=len(manifest['actions']) * 8, frames=len(frames),
-                            upstream_frames_sha256=sha(raw), upstream_motions_sha256=sha((upstream / 'motions.json').read_bytes())))
+                            upstream_frames_sha256=sha(raw), upstream_motions_sha256=sha((upstream / 'motions.json').read_bytes()),
+                            pinned_source_fit_rebound=bool(rebind)))
         manifest.setdefault('reused_source_hashes', {})[source['bank']] = {
             name: sha((upstream / name).read_bytes()) for name in ['frames.bin', 'motions.json', 'palette.png']}
     # Reject aliased frame ownership; a requested refresh cannot change another skin.
@@ -511,10 +536,14 @@ def stage_native_refresh(skins, destination):
     report = dict(skins=reports, old_frames_sha256=sha(before), new_frames_sha256=sha(output),
                   old_motions_sha256=sha((folder / 'motions.json').read_bytes()),
                   changed_frame_rows=len(changed), unrelated_rows_preserved=True,
-                  palette_and_original_pages_preserved=True, activation='Staged; original RGBA and rendered review required.')
+                  palette_and_original_pages_preserved=not bool(appended_palettes),
+                  palette_prefix_and_original_pages_preserved=True, appended_palette_rows=len(appended_palettes),
+                  combat_timelines_and_variant_heights_preserved=True,
+                  activation='Staged; original RGBA and rendered review required.')
     destination.mkdir(parents=True, exist_ok=True)
     (destination / 'frames.bin').write_bytes(output)
     (destination / 'motions.json').write_text(json.dumps(manifest, separators=(',', ':')) + '\n')
+    palette.save(destination / 'palette.png')
     (destination / 'preservation.json').write_text(json.dumps(report, indent=2) + '\n')
     return report
 

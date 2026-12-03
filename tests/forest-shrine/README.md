@@ -1089,13 +1089,15 @@ checks source hashes, distinct plans, door coordinates and malformed map rejecti
 The server's control houses match the local Blue CG cache exactly; live Blue CG
 variants of the four missing houses are not independently captured.
 
-### Gentler arena opening and Cross Gate menus
+### Retired slime menu and Cross Gate menus
 
-Run `arena_menu_test.gd -- --crossgate-pet-test` through Play Goemon to check the
-city → title → Arena · Slime Waves route, arena spawn, first slime pack and next
-timed wave. Rendered evidence is in `build/Other Files/Arena Menu/`.
+Run `arena_menu_test.gd` through Play Goemon to check that Slime Waves stays out
+of the title, remaining buttons fit at both window sizes, saved arena presets
+remain compatible, and East Gate Survival still opens Equipment, its gentler
+first wave and the return to title. Rendered evidence is in
+`build/Other Files/Asset Toolkit/Retired Slime Menu/`.
 
-Run `slime_progression_test.gd -- --crossgate-pet-test` for cumulative wave counts,
+The compatibility fixture `slime_progression_test.gd -- --crossgate-pet-test` checks cumulative wave counts,
 entrance warnings, long-tick catchup, reset and preserved user balance overrides.
 Run `crossgate_menu_test.gd -- --crossgate-pet-test` through Play Goemon for rendered
 title, character/loadout/pet, settings/pause, upgrade and wave-HUD checks at
@@ -1704,3 +1706,12 @@ meals, original-pixel hashes, changed-party recovery and duplicate-F rejection.
 `map_swarm_test.gd` verifies that four deaths do not activate pursuit, while eating
 original:15043 does. Native movement uses the bundled arena with -- --crossgate-pet-test, matching
 normal play; separate source-map model checks cover reset/trigger rules. Current evidence belongs under `build/Other Files/Asset Toolkit/Melon Bread/`.
+
+### Balance Lab assigned pet defaults
+
+`balance_lab_pets_test.gd` uses temporary settings to check same-page assignment,
+all five base stats and per-level gains, automatic persistence/reopen, invalid
+input, pet isolation, native HP/MP/damage/tempo/defense, level growth and recall.
+Run through Play Goemon with `--script res://tests/forest-shrine/balance_lab_pets_test.gd`;
+add `--headless` for the assertion-only pass. The rendered run saves
+`Balance Lab/pets-editor.png` under Asset Toolkit.

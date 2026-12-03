@@ -64,14 +64,16 @@ InstanceBuffers instance_buffers(const std::vector<InstanceRow>& rows,const std:
    if(row.action==13||(slime&&row.action==HABARU_BRACE))clip=6;
    if(slime&&row.action==GUARDIAN_CAST)clip=7;
    if(row.kind==HOUND_KIND&&row.action==HABARU_DOUBLE_EDGE)clip=7;
-   if(row.status&1)clip=3;
+   bool pet_cast=row.kind==HOUND_KIND&&row.action==PET_SOURCE_CAST;
+   if(pet_cast)clip=2;
+   if(row.status&1){clip=3;pet_cast=false;}
    float hurt_time=slime?std::max(0.f,1.f-row.flash):0.f;
    bool attack_clip=clip==2||clip==7;
    bool enemy_guard=row.team==0&&clip==6&&(row.status&16);
    double time=row.status&1?row.ice_time:(attack_clip||enemy_guard)?row.render_time:clip==3?hurt_time:row.pose_time;
    float flash=slime?std::max(0.f,.115f-hurt_time):row.flash;
    // Direction fits below bit 8; the sprite shader uses bit 8 for the guard border.
-   color={float(row.pose_row),float(clip+(row.status&1?8:0)+(attack_clip?row.index*16:0)+(enemy_guard?256:0)),float(time),flash};
+   color={float(row.pose_row),float(clip+(row.status&1?8:0)+(attack_clip?row.index*16:0)+(enemy_guard?256:0)+(pet_cast?512:0)),float(time),flash};
    // Spare fractional state bits carry coating only; source clip/direction integers stay intact.
    if(ice!=0)color[1]+=ice<0?.25f-.125f*ice:.125f*ice;
   }

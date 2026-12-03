@@ -37,6 +37,7 @@ const SIGHT={"shrine":8,"mine":4,"tower":10,"cannon_tower":10,"wall":1,"gate":1,
 var phase="preparing"
 var base_invulnerable=false
 var survival_run=false
+const EastSurvivalTerrain=preload("res://scripts/forest/east_gate_survival_terrain.gd")
 var gold=STARTING_GOLD
 var wave=0
 var aggro_kills=0
@@ -107,6 +108,7 @@ var _construction_batch=false
 
 func reset(value: int,config: Dictionary={},layout: Dictionary={},include_mines:bool=true):
 	aggro_kills=0
+	for key in ["east_gate_survival","survival_combat"]:remove_meta(key)
 	remove_meta("joined_village")
 	team_progression.reset();team_progression.rng.seed=value
 	balance=Balance.sanitized(config)
@@ -153,7 +155,7 @@ func reset(value: int,config: Dictionary={},layout: Dictionary={},include_mines:
 	if FreyjaTerrain.Sokia.owns(falan_area):map_expansion=maxf(map_expansion,FreyjaTerrain.Sokia.expansion(falan_area))
 	if falan_area=="south_lakes":map_expansion=maxf(map_expansion,FreyjaTerrain.VenoaField.EXPANSION)
 	falan_scale=FALAN_SCALE if not falan_area.is_empty() or terrain_detail==FreyjaTerrain.ID else 1.0
-	navigation_region=region_for(terrain_source,terrain_scale*map_expansion)
+	navigation_region=Rect2i(-20,-20,40,40) if terrain_detail==EastSurvivalTerrain.ID else region_for(terrain_source,terrain_scale*map_expansion)
 	if falan_area=="interior" and preload("res://scripts/forest/forest_original_maps.gd").owns(falan_floor):
 		var original_floor=preload("res://scripts/forest/forest_original_maps.gd").floor_info(falan_floor,seed_value)
 		var low=Vector2i(((original_floor[1]-Vector2.ONE*1.5)/CELL).floor())
@@ -261,7 +263,7 @@ func place_enemy_castle(cell:Vector2i,rotation:int)->Dictionary:
 	return camp
 
 func has_enemy_castles()->bool:return terrain_source=="wind_meadow" and terrain_detail!=Arena.ID and terrain_scale in [2.0,3.0]
-func has_enemy_camps()->bool:return enemy_camps_prototype or (terrain_source=="wind_meadow" and terrain_detail!=Arena.ID)
+func has_enemy_camps()->bool:return enemy_camps_prototype or (terrain_source=="wind_meadow" and terrain_detail not in [Arena.ID,EastSurvivalTerrain.ID])
 func active_enemy_camps()->int:
 	var count=0
 	if has_enemy_camps():
@@ -329,7 +331,7 @@ static func create_terrain(source:String,scale_:float=1.0,expansion:float=1.0,ra
 	match source:
 		"wind_meadow":
 			if FreyjaTerrain.Sokia.owns(area):expansion=maxf(expansion,FreyjaTerrain.Sokia.expansion(area))
-			var meadow=Arena.new() if detail==Arena.ID else FreyjaTerrain.new() if detail==FreyjaTerrain.ID or not area.is_empty() else WindMeadowTerrain.new()
+			var meadow=EastSurvivalTerrain.new() if detail==EastSurvivalTerrain.ID else Arena.new() if detail==Arena.ID else FreyjaTerrain.new() if detail==FreyjaTerrain.ID or not area.is_empty() else WindMeadowTerrain.new()
 			if not area.is_empty():meadow.variant=area
 			meadow.horizontal_scale=scale_;meadow.expansion=expansion;meadow.raised_castle=raised;return meadow
 		"kai_highway":return KaiTerrain.new()
@@ -390,7 +392,7 @@ func entry(b: Dictionary)->Vector2i:
 	return b.cell+entrances[b.rotation%4]
 func shrine()->Dictionary:return buildings.get(1,{})
 static func uses_survival_rules(area:String,detail:String)->bool:
-	return not area.is_empty() or detail in [FreyjaTerrain.ID,Arena.ID] or uses_slime_waves()
+	return not area.is_empty() or detail in [FreyjaTerrain.ID,Arena.ID,EastSurvivalTerrain.ID] or uses_slime_waves()
 static func uses_slime_waves()->bool:
 	return OS.has_feature("crossgate_pet_test") or "--crossgate-pet-test" in OS.get_cmdline_user_args()
 func fort_center()->Vector3:return point(Vector2i.ZERO) if shrine().is_empty() else center(shrine())

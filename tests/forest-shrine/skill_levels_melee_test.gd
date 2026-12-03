@@ -122,23 +122,27 @@ func run():
  p.select_character(36);fresh();p.active_ability.set_weapon(p.RogueRoster.MazeWeapon.KATANA)
  p.position=home;await driver.advance(20,advance);clean_arena()
  var target=spawn(Vector3(0,0,-8));Skills.set_level(p,"maze/assassination",1)
- var ticket=p.attack_chain.begin("maze_assassination");ticket.skill_chance=0;ticket.critical_chance=0
+ var ticket=p.attack_chain.begin("maze_assassination");ticket.assassination_success=false;ticket.critical_chance=0
  target.take_hit(1,Vector3.FORWARD,false,ticket)
- check(not target.dead and ticket.has("assassination_success") and not ticket.assassination_success,"A failed assassination rolls once on actual contact")
+ check(not target.dead,"A failed trigger cannot turn a normal contact lethal")
  ticket.skill_chance=1;target.take_hit(1,Vector3.FORWARD,false,ticket)
- check(not target.dead and not ticket.assassination_success,"Later native contacts do not reroll the same assassination")
- Skills.set_level(p,"maze/assassination",30);ticket=p.attack_chain.begin("maze_assassination");ticket.critical_chance=0
+ check(not target.dead and not ticket.assassination_success,"Later contacts use the original trigger outcome")
+ Skills.set_level(p,"maze/assassination",30);ticket=p.attack_chain.begin("maze_assassination");ticket.assassination_success=true;ticket.critical_chance=0
  target.take_hit(1,Vector3.FORWARD,false,ticket)
- check(target.dead and ticket.assassination_success,"Level 30 kills an eligible target on a confirmed assassination hit")
+ check(target.dead,"A triggered assassination kills an eligible target on contact")
  clean_arena();target=spawn(Vector3(0,0,-8))
  army.native.set_pose(target.handle,target.global_position,0);army.sync_targets()
  await driver.advance(3,advance)
  Skills.set_level(p,"maze/assassination",1);p.active_ability.start_assassination(target)
  check(p.model.combo_glow.texture==p.active_ability.ShineTiers.textures["110103"],"Level-one assassination selects the smallest original sheet")
  p.active_ability.cancel(true);Skills.set_level(p,"maze/assassination",30);p.mana=p.max_mana
- p.active_ability.input(preload("res://scripts/spells/spell_instance.gd").event("equip",true))
- check(p.active_ability.assassinating() and not p.active_ability.assassination_enabled,"Pressing the skill directly starts assassination without toggling")
- check(p.model.combo_glow.scale==Vector3.ONE and p.model.combo_glow.texture==p.active_ability.ShineTiers.textures["111016"],"Level-30 assassination uses the shared EX shine")
+ p.spell_loadout.equip(36,"equip","maze/assassination")
+ p.active_ability.assassination_odds=99;p.active_ability.assassination_bag.assign([true])
+ p.active_ability.start_selected_primary(Vector3.FORWARD,target)
+ check(p.active_ability.assassinating(),"A regular attack can trigger the equipped passive")
+ var shine:Sprite3D=p.model.combo_glow
+ var cell=shine.texture.get_size()/Vector2(shine.hframes,shine.vframes)
+ check(is_equal_approx(maxf(cell.x,cell.y)*shine.pixel_size*shine.global_basis.get_scale().x,Skills.BASE_DIAMETER) and shine.texture==p.active_ability.ShineTiers.textures["111016"],"Level-30 assassination uses the shared EX shine at the standard size")
  await attack_frames(10);await picture("assassination-charge")
  var hit_seen=false
  for i in 240:

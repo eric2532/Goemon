@@ -12,7 +12,7 @@ func run():
  game.set_process(false);game.army_runtime.set_process(false);game.army_runtime.set_physics_process(false)
  game.player.position=Vector3(-150,0,127);game.player.position.y=game.model.surface_height(-150,127)
  var army=game.army_runtime
- var skins=range(Pets.COUNT).filter(func(skin):return Pets.category(skin)=="bosses")
+ var skins=range(Pets.COUNT).filter(func(skin):return Pets.family(skin)=="bosses")
  check(skins.size()==36 and Pets.COUNT>=434,"All main and archive boss looks retain their original slots")
  check(skins.filter(func(s):return Pets.listed(s)).size()==24,"Only the 24 distinct boss looks are listed")
  check(range(Pets.COUNT).filter(func(s):return Pets.listed(s)).size()==Pets.COUNT-12,"Only twelve duplicate archive entries are hidden")

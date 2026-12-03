@@ -1,0 +1,56 @@
+{
+  "appearances": [
+    10463
+  ],
+  "graphics": {
+    "10463": {
+      "origin": [
+        -20,
+        -101
+      ],
+      "size": [
+        40,
+        119
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "rgba_sha256": "1f9a8b34c2b2b2631da13f985264a7a22a9431734722be39b35124b18a1db32e",
+      "cap_corners": [
+        [
+          20,
+          0
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          20,
+          30
+        ],
+        [
+          40,
+          15
+        ]
+      ],
+      "cap_half_width": 0.9375,
+      "height": 3.87,
+      "shaft_half_width": 0.75,
+      "base_height": 0.36,
+      "stone_cap_thickness": 0.06,
+      "native_brick_rgb": [
+        0.562593037214886,
+        0.4176614645858343,
+        0.28490436174469785
+      ],
+      "native_pale_rgb": [
+        0.8344729949741629,
+        0.797352587244284,
+        0.7412755716004813
+      ],
+      "scope": "Observed pale cap diamond and brick shaft/base; closed rear depth follows the square native cap. Front paint exact, unseen rear palette and stone-cap thickness inferred."
+    }
+  }
+}

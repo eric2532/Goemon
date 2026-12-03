@@ -354,11 +354,11 @@ func run():
  owner.reaction_dirty=true;owner.presentation_dirty=true
  owner.flush_presentation()
  kit.tick(kit.ASSASSINATION_PASS_START-kit.elapsed+.04)
- check(p.global_position==rear and p.model.current_clip.begins_with("5:"),"Maze uses the recovered normal attack before passing through")
- check(not p.model.kagerou_shadows.any(func(shadow):return shadow.visible),"Afterimages wait until the native strikes finish")
+ check(p.global_position!=rear and p.model.current_clip.begins_with("3:"),"Maze runs straight through without a normal attack")
+ check(p.model.kagerou_shadows.any(func(shadow):return shadow.visible),"Afterimages begin with the pass")
  check(owner.valid(handle) and assassination_presentation.effects.is_empty(),"KILL waits until Maze clears the target")
  await capture("Maze Assassination pass through")
- kit.tick(kit.state.assassination_pattern.duration+kit.ASSASSINATION_PASS_TIME-.04+.001)
+ kit.tick(kit.ASSASSINATION_PASS_TIME-.04+.001)
  var exit_point:Vector3=p.global_position
  var hit_events:Array=owner.presentation_events.slice(event_start).filter(func(event):return event.get("target_id")==enemy.id and event.kind in ["damage","death"])
  check(hit_events.size()==2 and hit_events.all(func(event):return event.quiet_contact),"The single native hit and death omit ordinary hit feedback")
@@ -662,8 +662,8 @@ func run():
  kit.tick(kit.ASSASSINATION_APPEAR+.001)
  check(p.global_position.distance_to(range_origin)>94,"The long-range teleport reaches the target's rear")
  kit.tick(kit.ASSASSINATION_PASS_START-kit.elapsed+.001)
- kit.tick(kit.state.assassination_pattern.duration+kit.ASSASSINATION_PASS_TIME+.001)
- check(not kit.assassinating() and p.global_position==range_origin,"The practice cast completes its native strikes and returns without a kill label")
+ kit.tick(kit.ASSASSINATION_PASS_TIME+.001)
+ check(not kit.assassinating() and p.global_position==range_origin,"The practice cast completes its pass and returns without a kill label")
  kit.tick(kit.ASSASSINATION_LABEL_TIME+.001)
  check(not kit.assassinating() and p.global_position==range_origin,"The long-range cast returns to the exact casting position")
  check(p.attack_chain.maze_assassination_rate==1.0,"Practice targets grant no speed increase")
@@ -687,7 +687,7 @@ func run():
    frames_used+=1
   check(not owner.valid(victim_handle) and trail_seen and p.global_position==range_origin and p.facing.is_equal_approx(starting_facing) and not kit.assassinating(),"The %d× pass kills once and restores position and facing"%speed)
   check(p.attack_chain.maze_assassination_rate*kit.ASSASSINATION_SPEED==mini(speed*2,20),"The kill earns the next speed without exceeding 20×")
-  check(frames_used<=((kit.ASSASSINATION_FINISH+p.model.normal_attack_pattern().duration)/kit.assassination_rate+maxf(kit.ASSASSINATION_MIN_LABEL_TIME,kit.ASSASSINATION_LABEL_TIME/kit.assassination_rate))*60+3,"The %d× cast finishes at its scaled timing"%speed)
+  check(frames_used<=(kit.ASSASSINATION_FINISH/kit.assassination_rate+maxf(kit.ASSASSINATION_MIN_LABEL_TIME,kit.ASSASSINATION_LABEL_TIME/kit.assassination_rate))*60+3,"The %d× cast finishes at its scaled timing"%speed)
  p.global_position=origin
  dummy.position=old_dummy_position
  range_floor.queue_free()

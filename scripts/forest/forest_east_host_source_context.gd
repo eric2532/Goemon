@@ -8,6 +8,8 @@ const Caps=preload("res://scripts/forest/forest_east_bank_caps.gd")
 const Solids=preload("res://scripts/forest/forest_art.gd")
 const WaterCamera=preload("res://scripts/forest/forest_original_water_camera.gd")
 const Regions=preload("res://scripts/forest/forest_freyja_regions.gd")
+const IlBridge=preload("res://scripts/forest/forest_east_host_il_bridge_owner.gd")
+const InterfaceGrade=preload("res://scripts/forest/forest_east_host_interface_grade.gd")
 static var native_bits:Dictionary={}
 static var shore_cells:Dictionary={}
 static var products:Dictionary={}
@@ -42,7 +44,7 @@ static func ready(restore:Dictionary)->bool:
   if boundaries.areas[area].field_sha256!=data.areas[area].sha256:return false
  return bool(proof.get("concrete_owner_ready",false))
 static func reset():
- products={};fields.clear();materials.clear();native_bits.clear();shore_cells.clear();terrains.clear();domains.clear()
+ products={};fields.clear();materials.clear();native_bits.clear();shore_cells.clear();terrains.clear();domains.clear();IlBridge.reset();InterfaceGrade.reset()
 static func data(area:String)->Dictionary:
  if not fields.has(area):
   var spec:Dictionary=manifest().areas[area];assert(FileAccess.get_sha256(spec.path)==spec.sha256,"Private100field products changed")
@@ -52,6 +54,8 @@ static func owns(model)->bool:return model.falan_area in ["east_gate","north_coa
 static func terrain_for(area:String):
  if not terrains.has(area):
   var terrain=Field.new();terrain.setup(data(area));terrains[area]=terrain
+  if int(terrain.proposal.get("schema",1))>=2:
+   IlBridge.prepare_canonical();IlBridge.install_support(terrain);InterfaceGrade.apply(terrain,manifest().areas[area].path)
   terrain.source_open(Vector2i.ZERO)
   var grid=Rect2(Vector2(terrain.proposal.origin[0],terrain.proposal.origin[1]),Vector2.ONE*(terrain.width-1)*terrain.spacing)
   var region=Rect2i(-80,-80,160,160)
@@ -112,12 +116,18 @@ static func add_navigation(nav:Dictionary,model):
 static func build(root:Node3D,model):
  if not owns(model) or root.has_meta("east_source100_context_built"):return
  var terrain=model.terrain;var groups={}
+ if terrain.get_meta("east_source100_exact_il_owner",false):
+  var ground:ShaderMaterial
+  for node:MeshInstance3D in root.find_children("*","MeshInstance3D",true,false):
+   if node.material_override is ShaderMaterial and node.material_override.shader.resource_path=="res://scripts/forest/wind_meadow_ground.gdshader":ground=node.material_override;break
+  assert(ground!=null,"Private whole bridge reuses the existing target ground material")
+  IlBridge.build(root,model.falan_area,ground)
  for index_ in terrain.proposal.bank_cells:
   var index=int(index_);var cell=Vector2i(index%840,index/840);var serial_=terrain.serial(cell,1)
   if serial_ not in range(12500,12536):continue
   var at:Vector2=terrain.source_point(Vector2(cell));var frame=Basis(Vector3.UP,-PI*.5) if model.falan_area=="east_gate" else Basis.IDENTITY
   if not groups.has(serial_):groups[serial_]=[]
-  groups[serial_].append(Transform3D(frame,Vector3(at.x,2.1,at.y)))
+  groups[serial_].append(Transform3D(frame,Vector3(at.x,terrain.bank_height(index),at.y)))
  for serial_:int in groups:
   var node=MultiMeshInstance3D.new();node.name="Original100NativeBank_"+str(serial_);node.multimesh=MultiMesh.new();node.multimesh.transform_format=MultiMesh.TRANSFORM_3D
   node.multimesh.mesh=Caps.mesh(serial_,.100);node.multimesh.instance_count=groups[serial_].size()

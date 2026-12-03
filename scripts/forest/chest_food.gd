@@ -1,5 +1,5 @@
 extends RefCounted
-## Original Cross Gate artwork; nutrition lasts for the current run.
+## Original Cross Gate artwork; ongoing nutrition uses the shared food duration.
 const Pets=preload("res://scripts/forest/pet_catalog.gd")
 # Keep historical meal IDs for saved-data compatibility; presentation uses the current food art.
 const ITEMS={
@@ -74,23 +74,44 @@ static func eligible(game,id:String)->bool:
 		elif state.pet_food_ranks.get(key,{}).get(item.pet_stat,0)<(98 if item.pet_stat=="mana" else 10000) and (item.pet_stat!="mana" or state.pet_mana_bonus(key)<980):return true
 	return false
 
-static func reward(game,id:String)->bool:
+static func reward(game,id:String,tune:Dictionary={})->bool:
 	if not eligible(game,id):return false
 	var state=game.model.team_progression
 	var saved=sanitized({"stats":state.food_ranks,"levels":state.food_levels,"pets":state.pet_food_ranks});var item:Dictionary=ITEMS[id]
-	if item.has("stat"):saved.stats[item.stat]=saved.stats.get(item.stat,0)+1
-	elif item.has("levels"):saved.levels=mini(98,saved.levels+mini(item.levels,99-game.model.team_progression.level))
+	if item.has("stat"):saved.stats[item.stat]=saved.stats.get(item.stat,0)+1 if tune.get("stack",1) else 1
+	elif item.has("levels"):
+		var amount:int=tune.get("amount",item.levels)
+		saved.levels=mini(98,saved.levels+mini(amount,99-state.level))
 	else:
 		for key in Pets.sanitized(game.settings.forest_pet_loadout):
 			var ranks:Dictionary=saved.pets.get_or_add(key,{})
 			if item.has("pet_levels"):
 				var xp=game.model.team_progression.pet_experience.get(key)
-				if xp==null or xp.level<99:ranks.levels=mini(98,ranks.get("levels",0)+1)
-			else:ranks[item.pet_stat]=mini(98 if item.pet_stat=="mana" else 10000,ranks.get(item.pet_stat,0)+1)
+				var amount:int=tune.get("amount",item.pet_levels)
+				var remaining:int=98 if xp==null else 99-xp.level
+				if remaining>0:ranks.levels=mini(98,ranks.get("levels",0)+mini(amount,remaining))
+			else:ranks[item.pet_stat]=mini(98 if item.pet_stat=="mana" else 10000,ranks.get(item.pet_stat,0)+1) if tune.get("stack",1) else 1
 	game.model.team_progression.apply_food_progress(saved)
-	game.player.refresh_max_health(true)
+	var seconds:float=tune.get("seconds",game.player.FOOD_BUFF_SECONDS)
+	var refresh_timer:bool=bool(tune.get("refresh",1))
+	if item.has("stat"):
+		if not tune.is_empty():state.food_values["stat:"+item.stat]=tune
+		state.start_food_effect("stat:"+item.stat,seconds,item.stat,"",refresh_timer,item.name)
+	elif item.has("pet_stat"):
+		for key in Pets.sanitized(game.settings.forest_pet_loadout):
+			var effect="pet:"+key+":"+item.pet_stat
+			if not tune.is_empty():state.food_values[effect]=tune
+			state.start_food_effect(effect,seconds,item.pet_stat,key,refresh_timer,item.name+" · "+key)
+	refresh(game,true,item.has("pet_levels"))
+	return true
+
+static func lifetime(id:String)->String:
+	return "Instant" if ITEMS[id].has("levels") or ITEMS[id].has("pet_levels") else "20 sec"
+
+static func refresh(game,heal_player:bool=false,heal_pets:bool=false):
+	if not game.model.team_progression.food_effects.has("map-swarm"):game.model.waves.end_map_invite()
+	game.player.refresh_max_health(heal_player)
 	game.army_runtime.finish_integration()
 	for key in Pets.sanitized(game.settings.forest_pet_loadout):
 		var handle:int=game.army_runtime.handles.get(game.army_runtime.HOUND_ID-Pets.skin(key),0)
-		if handle!=0 and game.army_runtime.valid(handle):game.army_runtime.apply_pet_growth(handle,key,item.has("pet_levels"))
-	return true
+		if handle!=0 and game.army_runtime.valid(handle):game.army_runtime.apply_pet_growth(handle,key,heal_pets)

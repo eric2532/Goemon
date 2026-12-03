@@ -8,6 +8,7 @@ const MAGIC_COMBO_LIMIT=40
 var hero:Hero
 var instances:Dictionary={}
 var retired_cooldowns:Dictionary={}
+var added_cooldowns:Dictionary={}
 var flight_enabled=false
 var magic_seal_left=0.0
 var held_slots:Dictionary={}
@@ -16,6 +17,7 @@ var magic_combo_steps=0
 var magic_result:Dictionary={}
 var dispatching=false
 var casting_id=""
+var assassination_equipped=false
 var numbered_slots:Array=[]
 var held_numbers:Dictionary={}
 var air_attack_action=""
@@ -27,7 +29,8 @@ func assignments(character:int)->Dictionary:
  var slots:Dictionary=Catalog.valid_loadouts({key:saved.get(key,saved.get(str(character),saved.get(character,{})))}).get(key,{})
  # Hide retired assignments without erasing saved loadouts.
  for action in slots.keys():
-  if not Catalog.available(Catalog.all()[slots[action]]):slots.erase(action)
+  var id:String=slots[action]
+  if not Catalog.available(Catalog.all()[id]) or (id==Catalog.ASSASSINATION and not Catalog.Roster.is_crossgate_fighter(character)):slots.erase(action)
  if character==7 and not slots.has("sky_strike"):slots.sky_strike="knight/lion"
  return slots
 
@@ -35,7 +38,7 @@ func spell_for(character:int,action:String)->String:
  return str(assignments(character).get(action,Catalog.defaults(character).get(action,"")))
 
 func equip(character:int,action:String,id:String)->bool:
- if character not in Catalog.Roster.PLAYABLE_IDS or not Catalog.SLOTS.has(action) or (id in [Catalog.RECOVERY,Catalog.MEDITATION] and not Catalog.Roster.is_crossgate_fighter(character)) or (not id.is_empty() and not Catalog.all().has(id)):return false
+ if character not in Catalog.Roster.PLAYABLE_IDS or not Catalog.SLOTS.has(action) or (id in [Catalog.RECOVERY,Catalog.MEDITATION,Catalog.ASSASSINATION] and not Catalog.Roster.is_crossgate_fighter(character)) or (not id.is_empty() and not Catalog.all().has(id)):return false
  if not id.is_empty() and not Catalog.available(Catalog.all()[id]):return false
  if id==Catalog.KAGEROU and not Catalog.Roster.is_crossgate_fighter(character):return false
  if action=="special_6" and not Catalog.Roster.is_crossgate_fighter(character):return false
@@ -65,8 +68,10 @@ func prepare():
   if is_instance_valid(army):army.recall_beast_pets()
  air_attack_action=""
  var slots=assignments(hero.character_id)
+ assassination_equipped=slots.values().has(Catalog.ASSASSINATION)
  if hero.timed_dodge!=null:hero.timed_dodge.bodyguard_equipped=slots.values().has(Catalog.BODYGUARD) and not hero.ai_controlled
  if Catalog.Roster.is_crossgate_fighter(hero.character_id):
+  if assassination_equipped:hero.model.prepare_kagerou_shadows()
   if slots.values().has(Catalog.KAGEROU) and not hero.ai_controlled:hero.model.prepare_kagerou_shadows()
   else:hero.active_ability.disable_kagerou()
   hero.active_ability.clear_shin_counter()
@@ -80,7 +85,7 @@ func prepare():
    air_attack_action=action;break
  # Selection/equipment pays setup once; input only starts prepared controllers.
  var equipped=slots.values().filter(func(id):
-  return id not in [Catalog.BODYGUARD,Catalog.KAGEROU,Catalog.RANDOM_SHOT,Catalog.COUNTER,Catalog.BARRAGE_SHADOWS,Catalog.MEDITATION,Catalog.GUARD_BREAK] and (id not in [Catalog.SURE_STRIKE,Catalog.DOUBLE_EDGE] or not Catalog.Roster.is_crossgate_fighter(hero.character_id)) and (not hero.mirror_copy or id!="blademaster/mirror-image") and (not hero.ai_controlled or id not in [Catalog.RECOVERY,Catalog.COMBO,Catalog.BEARS]))
+  return id not in [Catalog.ASSASSINATION,Catalog.BODYGUARD,Catalog.KAGEROU,Catalog.RANDOM_SHOT,Catalog.COUNTER,Catalog.BARRAGE_SHADOWS,Catalog.MEDITATION,Catalog.GUARD_BREAK] and (id not in [Catalog.SURE_STRIKE,Catalog.DOUBLE_EDGE] or not Catalog.Roster.is_crossgate_fighter(hero.character_id)) and (not hero.mirror_copy or id!="blademaster/mirror-image") and (not hero.ai_controlled or id not in [Catalog.RECOVERY,Catalog.COMBO,Catalog.BEARS]))
  if hero.character_id==Catalog.Roster.KAZI_ID:equipped=equipped.filter(func(id):return id!=Catalog.COMBO)
  if hero.character_id==13:equipped=equipped.filter(func(id):return Catalog.all()[id].source!=13 or Catalog.all()[id].method not in ["start_combo","start_leaping_strike","start_rotation","start_counter"])
  if hero.team_progression!=null and hero.game.player==hero and not hero.ai_controlled:hero.team_progression.skills.assign(equipped)
@@ -110,12 +115,20 @@ func refresh_numbered_slots():
 func native_slots_for(character:int)->Array:
  return Catalog.hotbar(character)
 
+func lab_native_skill(action:String)->String:
+ var trial:Variant=hero.game.get("balance_lab_trial")
+ if not trial is Dictionary or trial.is_empty() or hero!=hero.game.player:return ""
+ var id:String=trial.skills.get(action,"")
+ return id if not id.is_empty() and not Catalog.all().has(id) else ""
+
 func slots_for(character:int)->Array:
  var result=native_slots_for(character)
  var equipped=assignments(character)
  for i in result.size():
   var action=Catalog.SLOTS.keys()[i]
   if equipped.has(action):result[i]=[Catalog.all()[equipped[action]].name,action]
+  var lab_id=lab_native_skill(action)
+  if not lab_id.is_empty():result[i]=[preload("res://scripts/spells/skill_balance.gd").all()[lab_id].name,action]
  return result
 
 func beast_master_equipped()->bool:
@@ -149,7 +162,17 @@ func number_input(number:int,pressed:bool):
  # Weapon selection is useful on the preparation map; casting obeys normal pause gates.
  if slot[1]=="select_slot":hero.master_chief_combat.select_slot(slot[2])
  elif hero.game.paused:return
- elif slot.size()==2:hero._unhandled_input(Instance.event(slot[1],true))
+ elif slot.size()==2:
+  var lab_id=lab_native_skill(slot[1])
+  if lab_id.is_empty():hero._unhandled_input(Instance.event(slot[1],true))
+  else:
+   var definition:Dictionary=preload("res://scripts/spells/skill_balance.gd").all().get(lab_id,{})
+   if definition.get("source",-1)!=hero.character_id:return
+   casting_id=lab_id
+   match lab_id.get_slice("/",1):
+    "two-birds":hero.active_ability.start_shin_area_cast(true)
+    "blade-dance":hero.active_ability.start_blade_dance()
+   casting_id=""
  elif hero.dodge_time<=0:
   if slot[1]=="start_hair":hero.active_ability.cancel()
   elif slot[1] not in ["select_number"] and hero.active_ability.is_attacking() and hero.character_id!=13:return
@@ -218,7 +241,7 @@ func input(event:InputEvent)->bool:
  return Catalog.Roster.is_crossgate_fighter(hero.character_id) and Catalog.SLOTS.keys().any(func(action):return event.is_action(action))
 
 func _cast(id:String,action:String):
- if hero.defend_held or id==Catalog.BODYGUARD:return
+ if hero.defend_held or id in [Catalog.BODYGUARD,Catalog.ASSASSINATION]:return
  var spec:Dictionary=Catalog.all()[id]
  if not Catalog.weapon_compatible(spec,hero.model):
   if not hero.ai_controlled:hero.game.toast("Requires "+str(spec.required_weapon).capitalize())
@@ -318,11 +341,17 @@ func release_input(event:InputEvent):
 
 func clear_cooldowns():
  retired_cooldowns.clear()
+ added_cooldowns.clear()
  for key in instances:
   if instances[key].controller!=null:instances[key].controller.clear_cooldowns()
 
 func tick(delta:float)->bool:
  if magic_seal_left>0:magic_seal_left=maxf(0.0,magic_seal_left-delta)
+ if not added_cooldowns.is_empty():
+  for key in added_cooldowns.keys():
+   var left:float=added_cooldowns[key]-delta
+   if left>0.0:added_cooldowns[key]=left
+   else:added_cooldowns.erase(key)
  for key in retired_cooldowns.keys():
   for slot in retired_cooldowns[key]:retired_cooldowns[key][slot]=maxf(0,retired_cooldowns[key][slot]-delta)
   if retired_cooldowns[key].values().all(func(value):return value<=0):retired_cooldowns.erase(key)
@@ -464,8 +493,24 @@ func untargetable()->bool:
   if key.begins_with("%d:"%hero.character_id) and instances[key].controller is Instance.RogueRuntime and instances[key].controller.untargetable():return true
  return false
 
+func added_cooldown_left(id:String)->float:
+ if added_cooldowns.is_empty():return 0.0
+ return added_cooldowns.get("%d:%s"%[hero.character_id,id.get_slice("/",1)],0.0)
+
+func start_added_cooldown(id:String):
+ var seconds:float=hero.lab_skill(id,"cooldown",0.0)
+ if seconds>0.0:added_cooldowns["%d:%s"%[hero.character_id,id.get_slice("/",1)]]=seconds
+
 func cooldown_for(action:String)->float:
+ var native_id=lab_native_skill(action)
+ if not native_id.is_empty():
+  match native_id.get_slice("/",1):
+   "blade-dance":return hero.active_ability.combo_cooldown
+   "two-birds":return hero.active_ability.shin_two_birds_cooldown
+   "assassination":return added_cooldown_left(native_id)
  var id=spell_for(hero.character_id,action)
+ var added=added_cooldown_left(id)
+ if added>0.0:return added
  if Catalog.Roster.is_crossgate_fighter(hero.character_id) and id==Catalog.SURE_STRIKE:return hero.active_ability.shin_sure_cooldown
  if Catalog.Roster.is_crossgate_fighter(hero.character_id) and id==Catalog.DOUBLE_EDGE:return hero.active_ability.shin_double_edge_cooldown
  if Catalog.Roster.is_crossgate_fighter(hero.character_id) and id==Catalog.MEDITATION:return hero.active_ability.shin_meditation_cooldown
@@ -483,6 +528,7 @@ static func damage_for_hit(enemy,amount:float,ticket:Dictionary)->float:
  return amount
 
 static func hit_effects(enemy,amount:float,ticket:Dictionary):
+ if int(ticket.get("skill_explosions",0))>0:explode_skill_targets(enemy,amount,ticket)
  if ticket.has("axe_sure_ticket") and not ticket.has("guard_break_target") and not ticket.get("guard_reply",false) and not enemy.dead:
   var axe_ref=ticket.get("source_hero")
   var axe_owner=axe_ref.get_ref() if axe_ref is WeakRef else null
@@ -524,3 +570,37 @@ static func hit_effects(enemy,amount:float,ticket:Dictionary):
   var ray=PhysicsRayQueryParameters3D.create(point,contact,1)
   if not source.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():continue
   other.take_hit(amount*.25,(contact-point).normalized(),false,secondary)
+
+static func explode_skill_targets(enemy:Ninja,amount:float,ticket:Dictionary):
+ var source_ref=ticket.get("source_hero")
+ var source:Hero=source_ref.get_ref() if source_ref is WeakRef else null
+ if not is_instance_valid(source) or source.team_progression==null:return
+ var center=AttackChain.effect_anchor(enemy).position
+ var radius=float(ticket.get("combo_splash_radius",preload("res://scripts/spells/skill_balance.gd").BASE_DIAMETER*.5))*float(ticket.get("skill_hit_area",1.0))
+ var targets:Array=[]
+ var eligible={}
+ for other in AttackChain.enemy_candidates(source.game,center,radius):
+  if not is_instance_valid(other) or other==enemy or other.dead:continue
+  if source.game.has_method("forest_enemy_visible") and not source.game.forest_enemy_visible(other):continue
+  var offset:Vector3=other.global_position-center
+  if Vector2(offset.x,offset.z).length_squared()>radius*radius or absf(offset.y)>6.0*source.growth_multiplier():continue
+  if not AttackChain.clear_line(source,center,AttackChain.aim_point(other,center)):continue
+  targets.append(other)
+  eligible[other.get_instance_id()]=true
+ var bag:Array[WeakRef]=source.team_progression.explosion_target_bag
+ bag.assign(bag.filter(func(reference):
+  var target=reference.get_ref()
+  return is_instance_valid(target) and eligible.has(target.get_instance_id())))
+ var chosen:Array=[]
+ for i in mini(int(ticket.skill_explosions),targets.size()):
+  if bag.is_empty():
+   for target in targets:
+    if target not in chosen:bag.append(weakref(target))
+   source.team_progression.shuffle_bag(bag)
+  chosen.append(bag.pop_back().get_ref())
+ # Keep unused marbles for later hits; secondary hits cannot start another explosion.
+ var secondary={"source_hero":source_ref,"allied":ticket.get("allied",false),"action":"skill_explosion","chain_enabled":false,"critical_chance":0.0,"accuracy":ticket.get("accuracy",0.0)}
+ for key in ["combo_hit_size","combo_hit_shin","sure_strike_size","sure_strike_polearm"]:
+  if ticket.has(key):secondary[key]=ticket[key]
+ for other:Ninja in chosen:
+  other.take_hit(amount,(other.global_position-enemy.global_position).normalized(),false,secondary)

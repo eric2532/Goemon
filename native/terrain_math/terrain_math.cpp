@@ -233,7 +233,12 @@ void initialize(void*,GDExtensionInitializationLevel level) {
 }
 void deinitialize(void*,GDExtensionInitializationLevel level) {if(level==GDEXTENSION_INITIALIZATION_SCENE){army_binding::deinitialize();unregister_class(library,&class_name);destroy_name(class_name);destroy_name(parent_name);}}
 }
-extern "C" __attribute__((visibility("default"))) GDExtensionBool goemon_terrain_math_init(GDExtensionInterfaceGetProcAddress get_proc,GDExtensionClassLibraryPtr lib,GDExtensionInitialization* init) {
+#ifdef _WIN32
+#define CROSS_GATE_EXPORT __declspec(dllexport)
+#else
+#define CROSS_GATE_EXPORT __attribute__((visibility("default")))
+#endif
+extern "C" CROSS_GATE_EXPORT GDExtensionBool goemon_terrain_math_init(GDExtensionInterfaceGetProcAddress get_proc,GDExtensionClassLibraryPtr lib,GDExtensionInitialization* init) {
  proc=get_proc;library=lib;
  #define LOAD(variable,type,symbol) variable=reinterpret_cast<type>(proc(symbol));if(!variable)return false
  LOAD(name_new,GDExtensionInterfaceStringNameNewWithUtf8Chars,"string_name_new_with_utf8_chars");

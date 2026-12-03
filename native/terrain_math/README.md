@@ -113,3 +113,11 @@ summon families. The original AI/tech evidence is pinned in
 compact bags; real-time cadence remains fitted. Keep `ruby_spells_test.cpp`
 passing when changing shared ward/cast behavior, and check the rendered full
 tower through Play Goemon using `tests/forest-shrine/falken_route_test.gd`.
+
+## Windows x64
+
+`CROSS_GATE_WINDOWS_CXX=/path/to/llvm-mingw/bin/x86_64-w64-mingw32-clang++ ./build.sh --windows`
+compiles the same native army/terrain owner into
+`bin/goemon_terrain_math.windows.x86_64.dll`. The static C++ runtime keeps compiler
+DLLs out of the delivery; Windows 10/11 supplies the Universal CRT. The Windows
+export preset uses this library rather than selecting another army backend.

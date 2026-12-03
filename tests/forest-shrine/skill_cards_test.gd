@@ -5,11 +5,13 @@ const EVIDENCE="res://build/Other Files/Asset Toolkit/Skill Cards/"
 
 func capture(stem:String):
  if DisplayServer.get_name()=="headless":return
- await frames();RenderingServer.force_draw()
+ await create_timer(.22).timeout
+ await RenderingServer.frame_post_draw
  check(root.get_texture().get_image().save_png(EVIDENCE+stem+".png")==OK,"Captured "+stem)
 
 func run():
  DirAccess.make_dir_recursive_absolute(EVIDENCE)
+ cfg=EVIDENCE+"settings-%d.cfg"%OS.get_process_id()
  var bag=Progression.new();var twin=Progression.new()
  bag.rng.seed=314;twin.rng.seed=314
  var deterministic=true
@@ -22,11 +24,24 @@ func run():
  check(deterministic,"A run seed reproduces the shuffled bags")
  bag.draw_rarity();bag.reset()
  check(bag.rarity_bag.is_empty(),"Run reset starts a new bag")
+ var stats:Array[String]=[];stats.assign(Progression.STAT_CARDS.keys())
+ for refill in 2:
+  var dealt={}
+  for draft in 3:
+   bag.roll_offer([],stats)
+   for id in bag.offer:dealt[id]=true
+  check(dealt.size()==stats.size() and bag.stat_card_bag.is_empty(),"Every stat appears once per full bag")
+ check(bag.rarity_bag.is_empty(),"Stat offers do not use skill rarity draws")
+ bag.stat_card_bag.assign(["attack"]);bag.roll_offer([],stats)
+ check(bag.offer.count("stat/attack")==1,"A draft crossing the bag refill has no duplicate stats")
 
  root.size=Vector2i(1280,800)
  var config=ConfigFile.new()
  config.set_value("settings","forest_level_up_cards",false)
- config.set_value("settings","volume",.37);config.save(cfg)
+ config.set_value("settings","volume",.37)
+ var saved_config=config.save(cfg)
+ check(saved_config==OK,"Create a writable settings fixture")
+ if saved_config!=OK:quit(1);return
  game=load("res://scenes/forest_title.tscn").instantiate();game.settings_path=cfg
  root.add_child(game);current_scene=game;await frames()
  game.set_process(false);game.set_physics_process(false);game.player.set_physics_process(false)
@@ -37,19 +52,31 @@ func run():
  game.equipment_hub.enter_map();await frames()
  var p=game.player;var progression=game.model.team_progression
  check(Skills.active_slots(p).all(func(id):return id.is_empty()),"Fixture enters with an empty hotbar")
+ progression.stat_card_bag.assign(["critical_chance","attack_speed","attack"])
  game.award_team_kill(160);game._process(0);await frames()
- check(game.skill_card_targets().is_empty() and not is_instance_valid(game.team_upgrade_picker) and not paused,"An empty loadout never offers unequipped skills or pauses combat")
- check(progression.level==2 and progression.pending()==0 and progression.stat_points==1,"An empty loadout retains its level and stat point without queuing a card")
+ var picker=game.team_upgrade_picker
+ check(game.skill_card_targets().is_empty() and paused and progression.offer==["stat/attack","stat/attack_speed","stat/critical_chance"],"An empty loadout offers three stats instead of unequipped skills")
+ if not is_instance_valid(picker):quit(1);return
+ var base_attack=Skills.basic_damage({},p)
+ var saved=FileAccess.get_sha256(cfg)
+ await capture("stat-cards-1280x800")
+ picker.ready_at=0;await click(picker.buttons[0])
+ check(Skills.basic_damage({},p)==base_attack+30 and not paused,"Choosing Attack Damage adds flat weapon damage and resumes combat")
+ p.active_ability.start_basic_attack(Vector3.FORWARD)
+ check(p.active_ability.ticket.normal_attack_damage==base_attack+30,"The actual normal attack snapshots the card's damage")
+ p.active_ability.cancel(true)
+ check(progression.level==2 and progression.pending()==0 and progression.stat_points==1,"The stat card retains the earned level and stat point")
+ check(saved==FileAccess.get_sha256(cfg),"The stat reward stays in the current run")
  key(KEY_Q);await frames();var hub=game.equipment_hub
  hub.show_page("skills");hub.selected_slot="equip";hub.assign_skill("kazi/qigong")
  key(KEY_ESCAPE);await frames()
  check(game.skill_card_targets()==["kazi/qigong"],"Only the equipped player skill can appear")
  game.award_team_kill(320);game._process(0);await frames()
- var picker=game.team_upgrade_picker
- check(is_instance_valid(picker) and paused and progression.pending()==1 and progression.offer==["kazi/qigong"] and picker.buttons.filter(func(button):return button.visible).size()==1,"One equipped skill opens one card without unrelated fillers")
+ picker=game.team_upgrade_picker
+ check(is_instance_valid(picker) and paused and progression.pending()==1 and progression.offer[0]=="kazi/qigong" and progression.offer.slice(1).all(func(target):return target.begins_with("stat/")),"One equipped skill opens alongside two stat choices")
  var id:String=progression.offer[0]
  var gain:int=Progression.CARD_LEVELS[progression.offer_rarities[0]]
- var saved=FileAccess.get_sha256(cfg)
+ saved=FileAccess.get_sha256(cfg)
  check(picker.buttons[0].find_child("Category",true,false).text=="1" and picker.buttons[0].find_child("Description",true,false)==null and picker.buttons[0].find_child("Rarity",true,false)==null,"Player cards omit the name, rarity text and description")
  picker.ready_at=0;await click(picker.buttons[0])
  check(Skills.level_for(p,id)==1+gain and progression.stat_points==2 and not paused,"A real card click raises the skill and resumes without spending stat points")
@@ -65,16 +92,20 @@ func run():
  Skills.set_level(p,"kazi/qigong",25)
  check(game.skill_card_targets().size()==3 and game.skill_card_targets().has("kazi/qigong") and game.skill_card_targets().has("kazi/fire|"+ember) and game.skill_card_targets().has("kazi/fire|"+green),"The draft contains only the equipped player skill and each selected pet's equipped spell")
  progression.rarity_bag.assign([1,0,2])
+ progression.stat_card_bag.assign(["critical_chance"])
  game.award_team_kill((48+64)*10);game._process(0);await frames()
  picker=game.team_upgrade_picker
  var label_:Label=picker.buttons[0].find_child("Level",true,false)
- check(progression.offer[0]=="kazi/qigong" and label_.text=="Lv 25 → 30" and progression.offer_rarities==[2,0,1],"Mixed draft shows Diamond, Silver and Gold with the exact level increase")
- check(progression.offer[1].contains("|") and progression.offer[2].contains("|") and progression.offer[1]!=progression.offer[2],"Each companion gets its own target even for the same spell")
+ check(progression.offer[0]=="kazi/qigong" and label_.text=="Lv 25 → 30" and progression.offer_rarities==[2,0,-1],"Mixed draft shows the exact Diamond skill level alongside a pet and a stat card")
+ check(progression.offer[1].contains("|") and progression.offer[2].begins_with("stat/"),"The draft reserves one choice for stats when both hero and pet skills are eligible")
  check(is_same(picker.buttons[0].get_theme_stylebox("normal").texture,picker.PreparationSkin.PANEL),"Skill cards use the Cross Gate ivory frame")
+ check(picker.buttons[0].get_theme_stylebox("focus") is StyleBoxEmpty and picker.buttons[0].get_theme_stylebox("normal")==picker.buttons[0].get_theme_stylebox("hover") and picker.buttons[0].get_node_or_null("Shine")==null,"Focus and hover use the same ivory frame artwork with no extra outline")
  for dimensions in [Vector2i(1280,800),Vector2i(960,640)]:
   root.size=dimensions;await frames(8)
   check(root.get_visible_rect().encloses(picker.panel.get_global_rect()),"Cards fit at %s"%str(dimensions))
-  await capture("skill-cards-%dx%d"%[dimensions.x,dimensions.y])
+  var category_y:float=picker.buttons[0].find_child("Category",true,false).get_global_rect().position.y
+  check(picker.buttons.all(func(button):return is_equal_approx(button.find_child("Category",true,false).get_global_rect().position.y,category_y)),"Skill and stat card badges align")
+  await capture("mixed-cards-%dx%d"%[dimensions.x,dimensions.y])
  var wave_time:float=game.model.waves.wave_clock;var level_:int=progression.choice_level()
  game._physics_process(1.0)
  check(game.model.waves.wave_clock==wave_time,"Wave time stays paused while choosing")
@@ -84,7 +115,8 @@ func run():
  id=progression.offer[0]
  var chosen_pet=id.get_slice("|",1);var other_pet=green if chosen_pet==ember else ember
  gain=Progression.CARD_LEVELS[progression.offer_rarities[0]]
- picker.ready_at=0;picker.select(2)
+ check(progression.offer[1].contains("|") and progression.offer[1]!=id,"Each companion keeps its own choice even with the same spell")
+ picker.ready_at=0;picker.select(3)
  check(progression.pending()==1,"An unused keyboard slot cannot consume a queued choice")
  await click(picker.buttons[0])
  check(Skills.pet_level_for(progression,chosen_pet,"kazi/fire")==1+gain and Skills.pet_level_for(progression,other_pet,"kazi/fire")==1,"A companion card changes only the chosen pet's learned level")
@@ -97,13 +129,43 @@ func run():
 
  for pet in [ember,green]:game.set_pet_skill_level(pet,"kazi/fire",30)
  check(game.skill_card_targets().is_empty(),"Fully leveled equipped skills never fall back to the unequipped catalog")
+ progression.stat_card_bag.assign(["defense","vitality","dodge_chance"])
  game.award_team_kill(progression.kills_required()*10);game._process(0);await frames()
- check(not paused and not is_instance_valid(game.team_upgrade_picker) and progression.pending()==0 and progression.stat_points==5,"A level with all equipped skills capped keeps combat running and grants its stat point")
+ picker=game.team_upgrade_picker
+ check(paused and progression.offer==["stat/dodge_chance","stat/vitality","stat/defense"] and progression.stat_points==5,"Capped skills still leave three stat choices and grant a stat point")
+ var dodge:float=p.effective_dodge_chance()
+ picker.ready_at=0;key(KEY_1);await frames()
+ check(is_equal_approx(p.effective_dodge_chance(),minf(100.0,dodge+30.0)) and not paused,"A dodge card adds 30 percentage points through the shared dodge calculation")
+ p.accessory_bonuses.dodge_chance=90.0
+ progression.stat_card_bag.assign(["critical_chance","vitality","attack_speed","dodge_chance"])
+ game.award_team_kill(progression.kills_required()*10);game._process(0);await frames()
+ picker=game.team_upgrade_picker
+ check(progression.offer==["stat/attack_speed","stat/vitality","stat/critical_chance"],"A capped dodge chance is excluded from the offer")
+ var base_speed:float=p.base_attack_speed_multiplier()
+ var stat_speed:float=progression.stat_attack_multiplier()
+ picker.ready_at=0;key(KEY_1);await frames()
+ check(is_equal_approx(p.base_attack_speed_multiplier(),base_speed*(stat_speed+.30)/stat_speed),"Attack Speed adds 30% of baseline and uses the shared attack clock")
+
+ for stat in ["vitality","critical_chance","counter_chance","accuracy","defense","magic_defense"]:
+  progression.stat_card_bag.assign([stat])
+  game.award_team_kill(progression.kills_required()*10);game._process(0);await frames()
+  var hp:float=p.max_hp
+  var before:float=p.combat_tuning(stat) if stat in ["critical_chance","counter_chance","accuracy"] else 0.0
+  var defense:float=progression.stat_defense() if stat=="defense" else progression.stat_magic_defense()
+  game.team_upgrade_picker.ready_at=0;key(KEY_1);await frames()
+  check(progression.stat_card_bonus(stat)==Progression.STAT_CARDS[stat].gain,"The chosen stat receives its listed reward: "+stat)
+  if stat=="vitality":check(p.max_hp==hp+100,"Max HP grows immediately")
+  elif stat=="defense":check(progression.stat_defense()==defense+30,"Physical defense applies to incoming hits")
+  elif stat=="magic_defense":check(progression.stat_magic_defense()==defense+30,"Magic defense applies to incoming spells")
+  else:check(is_equal_approx(p.combat_tuning(stat),before+30),"The shared combat calculation uses the bonus: "+stat)
 
  game.settings.forest_level_up_cards=false;game.save_settings();game.load_settings()
  check(not progression.cards_enabled,"The new skill-card preference survives reloading")
+ var points:int=progression.stat_points
  game.award_team_kill(progression.kills_required()*10);game._process(0)
- check(not paused and progression.pending()==0 and progression.stat_points==6,"Turning off skill cards retains ordinary XP and stat points")
+ check(not paused and progression.pending()==0 and progression.stat_points==points+1,"Turning off level-up cards retains ordinary XP and stat points")
+ progression.reset()
+ check(progression.stat_card_bonuses.is_empty() and progression.stat_card_bag.is_empty() and p.level_attack_bonus()==0,"A new run starts without earned stat bonuses")
  game.sound_library.cancel();game.music.stop();game.queue_free();paused=false;await frames(5)
  DirAccess.remove_absolute(ProjectSettings.globalize_path(cfg))
  print("SKILL_CARDS_RESULT checks=%d failures=%d"%[checks,failures]);quit(1 if failures else 0)

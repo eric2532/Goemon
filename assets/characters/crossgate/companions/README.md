@@ -1,18 +1,146 @@
 # Cross Gate companion families
 
+## Supplied-client pet recovery — 2026-12-02
+
+The runtime has 2,532 stable selection keys, preserving all previous 617 keys and
+adding 1,182 source-backed forms plus 733 independently numbered pets that share
+existing artwork. Twelve legacy Judas archive aliases remain hidden. The user's
+Stone Age exclusion removes 126 entries from selection, leaving 2,394 picker
+choices at this checkpoint. Shared-art identities reuse the base form's frames, atlas,
+palette, portrait, sound bank, body and scale; their published names and pet
+numbers remain distinct. Original server stats/innate behaviors are documented
+facts, not silently substituted for Goemon's current pet rules.
+
+The Stone Age policy is `tools/crossgate_pet_origin_exclusions.json`: 115 exact
+base forms, including documented derivatives, propagate their exclusion to
+shared-art pet-number identities. `user_excluded` blocks picker availability,
+saved loadout selection and summoning while retaining stable indices, original
+art, saved names, skill assignments and progression. Recomposition must reapply
+the policy. The per-form evidence and uncertain cases are in
+`Stone Age Origin Research/CURRENT-ROSTER-ORIGINS.md` under the recovery reports.
+Names alone do not establish origin: the two Cross Gate 卡卡特 entries are
+mechanical shields and remain available; the two unproved spiked tiger kings
+are recorded for further research. The user explicitly kept existing enemy
+appearances on 2026-12-03, including the same 巴拉斯 form used by Nori's escorts;
+the exclusion applies to companions only. Enemy encounter counts and behavior
+remain unchanged.
+
+The audit covers all 12,936 archived actor records, the 4,385 selected source
+candidates, pet-album data, and 2,690 published pet numbers. The initial raw search
+checked 5,563,955 frame references outside the old curated list; the complete
+index checks 8,606,624 action/frame references and supports all 7,118 cached
+reference associations without another source sweep. The 1,911 skipped duplicate
+NewClient rows have identical original animation/graphic prefixes and palette
+bindings; its 163 genuinely new identities were already in the full index.
+There are 2,168 unambiguous pet-number/art mappings; 37 multi-art identities,
+five conflicting pet-number records and 480 unresolved source-art bindings
+retain specific blockers. A failed image match does not establish
+that a species is absent: unavailable keys/bytes and missing reference images
+are listed separately. Reports, per-form playability/source-fidelity evidence
+and the checklist are under
+`build/Other Files/Asset Toolkit/Blue Cross Gate Pets/`.
+
+The previous 617 forms retain their art, source hashes, stable keys, sound
+samples, bodies and combat stats. A specific source-clock audit corrects 260
+old forms and 304 previously imported new forms whose sound-only markers caused
+extra damage. The exact exception manifest is
+`tools/crossgate_pet_source_clock_fixes.json`; original flags 10000–19999 mark
+contacts and 20000+ markers remain sound-only. Ten new forms also use proved
+latest source clock/anchor records, retaining their original stable keys and
+identical rendered art. The original preservation baseline is retained, with
+these source-backed metadata exceptions reported explicitly.
+
+Known original-art gaps remain labeled. `ex:971` (布路亞) is playable: its sole
+truncated defeat frame 392107 repeats the next intact original frame in the same
+clip, keeping its original slot timing and cues. `puk3:618` repeats original
+attack frame 11 for the sixteen attack frame-12/13 references whose eight encrypted
+pictures lack the complete db03 key; it retains source attack clocks, uses its
+original walking loop for the unusable blank run, and preserves authored blank
+defeat slots as transparent disappearance. `puk3:591` has an empty guard drawing;
+`puk2:152` has no hurt action and lacks two guard directions; seven damaged
+`ch1:491` hound frames retain nearby original-pose fallbacks. The former
+`puk3:583` cast-direction-1 palette gap is now restored: a guarded 179-byte
+decoder extension is independently proved by an intact compressed source copy.
+Its 18 original cast frames replace the old attack fallback; all previously
+usable bear-family frames, body fits and normal clocks are preserved.
+Repacking also restores the bears' original silent cast-release flag on frame
+14 of 18 in all eight directions. The old packed metadata omitted that marker
+and used a provisional final-frame release. The 13 physical forms and eleven
+existing shared identities therefore have 192 source-supported cast-timing
+corrections; original sound timing and normal attacks remain unchanged.
+A subsequent raw-source audit found the same omission in 234 other original
+motion keys and 130 numbered identities. Their 2,912 direction rows are repaired
+by `tools/crossgate_pet_source_cast_fixes.json`; every added silent cue is pinned
+to its original source frame. Existing sound cues and all art remain intact.
+Source zero-duration single-frame guards hold their original pose; `ex:1705` has two guard frames but
+no clock and holds its first frame. Exact proofs identify every unavailable
+byte/frame and fallback. No invented drawing is described as recovered art.
+
+The shared bank keeps six primary state rows per form, followed by prepared
+guard/cast tables with missing-source adaptations labeled. Metadata-only pet-number variants point to their base's
+existing frame records. Native ranged combat uses original action-6 release
+markers, including silent `10000` markers. Release on the last cast frame is
+explicitly provisional when no source marker exists; unavailable cast art uses
+its labeled attack fallback. Cast and normal direction decisions stay separate.
+Multiple original releases share the existing skill's damage budget and use
+separate elemental hit tracking, so later pooled effects can land their share.
+Other readable source actions are prepared even when Goemon has no matching
+state. Numeric 2/4/7 names are inspector labels; their original trigger and
+projectile contracts have not been verified, so no automatic behavior is
+invented. The final standalone `../pet_source_extras/` archive recovers 464
+previously unpacked original frames. Sixteen `ch1:890` action-4 pictures still
+lack the recovered artwork key; exact graphics and errors are listed there.
+Source sounds retain their type through full/compact native event transfers so
+numeric overlaps cannot create false world-status effects or MISS labels.
+
+World size remains provisional. The user reviewed the normal-camera mouse,
+hound and tree lineups in Explore and Survival and requested their sizes remain.
+`../pet_world_scales.json` supplies one adjustable value per base art form;
+shared-art pet numbers reference that value. Prepared rendering, body and effect
+bounds agree across gameplay modes. Proved matching enemies share the same base;
+the user selected identical final size for matching enemies on 2026-12-02
+(`enemy_role_scale: 1.0`). The earlier 1.38 option remains historical review evidence.
+Native attack-range factors are independent of these visual adjustments. Source
+sprite bounds establish pixel density, not verified BlueCG world size.
+
+The final 85 physical additions include six named humans with unknown card
+numbers, 72 original mail/walk forms, the red Gyarados recolor and other named
+forms. The two adult wolves retain their original-client drawings under direct
+official named-actor/evolution bindings; published GIF tail/pose drawings differ,
+so those are explicitly not full-GIF pixel matches. New provisional body/foot
+fits and world values are recorded per form; all previous 2,412 fits remain.
+
+The mail forms have all eight original facings for idle/walk and eight emotes,
+but no source run/attack/cast/hurt/guard/defeat. They use labeled Goemon state
+adaptations through `tools/crossgate_pet_action_fallbacks.py`: original walk for
+run, original idle for missing combat drawings, an explicit silent adapted
+contact, and the existing cast/guard/cleanup owners. Original emotes, source
+flags and clocks remain archived. These are playable Goemon adaptations,
+not recovered original combat animations or server mail behavior.
+
+Acquisition uses the existing unlocked picker, saved equipment and native
+summon/recall pipeline. Reproduce source batches with
+`tools/recover_bluecg_remaining_pets.py '../Magic Power'`; rebuild a physical
+family with `tools/recover_crossgate_pet_families.py '../Magic Power' --family
+FOLDER`, then run that tool with `--compose`. Keep the shared-identity manifest,
+source-clock fixes and declared frame fallbacks. Composition preserves existing
+scale edits and canonical enemy mappings. The indexed-source fast path accelerates
+offline preparation without changing gameplay pixels.
+
 Non-attack audio uses the original sound markers in each variant's prepared
 `clips`: idle 0, walking 1, running 3 (or its authored `run_action`), hurt 8
-and death 10. `PetCatalog.make_mesh` prepares that immutable lookup with the
+guard 9 and death 10. `PetCatalog.make_mesh` prepares that immutable lookup with the
 existing sound bank. `army_presentation.gd` follows the native snapshot in its
 existing unit pass and reuses its voices/effect queue; do not add a species
 controller, runtime asset loading or damage behavior for an audio marker.
 Movement stops with its owner and source loops reuse the same voice. Hurt/death
 cues retain source timing; unavailable samples and source-silent states stay
 silent. Run `tests/forest-shrine/pet_audio_test.gd` through Play Goemon for all
-616 identities/eight attack facings, pooled original clip playback, real moving
+current identities/eight attack facings, pooled original clip playback, real moving
 bee/mixer capture, native hurt/death, cleanup and repeated five-pet reuse.
 
-The catalog preserves 616 saved identities. The original 82 are followed by 534 reviewed additions across twenty-two categories. The picker shows 604 distinct choices after hiding twelve duplicate 猶大 archive aliases. Saves use source keys because the archives reuse numeric sprite IDs.
+The following table describes the earlier family imports. The complete recovery
+above appends to those slots. Saves use source keys because archives reuse IDs.
 
 | Family | Added appearances |
 | --- | ---: |
@@ -176,9 +304,9 @@ that constant; pixels, X anchors, relative motion, durations and contact frames
 stay original. The original 434 entries, their sizes and saved identities are
 unchanged. There is no combat-time retargeting or asset loading.
 
-`布路亞` (`ex:971`) remains withheld: death action 10, direction 1, frame 0
-references damaged graphic 392107; the current NewClient copy also cannot decode
-it. No guessed death frame is published. Research, source audits, prepared-origin
+`布路亞` (`ex:971`) was withheld at this earlier stage. The 2026-12-02
+recovery makes it playable with an explicitly declared next-frame fallback for
+defeat graphic 392107; all thirteen original copies remain truncated. Research, source audits, prepared-origin
 measurements and rendered/gameplay evidence are in
 `build/Other Files/Asset Toolkit/Bear Challenge Pets/`.
 
@@ -241,14 +369,15 @@ are preserved. Relaunch Play Goemon to load size edits; an app export is unneces
 
 All choices use native kind 19, its existing scattered-target preference, exact local contacts, player-threat priority, escort/reachability, F/G/H orders, missing-only P summons and five-pet limit. Existing selected keys, wounds, skill assignments, learned pet levels, wave counts, terrain and player controls are preserved. Flying artwork retains the current ground escort/navigation owner. Stats and skills use Goemon rules; original turn-based AI and balance are not installed.
 
-The authoritative review list is `tools/crossgate_pet_families.json`. `tools/recover_crossgate_pet_families.py` calls the existing hound/mantis lossless indexer. Visible RGBA pixels, palettes, anchors, eight facings, source durations, frame markers and supplied WAV PCM hashes are checked during recovery. All six runtime states are complete for every enabled appearance. Available extra source actions are archived; ten damaged extra clips are explicitly marked unavailable and are not sampled by gameplay. Originals and reusable scenery remain untouched.
+The authoritative review list is `tools/crossgate_pet_families.json`. `tools/recover_crossgate_pet_families.py` calls the existing hound/mantis lossless indexer. Visible RGBA pixels, palettes, anchors, eight facings, source durations, frame markers and supplied WAV PCM hashes are checked during recovery. All six runtime states have prepared playback. Source fidelity is assessed separately in the current checklist: absent or damaged drawings use named fallbacks, and other source actions remain archived. The current recovery also plays available guard/cast actions; older optional-clip limitations in this historical section are superseded by the exact current gap proofs. Originals and reusable scenery remain untouched.
 
 The combined timeline has 42 values per direction, enough for twenty cues.
 Its prepared wire codes distinguish impact cues (10000 + sound ID) from
 audio-only cues (20000 + sound ID). Original raw flags stay in metadata.
 The S-reward bank uses source flags 10000–19999 for contacts. This preserves
-all twenty of 時雨's cues with one hit on frame 46. Earlier banks keep their
-prepared contact interpretation. Water impact 10265 remains silent because the
+all twenty of 時雨's cues with one hit on frame 46. The 2026-12-02 source-clock
+audit also corrects the explicit sound-as-contact mistakes in earlier banks;
+see `tools/crossgate_pet_source_clock_fixes.json`. Water impact 10265 remains silent because the
 supplied client has no sound-table entry or WAV for 265.
 
 Body fits and prepared visual scales are data in the review list. Rendered review lowered/tightened the bat core to match its hovering body and raised the silver/gold/pink golem cores for their taller original bodies. Wings, blades, tails, surrounding effects and foliage do not enlarge the body. Double-resolution XL sprites retain their pixels and half pixel size, with the existing doubled-origin adjustment. No combat-time asset loading, new renderer, retargeter or species-specific targeting owner is introduced.
@@ -273,11 +402,11 @@ python3 tools/goemon_assets.py audit assets/characters/crossgate/companions
 python3 tools/goemon_assets.py check
 ```
 
-If adding verified records, append them to the review list and keep the catalog, native count, dimension table and shader capacity synchronized; the catalog regression checks those contracts. Rebuild the native extension before running the updated source. Refresh Godot imports through the desktop launcher. Run `pet_family_combat_test.gd`, `pet_family_expansion_test.gd`, `pet_family_skills_test.gd` and `pet_family_visual_review.gd` through Play Goemon. The old loadout fixture protects save rollback, five-slot limits, wounds/death replacement and the original families. No app export is needed.
+If adding verified records, append them to the review list and keep the catalog, native count and dimension table synchronized; shader profile data now uses an immutable lookup texture; the catalog regression checks those contracts. Rebuild the native extension before running the updated source. Refresh Godot imports through the desktop launcher. Run `pet_family_combat_test.gd`, `pet_family_expansion_test.gd`, `pet_family_skills_test.gd` and `pet_family_visual_review.gd` through Play Goemon. The old loadout fixture protects save rollback, five-slot limits, wounds/death replacement and the original families. No app export is needed.
 
 ## Source records still withheld
 
-The following 28 identified or suspected records are preserved in the review list and evidence, but are not selectable. They have unavailable required frames, an unverified palette, or an unverified combat/body origin. No small-sprite substitution, guessed decoder bytes or palette replacement is published. A longer independently verified stream, original key or intact source would allow another recovery attempt.
+The following 26 source records are preserved in the review list and evidence, but are not selectable. They are unconfirmed as distinct pet identities and are separate from the confirmed playable roster. They have unavailable required frames, an unverified palette, or an unverified combat/body origin. No small-sprite substitution, guessed decoder bytes or palette replacement is published. A longer independently verified stream, original key or intact source would allow another recovery attempt.
 
 | Sprite ID | Exact source key | Limitation |
 | --- | --- | --- |
@@ -299,7 +428,6 @@ The following 28 identified or suspected records are preserved in the review lis
 | 119148 | `puk3:625` | The artwork key for this source has not been recovered yet |
 | 119139 | `puk3:616` | The artwork key for this source has not been recovered yet |
 | 119140 | `puk3:617` | The artwork key for this source has not been recovered yet |
-| 119141 | `puk3:618` | The artwork key for this source has not been recovered yet |
 | 119142 | `puk3:619` | The artwork key for this source has not been recovered yet |
 | 109917 | `puk3:860` | The artwork key for this source has not been recovered yet |
 | 119262 | `ch1:963` | The artwork key for this source has not been recovered yet |
@@ -308,6 +436,5 @@ The following 28 identified or suspected records are preserved in the review lis
 | 119247 | `ch1:948` | The artwork key for this source has not been recovered yet |
 | 119248 | `ch1:949` | The artwork key for this source has not been recovered yet |
 | 115282 | `update-ex:1929` | No source hit markers and an unstable embedded body origin below/away from the native unit; a usable original combat contract is unverified. |
-| 108120 | `ex:971` | 布路亞: required death frame 392107 is damaged in the original source and unavailable in the current NewClient copy. |
 
 The 19 later-discovered failed frame samples were compared at their referenced offsets across ten preserved installations: all 190 byte comparisons matched. A fresh db03 stream-extension search found no independent longer plaintext match. Detailed inventories, source/copy probes, the ten optional-clip failures, logs and rendered captures are under `build/Other Files/Asset Toolkit/Cross Gate Pet Expansion/`. Budget warnings do not authorize removing or redesigning any source artwork.

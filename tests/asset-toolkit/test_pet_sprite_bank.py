@@ -17,10 +17,11 @@ class PetSpriteBankTest(unittest.TestCase):
         old = list(struct.iter_unpack('<4f', (ASSETS/'hounds/frames.bin').read_bytes()))
         self.assertEqual(data['variants'][:21], original['variants'])
         timeline_stride=data['timeline_stride']
+        source_stride=original.get('timeline_stride',28)
         for row in range(21*8):
             start=row*timeline_stride
-            self.assertEqual(data['timelines'][start:start+28],original['timelines'][row*28:(row+1)*28])
-            self.assertEqual(data['timelines'][start+28:start+timeline_stride],[0]*(timeline_stride-28))
+            self.assertEqual(data['timelines'][start:start+source_stride],original['timelines'][row*source_stride:(row+1)*source_stride])
+            self.assertEqual(data['timelines'][start+source_stride:start+timeline_stride],[0]*(timeline_stride-source_stride))
         self.assertEqual(rows[:original['clip_count']], old[:original['clip_count']])
         self.assertEqual(rows[data['clip_count']:data['clip_count']+original['frame_count']*2],
                          old[original['clip_count']:original['clip_count']+original['frame_count']*2])
@@ -32,16 +33,21 @@ class PetSpriteBankTest(unittest.TestCase):
         for source, digest in data['sources'].items():
             self.assertEqual(hashlib.sha256((ROOT/source).read_bytes()).hexdigest(), digest, source)
         with Image.open(ASSETS/'guard_pets/palette.png') as palette:
+            columns=palette.width//256
             unpacked=Image.new('RGBA',(256,data['palette_rows']))
             for row in range(data['palette_rows']):
-                x=row%8*256;y=row//8
+                x=row%columns*256;y=row//columns
                 unpacked.paste(palette.crop((x,y,x+256,y+1)),(0,row))
             with Image.open(ASSETS/'hounds/palette.png') as hound:
                 self.assertEqual(unpacked.crop((0,0,hound.width,hound.height)).tobytes(), hound.tobytes())
             self.assertLessEqual(max(palette.size),16384)
             height=data['palette_rows']
-        for start,count,duration,scale in rows[:data['clip_count']]:
-            self.assertGreater(count,0);self.assertGreater(duration,0)
+        for index,(start,count,duration,scale) in enumerate(rows[:data['clip_count']]):
+            self.assertGreater(count,0)
+            if data.get('guard_clip_offset',data['clip_count'])<=index<data.get('cast_clip_offset',data['clip_count']) and duration==0:
+                at=index-data['guard_clip_offset']
+                self.assertIn(data['guard_sources'][at//8][at%8].split(':')[0],['source static guard','held first guard frame fallback'])
+            else:self.assertGreater(duration,0)
             self.assertGreaterEqual(start,0);self.assertLessEqual(start+count,data['frame_count'])
         # Effects and source padding cannot make a mantis body smaller than its siblings.
         for skin, variant in enumerate(data['variants'][21:41], 21):
@@ -75,6 +81,7 @@ class PetSpriteBankTest(unittest.TestCase):
             families.append(('companions/'+family['folder'],start));start+=len(family['variants'])
         for name,start in families:
             source=json.loads((ASSETS/name/'motions.json').read_text())
+            if source.get('shared_forms'):continue  # Shared 64-row references are checked in the family tests.
             source_rows=list(struct.iter_unpack('<4f',(ASSETS/name/'frames.bin').read_bytes()))
             stride=len(source.get('actions',[0,3,5,8,10,1]))*8
             for skin in range(len(source['variants'])):

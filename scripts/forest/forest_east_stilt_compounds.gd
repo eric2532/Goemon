@@ -7,6 +7,7 @@ const Shapes=preload("res://scripts/forest/forest_falan_building_shapes.gd")
 const Tiles=preload("res://assets/maps/original_crossgate/building-surfaces.gd")
 const TimberAtlas=preload("res://assets/maps/original_crossgate/building-surfaces.png")
 const ROOT="res://assets/maps/falan/east_region/stilt_compounds/"
+const COTTAGE_SURFACES=preload("res://assets/maps/falan/east_region/stilt_compounds/1233284-surfaces.png")
 static var catalog:Dictionary={}
 static var meshes:Dictionary={}
 
@@ -25,6 +26,8 @@ static func retarget_paint(reference:Mesh,g:Dictionary,paint:Texture2D)->Mesh:
    var uv:PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV]
    for index in uv.size():uv[index]=uv[index]*old_texture.get_size()/paint.get_size()
    arrays[Mesh.ARRAY_TEX_UV]=uv;material=Source.material(paint)
+  elif material.get_shader_parameter("base_texture")==East.Atlas:
+   material=material.duplicate();material.set_shader_parameter("base_texture",COTTAGE_SURFACES)
   result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays);result.surface_set_material(slot,material);retained.append(arrays)
  result.set_meta("east_cpu_arrays",retained);return result
 
@@ -74,7 +77,7 @@ static func mesh(serial:int)->Mesh:
  var center=East.point(East.v(row.floor_center_pixel),0,g);var native=East.point(East.v(row.pilings[0]),0,g)
  var hidden=center*2.-native;var hidden_pixel=Vector2((hidden.x+hidden.z)*32./3.,(hidden.z-hidden.x)*8.)-Vector2(g.origin[0],g.origin[1])
  parts.append(retarget_paint(East.round_body(g,{"base":[hidden_pixel.x,hidden_pixel.y],"height_pixels":row.floor_level_pixels,"diameter":19,"material":"timber","sides":16,"tiled_front":true,"profile":[[0,.75],[.08,1],[.18,1],[.25,.64],[.8,.52],[.88,.8],[1,.8]]}),g,paint))
- parts.append(retarget_paint(East.stairs(g,row.stairs),g,paint));parts.append(closed_stairs(g,row.stairs));parts.append(finial(g,row,paint))
+ parts.append(retarget_paint(East.stairs(g,row.stairs),g,paint));parts.append(retarget_paint(finial(g,row,paint),g,paint))
  var result=East.owner_frame(East.combine(parts));var retained:Array=result.get_meta("east_cpu_arrays")
  var rebuilt=ArrayMesh.new();var final_arrays=[]
  for slot in result.get_surface_count():
@@ -84,7 +87,9 @@ static func mesh(serial:int)->Mesh:
    for index in uv.size():
     if tiles[index] not in [East.Surfaces.TILES.timber,East.Surfaces.TILES.leaf_roof_gold,East.Surfaces.TILES.leaf_roof_green,Tiles.TILES.tina_fence_wood]:continue
     var p:Vector3=arrays[Mesh.ARRAY_VERTEX][index];var n:Vector3=arrays[Mesh.ARRAY_NORMAL][index]
-    var tangent=n.cross(Vector3.UP).normalized();uv[index]=Vector2(p.x,p.z)/1.5 if absf(n.y)>.8 else Vector2(p.dot(tangent),-p.y)/1.5
+    var tangent=n.cross(Vector3.UP).normalized()
+    var pitch=Vector2(8.5,5.76) if tiles[index]==East.Surfaces.TILES.leaf_roof_gold else Vector2.ONE*1.5
+    uv[index]=Vector2(p.x,p.z)/pitch if absf(n.y)>.8 else Vector2(p.dot(tangent),-p.y)/pitch
    arrays[Mesh.ARRAY_TEX_UV]=uv
   rebuilt.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays);rebuilt.surface_set_material(slot,material);final_arrays.append(arrays)
  rebuilt.set_meta("east_cpu_arrays",final_arrays);rebuilt.set_meta("source_graphic",serial);rebuilt.set_meta("source_cell",Vector2i(row.source_cell[0],row.source_cell[1]));rebuilt.set_meta("owner_y_conversions",1)

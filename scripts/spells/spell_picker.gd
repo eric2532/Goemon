@@ -71,6 +71,8 @@ func _ready():
    sixth_skill=Label.new();sixth_skill.mouse_filter=Control.MOUSE_FILTER_STOP
    row.add_child(sixth_skill);row.custom_minimum_size.y=42;sixth_row=row
   var option=OptionButton.new();option.name="SpellSlot_"+action;option.size_flags_horizontal=Control.SIZE_EXPAND_FILL;option.custom_minimum_size.y=42;row.add_child(option);choices[action]=option
+  option.add_theme_constant_override("icon_max_width",24)
+  option.get_popup().add_theme_constant_override("icon_max_width",24)
   option.get_popup().max_size=Vector2i(0,440)
   option.add_item("Original character ability");option.set_item_metadata(0,"")
   for id in Catalog.all():
@@ -78,7 +80,9 @@ func _ready():
    var spec:Dictionary=Catalog.all()[id]
    if not Catalog.available(spec):continue
    var source="Goemon" if spec.source==1 else "Edo" if spec.source==2 else Catalog.Roster.name_for(spec.source)
-   option.add_item(source+" · "+spec.name);option.set_item_metadata(option.item_count-1,id)
+   if id==Catalog.ASSASSINATION:option.add_icon_item(Catalog.KAZI_ICONS[id],spec.name)
+   else:option.add_item(source+" · "+spec.name)
+   option.set_item_metadata(option.item_count-1,id)
    option.set_item_tooltip(option.item_count-1,str(spec.get("description",spec.name)))
   option.item_selected.connect(func(index):
    if syncing:return

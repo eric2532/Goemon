@@ -121,6 +121,9 @@ static func build(world,parent:Node3D):
  var body=StaticBody3D.new();body.name="ValleyTerrainCollision";body.collision_layer=1;body.collision_mask=0;root.add_child(body)
  var shape=CollisionShape3D.new();shape.shape=world.model.terrain.collision();body.add_child(shape)
  load("res://scripts/halo_impact_material.gd").tag_terrain(body,world.model,mesh)
+ if world.model.terrain_detail==world.model.EastSurvivalTerrain.ID:
+  world.model.EastSurvivalTerrain.paint(mat)
+  return
  if world.model.terrain_detail==world.model.Arena.ID:
   world.model.Arena.build(world,root,mat)
   return

@@ -67,7 +67,7 @@ func run():
   var previous=Vector3.ZERO;var stops=0
   for tick in 600:
    await driver.advance(1,main_step)
-   if tick==0:check(is_equal_approx(kit.elapsed,DT*1.5),"Fighter %d advances the opening shine at 1.5× speed"%id)
+   if tick==0:check(is_equal_approx(kit.elapsed,DT),"Fighter %d keeps the one-second opening shine before its faster strikes"%id)
    if kit.combo_strikes>stops:
     stops=kit.combo_strikes
     check(game.last_sound_voice.stream==SoundLibrary.original_for(36,"maze_assassination_vanish"),"Blink keeps its original teleport sound")

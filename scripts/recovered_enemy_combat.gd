@@ -206,6 +206,9 @@ func strike(from:Vector3,to:Vector3,radius:float,damage_scale:float=1.0,min_dot:
  var scale=Vector3(reach,hero.growth_multiplier(),reach)
  var basis:Basis=detached.get("basis",cast_model().basis)
  var a=center+basis*(from*scale);var b=center+basis*(to*scale)
+ var selected_ref:WeakRef=state.get("primary_target") if primary else null
+ var selected:Ninja=selected_ref.get_ref() as Ninja if selected_ref!=null else null
+ if strike_ticket.get("action","") in ["maze_assassination","stat_counter"]:selected=detached.get("target") as Ninja
  if role==Dark.ROLE and action==Dark.CLAW:cast_model().pressure_trail.paint_arc(a,b,Vector3.UP,.55)
  var padding=radius*reach
  var sweep=PackedVector3Array()
@@ -233,6 +236,7 @@ func strike(from:Vector3,to:Vector3,radius:float,damage_scale:float=1.0,min_dot:
   if not is_instance_valid(enemy) or enemy.dead or hit_set.has(enemy.get_instance_id()):continue
   if game.has_method("forest_enemy_visible") and not game.forest_enemy_visible(enemy):continue
   var contact=AttackChain.segment_contact(enemy,a,b,padding)
+  if contact.is_empty() and enemy==selected:contact=AttackChain.targeted_melee_contact(enemy,a,b,padding)
   if not sweep.is_empty() and contact.is_empty():
    for endpoint in sweep:
     contact=AttackChain.segment_contact(enemy,a,endpoint,padding)

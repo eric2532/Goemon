@@ -1,0 +1,33 @@
+{
+  "scope": "Offline source recovery only; no client/source/key-table writes. Exact intact compressed duplicate supplies the new stream tail.",
+  "extensions": [
+    {
+      "magic": "db03",
+      "base_length": 26009,
+      "base_sha256": "b8890681ee07b017b3908fde36d89bd2a2d85c0eb882c1e8e54806e3ddcbba53",
+      "length": 26188,
+      "sha256": "54797b8cff4adeb21566c77797246865ae5b5584faf1250767103a9350e22acc",
+      "extension_hex": "e41924c989072caf8280a7405d66912938066a36f0f344ec64c283682011ef1f300dce920e632f66d6de30ea5caf3d05f4ab76797966200b404caf44c785f044eb09f1882c93ee1647cdd36579e8d4d5a007b1edc319bdd8b6f12c0a2346d1d21f5cc72dbaaf55de8b308727e22c1dff58b7b061f26040fb9c4fdf50b39fa7592c648942828341c071c47ccabf2bdc4f096582e14093d34eda4f5606a0257c2f8cec87533d2e0333a6a40b17de6a0e4c0dbad0",
+      "intact": {
+        "pack": "puk3",
+        "graphic": 276527,
+        "dimensions": [
+          424,
+          228
+        ],
+        "raw_sha256": "8c44cd463c9afa7412ab49cd39c001c1a552273700d3733f2cac07c5f416a0f3"
+      },
+      "encrypted": {
+        "pack": "puk3",
+        "graphic": 391529,
+        "dimensions": [
+          424,
+          228
+        ],
+        "raw_sha256": "ae175f770069ae68490476951d4808a2ff745c5f21ee6424ae3135df52fe6394"
+      },
+      "intact_plaintext_sha256": "4f1719ab7103158eb1ab55eaaec8e6a93373dc2cd01524457224e9bce54186a5",
+      "proof": "build/Other Files/Asset Toolkit/Blue Cross Gate Pets/dragon-391529-intact-duplicate-proof.json"
+    }
+  ]
+}

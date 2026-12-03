@@ -10,6 +10,7 @@ func run():
  var hashes=Sources.snapshot([get_script().resource_path,"scripts/forest/forest_east_embedded_carved_piers.gd","scripts/forest/forest_east_carved_pier_study.gd","scripts/forest/forest_east_mouse_room_piers.gd","scripts/forest/forest_east_room_furniture.gd","scripts/forest/forest_east_fallback_families.gd","scripts/forest/forest_coastal_mesh.gd",Piers.Base.Measurements.ROOT+"data.json",Piers.Base.MASONRY,"assets/maps/original_crossgate/east/catalog.json"])
  hashes.merge(Sources.snapshot([Piers.Base.NATIVE_CPU,"assets/maps/original_crossgate/east/carved-cpu-pages/provenance.json"]))
  hashes.merge(Sources.snapshot([Piers.INFERRED_FRONT54,"assets/maps/falan/east_region/carved_pier_study/inferred-1230054-front-provenance-v1.json"]))
+ hashes.merge(Sources.snapshot([Piers.PROFILES,"tools/fit_east_carved_pier_profiles.py"]))
  root.size=Vector2i(1440,900);root.title="Cross Gate · Embedded source pier profiles"
  var stage=Node3D.new();root.add_child(stage);current_scene=stage
  var env=WorldEnvironment.new();env.environment=Environment.new();env.environment.background_mode=Environment.BG_COLOR;env.environment.background_color=Color("243039");env.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.environment.ambient_light_color=Color("dae4e3");env.environment.ambient_light_energy=.65;stage.add_child(env)
@@ -19,6 +20,7 @@ func run():
  for serial in selected:
   var graphic:Dictionary=Art.data().graphics[str(serial)];var model=Piers.mesh(serial,graphic)
   check(model==Piers.mesh(serial,graphic)and model.get_surface_count()==2,"One immutable two-surface variant "+str(serial))
+  check(model.get_meta("embedded_profile_source")==Piers.PROFILES,"Variant uses its source-measured embedded profile "+str(serial))
   var arrays:Array=model.get_meta("east_cpu_arrays")[0];var points:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX];var ids:PackedInt32Array=arrays[Mesh.ARRAY_INDEX];var welded={};var edges={};var projection=Rect2();var first=true
   for p:Vector3 in points:
    var pixel=Vector2((p.x+p.z)*32./3.,(p.z-p.x)*8.-p.y/.045)

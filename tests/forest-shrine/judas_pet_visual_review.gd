@@ -9,7 +9,7 @@ func run():
  for i in 4:await process_frame
  game.player.select_character(34);game.set_process(false);game.paused=true;paused=true
  game.army_runtime.set_process(false);game.army_runtime.set_physics_process(false)
- var skins=range(Pets.COUNT).filter(func(skin):return Pets.category(skin)=="bosses" and Pets.listed(skin))
+ var skins=range(Pets.COUNT).filter(func(skin):return Pets.family(skin)=="bosses" and Pets.listed(skin))
  check(skins.size()==24,"All 24 distinct boss looks are present")
  var archive_only="--archive-only" in OS.get_cmdline_user_args()
  if archive_only:skins=skins.slice(24)

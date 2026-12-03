@@ -136,6 +136,29 @@ func verify_transitions():
  check(p.model.locomotion.actual_speed<.01 and p.model.current_clip.begins_with("0:") and p.model.phase==phase and p.model.locomotion.step_events==events,"An actual wall stops ground travel, animation and new footfalls")
  key(KEY_A,false);await process_frame;wall.queue_free()
 
+func verify_glide_cadence(p):
+ var model=p.model
+ for sprint in [false,true]:
+  if sprint:Input.action_press("sprint")
+  else:Input.action_release("sprint")
+  var base_speed=18.0 if sprint else 10.2
+  var stride=(4.4 if sprint else 2.8)*model.global_basis.x.length()
+  for multiplier in [.5,1.0,1.99,2.0,2.01,3.0,6.0]:
+   var speed=base_speed*multiplier
+   model.phase=.31;model.locomotion.step_events=0
+   model.locomotion_velocity=Vector3.RIGHT*speed
+   for tick in 60:model.animate(1.0/60,speed,true,0,0,false,0,false)
+   var cycles=base_speed*minf(multiplier,2.0)/stride
+   check(is_equal_approx(model.phase,fposmod(.31+cycles,1.0)),"%d %s x%s preserves ground cadence through 2x and caps above it"%[p.character_id,"run" if sprint else "walk",multiplier])
+   check(model.locomotion.step_events==floori((.31+cycles)*2)-floori(.31*2),"%d footsteps follow the visible capped cycle at x%s"%[p.character_id,multiplier])
+   check(is_equal_approx(model.locomotion.actual_speed,speed),"%d glide keeps actual travel speed at x%s"%[p.character_id,multiplier])
+  # Native copies select run by speed and consume the same presentation clock.
+  p.ai_controlled=true;model.phase=.31;model.locomotion_velocity=Vector3.RIGHT*108
+  model.animate(.01,108,true,0,0,false,0,false)
+  check(model.current_clip.begins_with("3:") and is_equal_approx(model.phase,fposmod(.31+.01*36/(4.4*model.global_basis.x.length()),1.0)),"%d native copy shares capped run cadence"%p.character_id)
+  p.ai_controlled=false
+ Input.action_release("sprint")
+
 func verify_movement_bonuses(p):
  var owner=Gear.character_key(p.character_id)
  game.settings.gear_loadouts={owner:{"accessory:5":"accessory:21817"}};Gear.apply(p)
@@ -186,11 +209,14 @@ func verify_buffed_controls():
 
 func run():
  create_timer(300).timeout.connect(func():printerr("MOVEMENT_FEEL_TIMEOUT");quit(1))
+ if "--glide-review" in OS.get_cmdline_user_args():OUT="res://build/Other Files/Asset Toolkit/High Speed Glide/"
  DirAccess.make_dir_recursive_absolute(OUT)
  Input.use_accumulated_input=false
  root.size=Vector2i(960,600);root.set_flag(Window.FLAG_NO_FOCUS,true)
  var doc=load("res://scripts/forest/forest_map_document.gd").new();doc.load_wind_meadow()
  await setup_fixture(doc.data)
+ # Exercise both manual gaits in town; automatic field running has its own fixture.
+ game.model.falan_area="city"
  game.set_process(false);game.army_runtime.set_process(false);game.army_runtime.set_physics_process(false)
  game.explorer_helpers.set_process(false);game.model.waves.patrol_posts.clear()
  game.settings.forest_pet_loadout=[];game.settings.gear_loadouts={};game.character_tuning={}
@@ -216,6 +242,7 @@ func run():
  for character in Roster.CROSSGATE:
   p.select_character(character);p.active_ability.cancel(true);p.set_auto_attack(false)
   if not baseline:verify_distance_clock(p)
+  if not baseline:verify_glide_cadence(p)
   if not baseline:verify_movement_bonuses(p)
   var expected=[10.2,18.0]
   var accepted=Balance.sanitized({"walk_speed":expected[0],"sprint_speed":expected[1]},character)
@@ -243,7 +270,10 @@ func run():
  p.model.locomotion_velocity=Vector3.RIGHT*8
  p.model.animate(.1,8,true,0,0,false,0,false);await frames(3)
  var nodes=get_node_count();var resources=Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)
- for repeat in 600:p.model.animate(1.0/60,8,true,0,0,false,0,false)
+ for repeat in 600:
+  var speed=[8.0,30.6,61.2][repeat%3]
+  p.model.locomotion_velocity=Vector3.RIGHT*speed
+  p.model.animate(1.0/60,speed,true,0,0,false,0,false)
  check(get_node_count()==nodes and Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)==resources,"Repeated locomotion retains node/resource counts")
  tick_us.sort()
  var result={"checks":checks,"failures":failures,"renderer":DisplayServer.get_name(),"rows":rows,"player_tick_p95_us":tick_us[floori(tick_us.size()*.95)],"player_tick_max_us":tick_us.back()}

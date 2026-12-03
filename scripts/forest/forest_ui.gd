@@ -202,7 +202,12 @@ func make_hero_dock():
 	health.add_theme_color_override("font_shadow_color",Color.BLACK);health.add_theme_constant_override("shadow_outline_size",3)
 	player_mana_bar=meter(hero_dock,"PlayerManaBar",Color("278fdb"));player_mana_bar.step=0.0
 	player_mana_bar.mouse_filter=Control.MOUSE_FILTER_PASS
-	player_mana_bar.tooltip_text="Mana · Regenerates 2 per second"
+	player_mana_bar.tooltip_text="Mana"
+	player_mana_bar.mouse_entered.connect(func():
+		var player=game.player
+		var dodge:float=player.lab_character("dodge_mana",preload("res://scripts/forest/timed_dodge.gd").MANA_RESTORE)
+		player_mana_bar.tooltip_text="Mana · +%s MP/s · +%s on timed dodge"%[
+			String.num(player.mana_regeneration(),2).trim_suffix(".0"),String.num(dodge,2).trim_suffix(".0")])
 	player_mana_bar.accessibility_name="Mana"
 	var mana_gloss=ColorRect.new();mana_gloss.color=Color(1,1,1,.14);mana_gloss.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	player_mana_bar.add_child(mana_gloss);mana_gloss.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE);mana_gloss.offset_top=1;mana_gloss.offset_bottom=3
@@ -926,14 +931,17 @@ func sync():
 			continue
 		var recovery=i==5 and icon_loadout.get("special_6","")==game.player.spell_loadout.Catalog.RECOVERY
 		var action=game.player.spell_loadout.Catalog.SLOTS.keys()[i]
-		var spec:Dictionary=game.player.spell_loadout.Catalog.all().get(icon_loadout.get(action,""),{})
+		var loadout=game.player.spell_loadout
+		var lab_skill_id:String=loadout.lab_native_skill(action)
+		var assigned_id:String=icon_loadout.get(action,lab_skill_id)
+		var spec:Dictionary=loadout.Catalog.all().get(assigned_id,{})
 		var weapon_locked=not game.player.spell_loadout.Catalog.weapon_compatible(spec,game.player.model)
 		button.disabled=slot.is_empty() or weapon_locked
 		helper_portraits[i].modulate=Color(.35,.35,.35,.65) if weapon_locked else Color.WHITE
 		button.mouse_filter=Control.MOUSE_FILTER_STOP if prep else Control.MOUSE_FILTER_IGNORE
 		var kagerou=slot.size()==2 and slot[0]==game.player.spell_loadout.Catalog.KAGEROU_NAME
 		var maze_slot=not slot.is_empty() and i==0 and Roster.has_crossgate_throws(game.player.character_id) and not game.player.model.gear_external and not icon_loadout.has("equip")
-		var assassination=maze_slot and not game.player.model.daggers
+		var assassination=assigned_id in [loadout.Catalog.ASSASSINATION,"saizo/assassination"] or (maze_slot and not game.player.model.daggers)
 		var shin_sure=slot.size()==2 and slot[0]==game.player.spell_loadout.Catalog.SHIN_SURE_STRIKE_NAME
 		var shin_double_edge=slot.size()==2 and slot[0]==game.player.spell_loadout.Catalog.SHIN_DOUBLE_EDGE_NAME
 		var shin_two_birds=slot.size()==2 and slot[0]==game.player.spell_loadout.Catalog.SHIN_TWO_BIRDS_NAME
@@ -950,8 +958,9 @@ func sync():
 		button.set_pressed_no_signal(enabled)
 		helper_portraits[i].hide()
 		var kazi_combo=combo and not shin_combo
-		var blade_dance=maze_slot and not assassination
-		var cooldown=game.player.spell_loadout.cooldown_for(action) if icon_loadout.has(action) else 0.0
+		var blade_dance=lab_skill_id==loadout.Catalog.BLADE_DANCE or (maze_slot and not assassination)
+		var cooldown=loadout.cooldown_for(action) if not assigned_id.is_empty() else 0.0
+		if assassination:cooldown=loadout.added_cooldown_left(loadout.Catalog.ASSASSINATION)
 		if kazi_combo or blade_dance or shin_combo:cooldown=game.player.active_ability.combo_cooldown
 		elif random_shot:cooldown=game.player.active_ability.random_shot_cooldown
 		elif barrage_shadows:cooldown=game.player.active_ability.shadow_mirror_cooldown()
@@ -962,10 +971,11 @@ func sync():
 		if game.player.character_id==33 and i<3 and not icon_loadout.has(action):
 			var kit=game.player.active_ability
 			cooldown=[kit.bolt_cooldown,kit.clap_cooldown,kit.avatar_cooldown][i]
-		loadout_cooldowns[i].text=("ON" if enabled else "OFF") if kagerou else ("%.1fs"%cooldown if cooldown>.05 else "")
-		if shin_counter:
+		loadout_cooldowns[i].text=("ON" if enabled else "OFF") if kagerou and (enabled or cooldown<=.05) else ("%.1fs"%cooldown if cooldown>.05 else "")
+		if shin_counter and cooldown<=.05:
 			var rate:float=game.player.active_ability.shin_counter_rate()
 			loadout_cooldowns[i].text="Spear" if not enabled else ("%.2f×"%rate if rate>1.0 else "Passive")
+		if assassination and not weapon_locked and cooldown<=.05:loadout_cooldowns[i].text="Passive"
 		var spell_id=icon_loadout.get(action,icon_defaults.get(action,""))
 		if game.player.character_id==33 and i==2 and not icon_loadout.has(action):spell_id="mountain-king/avatar"
 		var taunt_icon=game.player.character_id==33 and i==3 and not icon_loadout.has(action)
@@ -988,7 +998,7 @@ func sync():
 			elif shin_meditation:helper_portraits[i].texture=preload("res://assets/characters/crossgate/shin/meditation-icon.png")
 			else:helper_portraits[i].texture=preload("res://assets/characters/crossgate/shin/counter-icon.png")
 			helper_portraits[i].show()
-		elif maze_slot:
+		elif maze_slot or assassination or blade_dance:
 			helper_portraits[i].material=null;helper_portraits[i].texture=MAZE_ASSASSINATION if assassination else MAZE_DAGGER;helper_portraits[i].show()
 		elif MOUNTAIN_ICONS.has(spell_id):
 			helper_portraits[i].material=TAUNT_ICON_MATERIAL if taunt_icon else null;helper_portraits[i].texture=MOUNTAIN_ICONS[spell_id];helper_portraits[i].show()
@@ -1009,7 +1019,7 @@ func sync():
 		elif shin_meditation:button.tooltip_text+="\n"+game.player.spell_loadout.Catalog.all()[game.player.spell_loadout.Catalog.MEDITATION].description
 		elif spell_id==game.player.spell_loadout.Catalog.GUARD_BREAK:button.tooltip_text+="\n"+spec.description
 		elif slot.size()==2 and slot[0]=="召喚穴熊":button.tooltip_text+="\n"+game.player.spell_loadout.Catalog.all()[game.player.spell_loadout.Catalog.BEARS].description
-		elif assassination:button.tooltip_text="1 · "+game.player.spell_loadout.Catalog.ASSASSINATION_NAME+"\n"+game.player.spell_loadout.Catalog.ASSASSINATION_DESCRIPTION
+		elif assassination:button.tooltip_text="%d · %s\n%s"%[i+1,loadout.Catalog.ASSASSINATION_NAME,loadout.Catalog.ASSASSINATION_DESCRIPTION]
 		elif blade_dance:button.tooltip_text="1 · "+game.player.spell_loadout.Catalog.BLADE_DANCE_NAME+"\n"+game.player.spell_loadout.Catalog.BLADE_DANCE_DESCRIPTION
 		elif recovery:button.tooltip_text=slot[0]+"\n"+game.player.spell_loadout.Catalog.all()[spell_id].description
 		if Roster.is_crossgate_fighter(game.player.character_id) and not slot.is_empty():
@@ -1021,10 +1031,20 @@ func sync():
 			elif shin_double_edge:spell_id=game.player.spell_loadout.Catalog.DOUBLE_EDGE
 			elif shin_two_birds:spell_id=native_id+"two-birds"
 			elif shin_counter:spell_id=game.player.spell_loadout.Catalog.COUNTER
-			elif assassination:spell_id=native_id+"assassination"
+			elif assassination:spell_id=native_id+"assassination" if Roster.has_crossgate_throws(game.player.character_id) else loadout.Catalog.ASSASSINATION
 			elif blade_dance:spell_id=native_id+"blade-dance"
 			elif kagerou:spell_id="kazi/kagerou"
 			var cost=game.player.spell_loadout.Catalog.mana_description(spell_id)
+			var upgrades:Dictionary=game.model.team_progression.skill_upgrade_bonuses
+			if not upgrades.is_empty():
+				var skill:String=preload("res://scripts/forest/balance_lab_values.gd").canonical_skill(spell_id)
+				if upgrades.has("mana:"+skill):
+					cost="Upgraded cost · %s MP"%String.num(game.player.skill_mana_cost(skill),3).trim_suffix(".0")
+					if kagerou:
+						var drain=game.player.lab_skill(skill,"mana_drain",game.player.spell_loadout.Catalog.KAGEROU_MANA_PER_SECOND)
+						cost+=" to activate · %s MP/s while active"%String.num(drain,3).trim_suffix(".0")
+				if upgrades.has("cooldown:"+skill):
+					button.tooltip_text+="\nUpgraded cooldown · %s s"%String.num(game.skill_upgrade_runtime_value("cooldown:"+skill),3).trim_suffix(".0")
 			if not cost.is_empty():button.tooltip_text+="\n"+cost
 			var skills=preload("res://scripts/spells/skill_balance.gd")
 			var detail=skills.summary(game.player,spell_id)
@@ -1052,7 +1072,7 @@ func sync():
 		team_level_label.tooltip_text="LV %d · MAX LEVEL"%progression.level
 	else:
 		team_level_label.tooltip_text="LV %d · %s / %d XP"%[progression.level,String.num(progression.experience(),1),progression.kills_required()]
-	team_level_label.tooltip_text+="\nEach level grants 20 maximum HP, 3% damage, 2 defense and 1 upgrade point. Press Q for Equipment and Upgrades."
+	team_level_label.tooltip_text+="\n"+progression.level_gain_hint+" Press Q for Equipment and Upgrades."
 	team_xp_bar.max_value=1.0;team_xp_bar.value=progression.progress()
 	shrine_health_dock.visible=not shrine.is_empty() and not is_instance_valid(overlay)
 	var text_=""
@@ -1099,7 +1119,13 @@ func show_overlay(title_: String,subtitle: String,resume_: bool):
 	if resume_:column.add_child(make_preparation_button("Resume",game.resume,440,true))
 	if resume_:
 		var settings=make_preparation_button("Settings",func():game.show_settings(true),440);settings.name="ForestPauseSettings";column.add_child(settings)
-	column.add_child(make_preparation_button("Restart",game.restart_area,440));column.add_child(make_preparation_button("Main menu",game.show_main_menu,440))
+	var lab:bool=not game.balance_lab_trial.is_empty()
+	column.add_child(make_preparation_button("Retry same setup" if lab else "Restart",game.restart_area,440))
+	if lab:column.add_child(make_preparation_button("Switch to "+("draft" if game.balance_lab_trial.stock else "stock")+" and retry",game.switch_balance_trial,440))
+	if lab:
+		column.add_child(make_preparation_button("Playtest log",func():
+			preload("res://scripts/forest/balance_lab_values.gd").show_trial_log(self),440))
+	column.add_child(make_preparation_button("Return to Balance Lab" if lab else "Main menu",game.show_main_menu,440))
 func close_overlay():
 	if is_instance_valid(overlay):overlay.queue_free()
 	overlay=null

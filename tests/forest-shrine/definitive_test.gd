@@ -16,10 +16,10 @@ func run():
 	change_scene_to_file("res://scenes/main.tscn");await settle()
 	var game=current_scene
 	check(game.has_method("begin_forest") and not game.playing,"Default launch opens the definitive Forest Shrine title")
-	check(game.find_child("ForestPlay",true,false)!=null,"Title offers Play Forest Shrine")
+	check(game.find_child("ForestEastGateSurvival",true,false)!=null and game.find_child("ForestPlay",true,false)==null,"Title offers East Gate Survival without retired slime waves")
 	for name_ in ["RogueSiegeButton","RogueBattleButton","ForestShrineButton"]:
 		check(game.find_child(name_,true,false)==null,"Historical mode choice is hidden: "+name_)
-	game.find_child("ForestPlay",true,false).pressed.emit();await settle()
+	game.begin_arena();await settle()
 	check(game.rogue_roster_open and game.menu.find_children("RogueFighter_*","Button",true,false).size()==12,"Play opens all twelve hero choices")
 	game.choose_rogue_character(7);await settle()
 	check(game.playing and game.model.phase=="preparing" and game.paused and game.player.character_id==7,"Fighter choice enters overhead preparation")
@@ -30,7 +30,7 @@ func run():
 	game.restart_area();await settle();game=current_scene
 	check(game.model.wave==0 and game.model.gold==1000000 and game.player.character_id==7 and game.player.active_ability.player.cooldowns.drink==0,"Retry keeps the fighter and resets the settlement and skills")
 	game.show_main_menu();await settle();game=current_scene
-	check(not game.playing and game.find_child("ForestPlay",true,false)!=null,"Return reaches the Forest Shrine title without legacy modes")
+	check(not game.playing and game.find_child("ForestEastGateSurvival",true,false)!=null,"Return reaches the Cross Gate title without legacy modes")
 	if "--visual" in OS.get_cmdline_user_args():
 		await capture("definitive-title")
 		game.begin_forest();await capture("definitive-roster")

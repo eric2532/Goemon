@@ -96,6 +96,7 @@ func receive(event:Dictionary):
   target.sync(row)
   ticket.pet_cast_reach=Pets.RANGED_REACH
   ticket.native_strike_fraction=1.0 if skill.punches() else event.amount
+  if ticket.has("element_hits"):skill.reset_element_hits()
   skill.native_contact+=1
   if id==Qi.MOON_ID:skill.release_moon(target)
   elif id==Qi.SPIRIT_ID:skill.release_spirit(target)
@@ -104,7 +105,7 @@ func receive(event:Dictionary):
  var enemy=sequence_target if is_instance_valid(sequence_target) and sequence_target.forest_id==int(event.target_id) else runtime.enemy_target(int(event.target_id))
  if not is_instance_valid(enemy):return
  if enemy.dead:
-  if enemy==sequence_target:
+  if id==Pets.Spells.BEE_FLURRY and enemy==sequence_target:
    var at=AttackChain.effect_anchor(enemy).position
    enemy.overkill_feedback(ticket)
    game.confirm_ally_impact(enemy,at,facing,0,false,character_id,false)
@@ -121,9 +122,6 @@ func receive(event:Dictionary):
   ticket.combo_hit_size=Skills.BASE_DIAMETER*Skills.factor(ticket,"size");ticket.combo_hit_shin=Skills.Levels.is_ex(ticket)
  enemy.take_hit(damage,facing,false,ticket)
  game.confirm_ally_impact(enemy,anchor.position,facing,0,false,character_id,false)
- if id==Pets.Spells.COMBO:
-  var center=enemy.global_position;center.y=AttackChain.aim_point(enemy,global_position+Vector3.UP).y
-  AttackChain.damage_splash(self,enemy,center,Skills.BASE_DIAMETER*.5*Skills.factor(ticket,"hit_area"),damage,ticket)
 func step(_delta:float):
  if native_handle==0:return
  var row=runtime.unit_state(native_handle)

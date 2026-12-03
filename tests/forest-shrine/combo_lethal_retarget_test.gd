@@ -1,12 +1,18 @@
 extends "res://scripts/recovered_goemon_gameplay_tests.gd"
 
 const Catalog=preload("res://scripts/spells/spell_catalog.gd")
-const OUT="res://build/Other Files/Combo Retarget/"
+const OUT="res://build/Other Files/Asset Toolkit/Combo Retarget/"
 const DT=1.0/60
 var driver
 var home=Vector3(-120,0,125)
 var impacts:Array[int]=[]
 var samples:Array[int]=[]
+
+func fresh(surge:bool=false):
+ super.fresh(surge)
+ game.player.mana=game.player.max_mana
+ # Isolate lethal retargeting from the enemy's ordinary dodge chance.
+ game.update_character_tuning(game.player.character_id,"accuracy",100)
 
 func advance(_delta:float):
  var started=Time.get_ticks_usec()
@@ -15,9 +21,9 @@ func advance(_delta:float):
  samples.append(Time.get_ticks_usec()-started)
 
 func press():
- var event=InputEventKey.new();event.physical_keycode=KEY_2;event.pressed=true
- game.player._unhandled_input(event)
- event.pressed=false;game.player._input(event)
+ var p=game.player
+ if p.spell_loadout.assignments(p.character_id).get("surge","")==Catalog.COMBO:tap("surge")
+ else:p.active_ability.start_combo()
 
 func bog_farther_search(shared:bool=false):
  var p=game.player;var army=game.army_runtime
@@ -51,7 +57,7 @@ func bog_farther_search(shared:bool=false):
     await physics_frame;await physics_frame
    impacts.clear();var kills:int=game.kills
    press()
-   check(kit.is_attacking() and is_equal_approx(kit.ticket.combo_splash_radius,5.4),"Bog %d preserves his %s slime-sized splash baseline"%[skin,"shared" if shared else "original"])
+   check(kit.is_attacking() and is_equal_approx(kit.ticket.combo_splash_radius,5.4),"Bog %d preserves his %s card explosion search radius"%[skin,"shared" if shared else "original"])
    var origins:Array[Vector3]=[]
    var seen_strikes=0
    var captured_next=false
@@ -115,6 +121,36 @@ func all_character_farther_search():
   check(not kit.is_attacking() and kit.combo_cooldown>0,"Fighter %d finishes with cooldown intact"%id)
   print("COMBO_ROSTER_PROGRESS fighter=",id," strikes=",kit.combo_strikes," impacts=",impacts," origin=",origin," velocity=",p.velocity)
 
+func target_dies_before_contact():
+ var p=game.player;var army=game.army_runtime
+ for during_charge in [true,false]:
+  for survivor in [true,false]:
+   p.select_character(Catalog.Roster.KAZI_ID);fresh();p.spell_loadout.interrupt()
+   army.clear();army.refresh_kits()
+   var kit=p.active_ability;kit.cancel(true);kit.clear_cooldowns()
+   p.position=home;p.velocity=Vector3.ZERO;p.impact_pause=0
+   await driver.advance(20,advance)
+   var targets:Array[int]=[]
+   for distance in ([4,10] if survivor else [4]):
+    var at=home+Vector3.LEFT*distance;at.y=game.model.surface_height(at.x,at.z)
+    var row=game.model.waves.spawn_enemy(0,at);row.hp=1;row.max_hp=1;targets.append(row.id)
+   army.import_arrivals();army.sync_targets();impacts.clear()
+   kit.start_combo()
+   check(kit.is_attacking(),"Begin combo before an external kill")
+   if not during_charge:
+    for frame in 180:
+     await driver.advance(1,advance)
+     if kit.clip!="6":break
+   var target=kit.combo_target
+   check(is_instance_valid(target) and not target.dead,"The external kill precedes the committed contact")
+   target.take_hit(1000000,Vector3.ZERO,false,{"accuracy":100.0})
+   check(target.dead,"Native death is immediate before combo contact")
+   for frame in 400:
+    await driver.advance(1,advance)
+    if not kit.is_attacking():break
+   check(impacts.size()==int(survivor) and (impacts.is_empty() or impacts[0]==targets[1]),"Combo skips a target killed %s and %s"%["during charge" if during_charge else "before contact","hits its living neighbor" if survivor else "ends without a phantom contact"])
+   check(not kit.is_attacking() and (not is_instance_valid(target) or target.sequence_users==0),"Interrupted targeting releases the defeated facade")
+
 func run():
  create_timer(300).timeout.connect(func():printerr("COMBO_RETARGET_TIMEOUT");quit(1))
  DirAccess.make_dir_recursive_absolute(OUT)
@@ -151,22 +187,23 @@ func run():
   impacts.clear();var kills:int=game.kills
   press()
   var kit=p.active_ability if id!=35 else p.spell_loadout.current.controller
-  check(kit.is_attacking(),"Fighter %d starts 連擊 through key 2"%id)
+  check(kit.is_attacking(),"Fighter %d starts its configured 連擊"%id)
   game.camera_rig.camera.global_position=home+Vector3(9,9,15)
   game.camera_rig.camera.look_at(home+Vector3.UP)
   var captured_next=false
   for frame in 650:
    await driver.advance(1,advance)
-   if not captured_next and impacts.size()>=2:
+   if not captured_next and kit.combo_strikes>=2:
     captured_next=true
     check(kit.is_attacking() and kit.combo_strikes>=2,"Fighter %d continues after its first lethal hit"%id)
     if DisplayServer.get_name()!="headless":
      game.forest_ui.sync();await RenderingServer.frame_post_draw
      check(root.get_texture().get_image().save_png(OUT+"fighter-%d-next-target.png"%id)==OK,"Captured fighter %d retargeting"%id)
    if not kit.is_attacking():break
-  var count_=7 if id in [Catalog.Roster.SHIN_ID,Catalog.Roster.BOG_ID] else 8
-  check(impacts.size()==count_ and impacts.all(func(target):return targets.has(target) and impacts.count(target)==1),"Fighter %d hits %d distinct targets despite every hit killing"%[id,count_])
-  check(game.kills-kills==count_,"Fighter %d delivers every native death exactly once"%id)
+  var count_=int(kit.skill_count(kit.SHIN_COMBO_LIMIT if kit.cast_model().fighter.get("weapon_skills",false) else kit.COMBO_LIMIT,kit.ticket))
+  check(kit.combo_contacts==count_ or targets.all(func(target):return army.enemy_target(target)==null or army.enemy_target(target).dead),"Fighter %d spends its %d normal contacts unless no living target remains"%[id,count_])
+  check(impacts.size()>=count_ and impacts.all(func(target):return targets.has(target) and impacts.count(target)==1),"Fighter %d normal cleave can defeat several targets per contact without hitting a corpse"%id)
+  check(game.kills-kills==impacts.size(),"Fighter %d delivers every native death exactly once"%id)
   check(not kit.is_attacking() and kit.combo_cooldown>0,"Fighter %d ends at its strike limit and keeps cooldown"%id)
   press()
   check(not kit.is_attacking(),"Fighter %d cannot bypass cooldown after kills"%id)
@@ -174,6 +211,7 @@ func run():
  await bog_farther_search()
  await bog_farther_search(true)
  await all_character_farther_search()
+ await target_dies_before_contact()
  samples.sort()
  print("COMBO_RETARGET_PLAYER_STEP_US p95=",samples[floori(samples.size()*.95)]," max=",samples.back())
  game.queue_free();paused=false;await frames(3)

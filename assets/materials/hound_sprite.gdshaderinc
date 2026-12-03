@@ -1,15 +1,20 @@
 uniform sampler2DArray pixels : filter_nearest, repeat_disable;
 uniform sampler2D frames : filter_nearest, repeat_disable;
 uniform sampler2D palette : source_color, filter_nearest, repeat_disable;
+uniform sampler2D page_indices : filter_nearest, repeat_disable;
+uniform bool remap_pages = false;
 uniform float enemy_size = 1.0;
 instance uniform bool use_world_pet_sizes = false;
 instance uniform float map_enemy_scale = 1.0;
 uniform bool companion_pet_sizes = false;
-uniform float pet_scales[617];
+uniform sampler2D pet_profiles : filter_nearest, repeat_disable;
+uniform float canonical_enemy_role_scale = 1.0;
 uniform float pixel_size;
 uniform int clip_rows;
 uniform int actions_per_skin = 6;
 uniform int guard_clip = 0;
+uniform int pet_guard_clip_offset = -1;
+uniform int pet_cast_clip_offset = -1;
 uniform bool has_snow_guards = false;
 uniform int snow_guard_skins[2];
 uniform int snow_guard_frames[16];
@@ -54,7 +59,7 @@ void vertex() {
  int state = packed_state % 256;
  guard_border = 0.0;
 #ifndef HOUND_AFTERIMAGE
- if (packed_state >= 256) guard_border = 1.0;
+ if ((packed_state / 256) % 2 == 1) guard_border = 1.0;
 #endif
  int clip = state % 8;
  int locked_direction = state / 16 - 1;
@@ -62,10 +67,17 @@ void vertex() {
   direction = locked_direction;
  }
  int source_clip = clip == 6 ? guard_clip : (clip == 7 ? (actions_per_skin == 8 ? 7 : 2) : clip);
- vec4 timing = frame_entry((skin * actions_per_skin + source_clip) * 8 + direction);
+ bool casting = packed_state >= 512;
+ int timing_row = (skin * actions_per_skin + source_clip) * 8 + direction;
+ if (clip == 6 && pet_guard_clip_offset >= 0) timing_row = pet_guard_clip_offset + skin * 8 + direction;
+ if (casting && pet_cast_clip_offset >= 0) timing_row = pet_cast_clip_offset + skin * 8 + direction;
+ vec4 timing = frame_entry(timing_row);
  float seconds = INSTANCE_CUSTOM.z;
- float elapsed = (clip < 2 || clip == 5) ? mod(seconds, timing.z) : clamp(seconds, 0.0, timing.z);
- int pose = int(min(floor(elapsed / timing.z * timing.y), timing.y - 1.0));
+ int pose = 0;
+ if (timing.z > 0.0 && timing.y > 1.0) {
+  float elapsed = (clip < 2 || clip == 5) ? mod(seconds, timing.z) : clamp(seconds, 0.0, timing.z);
+  pose = int(min(floor(elapsed / timing.z * timing.y), timing.y - 1.0));
+ }
  // 雪山 地獄妖犬's 46-frame bite repeats frames 6–21 before landing at 38.
  if (clip == 7 && timing.y == 46.0 && pose >= 22) {
   pose = 38 + (pose - 22) / 3;
@@ -78,11 +90,17 @@ void vertex() {
  atlas_rect = frame_entry(clip_rows + frame * 2);
  vec4 placement = frame_entry(clip_rows + frame * 2 + 1);
  atlas_rows = placement.zw;
+ if (remap_pages) atlas_rows.x = texelFetch(page_indices, ivec2(int(placement.z), 0), 0).r;
  reaction = vec2(float(state % 16 >= 8), state % 16 >= 8 ? max(0.0, INSTANCE_CUSTOM.w - seconds) : INSTANCE_CUSTOM.w);
  float ice_bits = fract(INSTANCE_CUSTOM.y);
  ice_coat = ice_bits > 0.1875 ? -(ice_bits - 0.25) * 8.0 : ice_bits * 8.0;
  vec2 source = placement.xy - guard_border + UV * (atlas_rect.zw + 2.0 * guard_border);
- float scale = (timing.w > 0.0 ? timing.w : pixel_size) * enemy_size * map_enemy_scale * ((use_world_pet_sizes || companion_pet_sizes) ? pet_scales[skin] : 1.0) * length(MODEL_MATRIX[1].xyz);
+ vec4 pet_profile = texelFetch(pet_profiles, ivec2(skin, 0), 0);
+ bool canonical_form = pet_profile.w > 0.5;
+ bool apply_pet_size = use_world_pet_sizes || companion_pet_sizes || canonical_form;
+ if (apply_pet_size) source += pet_profile.yz;
+ float role_scale = (canonical_form && map_enemy_scale != 1.0) ? canonical_enemy_role_scale : map_enemy_scale;
+ float scale = (timing.w > 0.0 ? timing.w : pixel_size) * enemy_size * role_scale * (apply_pet_size ? pet_profile.x : 1.0) * length(MODEL_MATRIX[1].xyz);
  vec3 world = MODEL_MATRIX[3].xyz + INV_VIEW_MATRIX[0].xyz * source.x * scale
    + INV_VIEW_MATRIX[1].xyz * (10.0 - source.y) * scale;
  POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(world, 1.0);

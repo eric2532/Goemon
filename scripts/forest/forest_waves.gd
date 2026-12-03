@@ -257,6 +257,7 @@ func slime_scheduled_total()->int:
 func slime_active_sides()->int:
 	return mini(4,(released_waves+1)/2)
 func countdown_text()->String:
+	if m.has_meta("east_gate_survival"):return m.get_meta("east_gate_survival").get_ref().countdown_text()
 	if crossgate_pet_test:
 		if m.phase=="preparing":return "SLIME SURVIVAL · 1 → 4 SIDES\nONE ARRIVAL EVERY 00:03"
 		var sides=slime_active_sides()
@@ -410,7 +411,12 @@ func invite_map_enemies():
 	if is_instance_valid(m.army_runtime) and m.army_runtime.game!=null:
 		m.army_runtime.game.toast("哈密瓜麵包 · All map enemies are coming for you!")
 
+func end_map_invite():
+	if not swarm_active:return
+	swarm_active=false;spawn_clock/=MAP_SWARM_RESPAWN_SCALE
+
 func enemy_defeated(enemy:Dictionary={}):
+	if m.has_meta("east_gate_survival"):return
 	if m.phase!="wave":return
 	if enemy.get("explore_patrol",false):
 		patrol_refills+=1
@@ -1283,8 +1289,11 @@ func spawn_regional_member(population:Script,zone:Dictionary,member:Array,point:
 	if (route or eastern and (zone.get("freyja_source",false) or zone.get("freyja_trial_source",false) or zone.get("wind_tower_source",false) or zone.get("source_party_contract",false))) and member.size()>3:
 		enemy.source_enemy=member[2];enemy.source_group=member[3]
 		if zone.get("freyja_trial_source",false) or zone.get("wind_tower_source",false) or zone.get("source_party_contract",false):
-			for original in population.data().groups[str(member[3])].source_members:
-				if str(original.enemy_id)==str(member[2]):enemy.enemy_name=original.name;break
+			var source_group:Dictionary=population.data().groups[str(member[3])]
+			var originals:Array=source_group.source_members if source_group.has("source_members")else source_group.details
+			for original:Dictionary in originals:
+				var enemy_id:Variant=original.enemy_id if original.has("enemy_id")else original.enemy
+				if str(enemy_id)==str(member[2]):enemy.enemy_name=original.name;break
 		if m.falan_floor in Prayer.FLOORS:
 			enemy.source_dungeon_config=301;enemy.source_dungeon_floor=Prayer.FLOORS.find(m.falan_floor)+1;enemy.source_encounter=15001
 		if member[2] in ["9067","9068"]:
@@ -1527,6 +1536,7 @@ func spawn_decree_row(row:Array,id:int):
 	return enemy
 
 func reinforce_decree(source_id:int):
+	if m.has_meta("east_gate_survival"):m.get_meta("east_gate_survival").get_ref().reinforce(source_id);return
 	if m.falan_floor!=Winter.Decree.GUARDIAN_FLOORS[0]:return
 	var boss:Dictionary=m.enemies.get(source_id,{})
 	if boss.is_empty() or not boss.get("boss",false) or boss.hp<=0:return
@@ -1542,6 +1552,7 @@ func reinforce_decree(source_id:int):
 	m.army_runtime.get_tree().set_meta(Winter.SLAIN,slain)
 
 func reinforce_falken(source_id:int,skin:int):
+	if m.has_meta("east_gate_survival"):m.get_meta("east_gate_survival").get_ref().reinforce(source_id,skin);return
 	if m.falan_floor!=Falken.ROOM or skin not in [1,2]:return
 	var boss:Dictionary=m.enemies.get(source_id,{})
 	if boss.is_empty() or boss.skin!=0 or boss.hp<=0:return
@@ -1557,6 +1568,8 @@ func reinforce_falken(source_id:int,skin:int):
 		m.army_runtime.presentation_events.append({"kind":"hound_summon","position":enemy.pos})
 
 func tick(delta:float,hero:Vector3):
+	if m.has_meta("east_gate_survival"):
+		m.get_meta("east_gate_survival").get_ref().tick(delta);return
 	if m.phase!="wave":return
 	if not explore_populated:populate_explore(hero)
 	if regional_population==East:

@@ -27,7 +27,7 @@ func unit_checks():
  p.reset();check(p.pet_stat_ranks.is_empty() and p.pet_experience.is_empty(),"A new run clears pet progression")
 
  for skin in Pets.COUNT:
-  var family=Pets.category(skin);var growth=Progression.new();var pet_key=Pets.key(skin)
+  var family=Pets.family(skin);var growth=Progression.new();var pet_key=Pets.key(skin)
   var matches=growth.pet_health_bonus(pet_key)==0 and growth.pet_damage_bonus(pet_key)==0
   var rewarded=0
   for level_ in [2,10,99]:

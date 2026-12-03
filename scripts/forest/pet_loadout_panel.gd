@@ -45,7 +45,7 @@ func _ready():
  var chosen=HBoxContainer.new();chosen.add_theme_constant_override("separation",8);column.add_child(chosen)
  for i in Pets.MAX_ACTIVE:
   var slot=card(Vector2(0,112),select_slot.bind(i));slot.name="PetSlot%d"%i;slot.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;slot.add_theme_constant_override("icon_max_width",48);slot.size_flags_horizontal=Control.SIZE_EXPAND_FILL;chosen.add_child(slot);slots.append(slot)
- var filters=HBoxContainer.new();column.add_child(filters);filters.add_child(label("Pet family",16))
+ var filters=HBoxContainer.new();column.add_child(filters);filters.add_child(label("Pet race",16))
  category_picker=OptionButton.new();category_picker.custom_minimum_size.y=36;category_picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL;filters.add_child(category_picker)
  for group in Pets.categories():category_picker.add_item(group)
  category_picker.item_selected.connect(func(index):filter(category_picker.get_item_text(index)))
@@ -95,7 +95,7 @@ func refresh():
   cards[i].text=name_+("\n✓ Slot %d"%(equipped+1) if equipped>=0 else "")
   cards[i].tooltip_text=name_+("\nEquipped · Slot %d"%(equipped+1) if equipped>=0 else "")
   cards[i].accessibility_name=cards[i].tooltip_text
-  cards[i].visible=Pets.listed(i) and (category=="All" or Pets.category(i)==category or (category=="Aura & effects" and Pets.effect(i)))
+  cards[i].visible=Pets.listed(i) and (category=="All" or Pets.category(i)==category or (category in Pets.ACQUISITION_FILTERS and Pets.family(i)==category) or (category=="Aura & effects" and Pets.effect(i)))
  category_picker.select(Pets.categories().find(category))
 func toggle(index:int):
  if embedded and not is_visible_in_tree():return

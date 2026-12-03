@@ -159,6 +159,7 @@ func run():
  check(shots.size()==25 and pool.misses==0,"A pet applies +24 saved orbs to its level-one quota: %d launches, no pool misses"%shots.size())
  check(shots.all(func(shot):return shot.start_delay>=0.0 and shot.start_delay<=.05 and is_equal_approx(shot.visual.scale.x*Qi.Shot.DIAMETER,shot.effect_height*shot.skill_factor("size")*.3)),"A pet's complete 40% smaller Qi volley starts within 50 ms")
  game.reset_skill_balance("kazi/qigong")
+ game.update_character_tuning(34,"accuracy",100)
  for limit in [8,3]:
   await equip_pack([0],[[Pets.Spells.COMBO,"",""]])
   game.update_skill_balance(Pets.Spells.COMBO,"count",limit)
@@ -171,10 +172,10 @@ func run():
    for event in army.event_log:
     if event.kind=="pet_skill_started" and int(event.action_index)==2:
      var victim:Dictionary=game.model.enemies.get(int(event.target_id),{})
-     if not victim.is_empty() and victim.hp>1:army.apply_hit(army.handles[int(event.target_id)],{"amount":victim.hp-1.0})
+     if not victim.is_empty() and victim.hp>1:army.apply_hit(army.handles[int(event.target_id)],{"amount":victim.hp-1.0,"accuracy":100.0})
    var contacts=army.event_log.filter(func(event):return event.kind=="pet_skill_contact" and event.source_id==army.HOUND_ID)
-   if contacts.size()>=hops*Pets.attack_pattern(0).contacts.size():break
-  check(army.event_log.filter(func(event):return event.kind=="death" and event.team==0).size()==1,"Pet combo keeps %d level-plus-tuning hops on one defeated target"%hops)
+   if contacts.size()>=hops:break
+  check(army.event_log.filter(func(event):return event.kind=="death" and event.team==0).size()==hops,"Pet combo spends its %d level-plus-tuning hops on living targets"%hops)
   var still=army.unit_state(combo_handle).position
   army.order_hounds(army.HoundOrder.HOLD)
   for tick in 120:advance()

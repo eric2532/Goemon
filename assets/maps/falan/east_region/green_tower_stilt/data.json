@@ -1,0 +1,7436 @@
+{
+  "status": "Prepared measured northern green-tower family; no runtime enrollment yet.",
+  "source": 43500,
+  "graphic": 1233287,
+  "source_raw_sha256": "1f5e12aec4d034409b4a24d86ffb783bc8aeb31873941d2105c4cb8bd6adab16",
+  "source_walk_sha256": "30d36d44305b8048d553686c126b5180ee74212d900a9d60634d6ffe36761ad7",
+  "source_contract_sha256": "dd722c0aa53bc653bd509064990431317fa59b0b98f08953080fd544506449b9",
+  "source_foreground_rgba_sha256": "d02a2ac17b919cfd3218b68186c54bb3a78efa94858ff7c4bcdbac7de317cc2e",
+  "crop": [
+    291,
+    319,
+    619,
+    768
+  ],
+  "size": [
+    328,
+    449
+  ],
+  "origin": [
+    -109,
+    -331
+  ],
+  "main_red_native_pixel_offset": [
+    -2,
+    -49
+  ],
+  "measured_main_piling_bases_native": [
+    [
+      352,
+      704
+    ],
+    [
+      442,
+      763
+    ]
+  ],
+  "modules": [
+    {
+      "role": "observed left roof lobe",
+      "base": [
+        57,
+        215
+      ],
+      "level_pixels": 146,
+      "height_pixels": 76,
+      "diameter": 131,
+      "material": "leaf_roof_red",
+      "profile": [
+        [
+          0,
+          0.9
+        ],
+        [
+          0.1,
+          1
+        ],
+        [
+          0.32,
+          0.91
+        ],
+        [
+          0.58,
+          0.7
+        ],
+        [
+          0.82,
+          0.4
+        ],
+        [
+          1,
+          0.045
+        ]
+      ]
+    },
+    {
+      "role": "observed left roof lobe",
+      "base": [
+        100,
+        266
+      ],
+      "level_pixels": 146,
+      "height_pixels": 76,
+      "diameter": 131,
+      "material": "leaf_roof_red",
+      "profile": [
+        [
+          0,
+          0.9
+        ],
+        [
+          0.1,
+          1
+        ],
+        [
+          0.32,
+          0.91
+        ],
+        [
+          0.58,
+          0.7
+        ],
+        [
+          0.82,
+          0.4
+        ],
+        [
+          1,
+          0.045
+        ]
+      ]
+    },
+    {
+      "role": "observed rear turret timber wall",
+      "base": [
+        281,
+        226
+      ],
+      "level_pixels": 75,
+      "height_pixels": 110,
+      "diameter": 80,
+      "material": "timber",
+      "profile": [
+        [
+          0,
+          1
+        ],
+        [
+          0.06,
+          1.03
+        ],
+        [
+          0.92,
+          1
+        ],
+        [
+          1,
+          1.06
+        ]
+      ]
+    },
+    {
+      "role": "observed green rear turret roof",
+      "base": [
+        281,
+        116
+      ],
+      "level_pixels": 185,
+      "height_pixels": 110,
+      "diameter": 110,
+      "material": "leaf_roof_green",
+      "profile": [
+        [
+          0,
+          1
+        ],
+        [
+          0.1,
+          1.04
+        ],
+        [
+          0.36,
+          0.9
+        ],
+        [
+          0.62,
+          0.64
+        ],
+        [
+          0.87,
+          0.32
+        ],
+        [
+          1,
+          0.06
+        ]
+      ]
+    },
+    {
+      "role": "inferred hidden turret support",
+      "base": [
+        281,
+        301
+      ],
+      "level_pixels": 0,
+      "height_pixels": 75,
+      "diameter": 22,
+      "material": "timber",
+      "tiled_front": true,
+      "profile": [
+        [
+          0,
+          0.8
+        ],
+        [
+          0.12,
+          1
+        ],
+        [
+          0.3,
+          0.65
+        ],
+        [
+          0.9,
+          0.65
+        ],
+        [
+          1,
+          0.9
+        ]
+      ]
+    }
+  ],
+  "houses": [
+    {
+      "cell": [
+        44,
+        82
+      ],
+      "native_graphic": 33287,
+      "graphic": 1233287,
+      "rgba_sha256": "d02a2ac17b919cfd3218b68186c54bb3a78efa94858ff7c4bcdbac7de317cc2e"
+    },
+    {
+      "cell": [
+        90,
+        82
+      ],
+      "native_graphic": 33287,
+      "graphic": 1233287,
+      "rgba_sha256": "d02a2ac17b919cfd3218b68186c54bb3a78efa94858ff7c4bcdbac7de317cc2e"
+    },
+    {
+      "cell": [
+        90,
+        143
+      ],
+      "native_graphic": 33287,
+      "graphic": 1233287,
+      "rgba_sha256": "d02a2ac17b919cfd3218b68186c54bb3a78efa94858ff7c4bcdbac7de317cc2e"
+    }
+  ],
+  "backgrounds": [
+    {
+      "layer": 0,
+      "cell": [
+        44,
+        78
+      ],
+      "native_graphic": 25735,
+      "graphic": 1225735,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f493c9a9063587d5573eeca6043483c9907f3af0f437bf68902d5ac4c87dc53c",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 15644,
+      "rect": [
+        2,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 44,
+      "derivative_rgba_sha256": "4d2b8fc6e3e9f0e404515b3a3f53b137252ff4a28ba1444e74711eeaec723e91",
+      "water_reference": {
+        "cell": [
+          43,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        45,
+        78
+      ],
+      "native_graphic": 25736,
+      "graphic": 1225736,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "61260330024b4d4d30b3c0037b4d4d98c1b369b51a081a8905de9a7a33bf8d2b",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 15645,
+      "rect": [
+        70,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 382,
+      "derivative_rgba_sha256": "23a299cbbb81ecabaa8e97bd4b13c4effa4a6b901b8ddb97680bf6ce7fbdf95c",
+      "water_reference": {
+        "cell": [
+          43,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        78
+      ],
+      "native_graphic": 25737,
+      "graphic": 1225737,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "12214e7b443730fc9edb3e0f68c02ce1d9768d516545d8727b43197f70433e47",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 15646,
+      "rect": [
+        138,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1527,
+      "derivative_rgba_sha256": "91d221dfd45fee71c492a773f6a1b05c5f70dfbc7e4dc384e9b7db39b9cd74be",
+      "water_reference": {
+        "cell": [
+          48,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        47,
+        78
+      ],
+      "native_graphic": 25738,
+      "graphic": 1225738,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "0dd2c9309ba272bf8d685404c84dd0b6b5393df64f586e7b57513006eef29f40",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 15647,
+      "rect": [
+        206,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "e7e5d9b33aaf3346996df1ceb39607af152feaf5876340b3570e0f05fd97d451",
+      "water_reference": {
+        "cell": [
+          48,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        44,
+        79
+      ],
+      "native_graphic": 25740,
+      "graphic": 1225740,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "37a27b6883e052373102c08576489bd2100da4680d73945883cb0d03577e99ab",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 15844,
+      "rect": [
+        274,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 666,
+      "derivative_rgba_sha256": "323610e94be3f2f7444db0391701737f95dd4201b43493012dcf47ce2c2fdbd1",
+      "water_reference": {
+        "cell": [
+          44,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        45,
+        79
+      ],
+      "native_graphic": 25741,
+      "graphic": 1225741,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "5298431c4c439e2bc1305e5bf84862e8fef4fe6447f2cfb821f308bcaca3b22a",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 15845,
+      "rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1464,
+      "derivative_rgba_sha256": "cefaadbe93136eef247992e721ad7452d31c1f3ca6174e22ebc5867c72c01e00",
+      "water_reference": {
+        "cell": [
+          44,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        79
+      ],
+      "native_graphic": 25742,
+      "graphic": 1225742,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "31c7e2db64351d8542867e6618a43d7a48c0bffda31f7b9ea0e25eb58adab797",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 15846,
+      "rect": [
+        410,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "35058ea80e5d46125625833616be3c8bbc8e2a8d44ffbcacaa3701e6de641d05",
+      "water_reference": {
+        "cell": [
+          48,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        47,
+        79
+      ],
+      "native_graphic": 25743,
+      "graphic": 1225743,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "657954576316f6c494661242963b4dafa05faeac8a93c06e13dc95341e059eee",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 15847,
+      "rect": [
+        478,
+        2,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        2,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "3f037022621017db4b0e362f38d1b3c1fc4927db69bed412e6a8b6498d8437fb",
+      "water_reference": {
+        "cell": [
+          48,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        48,
+        79
+      ],
+      "native_graphic": 25744,
+      "graphic": 1225744,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "4b11eacf0efcdb5d247a78eba93edcf0c28859436771a047be1dc669152769b8",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 15848,
+      "rect": [
+        2,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "114b8f80893351a4bfe2d8007e0c85afd52b9debec48c97ae2b10d3deb0a14e5",
+      "water_reference": {
+        "cell": [
+          48,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        45,
+        80
+      ],
+      "native_graphic": 25747,
+      "graphic": 1225747,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8f2284dbe78deb0fca1f6ffd751ebb0e0f7e12aaa102dd6d81a337246566fc9f",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16045,
+      "rect": [
+        70,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "e4b56f3962b91eae90bae77cafc58eb9440779a856755892e0af9efcc71281c4",
+      "water_reference": {
+        "cell": [
+          44,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        80
+      ],
+      "native_graphic": 25748,
+      "graphic": 1225748,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "d94b6cedf921382b5ad0f0536925ad2f9255de1a6758c640491fd0219c6b5fe0",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16046,
+      "rect": [
+        138,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "c5e53a97b1ec199a82d2f44063f1e0c3d85baf0c17a62012edcf39d23c77460c",
+      "water_reference": {
+        "cell": [
+          44,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        47,
+        80
+      ],
+      "native_graphic": 25749,
+      "graphic": 1225749,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "94693a26320fa62dd399362d27226396d8e97ce445aec3d0026b82ff47a0a441",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16047,
+      "rect": [
+        206,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "2deabe943b198d47c4794260d6c5304cdc38c34feec9671644d9af8902472bfb",
+      "water_reference": {
+        "cell": [
+          48,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        48,
+        80
+      ],
+      "native_graphic": 25750,
+      "graphic": 1225750,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2e4db8f2dd5af796a5817efe5929affb03292714c76f38041f470fe6055abcd1",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16048,
+      "rect": [
+        274,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "b22bd0f87a3d2c5bdc027bc00f1b35ec22ef067c1467bf7e58727cd4510f9d1b",
+      "water_reference": {
+        "cell": [
+          49,
+          79
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        49,
+        80
+      ],
+      "native_graphic": 25751,
+      "graphic": 1225751,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "60573eae77013c4dd36b258af661d8a0ec964d7c62cf0bd3fbc88003e0a121e5",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16049,
+      "rect": [
+        342,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "ced58bce4e54d7e5eb316dc86163b7e655ba0ca6bdfb55530903f0da3b5ae480",
+      "water_reference": {
+        "cell": [
+          49,
+          79
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        43,
+        81
+      ],
+      "native_graphic": 25745,
+      "graphic": 1225745,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "07f30e9e8a04a5a2b962d934ac0f9dac25c84e3112c665179c4b1cfe629b464f",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16243,
+      "rect": [
+        410,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 410,
+      "derivative_rgba_sha256": "a2a0abb1aa315a11df6c1e27a7771f374b6d2c8719e52e92f312d805ee497669",
+      "water_reference": {
+        "cell": [
+          43,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        44,
+        81
+      ],
+      "native_graphic": 25746,
+      "graphic": 1225746,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8a03ac256decf7ef63be99770b829ddd158d5343dd0d3131709778824a8d33f6",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16244,
+      "rect": [
+        478,
+        53,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        53,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1168,
+      "derivative_rgba_sha256": "f146dbe5d5fd1811f16702a67bfbe9a1edcc0f1f81b93dac719409cfe3ad7911",
+      "water_reference": {
+        "cell": [
+          44,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        45,
+        81
+      ],
+      "native_graphic": 25747,
+      "graphic": 1225747,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8f2284dbe78deb0fca1f6ffd751ebb0e0f7e12aaa102dd6d81a337246566fc9f",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16245,
+      "rect": [
+        2,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "e4b56f3962b91eae90bae77cafc58eb9440779a856755892e0af9efcc71281c4",
+      "water_reference": {
+        "cell": [
+          44,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        81
+      ],
+      "native_graphic": 25748,
+      "graphic": 1225748,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "d94b6cedf921382b5ad0f0536925ad2f9255de1a6758c640491fd0219c6b5fe0",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16246,
+      "rect": [
+        70,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "c5e53a97b1ec199a82d2f44063f1e0c3d85baf0c17a62012edcf39d23c77460c",
+      "water_reference": {
+        "cell": [
+          44,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        47,
+        81
+      ],
+      "native_graphic": 25749,
+      "graphic": 1225749,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "94693a26320fa62dd399362d27226396d8e97ce445aec3d0026b82ff47a0a441",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16247,
+      "rect": [
+        138,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "2deabe943b198d47c4794260d6c5304cdc38c34feec9671644d9af8902472bfb",
+      "water_reference": {
+        "cell": [
+          49,
+          79
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        48,
+        81
+      ],
+      "native_graphic": 25750,
+      "graphic": 1225750,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2e4db8f2dd5af796a5817efe5929affb03292714c76f38041f470fe6055abcd1",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16248,
+      "rect": [
+        206,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "b22bd0f87a3d2c5bdc027bc00f1b35ec22ef067c1467bf7e58727cd4510f9d1b",
+      "water_reference": {
+        "cell": [
+          50,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        49,
+        81
+      ],
+      "native_graphic": 25751,
+      "graphic": 1225751,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "60573eae77013c4dd36b258af661d8a0ec964d7c62cf0bd3fbc88003e0a121e5",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16249,
+      "rect": [
+        274,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "ced58bce4e54d7e5eb316dc86163b7e655ba0ca6bdfb55530903f0da3b5ae480",
+      "water_reference": {
+        "cell": [
+          50,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        42,
+        82
+      ],
+      "native_graphic": 25752,
+      "graphic": 1225752,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "7b3b72e4f1499c59fb01cab7318e5d5c824a32e22f4c482d50fc534ccce14e06",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16442,
+      "rect": [
+        342,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 480,
+      "derivative_rgba_sha256": "0263f4b73c15453a5318dcc4edf420117d0d86df6abd9181c4f35e76ababde83",
+      "water_reference": {
+        "cell": [
+          42,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        43,
+        82
+      ],
+      "native_graphic": 25753,
+      "graphic": 1225753,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "ecfca52a5f2bb43b5ae2109dc640413f6be03e4820129658820b45224fd48559",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16443,
+      "rect": [
+        410,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 792,
+      "derivative_rgba_sha256": "630966a050625f310f3bb5aca6e4b7ad050fcfbdbd71db001836de2f52df27b0",
+      "water_reference": {
+        "cell": [
+          42,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        44,
+        82
+      ],
+      "native_graphic": 25754,
+      "graphic": 1225754,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f6b50e954aaf0f367f7ec3b41373cd16779b3882e7b24693219d5530238da1d4",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16444,
+      "rect": [
+        478,
+        104,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        104,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "cb5a81a952787ed4fc6113700f30576de0e6ef60733a9d0f0e20f0068a36f132",
+      "water_reference": {
+        "cell": [
+          44,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        45,
+        82
+      ],
+      "native_graphic": 25755,
+      "graphic": 1225755,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "11f895fb7d49309f677a6ed29504cdf5f9949741ef834a1ed507f184bedf7816",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16445,
+      "rect": [
+        2,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "3056ffd3c517249061b64b4c142f8f12742b94184f9e7c1add4fb47e3183d2d2",
+      "water_reference": {
+        "cell": [
+          44,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        82
+      ],
+      "native_graphic": 25756,
+      "graphic": 1225756,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "63c0454e7c5ccf96d25e6d768e670468375d684bbe95549b0eca21ac1fd721f4",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16446,
+      "rect": [
+        70,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "ec5a71f1c2326aa0d2497fcb22a4af670527a2878c7236701c76cb3b07584d1c",
+      "water_reference": {
+        "cell": [
+          44,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        47,
+        82
+      ],
+      "native_graphic": 25757,
+      "graphic": 1225757,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "68c37143fe49ff24a021b05735283b1c2e1a1ae0dc1805c9349d11dcf2a098fc",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16447,
+      "rect": [
+        138,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "3e992a4e997902499199806fc76071ed6ea2fd65f639e3fdfaa054d9a1c7b001",
+      "water_reference": {
+        "cell": [
+          50,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        48,
+        82
+      ],
+      "native_graphic": 25758,
+      "graphic": 1225758,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "829adbd7d340d53c728d6f41bf99321d24e7700339dc45b54ee9da7c0ab56709",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16448,
+      "rect": [
+        206,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "4c4f6823b6641ce3f3a7ba26f66cc28db43ed975dd014563dfd3f5cd29e491bb",
+      "water_reference": {
+        "cell": [
+          50,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        49,
+        82
+      ],
+      "native_graphic": 25759,
+      "graphic": 1225759,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "894b5708aca962db8f264f593edfb58297fb0e2d601de32e4743cc308cbc4580",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16449,
+      "rect": [
+        274,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "8e01bc591c4a8f30c4c725d14042957df1616a00f48dce73ed2314b4711d5695",
+      "water_reference": {
+        "cell": [
+          50,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        50,
+        82
+      ],
+      "native_graphic": 25760,
+      "graphic": 1225760,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c0e9ae5a215bfda752035aecf4de3a7a223755f7e07eefa1f694f5a9faa15830",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16450,
+      "rect": [
+        342,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1412,
+      "derivative_rgba_sha256": "c62f4f147e8c6d624a2273c903bae8ed9264144c40f51c158264bd50b01860a0",
+      "water_reference": {
+        "cell": [
+          50,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        51,
+        82
+      ],
+      "native_graphic": 25761,
+      "graphic": 1225761,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "fa7247f0c26e699db7b3669b9d665b4768dfa09b98aac30d6f1f573cb5c3a4b8",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16451,
+      "rect": [
+        410,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 381,
+      "derivative_rgba_sha256": "dc372e063bb6a8cb66e89f2fc9aeeae56674f10c255ac7eb7e12a5007e99d7cc",
+      "water_reference": {
+        "cell": [
+          51,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        42,
+        83
+      ],
+      "native_graphic": 25762,
+      "graphic": 1225762,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c8e6bc6c99826b5c199eed0bcb3e6016eeac7972e447c70344d11f183c200218",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16642,
+      "rect": [
+        478,
+        155,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        155,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 31,
+      "derivative_rgba_sha256": "207a26173bb78d8ab4e2c2b8c4ff929111e62c9bb10fbc86c1e700bb30287dd9",
+      "water_reference": {
+        "cell": [
+          41,
+          83
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        43,
+        83
+      ],
+      "native_graphic": 25763,
+      "graphic": 1225763,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c27338bf7c974ac3d030e91c68a4430adb174cd624ae81d5867e8e3f15b3e666",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16643,
+      "rect": [
+        2,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 242,
+      "derivative_rgba_sha256": "fe511bb28bb0737f3fab590ff575fa409c43c857b27d6be531bf79fcbdda7e9f",
+      "water_reference": {
+        "cell": [
+          41,
+          83
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        44,
+        83
+      ],
+      "native_graphic": 25764,
+      "graphic": 1225764,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "6c6eae20645b4efe59749b94e0c772db88be80f3c2e040ca2427b850f0d0a860",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16644,
+      "rect": [
+        70,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "9c2fcf5c4c8db4295eed9ce0e5ab4d88b059eded27ec46f90e7c8170c87571dc",
+      "water_reference": {
+        "cell": [
+          42,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        45,
+        83
+      ],
+      "native_graphic": 25765,
+      "graphic": 1225765,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8a5619de68066c3ee03d78c3c3179818040e01ebc447efe5964ea38a1dd5047d",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16645,
+      "rect": [
+        138,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "d77949c11711f06dcdf9a67357f756705b7964fcea2e43008a42e0da73c25296",
+      "water_reference": {
+        "cell": [
+          44,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        83
+      ],
+      "native_graphic": 25766,
+      "graphic": 1225766,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "404b862662d706c889eef7345eed37e40cc200b0e5e81f39ce6ae4b16310b661",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16646,
+      "rect": [
+        206,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "0fc4c56cbc0800fec2465a1af0d6aa3b47342bd1ae3717ed3d5b9ae902144a62",
+      "water_reference": {
+        "cell": [
+          47,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        47,
+        83
+      ],
+      "native_graphic": 25767,
+      "graphic": 1225767,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8bc99a92323efe84ff801584bcfdd3dee3e4ad9bbad19495253d6beee03dcc67",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16647,
+      "rect": [
+        274,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "b07702497351fa696fdf3905bec114595444be8019dd71aa7e231fcfb1c57820",
+      "water_reference": {
+        "cell": [
+          49,
+          85
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        48,
+        83
+      ],
+      "native_graphic": 25768,
+      "graphic": 1225768,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "6907e3bdde771125aa3ece700bd7e3ca48c0e76e51ebe19ff1a49e5d711d5495",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16648,
+      "rect": [
+        342,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "542a37fbefaf485c0fce255d85e3afc4570aae26a43a056e3996e67f8251f0b0",
+      "water_reference": {
+        "cell": [
+          50,
+          84
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        49,
+        83
+      ],
+      "native_graphic": 25769,
+      "graphic": 1225769,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2edefc1a12e3200a347eb3152c4995418ad6e6a6d37f1d5fa9dc4fb7d09e07c0",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16649,
+      "rect": [
+        410,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1365,
+      "derivative_rgba_sha256": "882bbd3d0d90844ac7647e02dfdd80ede90abe97783c9d4cb74a7a848d2c19f2",
+      "water_reference": {
+        "cell": [
+          50,
+          84
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        50,
+        83
+      ],
+      "native_graphic": 25770,
+      "graphic": 1225770,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "25a63e62c633149dcdb3e816dc472c4ca33462ee0e4b5c4df053d02ca8d97159",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16650,
+      "rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        206,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 174,
+      "derivative_rgba_sha256": "e68e2ee0198d83b9c883e27bbbcf6d4022b965a6920f1de2302a6df7594e6442",
+      "water_reference": {
+        "cell": [
+          51,
+          83
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        43,
+        84
+      ],
+      "native_graphic": 25772,
+      "graphic": 1225772,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "1efd65e9e337c2ba9e9bbdc070727896f416e465b9ebba157ed8fd65e6aef7c3",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16843,
+      "rect": [
+        2,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 592,
+      "derivative_rgba_sha256": "5a3de7862c516a5ee549a11ddb0b3bc69bffdacc932a2c64ef91f4adb42a944f",
+      "water_reference": {
+        "cell": [
+          41,
+          84
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        44,
+        84
+      ],
+      "native_graphic": 25773,
+      "graphic": 1225773,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "787329c03e14fe001633e6383f6346f47d5227df7b1be81bb7ac078ef1e68d95",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16844,
+      "rect": [
+        70,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1311,
+      "derivative_rgba_sha256": "bc043547d6e051e494fca92ded35af62dcd9cdea552dd19d3100c3d3fe14d0ae",
+      "water_reference": {
+        "cell": [
+          41,
+          84
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        45,
+        84
+      ],
+      "native_graphic": 25774,
+      "graphic": 1225774,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "03913a495a6ab0f81c2e08e60199ad5d500b4c3b6774659df163505771d23931",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16845,
+      "rect": [
+        138,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "44b7f6ce211cc929736e1fc0072a9363363a08aca851f226095673575728d1f8",
+      "water_reference": {
+        "cell": [
+          47,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        84
+      ],
+      "native_graphic": 25775,
+      "graphic": 1225775,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "1eb4d06f254320fa524fde62677391044e214293f9202a0af7a28559933f12c1",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16846,
+      "rect": [
+        206,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "545658e615d96dee1fb2558991d3f8615f64fd128d0ba99e75fff8213b6551ef",
+      "water_reference": {
+        "cell": [
+          47,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        47,
+        84
+      ],
+      "native_graphic": 25776,
+      "graphic": 1225776,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "7b49b191e7e9b1df4cd7d2774962bd0838767972aaa2ea5d0f31823f727d14c3",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16847,
+      "rect": [
+        274,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "9cd8847f58cca3f8d451d524e5853c9fce65cc00336f0527fb003e468791274b",
+      "water_reference": {
+        "cell": [
+          47,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        48,
+        84
+      ],
+      "native_graphic": 25777,
+      "graphic": 1225777,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "b85aae910de7818b14c6812e677454fc59c194b02b24ce63a61fe2b9e415c280",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16848,
+      "rect": [
+        342,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1281,
+      "derivative_rgba_sha256": "2d1480e1f1952a88703ec029284e909e62ac6b74dd0529898d474558510c570b",
+      "water_reference": {
+        "cell": [
+          49,
+          85
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        49,
+        84
+      ],
+      "native_graphic": 25778,
+      "graphic": 1225778,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "df2fd11bbea9bec7417c2bd842343018f3de7e8d21be459350b78b1c650123cb",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 16849,
+      "rect": [
+        410,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 301,
+      "derivative_rgba_sha256": "5bf0f2caeb2724fb0bb24b5fac2abced1c4b9b79abe33bbdcd5618dac0a00306",
+      "water_reference": {
+        "cell": [
+          50,
+          84
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        42,
+        85
+      ],
+      "native_graphic": 25779,
+      "graphic": 1225779,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "25aa956343544ad93d63bca7e2dff252e249d1ffd5d14fb2340cf0d8eea6a9ab",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 17042,
+      "rect": [
+        478,
+        257,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        257,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 280,
+      "derivative_rgba_sha256": "ef248b2eb698ccd707fbd869dcdd87f8da00e19455e586aeb0047ead1fad894d",
+      "water_reference": {
+        "cell": [
+          41,
+          85
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        43,
+        85
+      ],
+      "native_graphic": 25780,
+      "graphic": 1225780,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "cc0334b57aebd0e72819da8c35d595d5a0bf4a5c622bedaa1041ea33b65195ac",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 17043,
+      "rect": [
+        2,
+        308,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 443,
+      "derivative_rgba_sha256": "eefdeb55ac513d2a9ddf3b774eb2e24387ba095add390a33f9df0c070e5fd661",
+      "water_reference": {
+        "cell": [
+          41,
+          85
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        44,
+        85
+      ],
+      "native_graphic": 25781,
+      "graphic": 1225781,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9f74c6e3876fe1983bd9a6a3a5c43144b8bdda7076856e296eae6f65171971a8",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 17044,
+      "rect": [
+        70,
+        308,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 303,
+      "derivative_rgba_sha256": "16014107dd1c09bf4b86dd14e303971ec3953734285c588a2bf2a2b3c34ae045",
+      "water_reference": {
+        "cell": [
+          42,
+          87
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        45,
+        85
+      ],
+      "native_graphic": 25782,
+      "graphic": 1225782,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "b742f087cf7f317d28519e16df2e0c89f5a785c2abc5f56e63ecc69c689c7070",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 17045,
+      "rect": [
+        138,
+        308,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1131,
+      "derivative_rgba_sha256": "43238a7c8f561591e62e827b63e3f29bf6dd0ae54a473fe4fb1927d440485598",
+      "water_reference": {
+        "cell": [
+          47,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        85
+      ],
+      "native_graphic": 25783,
+      "graphic": 1225783,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9c13a38795552434e9f5abe7f83fac4c86b27490ab3a338a6fcede369a55b0fe",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 17046,
+      "rect": [
+        206,
+        308,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1495,
+      "derivative_rgba_sha256": "f6f140004101f2a257d661dd8c6ea7223a2a68ab940dc31433201e342e519ed3",
+      "water_reference": {
+        "cell": [
+          47,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        47,
+        85
+      ],
+      "native_graphic": 25784,
+      "graphic": 1225784,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "df40352db23b5c8c00598c75a101140a53dac472ff11e090c533efb9068e50e9",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 17047,
+      "rect": [
+        274,
+        308,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 531,
+      "derivative_rgba_sha256": "3fdf4a1e778432e1afceba2aadf6c19bfbf9f3f237463eb8e6a18cf94d6e6fc2",
+      "water_reference": {
+        "cell": [
+          47,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        48,
+        85
+      ],
+      "native_graphic": 25785,
+      "graphic": 1225785,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "65832d1f1bae15d7b17d808bbc1f39f451f67a41ed7a72c6d1e4a16a63f77c63",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 17048,
+      "rect": [
+        342,
+        308,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 333,
+      "derivative_rgba_sha256": "a1ae3db7e93e0a1e7912d2909e2064536edea3546d42a8629b9f7bea272440b7",
+      "water_reference": {
+        "cell": [
+          49,
+          85
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        44,
+        86
+      ],
+      "native_graphic": 25788,
+      "graphic": 1225788,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "145f1474e644e2519ca22b7019c1795450318fb88d13f9534f6ce65e40532828",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 17244,
+      "rect": [
+        410,
+        308,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 4,
+      "derivative_rgba_sha256": "60e91cbfee1dc53d1d2e14e2cd5e92193804ff627e08c175e6298722e345b6b7",
+      "water_reference": {
+        "cell": [
+          42,
+          87
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        45,
+        86
+      ],
+      "native_graphic": 25789,
+      "graphic": 1225789,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a08129d38c5978b7d44af0b5e8d4ae3ad7a07ba61af0ef6cf8656b041bcffa34",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 17245,
+      "rect": [
+        478,
+        308,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        308,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1335,
+      "derivative_rgba_sha256": "3e6cbe37e206d01e4c14a302e934beeab6f23419af6bb4adaa0c30394e6013dc",
+      "water_reference": {
+        "cell": [
+          47,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        46,
+        86
+      ],
+      "native_graphic": 25790,
+      "graphic": 1225790,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c48e52cc9410b7d5b8567b24c57259a34e3cc3cfd77f93ba9a915101b6eec5ab",
+      "original_open": false,
+      "house_cell": [
+        44,
+        82
+      ],
+      "placement_index": 17246,
+      "rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 709,
+      "derivative_rgba_sha256": "02bb7ff474e74fc16250186867fffa51a25be96e1543e52367d88a3df467053b",
+      "water_reference": {
+        "cell": [
+          47,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        78
+      ],
+      "native_graphic": 25735,
+      "graphic": 1225735,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f493c9a9063587d5573eeca6043483c9907f3af0f437bf68902d5ac4c87dc53c",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 15690,
+      "rect": [
+        70,
+        359,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 44,
+      "derivative_rgba_sha256": "4d2b8fc6e3e9f0e404515b3a3f53b137252ff4a28ba1444e74711eeaec723e91",
+      "water_reference": {
+        "cell": [
+          89,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        78
+      ],
+      "native_graphic": 25736,
+      "graphic": 1225736,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "61260330024b4d4d30b3c0037b4d4d98c1b369b51a081a8905de9a7a33bf8d2b",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 15691,
+      "rect": [
+        138,
+        359,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 382,
+      "derivative_rgba_sha256": "23a299cbbb81ecabaa8e97bd4b13c4effa4a6b901b8ddb97680bf6ce7fbdf95c",
+      "water_reference": {
+        "cell": [
+          89,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        78
+      ],
+      "native_graphic": 25737,
+      "graphic": 1225737,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "12214e7b443730fc9edb3e0f68c02ce1d9768d516545d8727b43197f70433e47",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 15692,
+      "rect": [
+        206,
+        359,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1527,
+      "derivative_rgba_sha256": "91d221dfd45fee71c492a773f6a1b05c5f70dfbc7e4dc384e9b7db39b9cd74be",
+      "water_reference": {
+        "cell": [
+          94,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        78
+      ],
+      "native_graphic": 25738,
+      "graphic": 1225738,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "0dd2c9309ba272bf8d685404c84dd0b6b5393df64f586e7b57513006eef29f40",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 15693,
+      "rect": [
+        274,
+        359,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "e7e5d9b33aaf3346996df1ceb39607af152feaf5876340b3570e0f05fd97d451",
+      "water_reference": {
+        "cell": [
+          94,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        79
+      ],
+      "native_graphic": 25740,
+      "graphic": 1225740,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "37a27b6883e052373102c08576489bd2100da4680d73945883cb0d03577e99ab",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 15890,
+      "rect": [
+        342,
+        359,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 666,
+      "derivative_rgba_sha256": "323610e94be3f2f7444db0391701737f95dd4201b43493012dcf47ce2c2fdbd1",
+      "water_reference": {
+        "cell": [
+          90,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        79
+      ],
+      "native_graphic": 25741,
+      "graphic": 1225741,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "5298431c4c439e2bc1305e5bf84862e8fef4fe6447f2cfb821f308bcaca3b22a",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 15891,
+      "rect": [
+        410,
+        359,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1464,
+      "derivative_rgba_sha256": "cefaadbe93136eef247992e721ad7452d31c1f3ca6174e22ebc5867c72c01e00",
+      "water_reference": {
+        "cell": [
+          90,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        79
+      ],
+      "native_graphic": 25742,
+      "graphic": 1225742,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "31c7e2db64351d8542867e6618a43d7a48c0bffda31f7b9ea0e25eb58adab797",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 15892,
+      "rect": [
+        478,
+        359,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        359,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "35058ea80e5d46125625833616be3c8bbc8e2a8d44ffbcacaa3701e6de641d05",
+      "water_reference": {
+        "cell": [
+          94,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        79
+      ],
+      "native_graphic": 25743,
+      "graphic": 1225743,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "657954576316f6c494661242963b4dafa05faeac8a93c06e13dc95341e059eee",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 15893,
+      "rect": [
+        2,
+        410,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "3f037022621017db4b0e362f38d1b3c1fc4927db69bed412e6a8b6498d8437fb",
+      "water_reference": {
+        "cell": [
+          94,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        94,
+        79
+      ],
+      "native_graphic": 25744,
+      "graphic": 1225744,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "4b11eacf0efcdb5d247a78eba93edcf0c28859436771a047be1dc669152769b8",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 15894,
+      "rect": [
+        70,
+        410,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "114b8f80893351a4bfe2d8007e0c85afd52b9debec48c97ae2b10d3deb0a14e5",
+      "water_reference": {
+        "cell": [
+          94,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        80
+      ],
+      "native_graphic": 25747,
+      "graphic": 1225747,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8f2284dbe78deb0fca1f6ffd751ebb0e0f7e12aaa102dd6d81a337246566fc9f",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16091,
+      "rect": [
+        138,
+        410,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "e4b56f3962b91eae90bae77cafc58eb9440779a856755892e0af9efcc71281c4",
+      "water_reference": {
+        "cell": [
+          90,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        80
+      ],
+      "native_graphic": 25748,
+      "graphic": 1225748,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "d94b6cedf921382b5ad0f0536925ad2f9255de1a6758c640491fd0219c6b5fe0",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16092,
+      "rect": [
+        206,
+        410,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "c5e53a97b1ec199a82d2f44063f1e0c3d85baf0c17a62012edcf39d23c77460c",
+      "water_reference": {
+        "cell": [
+          90,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        80
+      ],
+      "native_graphic": 25749,
+      "graphic": 1225749,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "94693a26320fa62dd399362d27226396d8e97ce445aec3d0026b82ff47a0a441",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16093,
+      "rect": [
+        274,
+        410,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "2deabe943b198d47c4794260d6c5304cdc38c34feec9671644d9af8902472bfb",
+      "water_reference": {
+        "cell": [
+          94,
+          78
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        94,
+        80
+      ],
+      "native_graphic": 25750,
+      "graphic": 1225750,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2e4db8f2dd5af796a5817efe5929affb03292714c76f38041f470fe6055abcd1",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16094,
+      "rect": [
+        342,
+        410,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "b22bd0f87a3d2c5bdc027bc00f1b35ec22ef067c1467bf7e58727cd4510f9d1b",
+      "water_reference": {
+        "cell": [
+          95,
+          79
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        95,
+        80
+      ],
+      "native_graphic": 25751,
+      "graphic": 1225751,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "60573eae77013c4dd36b258af661d8a0ec964d7c62cf0bd3fbc88003e0a121e5",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16095,
+      "rect": [
+        410,
+        410,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "ced58bce4e54d7e5eb316dc86163b7e655ba0ca6bdfb55530903f0da3b5ae480",
+      "water_reference": {
+        "cell": [
+          95,
+          79
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        89,
+        81
+      ],
+      "native_graphic": 25745,
+      "graphic": 1225745,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "07f30e9e8a04a5a2b962d934ac0f9dac25c84e3112c665179c4b1cfe629b464f",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16289,
+      "rect": [
+        478,
+        410,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        410,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 410,
+      "derivative_rgba_sha256": "a2a0abb1aa315a11df6c1e27a7771f374b6d2c8719e52e92f312d805ee497669",
+      "water_reference": {
+        "cell": [
+          89,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        81
+      ],
+      "native_graphic": 25746,
+      "graphic": 1225746,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8a03ac256decf7ef63be99770b829ddd158d5343dd0d3131709778824a8d33f6",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16290,
+      "rect": [
+        2,
+        461,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1168,
+      "derivative_rgba_sha256": "f146dbe5d5fd1811f16702a67bfbe9a1edcc0f1f81b93dac719409cfe3ad7911",
+      "water_reference": {
+        "cell": [
+          90,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        81
+      ],
+      "native_graphic": 25747,
+      "graphic": 1225747,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8f2284dbe78deb0fca1f6ffd751ebb0e0f7e12aaa102dd6d81a337246566fc9f",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16291,
+      "rect": [
+        70,
+        461,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "e4b56f3962b91eae90bae77cafc58eb9440779a856755892e0af9efcc71281c4",
+      "water_reference": {
+        "cell": [
+          90,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        81
+      ],
+      "native_graphic": 25748,
+      "graphic": 1225748,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "d94b6cedf921382b5ad0f0536925ad2f9255de1a6758c640491fd0219c6b5fe0",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16292,
+      "rect": [
+        138,
+        461,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "c5e53a97b1ec199a82d2f44063f1e0c3d85baf0c17a62012edcf39d23c77460c",
+      "water_reference": {
+        "cell": [
+          90,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        81
+      ],
+      "native_graphic": 25749,
+      "graphic": 1225749,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "94693a26320fa62dd399362d27226396d8e97ce445aec3d0026b82ff47a0a441",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16293,
+      "rect": [
+        206,
+        461,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "2deabe943b198d47c4794260d6c5304cdc38c34feec9671644d9af8902472bfb",
+      "water_reference": {
+        "cell": [
+          95,
+          79
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        94,
+        81
+      ],
+      "native_graphic": 25750,
+      "graphic": 1225750,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2e4db8f2dd5af796a5817efe5929affb03292714c76f38041f470fe6055abcd1",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16294,
+      "rect": [
+        274,
+        461,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "b22bd0f87a3d2c5bdc027bc00f1b35ec22ef067c1467bf7e58727cd4510f9d1b",
+      "water_reference": {
+        "cell": [
+          96,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        95,
+        81
+      ],
+      "native_graphic": 25751,
+      "graphic": 1225751,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "60573eae77013c4dd36b258af661d8a0ec964d7c62cf0bd3fbc88003e0a121e5",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16295,
+      "rect": [
+        342,
+        461,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "ced58bce4e54d7e5eb316dc86163b7e655ba0ca6bdfb55530903f0da3b5ae480",
+      "water_reference": {
+        "cell": [
+          96,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        88,
+        82
+      ],
+      "native_graphic": 25752,
+      "graphic": 1225752,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "7b3b72e4f1499c59fb01cab7318e5d5c824a32e22f4c482d50fc534ccce14e06",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16488,
+      "rect": [
+        410,
+        461,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 480,
+      "derivative_rgba_sha256": "0263f4b73c15453a5318dcc4edf420117d0d86df6abd9181c4f35e76ababde83",
+      "water_reference": {
+        "cell": [
+          88,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        89,
+        82
+      ],
+      "native_graphic": 25753,
+      "graphic": 1225753,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "ecfca52a5f2bb43b5ae2109dc640413f6be03e4820129658820b45224fd48559",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16489,
+      "rect": [
+        478,
+        461,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        461,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 792,
+      "derivative_rgba_sha256": "630966a050625f310f3bb5aca6e4b7ad050fcfbdbd71db001836de2f52df27b0",
+      "water_reference": {
+        "cell": [
+          88,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        82
+      ],
+      "native_graphic": 25754,
+      "graphic": 1225754,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f6b50e954aaf0f367f7ec3b41373cd16779b3882e7b24693219d5530238da1d4",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16490,
+      "rect": [
+        2,
+        512,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "cb5a81a952787ed4fc6113700f30576de0e6ef60733a9d0f0e20f0068a36f132",
+      "water_reference": {
+        "cell": [
+          90,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        82
+      ],
+      "native_graphic": 25755,
+      "graphic": 1225755,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "11f895fb7d49309f677a6ed29504cdf5f9949741ef834a1ed507f184bedf7816",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16491,
+      "rect": [
+        70,
+        512,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "3056ffd3c517249061b64b4c142f8f12742b94184f9e7c1add4fb47e3183d2d2",
+      "water_reference": {
+        "cell": [
+          90,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        82
+      ],
+      "native_graphic": 25756,
+      "graphic": 1225756,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "63c0454e7c5ccf96d25e6d768e670468375d684bbe95549b0eca21ac1fd721f4",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16492,
+      "rect": [
+        138,
+        512,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "ec5a71f1c2326aa0d2497fcb22a4af670527a2878c7236701c76cb3b07584d1c",
+      "water_reference": {
+        "cell": [
+          90,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        82
+      ],
+      "native_graphic": 25757,
+      "graphic": 1225757,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "68c37143fe49ff24a021b05735283b1c2e1a1ae0dc1805c9349d11dcf2a098fc",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16493,
+      "rect": [
+        206,
+        512,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "3e992a4e997902499199806fc76071ed6ea2fd65f639e3fdfaa054d9a1c7b001",
+      "water_reference": {
+        "cell": [
+          96,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        94,
+        82
+      ],
+      "native_graphic": 25758,
+      "graphic": 1225758,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "829adbd7d340d53c728d6f41bf99321d24e7700339dc45b54ee9da7c0ab56709",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16494,
+      "rect": [
+        274,
+        512,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "4c4f6823b6641ce3f3a7ba26f66cc28db43ed975dd014563dfd3f5cd29e491bb",
+      "water_reference": {
+        "cell": [
+          96,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        95,
+        82
+      ],
+      "native_graphic": 25759,
+      "graphic": 1225759,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "894b5708aca962db8f264f593edfb58297fb0e2d601de32e4743cc308cbc4580",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16495,
+      "rect": [
+        342,
+        512,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "8e01bc591c4a8f30c4c725d14042957df1616a00f48dce73ed2314b4711d5695",
+      "water_reference": {
+        "cell": [
+          96,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        96,
+        82
+      ],
+      "native_graphic": 25760,
+      "graphic": 1225760,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c0e9ae5a215bfda752035aecf4de3a7a223755f7e07eefa1f694f5a9faa15830",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16496,
+      "rect": [
+        410,
+        512,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1412,
+      "derivative_rgba_sha256": "c62f4f147e8c6d624a2273c903bae8ed9264144c40f51c158264bd50b01860a0",
+      "water_reference": {
+        "cell": [
+          96,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        97,
+        82
+      ],
+      "native_graphic": 25761,
+      "graphic": 1225761,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "fa7247f0c26e699db7b3669b9d665b4768dfa09b98aac30d6f1f573cb5c3a4b8",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16497,
+      "rect": [
+        478,
+        512,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        512,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 381,
+      "derivative_rgba_sha256": "dc372e063bb6a8cb66e89f2fc9aeeae56674f10c255ac7eb7e12a5007e99d7cc",
+      "water_reference": {
+        "cell": [
+          97,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        88,
+        83
+      ],
+      "native_graphic": 25762,
+      "graphic": 1225762,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c8e6bc6c99826b5c199eed0bcb3e6016eeac7972e447c70344d11f183c200218",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16688,
+      "rect": [
+        2,
+        563,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        563,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 31,
+      "derivative_rgba_sha256": "207a26173bb78d8ab4e2c2b8c4ff929111e62c9bb10fbc86c1e700bb30287dd9",
+      "water_reference": {
+        "cell": [
+          87,
+          83
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        89,
+        83
+      ],
+      "native_graphic": 25763,
+      "graphic": 1225763,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c27338bf7c974ac3d030e91c68a4430adb174cd624ae81d5867e8e3f15b3e666",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16689,
+      "rect": [
+        70,
+        563,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        563,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 242,
+      "derivative_rgba_sha256": "fe511bb28bb0737f3fab590ff575fa409c43c857b27d6be531bf79fcbdda7e9f",
+      "water_reference": {
+        "cell": [
+          87,
+          83
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        83
+      ],
+      "native_graphic": 25764,
+      "graphic": 1225764,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "6c6eae20645b4efe59749b94e0c772db88be80f3c2e040ca2427b850f0d0a860",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16690,
+      "rect": [
+        138,
+        563,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        563,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "9c2fcf5c4c8db4295eed9ce0e5ab4d88b059eded27ec46f90e7c8170c87571dc",
+      "water_reference": {
+        "cell": [
+          88,
+          81
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        83
+      ],
+      "native_graphic": 25765,
+      "graphic": 1225765,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8a5619de68066c3ee03d78c3c3179818040e01ebc447efe5964ea38a1dd5047d",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16691,
+      "rect": [
+        206,
+        563,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        563,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "d77949c11711f06dcdf9a67357f756705b7964fcea2e43008a42e0da73c25296",
+      "water_reference": {
+        "cell": [
+          90,
+          80
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        83
+      ],
+      "native_graphic": 25766,
+      "graphic": 1225766,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "404b862662d706c889eef7345eed37e40cc200b0e5e81f39ce6ae4b16310b661",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16692,
+      "rect": [
+        274,
+        563,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        563,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "0fc4c56cbc0800fec2465a1af0d6aa3b47342bd1ae3717ed3d5b9ae902144a62",
+      "water_reference": {
+        "cell": [
+          93,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        83
+      ],
+      "native_graphic": 25767,
+      "graphic": 1225767,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8bc99a92323efe84ff801584bcfdd3dee3e4ad9bbad19495253d6beee03dcc67",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16693,
+      "rect": [
+        342,
+        563,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        563,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "b07702497351fa696fdf3905bec114595444be8019dd71aa7e231fcfb1c57820",
+      "water_reference": {
+        "cell": [
+          95,
+          85
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        94,
+        83
+      ],
+      "native_graphic": 25768,
+      "graphic": 1225768,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "6907e3bdde771125aa3ece700bd7e3ca48c0e76e51ebe19ff1a49e5d711d5495",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16694,
+      "rect": [
+        410,
+        563,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        563,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "542a37fbefaf485c0fce255d85e3afc4570aae26a43a056e3996e67f8251f0b0",
+      "water_reference": {
+        "cell": [
+          96,
+          84
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        95,
+        83
+      ],
+      "native_graphic": 25769,
+      "graphic": 1225769,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2edefc1a12e3200a347eb3152c4995418ad6e6a6d37f1d5fa9dc4fb7d09e07c0",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16695,
+      "rect": [
+        478,
+        563,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        563,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1365,
+      "derivative_rgba_sha256": "882bbd3d0d90844ac7647e02dfdd80ede90abe97783c9d4cb74a7a848d2c19f2",
+      "water_reference": {
+        "cell": [
+          96,
+          84
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        96,
+        83
+      ],
+      "native_graphic": 25770,
+      "graphic": 1225770,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "25a63e62c633149dcdb3e816dc472c4ca33462ee0e4b5c4df053d02ca8d97159",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16696,
+      "rect": [
+        2,
+        614,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        614,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 174,
+      "derivative_rgba_sha256": "e68e2ee0198d83b9c883e27bbbcf6d4022b965a6920f1de2302a6df7594e6442",
+      "water_reference": {
+        "cell": [
+          97,
+          83
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        89,
+        84
+      ],
+      "native_graphic": 25772,
+      "graphic": 1225772,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "1efd65e9e337c2ba9e9bbdc070727896f416e465b9ebba157ed8fd65e6aef7c3",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16889,
+      "rect": [
+        70,
+        614,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        614,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 592,
+      "derivative_rgba_sha256": "5a3de7862c516a5ee549a11ddb0b3bc69bffdacc932a2c64ef91f4adb42a944f",
+      "water_reference": {
+        "cell": [
+          87,
+          84
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        84
+      ],
+      "native_graphic": 25773,
+      "graphic": 1225773,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "787329c03e14fe001633e6383f6346f47d5227df7b1be81bb7ac078ef1e68d95",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16890,
+      "rect": [
+        138,
+        614,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        614,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1311,
+      "derivative_rgba_sha256": "bc043547d6e051e494fca92ded35af62dcd9cdea552dd19d3100c3d3fe14d0ae",
+      "water_reference": {
+        "cell": [
+          87,
+          84
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        84
+      ],
+      "native_graphic": 25774,
+      "graphic": 1225774,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "03913a495a6ab0f81c2e08e60199ad5d500b4c3b6774659df163505771d23931",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16891,
+      "rect": [
+        206,
+        614,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        614,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "44b7f6ce211cc929736e1fc0072a9363363a08aca851f226095673575728d1f8",
+      "water_reference": {
+        "cell": [
+          93,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        84
+      ],
+      "native_graphic": 25775,
+      "graphic": 1225775,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "1eb4d06f254320fa524fde62677391044e214293f9202a0af7a28559933f12c1",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16892,
+      "rect": [
+        274,
+        614,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        614,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "545658e615d96dee1fb2558991d3f8615f64fd128d0ba99e75fff8213b6551ef",
+      "water_reference": {
+        "cell": [
+          93,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        84
+      ],
+      "native_graphic": 25776,
+      "graphic": 1225776,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "7b49b191e7e9b1df4cd7d2774962bd0838767972aaa2ea5d0f31823f727d14c3",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16893,
+      "rect": [
+        342,
+        614,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        614,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "9cd8847f58cca3f8d451d524e5853c9fce65cc00336f0527fb003e468791274b",
+      "water_reference": {
+        "cell": [
+          93,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        94,
+        84
+      ],
+      "native_graphic": 25777,
+      "graphic": 1225777,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "b85aae910de7818b14c6812e677454fc59c194b02b24ce63a61fe2b9e415c280",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16894,
+      "rect": [
+        410,
+        614,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        614,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1281,
+      "derivative_rgba_sha256": "2d1480e1f1952a88703ec029284e909e62ac6b74dd0529898d474558510c570b",
+      "water_reference": {
+        "cell": [
+          95,
+          85
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        95,
+        84
+      ],
+      "native_graphic": 25778,
+      "graphic": 1225778,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "df2fd11bbea9bec7417c2bd842343018f3de7e8d21be459350b78b1c650123cb",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 16895,
+      "rect": [
+        478,
+        614,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        614,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 301,
+      "derivative_rgba_sha256": "5bf0f2caeb2724fb0bb24b5fac2abced1c4b9b79abe33bbdcd5618dac0a00306",
+      "water_reference": {
+        "cell": [
+          96,
+          84
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        88,
+        85
+      ],
+      "native_graphic": 25779,
+      "graphic": 1225779,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "25aa956343544ad93d63bca7e2dff252e249d1ffd5d14fb2340cf0d8eea6a9ab",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 17088,
+      "rect": [
+        2,
+        665,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        665,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 280,
+      "derivative_rgba_sha256": "ef248b2eb698ccd707fbd869dcdd87f8da00e19455e586aeb0047ead1fad894d",
+      "water_reference": {
+        "cell": [
+          87,
+          85
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        89,
+        85
+      ],
+      "native_graphic": 25780,
+      "graphic": 1225780,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "cc0334b57aebd0e72819da8c35d595d5a0bf4a5c622bedaa1041ea33b65195ac",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 17089,
+      "rect": [
+        70,
+        665,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        665,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 443,
+      "derivative_rgba_sha256": "eefdeb55ac513d2a9ddf3b774eb2e24387ba095add390a33f9df0c070e5fd661",
+      "water_reference": {
+        "cell": [
+          87,
+          85
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        85
+      ],
+      "native_graphic": 25781,
+      "graphic": 1225781,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9f74c6e3876fe1983bd9a6a3a5c43144b8bdda7076856e296eae6f65171971a8",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 17090,
+      "rect": [
+        138,
+        665,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        665,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 303,
+      "derivative_rgba_sha256": "16014107dd1c09bf4b86dd14e303971ec3953734285c588a2bf2a2b3c34ae045",
+      "water_reference": {
+        "cell": [
+          88,
+          87
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        85
+      ],
+      "native_graphic": 25782,
+      "graphic": 1225782,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "b742f087cf7f317d28519e16df2e0c89f5a785c2abc5f56e63ecc69c689c7070",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 17091,
+      "rect": [
+        206,
+        665,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        665,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1131,
+      "derivative_rgba_sha256": "43238a7c8f561591e62e827b63e3f29bf6dd0ae54a473fe4fb1927d440485598",
+      "water_reference": {
+        "cell": [
+          93,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        85
+      ],
+      "native_graphic": 25783,
+      "graphic": 1225783,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9c13a38795552434e9f5abe7f83fac4c86b27490ab3a338a6fcede369a55b0fe",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 17092,
+      "rect": [
+        274,
+        665,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        665,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1495,
+      "derivative_rgba_sha256": "f6f140004101f2a257d661dd8c6ea7223a2a68ab940dc31433201e342e519ed3",
+      "water_reference": {
+        "cell": [
+          93,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        85
+      ],
+      "native_graphic": 25784,
+      "graphic": 1225784,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "df40352db23b5c8c00598c75a101140a53dac472ff11e090c533efb9068e50e9",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 17093,
+      "rect": [
+        342,
+        665,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        665,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 531,
+      "derivative_rgba_sha256": "3fdf4a1e778432e1afceba2aadf6c19bfbf9f3f237463eb8e6a18cf94d6e6fc2",
+      "water_reference": {
+        "cell": [
+          93,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        94,
+        85
+      ],
+      "native_graphic": 25785,
+      "graphic": 1225785,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "65832d1f1bae15d7b17d808bbc1f39f451f67a41ed7a72c6d1e4a16a63f77c63",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 17094,
+      "rect": [
+        410,
+        665,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        665,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 333,
+      "derivative_rgba_sha256": "a1ae3db7e93e0a1e7912d2909e2064536edea3546d42a8629b9f7bea272440b7",
+      "water_reference": {
+        "cell": [
+          95,
+          85
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        86
+      ],
+      "native_graphic": 25788,
+      "graphic": 1225788,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "145f1474e644e2519ca22b7019c1795450318fb88d13f9534f6ce65e40532828",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 17290,
+      "rect": [
+        478,
+        665,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        665,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 4,
+      "derivative_rgba_sha256": "60e91cbfee1dc53d1d2e14e2cd5e92193804ff627e08c175e6298722e345b6b7",
+      "water_reference": {
+        "cell": [
+          88,
+          87
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        86
+      ],
+      "native_graphic": 25789,
+      "graphic": 1225789,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a08129d38c5978b7d44af0b5e8d4ae3ad7a07ba61af0ef6cf8656b041bcffa34",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 17291,
+      "rect": [
+        2,
+        716,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        716,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1335,
+      "derivative_rgba_sha256": "3e6cbe37e206d01e4c14a302e934beeab6f23419af6bb4adaa0c30394e6013dc",
+      "water_reference": {
+        "cell": [
+          93,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        86
+      ],
+      "native_graphic": 25790,
+      "graphic": 1225790,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c48e52cc9410b7d5b8567b24c57259a34e3cc3cfd77f93ba9a915101b6eec5ab",
+      "original_open": false,
+      "house_cell": [
+        90,
+        82
+      ],
+      "placement_index": 17292,
+      "rect": [
+        70,
+        716,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        716,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 709,
+      "derivative_rgba_sha256": "02bb7ff474e74fc16250186867fffa51a25be96e1543e52367d88a3df467053b",
+      "water_reference": {
+        "cell": [
+          93,
+          86
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        139
+      ],
+      "native_graphic": 25735,
+      "graphic": 1225735,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f493c9a9063587d5573eeca6043483c9907f3af0f437bf68902d5ac4c87dc53c",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 27890,
+      "rect": [
+        138,
+        716,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        716,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 44,
+      "derivative_rgba_sha256": "4d2b8fc6e3e9f0e404515b3a3f53b137252ff4a28ba1444e74711eeaec723e91",
+      "water_reference": {
+        "cell": [
+          89,
+          139
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        139
+      ],
+      "native_graphic": 25736,
+      "graphic": 1225736,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "61260330024b4d4d30b3c0037b4d4d98c1b369b51a081a8905de9a7a33bf8d2b",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 27891,
+      "rect": [
+        206,
+        716,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        716,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 382,
+      "derivative_rgba_sha256": "23a299cbbb81ecabaa8e97bd4b13c4effa4a6b901b8ddb97680bf6ce7fbdf95c",
+      "water_reference": {
+        "cell": [
+          89,
+          139
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        139
+      ],
+      "native_graphic": 25737,
+      "graphic": 1225737,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "12214e7b443730fc9edb3e0f68c02ce1d9768d516545d8727b43197f70433e47",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 27892,
+      "rect": [
+        274,
+        716,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        716,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1527,
+      "derivative_rgba_sha256": "91d221dfd45fee71c492a773f6a1b05c5f70dfbc7e4dc384e9b7db39b9cd74be",
+      "water_reference": {
+        "cell": [
+          94,
+          139
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        139
+      ],
+      "native_graphic": 25738,
+      "graphic": 1225738,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "0dd2c9309ba272bf8d685404c84dd0b6b5393df64f586e7b57513006eef29f40",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 27893,
+      "rect": [
+        342,
+        716,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        716,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "e7e5d9b33aaf3346996df1ceb39607af152feaf5876340b3570e0f05fd97d451",
+      "water_reference": {
+        "cell": [
+          94,
+          139
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        140
+      ],
+      "native_graphic": 25740,
+      "graphic": 1225740,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "37a27b6883e052373102c08576489bd2100da4680d73945883cb0d03577e99ab",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28090,
+      "rect": [
+        410,
+        716,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        716,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 666,
+      "derivative_rgba_sha256": "323610e94be3f2f7444db0391701737f95dd4201b43493012dcf47ce2c2fdbd1",
+      "water_reference": {
+        "cell": [
+          90,
+          141
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        140
+      ],
+      "native_graphic": 25741,
+      "graphic": 1225741,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "5298431c4c439e2bc1305e5bf84862e8fef4fe6447f2cfb821f308bcaca3b22a",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28091,
+      "rect": [
+        478,
+        716,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        716,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1464,
+      "derivative_rgba_sha256": "cefaadbe93136eef247992e721ad7452d31c1f3ca6174e22ebc5867c72c01e00",
+      "water_reference": {
+        "cell": [
+          90,
+          141
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        140
+      ],
+      "native_graphic": 25742,
+      "graphic": 1225742,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "31c7e2db64351d8542867e6618a43d7a48c0bffda31f7b9ea0e25eb58adab797",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28092,
+      "rect": [
+        2,
+        767,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        767,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "35058ea80e5d46125625833616be3c8bbc8e2a8d44ffbcacaa3701e6de641d05",
+      "water_reference": {
+        "cell": [
+          94,
+          139
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        140
+      ],
+      "native_graphic": 25743,
+      "graphic": 1225743,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "657954576316f6c494661242963b4dafa05faeac8a93c06e13dc95341e059eee",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28093,
+      "rect": [
+        70,
+        767,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        767,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "3f037022621017db4b0e362f38d1b3c1fc4927db69bed412e6a8b6498d8437fb",
+      "water_reference": {
+        "cell": [
+          94,
+          139
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        94,
+        140
+      ],
+      "native_graphic": 25744,
+      "graphic": 1225744,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "4b11eacf0efcdb5d247a78eba93edcf0c28859436771a047be1dc669152769b8",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28094,
+      "rect": [
+        138,
+        767,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        767,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "114b8f80893351a4bfe2d8007e0c85afd52b9debec48c97ae2b10d3deb0a14e5",
+      "water_reference": {
+        "cell": [
+          94,
+          139
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        141
+      ],
+      "native_graphic": 25747,
+      "graphic": 1225747,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8f2284dbe78deb0fca1f6ffd751ebb0e0f7e12aaa102dd6d81a337246566fc9f",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28291,
+      "rect": [
+        206,
+        767,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        767,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "e4b56f3962b91eae90bae77cafc58eb9440779a856755892e0af9efcc71281c4",
+      "water_reference": {
+        "cell": [
+          90,
+          141
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        141
+      ],
+      "native_graphic": 25748,
+      "graphic": 1225748,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "d94b6cedf921382b5ad0f0536925ad2f9255de1a6758c640491fd0219c6b5fe0",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28292,
+      "rect": [
+        274,
+        767,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        767,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "c5e53a97b1ec199a82d2f44063f1e0c3d85baf0c17a62012edcf39d23c77460c",
+      "water_reference": {
+        "cell": [
+          90,
+          141
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        141
+      ],
+      "native_graphic": 25749,
+      "graphic": 1225749,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "94693a26320fa62dd399362d27226396d8e97ce445aec3d0026b82ff47a0a441",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28293,
+      "rect": [
+        342,
+        767,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        767,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "2deabe943b198d47c4794260d6c5304cdc38c34feec9671644d9af8902472bfb",
+      "water_reference": {
+        "cell": [
+          94,
+          139
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        94,
+        141
+      ],
+      "native_graphic": 25750,
+      "graphic": 1225750,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2e4db8f2dd5af796a5817efe5929affb03292714c76f38041f470fe6055abcd1",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28294,
+      "rect": [
+        410,
+        767,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        767,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "b22bd0f87a3d2c5bdc027bc00f1b35ec22ef067c1467bf7e58727cd4510f9d1b",
+      "water_reference": {
+        "cell": [
+          95,
+          140
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        95,
+        141
+      ],
+      "native_graphic": 25751,
+      "graphic": 1225751,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "60573eae77013c4dd36b258af661d8a0ec964d7c62cf0bd3fbc88003e0a121e5",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28295,
+      "rect": [
+        478,
+        767,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        767,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "ced58bce4e54d7e5eb316dc86163b7e655ba0ca6bdfb55530903f0da3b5ae480",
+      "water_reference": {
+        "cell": [
+          95,
+          140
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        89,
+        142
+      ],
+      "native_graphic": 25745,
+      "graphic": 1225745,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "07f30e9e8a04a5a2b962d934ac0f9dac25c84e3112c665179c4b1cfe629b464f",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28489,
+      "rect": [
+        2,
+        818,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        818,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 410,
+      "derivative_rgba_sha256": "a2a0abb1aa315a11df6c1e27a7771f374b6d2c8719e52e92f312d805ee497669",
+      "water_reference": {
+        "cell": [
+          89,
+          141
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        142
+      ],
+      "native_graphic": 25746,
+      "graphic": 1225746,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8a03ac256decf7ef63be99770b829ddd158d5343dd0d3131709778824a8d33f6",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28490,
+      "rect": [
+        70,
+        818,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        818,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1168,
+      "derivative_rgba_sha256": "f146dbe5d5fd1811f16702a67bfbe9a1edcc0f1f81b93dac719409cfe3ad7911",
+      "water_reference": {
+        "cell": [
+          90,
+          141
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        142
+      ],
+      "native_graphic": 25747,
+      "graphic": 1225747,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8f2284dbe78deb0fca1f6ffd751ebb0e0f7e12aaa102dd6d81a337246566fc9f",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28491,
+      "rect": [
+        138,
+        818,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        818,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "e4b56f3962b91eae90bae77cafc58eb9440779a856755892e0af9efcc71281c4",
+      "water_reference": {
+        "cell": [
+          90,
+          141
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        142
+      ],
+      "native_graphic": 25748,
+      "graphic": 1225748,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "d94b6cedf921382b5ad0f0536925ad2f9255de1a6758c640491fd0219c6b5fe0",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28492,
+      "rect": [
+        206,
+        818,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        818,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "c5e53a97b1ec199a82d2f44063f1e0c3d85baf0c17a62012edcf39d23c77460c",
+      "water_reference": {
+        "cell": [
+          90,
+          141
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        142
+      ],
+      "native_graphic": 25749,
+      "graphic": 1225749,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "94693a26320fa62dd399362d27226396d8e97ce445aec3d0026b82ff47a0a441",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28493,
+      "rect": [
+        274,
+        818,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        818,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "2deabe943b198d47c4794260d6c5304cdc38c34feec9671644d9af8902472bfb",
+      "water_reference": {
+        "cell": [
+          95,
+          140
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        94,
+        142
+      ],
+      "native_graphic": 25750,
+      "graphic": 1225750,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2e4db8f2dd5af796a5817efe5929affb03292714c76f38041f470fe6055abcd1",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28494,
+      "rect": [
+        342,
+        818,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        818,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "b22bd0f87a3d2c5bdc027bc00f1b35ec22ef067c1467bf7e58727cd4510f9d1b",
+      "water_reference": {
+        "cell": [
+          96,
+          142
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        95,
+        142
+      ],
+      "native_graphic": 25751,
+      "graphic": 1225751,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "60573eae77013c4dd36b258af661d8a0ec964d7c62cf0bd3fbc88003e0a121e5",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28495,
+      "rect": [
+        410,
+        818,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        818,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "ced58bce4e54d7e5eb316dc86163b7e655ba0ca6bdfb55530903f0da3b5ae480",
+      "water_reference": {
+        "cell": [
+          96,
+          142
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        88,
+        143
+      ],
+      "native_graphic": 25752,
+      "graphic": 1225752,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "7b3b72e4f1499c59fb01cab7318e5d5c824a32e22f4c482d50fc534ccce14e06",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28688,
+      "rect": [
+        478,
+        818,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        818,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 480,
+      "derivative_rgba_sha256": "0263f4b73c15453a5318dcc4edf420117d0d86df6abd9181c4f35e76ababde83",
+      "water_reference": {
+        "cell": [
+          88,
+          142
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        89,
+        143
+      ],
+      "native_graphic": 25753,
+      "graphic": 1225753,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "ecfca52a5f2bb43b5ae2109dc640413f6be03e4820129658820b45224fd48559",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28689,
+      "rect": [
+        2,
+        869,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        869,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 792,
+      "derivative_rgba_sha256": "630966a050625f310f3bb5aca6e4b7ad050fcfbdbd71db001836de2f52df27b0",
+      "water_reference": {
+        "cell": [
+          88,
+          142
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        143
+      ],
+      "native_graphic": 25754,
+      "graphic": 1225754,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "f6b50e954aaf0f367f7ec3b41373cd16779b3882e7b24693219d5530238da1d4",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28690,
+      "rect": [
+        70,
+        869,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        869,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "cb5a81a952787ed4fc6113700f30576de0e6ef60733a9d0f0e20f0068a36f132",
+      "water_reference": {
+        "cell": [
+          90,
+          141
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        143
+      ],
+      "native_graphic": 25755,
+      "graphic": 1225755,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "11f895fb7d49309f677a6ed29504cdf5f9949741ef834a1ed507f184bedf7816",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28691,
+      "rect": [
+        138,
+        869,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        869,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "3056ffd3c517249061b64b4c142f8f12742b94184f9e7c1add4fb47e3183d2d2",
+      "water_reference": {
+        "cell": [
+          90,
+          141
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        143
+      ],
+      "native_graphic": 25756,
+      "graphic": 1225756,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "63c0454e7c5ccf96d25e6d768e670468375d684bbe95549b0eca21ac1fd721f4",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28692,
+      "rect": [
+        206,
+        869,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        869,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "ec5a71f1c2326aa0d2497fcb22a4af670527a2878c7236701c76cb3b07584d1c",
+      "water_reference": {
+        "cell": [
+          90,
+          141
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        143
+      ],
+      "native_graphic": 25757,
+      "graphic": 1225757,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "68c37143fe49ff24a021b05735283b1c2e1a1ae0dc1805c9349d11dcf2a098fc",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28693,
+      "rect": [
+        274,
+        869,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        869,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "3e992a4e997902499199806fc76071ed6ea2fd65f639e3fdfaa054d9a1c7b001",
+      "water_reference": {
+        "cell": [
+          96,
+          142
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        94,
+        143
+      ],
+      "native_graphic": 25758,
+      "graphic": 1225758,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "829adbd7d340d53c728d6f41bf99321d24e7700339dc45b54ee9da7c0ab56709",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28694,
+      "rect": [
+        342,
+        869,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        869,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "4c4f6823b6641ce3f3a7ba26f66cc28db43ed975dd014563dfd3f5cd29e491bb",
+      "water_reference": {
+        "cell": [
+          96,
+          142
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        95,
+        143
+      ],
+      "native_graphic": 25759,
+      "graphic": 1225759,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "894b5708aca962db8f264f593edfb58297fb0e2d601de32e4743cc308cbc4580",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28695,
+      "rect": [
+        410,
+        869,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        869,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "8e01bc591c4a8f30c4c725d14042957df1616a00f48dce73ed2314b4711d5695",
+      "water_reference": {
+        "cell": [
+          96,
+          142
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        96,
+        143
+      ],
+      "native_graphic": 25760,
+      "graphic": 1225760,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c0e9ae5a215bfda752035aecf4de3a7a223755f7e07eefa1f694f5a9faa15830",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28696,
+      "rect": [
+        478,
+        869,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        869,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1412,
+      "derivative_rgba_sha256": "c62f4f147e8c6d624a2273c903bae8ed9264144c40f51c158264bd50b01860a0",
+      "water_reference": {
+        "cell": [
+          96,
+          142
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        97,
+        143
+      ],
+      "native_graphic": 25761,
+      "graphic": 1225761,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "fa7247f0c26e699db7b3669b9d665b4768dfa09b98aac30d6f1f573cb5c3a4b8",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28697,
+      "rect": [
+        2,
+        920,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        920,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 381,
+      "derivative_rgba_sha256": "dc372e063bb6a8cb66e89f2fc9aeeae56674f10c255ac7eb7e12a5007e99d7cc",
+      "water_reference": {
+        "cell": [
+          97,
+          142
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        88,
+        144
+      ],
+      "native_graphic": 25762,
+      "graphic": 1225762,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c8e6bc6c99826b5c199eed0bcb3e6016eeac7972e447c70344d11f183c200218",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28888,
+      "rect": [
+        70,
+        920,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        920,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 31,
+      "derivative_rgba_sha256": "207a26173bb78d8ab4e2c2b8c4ff929111e62c9bb10fbc86c1e700bb30287dd9",
+      "water_reference": {
+        "cell": [
+          87,
+          144
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        89,
+        144
+      ],
+      "native_graphic": 25763,
+      "graphic": 1225763,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c27338bf7c974ac3d030e91c68a4430adb174cd624ae81d5867e8e3f15b3e666",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28889,
+      "rect": [
+        138,
+        920,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        920,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 242,
+      "derivative_rgba_sha256": "fe511bb28bb0737f3fab590ff575fa409c43c857b27d6be531bf79fcbdda7e9f",
+      "water_reference": {
+        "cell": [
+          87,
+          144
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        144
+      ],
+      "native_graphic": 25764,
+      "graphic": 1225764,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "6c6eae20645b4efe59749b94e0c772db88be80f3c2e040ca2427b850f0d0a860",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28890,
+      "rect": [
+        206,
+        920,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        920,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "9c2fcf5c4c8db4295eed9ce0e5ab4d88b059eded27ec46f90e7c8170c87571dc",
+      "water_reference": {
+        "cell": [
+          88,
+          142
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        144
+      ],
+      "native_graphic": 25765,
+      "graphic": 1225765,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8a5619de68066c3ee03d78c3c3179818040e01ebc447efe5964ea38a1dd5047d",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28891,
+      "rect": [
+        274,
+        920,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        920,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "d77949c11711f06dcdf9a67357f756705b7964fcea2e43008a42e0da73c25296",
+      "water_reference": {
+        "cell": [
+          90,
+          141
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        144
+      ],
+      "native_graphic": 25766,
+      "graphic": 1225766,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "404b862662d706c889eef7345eed37e40cc200b0e5e81f39ce6ae4b16310b661",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28892,
+      "rect": [
+        342,
+        920,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        920,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "0fc4c56cbc0800fec2465a1af0d6aa3b47342bd1ae3717ed3d5b9ae902144a62",
+      "water_reference": {
+        "cell": [
+          93,
+          147
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        144
+      ],
+      "native_graphic": 25767,
+      "graphic": 1225767,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "8bc99a92323efe84ff801584bcfdd3dee3e4ad9bbad19495253d6beee03dcc67",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28893,
+      "rect": [
+        410,
+        920,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        920,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "b07702497351fa696fdf3905bec114595444be8019dd71aa7e231fcfb1c57820",
+      "water_reference": {
+        "cell": [
+          95,
+          146
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        94,
+        144
+      ],
+      "native_graphic": 25768,
+      "graphic": 1225768,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "6907e3bdde771125aa3ece700bd7e3ca48c0e76e51ebe19ff1a49e5d711d5495",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28894,
+      "rect": [
+        478,
+        920,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        920,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "542a37fbefaf485c0fce255d85e3afc4570aae26a43a056e3996e67f8251f0b0",
+      "water_reference": {
+        "cell": [
+          96,
+          145
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        95,
+        144
+      ],
+      "native_graphic": 25769,
+      "graphic": 1225769,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "2edefc1a12e3200a347eb3152c4995418ad6e6a6d37f1d5fa9dc4fb7d09e07c0",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28895,
+      "rect": [
+        2,
+        971,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        971,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1365,
+      "derivative_rgba_sha256": "882bbd3d0d90844ac7647e02dfdd80ede90abe97783c9d4cb74a7a848d2c19f2",
+      "water_reference": {
+        "cell": [
+          96,
+          145
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        96,
+        144
+      ],
+      "native_graphic": 25770,
+      "graphic": 1225770,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "25a63e62c633149dcdb3e816dc472c4ca33462ee0e4b5c4df053d02ca8d97159",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 28896,
+      "rect": [
+        70,
+        971,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        971,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 174,
+      "derivative_rgba_sha256": "e68e2ee0198d83b9c883e27bbbcf6d4022b965a6920f1de2302a6df7594e6442",
+      "water_reference": {
+        "cell": [
+          97,
+          144
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        89,
+        145
+      ],
+      "native_graphic": 25772,
+      "graphic": 1225772,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "1efd65e9e337c2ba9e9bbdc070727896f416e465b9ebba157ed8fd65e6aef7c3",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29089,
+      "rect": [
+        138,
+        971,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        971,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 592,
+      "derivative_rgba_sha256": "5a3de7862c516a5ee549a11ddb0b3bc69bffdacc932a2c64ef91f4adb42a944f",
+      "water_reference": {
+        "cell": [
+          87,
+          145
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        145
+      ],
+      "native_graphic": 25773,
+      "graphic": 1225773,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "787329c03e14fe001633e6383f6346f47d5227df7b1be81bb7ac078ef1e68d95",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29090,
+      "rect": [
+        206,
+        971,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        971,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1311,
+      "derivative_rgba_sha256": "bc043547d6e051e494fca92ded35af62dcd9cdea552dd19d3100c3d3fe14d0ae",
+      "water_reference": {
+        "cell": [
+          87,
+          145
+        ],
+        "native_graphic": 5007,
+        "rgba_sha256": "b3b2c8600e15da14fe5dedb649cf19d9294396d2ede4c4665703f16b2cee3705"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        145
+      ],
+      "native_graphic": 25774,
+      "graphic": 1225774,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "03913a495a6ab0f81c2e08e60199ad5d500b4c3b6774659df163505771d23931",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29091,
+      "rect": [
+        274,
+        971,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        971,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "44b7f6ce211cc929736e1fc0072a9363363a08aca851f226095673575728d1f8",
+      "water_reference": {
+        "cell": [
+          93,
+          147
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        145
+      ],
+      "native_graphic": 25775,
+      "graphic": 1225775,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "1eb4d06f254320fa524fde62677391044e214293f9202a0af7a28559933f12c1",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29092,
+      "rect": [
+        342,
+        971,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        971,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "545658e615d96dee1fb2558991d3f8615f64fd128d0ba99e75fff8213b6551ef",
+      "water_reference": {
+        "cell": [
+          93,
+          147
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        145
+      ],
+      "native_graphic": 25776,
+      "graphic": 1225776,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "7b49b191e7e9b1df4cd7d2774962bd0838767972aaa2ea5d0f31823f727d14c3",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29093,
+      "rect": [
+        410,
+        971,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        971,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1536,
+      "derivative_rgba_sha256": "9cd8847f58cca3f8d451d524e5853c9fce65cc00336f0527fb003e468791274b",
+      "water_reference": {
+        "cell": [
+          93,
+          147
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        94,
+        145
+      ],
+      "native_graphic": 25777,
+      "graphic": 1225777,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "b85aae910de7818b14c6812e677454fc59c194b02b24ce63a61fe2b9e415c280",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29094,
+      "rect": [
+        478,
+        971,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        971,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1281,
+      "derivative_rgba_sha256": "2d1480e1f1952a88703ec029284e909e62ac6b74dd0529898d474558510c570b",
+      "water_reference": {
+        "cell": [
+          95,
+          146
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        95,
+        145
+      ],
+      "native_graphic": 25778,
+      "graphic": 1225778,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "df2fd11bbea9bec7417c2bd842343018f3de7e8d21be459350b78b1c650123cb",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29095,
+      "rect": [
+        2,
+        1022,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        1022,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 301,
+      "derivative_rgba_sha256": "5bf0f2caeb2724fb0bb24b5fac2abced1c4b9b79abe33bbdcd5618dac0a00306",
+      "water_reference": {
+        "cell": [
+          96,
+          145
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        88,
+        146
+      ],
+      "native_graphic": 25779,
+      "graphic": 1225779,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "25aa956343544ad93d63bca7e2dff252e249d1ffd5d14fb2340cf0d8eea6a9ab",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29288,
+      "rect": [
+        70,
+        1022,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        1022,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 280,
+      "derivative_rgba_sha256": "ef248b2eb698ccd707fbd869dcdd87f8da00e19455e586aeb0047ead1fad894d",
+      "water_reference": {
+        "cell": [
+          87,
+          146
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        89,
+        146
+      ],
+      "native_graphic": 25780,
+      "graphic": 1225780,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "cc0334b57aebd0e72819da8c35d595d5a0bf4a5c622bedaa1041ea33b65195ac",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29289,
+      "rect": [
+        138,
+        1022,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        1022,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 443,
+      "derivative_rgba_sha256": "eefdeb55ac513d2a9ddf3b774eb2e24387ba095add390a33f9df0c070e5fd661",
+      "water_reference": {
+        "cell": [
+          87,
+          146
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        146
+      ],
+      "native_graphic": 25781,
+      "graphic": 1225781,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9f74c6e3876fe1983bd9a6a3a5c43144b8bdda7076856e296eae6f65171971a8",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29290,
+      "rect": [
+        206,
+        1022,
+        64,
+        47
+      ],
+      "water_rect": [
+        206,
+        1022,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 303,
+      "derivative_rgba_sha256": "16014107dd1c09bf4b86dd14e303971ec3953734285c588a2bf2a2b3c34ae045",
+      "water_reference": {
+        "cell": [
+          88,
+          148
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        146
+      ],
+      "native_graphic": 25782,
+      "graphic": 1225782,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "b742f087cf7f317d28519e16df2e0c89f5a785c2abc5f56e63ecc69c689c7070",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29291,
+      "rect": [
+        274,
+        1022,
+        64,
+        47
+      ],
+      "water_rect": [
+        274,
+        1022,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1131,
+      "derivative_rgba_sha256": "43238a7c8f561591e62e827b63e3f29bf6dd0ae54a473fe4fb1927d440485598",
+      "water_reference": {
+        "cell": [
+          93,
+          147
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        146
+      ],
+      "native_graphic": 25783,
+      "graphic": 1225783,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "9c13a38795552434e9f5abe7f83fac4c86b27490ab3a338a6fcede369a55b0fe",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29292,
+      "rect": [
+        342,
+        1022,
+        64,
+        47
+      ],
+      "water_rect": [
+        342,
+        1022,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1495,
+      "derivative_rgba_sha256": "f6f140004101f2a257d661dd8c6ea7223a2a68ab940dc31433201e342e519ed3",
+      "water_reference": {
+        "cell": [
+          93,
+          147
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        93,
+        146
+      ],
+      "native_graphic": 25784,
+      "graphic": 1225784,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "df40352db23b5c8c00598c75a101140a53dac472ff11e090c533efb9068e50e9",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29293,
+      "rect": [
+        410,
+        1022,
+        64,
+        47
+      ],
+      "water_rect": [
+        410,
+        1022,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 531,
+      "derivative_rgba_sha256": "3fdf4a1e778432e1afceba2aadf6c19bfbf9f3f237463eb8e6a18cf94d6e6fc2",
+      "water_reference": {
+        "cell": [
+          93,
+          147
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        94,
+        146
+      ],
+      "native_graphic": 25785,
+      "graphic": 1225785,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "65832d1f1bae15d7b17d808bbc1f39f451f67a41ed7a72c6d1e4a16a63f77c63",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29294,
+      "rect": [
+        478,
+        1022,
+        64,
+        47
+      ],
+      "water_rect": [
+        478,
+        1022,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 333,
+      "derivative_rgba_sha256": "a1ae3db7e93e0a1e7912d2909e2064536edea3546d42a8629b9f7bea272440b7",
+      "water_reference": {
+        "cell": [
+          95,
+          146
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        90,
+        147
+      ],
+      "native_graphic": 25788,
+      "graphic": 1225788,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "145f1474e644e2519ca22b7019c1795450318fb88d13f9534f6ce65e40532828",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29490,
+      "rect": [
+        2,
+        1073,
+        64,
+        47
+      ],
+      "water_rect": [
+        2,
+        1073,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 4,
+      "derivative_rgba_sha256": "60e91cbfee1dc53d1d2e14e2cd5e92193804ff627e08c175e6298722e345b6b7",
+      "water_reference": {
+        "cell": [
+          88,
+          148
+        ],
+        "native_graphic": 5001,
+        "rgba_sha256": "cb608343361b53f3149c68a5a74d1d350a9245c924db5861adf649d65adf1d77"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        91,
+        147
+      ],
+      "native_graphic": 25789,
+      "graphic": 1225789,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "a08129d38c5978b7d44af0b5e8d4ae3ad7a07ba61af0ef6cf8656b041bcffa34",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29491,
+      "rect": [
+        70,
+        1073,
+        64,
+        47
+      ],
+      "water_rect": [
+        70,
+        1073,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 1335,
+      "derivative_rgba_sha256": "3e6cbe37e206d01e4c14a302e934beeab6f23419af6bb4adaa0c30394e6013dc",
+      "water_reference": {
+        "cell": [
+          93,
+          147
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    },
+    {
+      "layer": 0,
+      "cell": [
+        92,
+        147
+      ],
+      "native_graphic": 25790,
+      "graphic": 1225790,
+      "origin": [
+        -32,
+        -24
+      ],
+      "rgba_sha256": "c48e52cc9410b7d5b8567b24c57259a34e3cc3cfd77f93ba9a915101b6eec5ab",
+      "original_open": false,
+      "house_cell": [
+        90,
+        143
+      ],
+      "placement_index": 29492,
+      "rect": [
+        138,
+        1073,
+        64,
+        47
+      ],
+      "water_rect": [
+        138,
+        1073,
+        64,
+        47
+      ],
+      "removed_alpha_pixels": 709,
+      "derivative_rgba_sha256": "02bb7ff474e74fc16250186867fffa51a25be96e1543e52367d88a3df467053b",
+      "water_reference": {
+        "cell": [
+          93,
+          147
+        ],
+        "native_graphic": 5003,
+        "rgba_sha256": "e5f3d3ae70bab162c735f6cf92f0c820eeef536badb6954b8c209e1a52c94e13"
+      }
+    }
+  ],
+  "changed_tuple_count": 171,
+  "water_alpha_removed": 31637,
+  "front_rgba_sha256": "097639ffaa8e4e24966d12550f82d9fbde394fdbadedbd1b56b59e9ac1098300",
+  "limits": [
+    "Reuse the red main body, roof, stairs, four supports and helmet; source feet align within two native pixels after a measured(-2,-49)pixel projection offset. Main hidden round depth stays inferred.",
+    "The northern three compounds share62exact relative BG tuples. Southern58,191has a different one-lobe layout and is deliberately not enrolled. Preserve its original source.",
+    "Two original left roof lobes and one green rear tower use existing closed curved roof/wall modules, not new buildings. Hidden joining depth/support remain reconstruction.",
+    "Original PG1, source RGB, raw/walk/collision/entrances/NPCs and roads remain unchanged. Only exact structural BGalpha is replaced; locally sampled hidden water is inferred.",
+    "Native blue hanging lamps/window pixels outside the large connected water components retain their alpha. Rear paint joins, roof-leaf and hanging-detail depth need actual views."
+  ]
+}

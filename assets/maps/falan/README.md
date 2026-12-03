@@ -1296,3 +1296,50 @@ original (3,10)/(12,16)/(10,14) thresholds. See
 ownership and reproduction. Missing BlueCG snapshots, hidden 3D faces and fine
 crown/relief structure remain explicitly unverified. No new NPC/dialogue, long
 route/cave/desert rebuild, saved-map rewrite or app export is included.
+
+
+### East Gate Explore foundation and floor joins (2026-12-03)
+
+The normal East Gate approach and its city vista use the existing fitted native
+fort meshes. `forest_falan_fort_parts.gd::foundation_mesh` shares one material-only
+copy per original graphic; the original `prepare` mesh still owns all measured
+vertices, source UVs, bounds and collision. Existing Fort masonry shading supplies
+small0.82×0.34map-local courses in the native muted olive-stone palette. Only native
+base-paint surfaces change. `foundation_material` is owned; changing it cannot
+change other Fort materials. The original tiny base crop remains preserved.
+`forest_falan_fortifications.gd` gives adjoining source masonry returns the same
+finish. `forest_falan_frontier.gd` enables it only for the East Gate Explore owner.
+No new buildings, supports, footprints, collision or renderer were authored.
+
+Native fitting uses inverse-transpose normals at its nonuniform scale stage.
+The actually traced10653/10661slopes previously had31.15°normal error. Source cap
+UV-axis construction is retained; source/internal cap shading was not redesigned.
+The focused contract retains all22fort position/UV/color/index arrays and bounds.
+
+The18cmnative-floor join experiment is disabled. A private shader comparison
+preserves default0land/water output and tile interiors, but a full active-scene
+replay hit a Metal fence wait and the600-second review deadline. This does not
+diagnose whether shader cost, pipeline setup or another renderer wait caused it.
+The canonical ground include and `forest_freyja_art.gd` are restored byte for byte.
+The candidate, original include and logs remain under Asset Toolkit/East Gate
+Region/Verification/Footing Source Trace/ for a bounded runtime A/B investigation.
+Do not activate it from its small-image preservation checks alone. Ground seams
+and grass/path finishing remain open; no terrain host or Survival change is active.
+
+Review through Play Goemon: leave Falan East Gate normally, turn to inspect the
+existing tower bases, step to the open field side and look back, then return through
+the bridge. Use `east_scenery_pass_approach_finish.gd` for the matched direct loads
+and normal exit/return; logs and pictures remain under Asset Toolkit. Wall/window
+paint, fine foliage and the wider East Gate terrain/region are still unfinished.
+
+
+### East Gate round support depth
+
+The existing exterior foundation finish now uses five prepared round-tower
+variants at all32original placements. Their hidden backs have stone volume;
+native projected fronts/caps, full bounds and original collision remain. Source,
+reproduction commands and limits are in
+[east_region/round_buttress_depth/README.md](east_region/round_buttress_depth/README.md).
+Default69/0normal gate exit/return and six literal matched inspected views are
+recorded under Asset Toolkit/East Gate Region/Verification/Round Buttress Depth/.
+Separate painted bands/openings, ground seams and renderer waits remain open.

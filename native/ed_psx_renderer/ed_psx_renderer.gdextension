@@ -7,3 +7,5 @@ reloadable = false
 macos.debug.single = "res://native/ed_psx_renderer/bin/libed_psx_renderer.macos.universal.dylib"
 macos.release.single = "res://native/ed_psx_renderer/bin/libed_psx_renderer.macos.universal.dylib"
 web.wasm32.threads = "res://native/ed_psx_renderer/bin/ed_psx_renderer.wasm"
+windows.debug.x86_64.single = "res://native/ed_psx_renderer/bin/ed_psx_renderer.windows.x86_64.dll"
+windows.release.x86_64.single = "res://native/ed_psx_renderer/bin/ed_psx_renderer.windows.x86_64.dll"

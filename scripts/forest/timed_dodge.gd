@@ -2,9 +2,11 @@ extends Node3D
 ## One player cue reads the native attack clock; it never chooses enemy targets.
 const WINDOW=.55
 const RECOVERY=.75
+const MANA_RESTORE=10.0
 var hero
 var mark:Sprite3D
 var cooldown=0.0
+var evade_left=0.0
 var reacting=false
 var shadow_counter_enabled=false
 var counter_source=0
@@ -19,6 +21,7 @@ var rescue_to=Vector3.ZERO
 var rescue_mark_left=0.0
 
 func begin_rescue(event:Dictionary):
+ hero.spell_loadout.start_added_cooldown(hero.spell_loadout.Catalog.BODYGUARD)
  hero.interrupt_attack_for_movement()
  hero.active_ability.cancel(true)
  hero.active_ability.clear_shin_counter();hero.active_ability.primary_hold_target=null
@@ -59,16 +62,16 @@ func can_dodge()->bool:
 
 func ready_to_dodge()->bool:
  var seconds=float(threat.get("seconds",-1))
- return can_dodge() and seconds>0 and seconds<=WINDOW
+ return can_dodge() and seconds>0 and seconds<=hero.lab_character("dodge_window",WINDOW)
 
 func evading_charge()->bool:
- return cooldown>RECOVERY-WINDOW-.05 and hero.invuln>0
+ return evade_left>0.0 and hero.invuln>0
 
 func press()->bool:
  refresh()
  var timed=ready_to_dodge()
  if not timed and not (can_dodge() and hero.accessory_bonuses.get("backstep",0)>0):return false
- cooldown=RECOVERY
+ cooldown=hero.lab_character("dodge_recovery",RECOVERY)
  hero.defend_held=false
  hero.interrupt_attack_for_movement()
  var away:Vector3=hero.global_position-threat.origin if timed else -hero.facing
@@ -90,7 +93,9 @@ func press()->bool:
    hero.model.stamp_kagerou(hero.model.stat_counter_shadow)
  elif timed:
   hero.active_ability.counter_after_hit(away,int(threat.source_id),true)
- reacting=true;hero.invuln=maxf(hero.invuln,WINDOW+.05)
+ evade_left=hero.lab_character("dodge_window",WINDOW)+.05
+ reacting=true;hero.invuln=maxf(hero.invuln,evade_left)
+ if hero.uses_mana():hero.mana=minf(hero.max_mana,hero.mana+hero.lab_character("dodge_mana",MANA_RESTORE))
  hero.play_sound("cg_kagerou_dodge")
  return true
 
@@ -107,6 +112,7 @@ func counter_attack()->bool:
 func tick(delta:float):
  rescue_mark_left=maxf(0,rescue_mark_left-delta)
  cooldown=maxf(0,cooldown-delta)
+ evade_left=maxf(0,evade_left-delta)
  if not reacting:return
  if hero.model.kagerou_tick<0:
   reacting=false;return
@@ -114,7 +120,7 @@ func tick(delta:float):
  var ticks=mini(floori(step_time*hero.model.KAGEROU_HZ+.00001),hero.model.KAGEROU_BACK_TICKS)
  if ticks>step_ticks:
   var from:Vector3=hero.global_position
-  var to:Vector3=hero.active_ability.combo_landing(from,from+hero.model.kagerou_step*(ticks-step_ticks))
+  var to:Vector3=hero.active_ability.combo_landing(from,from+hero.model.kagerou_step*(ticks-step_ticks)*hero.lab_character("dodge_distance",1.0))
   if to.is_finite():hero.move_and_collide(to-from)
   step_ticks=ticks
  if step_ticks==hero.model.KAGEROU_BACK_TICKS:
@@ -124,7 +130,7 @@ func reset():
  rescue_left=0;rescue_mark_left=0
  if reacting and is_instance_valid(hero.model):hero.model.clear_kagerou_dodge()
  if counter_source>0 and is_instance_valid(hero.model) and hero.active_ability.shin_counter.is_empty() and hero.model.stat_counter_shadow!=null:hero.model.stat_counter_shadow.hide()
- cooldown=0;reacting=false;shadow_counter_enabled=false;counter_source=0;counter_origin=Vector3.INF;step_time=0;step_ticks=0;threat={};hide()
+ cooldown=0;evade_left=0;reacting=false;shadow_counter_enabled=false;counter_source=0;counter_origin=Vector3.INF;step_time=0;step_ticks=0;threat={};hide()
 
 func _process(_delta:float):
  if not available():hide();return

@@ -313,6 +313,39 @@ func run():
   await driver.advance(1,func(dt):p._physics_process(dt);tick())
   if not army.combined_committed:break
  check(not army.combined_committed and formation_matches(),"An enemy dying mid-swing still lets the whole party finish and return")
+ p.position=home;p.facing=Vector3.FORWARD;p.velocity=Vector3.ZERO
+ var held_doomed=enemy_at(Vector3(1.4,0,-2))
+ var replacement=enemy_at(Vector3(-1.4,0,-2))
+ p.active_ability.primary_tab_target=weakref(held_doomed);mouse(true)
+ army.apply_hit(held_doomed.handle,{"amount":20000000.0,"provoke":false,"accuracy":100.0})
+ check(held_doomed.dead,"Held group target is actually defeated")
+ for i in 300:
+  await driver.advance(1,func(dt):p._physics_process(dt);tick())
+  if replacement.hp<replacement.max_hp:break
+ check(p.active_ability.primary_held and replacement.hp<replacement.max_hp,"Holding through a group target's death resumes on the nearby replacement")
+ mouse(false)
+ for i in 240:
+  await driver.advance(1,func(dt):p._physics_process(dt);tick())
+  if not army.combined_committed:break
+ check(not army.combined_committed,"Releasing the retargeted group attack releases its barrier")
+ army.apply_hit(replacement.handle,{"amount":20000000.0,"provoke":false,"accuracy":100.0})
+ p.position=home;p.facing=Vector3.FORWARD;p.velocity=Vector3.ZERO
+ var aim_first=enemy_at(Vector3(-2.2,0,-2.4))
+ var aim_next=enemy_at(Vector3(2.2,0,-2.4))
+ game.camera_rig.camera.look_at(AttackChain.effect_anchor(aim_first).position)
+ p.active_ability.primary_tab_target=weakref(aim_first);mouse(true)
+ game.camera_rig.camera.look_at(AttackChain.effect_anchor(aim_next).position)
+ await physics_frame;await physics_frame
+ for i in 300:
+  await driver.advance(1,func(dt):p._physics_process(dt);tick())
+  if aim_next.hp<aim_next.max_hp:break
+ check(aim_first.hp>0 and aim_next.hp<aim_next.max_hp,"A new mouse target redirects the next group stroke while the original enemy is alive")
+ mouse(false)
+ for i in 240:
+  await driver.advance(1,func(dt):p._physics_process(dt);tick())
+  if not army.combined_committed:break
+ check(not army.combined_committed,"Mouse-directed group continuation still stops on release")
+ for actor in [aim_first,aim_next]:army.apply_hit(actor.handle,{"amount":20000000.0,"provoke":false,"accuracy":100.0})
  var nodes=int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT));var resources=int(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT))
  for cycle in 8:
   p.position=home;p.facing=Vector3.FORWARD;p.active_ability.start_selected_primary(Vector3.FORWARD,enemy)

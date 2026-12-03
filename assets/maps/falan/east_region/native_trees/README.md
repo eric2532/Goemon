@@ -1,32 +1,107 @@
 # Native East tree fits
 
-Private candidate; no live runtime hook yet. `tools/prepare_east_native_trees.py`
-records27 original drawings, alpha-visible bounds, source anchors/footprints and
-linear-light foliage/bark tint measurements. The three whole originals remain
-under `assets/models/environments/wind_meadow/crossgate_flora/`; all source GLB,
-leaf/bark images, mesh topology and UVs are unchanged.
+The existing Eastern fixed-map PG1 owner uses these trees after contextual
+village/route owners. Tree 10074 now has a live volumetric crown. The other 26
+retain their existing source-traced timber and native tier/branch drawings;
+their placement does not establish completed art.
 
-The first27 whole-master trial is rejected: the16 conifer crowns were too round
-and a green-only color sampler lost blue-gray needles. Its code/data/images are
-preserved in `Typed27/Rejected Whole Master Trial`. The current16 conifers reuse
-the existing39-tree source-traced timber/native-tier-crown recipe; original
-needle colors/alpha and visible tiers are preserved. Crossed thin crown depth
-and hidden round trunk sections are explicitly inferred.
+## Tree 10074
 
-The11 broadleaf variants keep compatible whole masters with cached CPU points
-and per-ID source-bound fits/private linear-light tints. Palette sampling now
-includes blue/neutral foliage. Both paths apply the existing OriginalMaps `.045`
-owner-height frame once. No original front picture is stretched around a box.
+`forest_east_native_trees.gd` reuses one intact
+`crossgate_flora/cg_woodland:Canopy`, its leaf UVs/index data and the shared Wind
+Meadow foliage shader. It keeps the measured source width and fits the physical
+source-camera crown span to pixels 0..235. XZ width/depth, source anchor,
+footprint and every original wood surface remain unchanged. The source wood
+receives its existing ownerY adaptation once; the world canopy does not receive
+another `OWNER_Y_SCALE`. Three inferred inner limbs reuse the existing tapered
+timber primitive and original bark material to join the crown to the trunk.
 
-Native source rectangle and colors guide the fit. Hidden volume and tint are
-inferred, and the individual leaves/branches do not become a pixel-for-pixel
-copy of the original sprite. Rendered silhouette/tint review is separate from
-source/geometry tests. The old whole-master trial passed224 technical checks and
-still failed visual review. The revised two source tests and144 geometry checks
-pass after importing the32 private crown/branch images. The new angle review
-remains pending; no live hook is enabled.
+`tools/prepare_east_source100_rounded_leaf.py` prepares
+`10074-rounded-leaf.png` and its pinned JSON from the preserved
+`10074-foliage.png` crop (90,79)..(96,89). Rounded alpha and 30% linear-light
+paint contrast are inferred. The shader fits the original crown's measured mean
+palette while keeping the existing leaf shading. Original RGBA, 27-tree data,
+branch/foliage PNGs, whole GLBs, textures, topology, UVs and Blender sources are
+preserved. Never hand-edit the generated derivative or change source pins to
+bypass a failed check.
 
-Keep any eventual hook eastern and object-layer only, after existing contextual
-owners. The eight non-tree pictures in the historical numeric tree range
-remain assigned to furniture/architecture owners. No map raw cells, navigation,
-colliders, actors or other regional owners are changed by this candidate.
+The mesh/material/texture are prepared once per appearance and shared by the
+existing map batches. Normal World canopy registration owns the hero/camera
+cutaway. No new renderer, simulation, collider, route or per-frame asset load is
+added. Source 100's separate field restoration is not enrolled by this hook.
+
+The active `Art.raw_map()` selection contains 179 original 10074 placements in
+17 fixed maps. Il 2000 uses its separate town owner. The remaining 178 placements
+in 16 fixed maps use the existing NativeTrees route. The old 109/16 count
+inspected only preserved client `raw`, omitting restored cells, and is
+superseded. Maini 43900 contains 52 such trees; preserve all 52 in workload checks.
+
+Matched studies, census, checkpoints and rejected trials are under
+`build/Other Files/Asset Toolkit/East Gate Region/Runtime Audit/Source100 Missing13/Tree Whole Canopy Candidate/Rounded Leaf Material Candidate/`.
+Focused contracts do not establish current normal travel, whole-map quality or
+forest smoothness. Canonical no-replacement review and normal-population
+performance verification remain separate. Back wood detail and the other tree
+families/surroundings remain unfinished.
+
+The focused publication contracts now pass 21 checks, including exact cached
+pixels/geometry, legacy/current source-party keys and name restoration, and the
+unchanged original source100 arrival projection. The complete canonical tour
+captured all 178 active placements without mesh substitution; later native-bank
+changes and source-population fixes have separate targeted runtime replays.
+Per-map checkpoints retain exact original placements, navigation and source
+fingerprints. Those are tree-family evidence, not whole-map acceptance.
+
+TreeSea's dense source block was also rendered with all 965 original tree
+objects (426 NativeTrees and 539 existing Nature trees) and 240 native enemies.
+A normal input leg crossed six metres and returned with unchanged map/collision
+ownership. Its initial timing samples ran without window focus and therefore
+do not establish foreground smoothness. Keep the failed focus/freshness reports;
+do not reduce tree/enemy counts or art to pass a performance check.
+
+The Native27 manifest was regenerated by its original preparer after a stale
+catalog-provenance check. All 54 generated PNGs, graphics bindings and master
+pins were byte-equivalent; only `source_catalogs` changed. Historical and staged
+manifests remain under `Native27 Source Rebuild/`. Both source-preservation
+tests pass; no baseline hash was manually rewritten.
+
+## Reviewed transparent branch grids
+
+Nineteen source families now reuse `Traced.compact_branch_grid()` during the
+existing NativeTrees/Nature preparation. It retains every surviving original
+position/normal/UV, material, rod, projected rod paint, crown and support. Only
+wholly transparent portions of the fine eight-pixel front/back paint grid are
+omitted. The original custom culling bound stays attached; the actual Metal
+trial retained all 351 effective tree-batch bounds in both reachable angles.
+Unreviewed families keep their original full grids.
+
+The 12,995-byte `branch-grid-masks.json` is a generated cache with exact source
+PNG/import pins and original graphic identities. Prepare it with
+`python3 tools/study_east_branch_alpha_grid.py --prepare-cache assets/maps/falan/east_region/native_trees/branch-grid-masks.json`, then run
+`python3 tests/forest-shrine/test_east_branch_grid_cache.py` and the existing
+Native27 source tests. Runtime validates the cached graphic/array contract;
+offline preservation checks validate original PNG/import files without requiring
+those source files inside an exported app.
+
+TreeSea's unchanged 965 trees contain 1,547,944 full fine-grid triangles; the
+reviewed cache retains 292,528. This measures omitted invisible geometry, not an
+FPS improvement. The actual private trial passed source/navigation/collision,
+input, count and both-angle visual checks, but its 32-check aggregate includes
+five failed focus assertions. Exact-PID activation returned true while the game
+reported no focus, so timing was skipped. Keep that limitation explicit.
+
+Canonical preservation then passed all 77 geometry/material/UV/bound checks and
+four Python source/cache checks. The short actual no-substitution pair passed
+14 checks with both captures, all 965 trees/240 native enemies and the same
+normal input crossing. Loaded sources stayed frozen; no ScriptErrors or Metal
+errors appeared. Both canonical images were inspected. This check took no frame
+sample and does not close the foreground-performance or whole-map art work.
+
+## Historical preparation
+
+`tools/prepare_east_native_trees.py` records 27 original drawings, visible bounds,
+anchors, footprints and linear-light foliage/bark measurements. Three whole
+original masters remain under
+`assets/models/environments/wind_meadow/crossgate_flora/`. The first whole-master
+trial was rejected: conifers became too round and the green-only sampler lost
+blue-gray needles. Rejected art/code stays in the Toolkit history. A technical
+pass never replaces source-facing, reachable side/reverse and in-game review.

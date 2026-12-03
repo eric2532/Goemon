@@ -23,7 +23,8 @@ const SKILLS={Spells.SURE_STRIKE:Spells.SHIN_SURE_STRIKE_NAME,Spells.COMBO:Spell
  Spells.BEE_FLURRY:"Bee Flurry",
  Spells.BODYGUARD:"護衛"}
 const CONTACT_CUES=[143,138,133,135,137,131,132,264,267,290]
-const COUNT=617
+const ARCHIVE_ALIAS_KEYS=["original:1391","original:601","original:1392","original:602","original:1393","original:603","original:1394","original:604","original:1395","original:605","original:1396","original:606"]
+const COUNT=2560
 const ROOT="res://assets/characters/crossgate/guard_pets/"
 const HOUND_HEADS=preload("res://assets/characters/crossgate/hounds/hud-heads.png")
 const MANTIS_PORTRAITS=preload("res://assets/characters/crossgate/mantises/portraits.png")
@@ -35,16 +36,28 @@ const MANTIS_NAMES=["Green","Killer","Red-eye","Ash","Deadly","Pink","Lavender",
 const DRAGON_NAMES=["Earth","Water","Fire","Wind","Pink / white spines","Purple / gold spines","Pink / gold spines","Deep purple","Teal","Charcoal / blue spines","Coral","White","Black","Snow (archive)","Snow","Green aura","Earth XL","Water XL","Fire XL","Wind XL"]
 const BEE_NAMES=["Killer","Alien","Hornet","Yellow","Death","Cyan","Orange","Pink","Purple","Green","Magenta / gold wings","Pink / orange wings","White","Snow (archive)","Snow","Lightning","Killer XL","Alien XL","Hornet XL","Yellow XL","Death XL"]
 const EFFECT_SKINS=[17,18,19,29,31,32,33,54,55,56,74,75,76]
+const RACES=["野獸系","不死系","植物系","飛行系","人型系","龍系","金屬系","特殊系","昆蟲系","邪魔系","精靈族","神族"]
+const RACE_NAMES={"野兽系":"野獸系","飞行系":"飛行系","人形系":"人型系","龙系":"龍系","金属系":"金屬系","昆虫系":"昆蟲系","精灵族":"精靈族","精灵系":"精靈族","精靈系":"精靈族"}
+# Original art-family defaults apply only when per-identity source race data is absent.
+const FAMILY_RACES={"Hounds":"野獸系","Mantises":"昆蟲系","Dragon lizards":"龍系","Bees":"昆蟲系",
+ "Catfolk":"野獸系","Mice":"野獸系","Bears":"野獸系","Panthers":"野獸系","Griffins":"飛行系","Large bats":"飛行系",
+ "Skeleton warriors":"不死系","Ghosts":"不死系","Zombies":"不死系","Scorpions":"昆蟲系","Tree spirits":"植物系","Cacti":"植物系",
+ "Shadows":"特殊系","Elemental spirits":"特殊系","Living blades":"金屬系","Golems":"金屬系","Wyverns":"龍系","Lizard warriors":"龍系","Giants":"人型系"}
+const UNKNOWN_RACE="待確認種族"
+const ACQUISITION_FILTERS=["灰熊厲害","贊助"]
 static var data:Dictionary={}
 static var portraits:Dictionary={}
 static var sounds:Dictionary={}
 static var audio_clips:Array[Dictionary]=[]
 static var family_portraits:Dictionary={}
 static var key_indices:Dictionary={}
+static var race_categories:Array[String]=[]
 static func motions()->Dictionary:
  if data.is_empty():
   data=JSON.parse_string(FileAccess.get_file_as_string(ROOT+"motions.json"))
-  for i in data.variants.size():key_indices[data.variants[i].key]=i
+  for i in data.variants.size():
+   key_indices[data.variants[i].key]=i
+   race_categories.append(source_category(data.variants[i],family(i)))
  return data
 static func skin(key:String)->int:
  motions()
@@ -115,10 +128,27 @@ static func attack_pattern(skin_:int)->Dictionary:
  return result
 static func contact_cue(cue:int)->bool:return cue<20000 and (cue>=10000 or cue in CONTACT_CUES)
 static func label(index:int)->String:return motions().variants[index].label if index>=82 else HOUND_NAMES[index] if index<21 else MANTIS_NAMES[index-21] if index<41 else DRAGON_NAMES[index-41] if index<61 else BEE_NAMES[index-61]
-static func title(index:int)->String:return label(index)+(" · "+category(index) if index>=82 else " hound" if index<21 else " mantis" if index<41 else " dragon lizard" if index<61 else " bee")
-static func category(index:int)->String:return motions().variants[index].category if index>=82 else "Hounds" if index<21 else "Mantises" if index<41 else "Dragon lizards" if index<61 else "Bees"
-static func has_bee_dodge(index:int)->bool:return index>=0 and index<COUNT and category(index)=="Bees"
-static func passive(index:int)->Dictionary:return PASSIVES.get(category(index),{}) if index>=0 and index<COUNT else {}
+static func title(index:int)->String:return label(index)+" · "+category(index)
+static func family(index:int)->String:return motions().variants[index].category if index>=82 else "Hounds" if index<21 else "Mantises" if index<41 else "Dragon lizards" if index<61 else "Bees"
+static func normalized_race(value:String)->String:
+ var race:String=RACE_NAMES.get(value.strip_edges(),value.strip_edges())
+ return race if race in RACES else ""
+static func source_category(variant:Dictionary,legacy_family:String)->String:
+ var fields:Dictionary=variant.get("pet_profile",{}).get("fields",{})
+ var race=normalized_race(str(fields.get("种族",fields.get("種族",""))))
+ if not race.is_empty():return race
+ var races={}
+ for profile in variant.get("source_pet_data",{}).get("profiles",[]):
+  race=normalized_race(str(profile.get("race","")))
+  if not race.is_empty():races[race]=true
+ if races.size()==1:return races.keys()[0]
+ race=normalized_race(legacy_family)
+ return race if not race.is_empty() else FAMILY_RACES.get(legacy_family,UNKNOWN_RACE)
+static func category(index:int)->String:
+ motions()
+ return race_categories[index]
+static func has_bee_dodge(index:int)->bool:return index>=0 and index<COUNT and family(index)=="Bees"
+static func passive(index:int)->Dictionary:return PASSIVES.get(family(index),{}) if index>=0 and index<COUNT else {}
 static func passive_value(index:int,level_:int=1)->float:
  var row=passive(index)
  if row.is_empty():return 0.0
@@ -130,19 +160,32 @@ static func passive_hint(index:int,level_:int=1)->String:
  var value=passive_value(index,level_)
  if row.stat=="regeneration":return "This pet in your party grants the player +%d HP per second."%value
  return "This pet in your party grants the player +%d percentage points of %s chance, up to 100%%."%[value,"critical" if row.stat=="critical_chance" else "dodge"]
-static func available(index:int)->bool:return index>=0 and index<COUNT
-static func listed(index:int)->bool:return available(index) and (category(index)!="bosses" or not motions().variants[index].has("motion_key"))
+static func available(index:int)->bool:return index>=0 and index<COUNT and not bool(motions().variants[index].get("user_excluded",false))
+static func listed(index:int)->bool:return available(index) and key(index) not in ARCHIVE_ALIAS_KEYS
 static func categories()->Array:
- var result=["All","Hounds","Mantises","Dragon lizards","Bees"]
- for index in range(82,COUNT):
-  var family=category(index)
-  if family not in result:result.append(family)
+ var present={};var acquisition={}
+ for index in COUNT:
+  if not listed(index):continue
+  present[category(index)]=true
+  if family(index) in ACQUISITION_FILTERS:acquisition[family(index)]=true
+ var result=["All"]
+ for race in RACES:
+  if present.has(race):result.append(race)
+ if present.has(UNKNOWN_RACE):result.append(UNKNOWN_RACE)
+ for group in ACQUISITION_FILTERS:
+  if acquisition.has(group):result.append(group)
  result.append("Aura & effects")
  return result
 static func effect(index:int)->bool:return motions().variants[index].effect if index>=82 else index in EFFECT_SKINS
 static func portrait(index:int)->Texture2D:
  if not available(index):return null
  if not portraits.has(index):
+  var base:String=motions().variants[index].get("base_form","")
+  if not base.is_empty():
+   var base_index=skin(base)
+   assert(base_index>=0 and base_index!=index,"Invalid shared pet portrait base")
+   portraits[index]=portrait(base_index)
+   return portraits[index]
   var texture=AtlasTexture.new();texture.filter_clip=true
   if index>=82:
    var variant:Dictionary=motions().variants[index];var path:String=variant.portrait_path
@@ -162,10 +205,11 @@ static func make_mesh(selected:Array=DEFAULT)->QuadMesh:
  var source=motions()
  if sounds.is_empty():
   for id in source.sounds:sounds[int(id)]=load("res://"+source.sounds[id].goemon_file)
-  for variant in source.variants:
+  for skin_ in source.variants.size():
+   var variant:Dictionary=source.variants[skin_]
    var clips={}
-   for clip in variant.get("clips",[]):
-    if int(clip.action) in [0,1,3,8,10] and not clip.sounds.is_empty():clips[int(clip.action)*8+int(clip.direction)]=clip
+   for clip in source.get("supplementary_clips",{}).get(str(skin_),variant.get("clips",[])):
+    if int(clip.action) in [0,1,3,8,9,10] and not clip.sounds.is_empty():clips[int(clip.action)*8+int(clip.direction)]=clip
    audio_clips.append(clips)
  var mesh=preload("res://scripts/forest/crowd/hound_sprites.gd").make_mesh(ROOT,source)
  prepare(selected)

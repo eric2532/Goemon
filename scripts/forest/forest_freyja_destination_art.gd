@@ -28,7 +28,7 @@ static func build(parent:Node3D,model,area:String):
  if area=="tomato_farm":
   tomato_plot(parent,model,Regions.Sites.TOMATO_CROPS,"MountainTomatoBeds")
   tomato_storehouse(parent,model)
- if area in ["east_gate","east_coast"]:il_canal_crossing(parent,model,area)
+ if area in ["east_gate","east_coast"] and not model.terrain.get_meta("east_source100_exact_il_owner",false):il_canal_crossing(parent,model,area)
  var sites=Regions.site_links(area).filter(func(site):return site.site not in [2000,2400])
  if sites.is_empty() and not Villages.SOURCE.SCENERY.has(area) and area!="ghana":return
  var root=Node3D.new()

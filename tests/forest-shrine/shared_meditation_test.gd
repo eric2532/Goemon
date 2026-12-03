@@ -56,6 +56,7 @@ func run():
   check(p.spell_loadout.equip(character,"equip",Catalog.MEDITATION),"Fighter %d can equip meditation"%character)
   check(p.spell_loadout.equip(character,"surge",Catalog.MEDITATION),"The same skill can occupy another slot")
   for weapon in Gear.allowed(character,game.settings):
+   if weapon=="beast-master":continue # Its numbered keys issue pet commands.
    for level_ in [1,10,19,30]:
     routes+=1;equip_weapon(character,weapon);planted();fx.tick(2.0)
     Skills.set_level(p,Catalog.MEDITATION,level_)
@@ -109,10 +110,9 @@ func run():
  check(not p.active_ability.is_attacking() and p.active_ability.shin_meditation_cooldown==0,"An airborne fighter cannot spend a meditation cast")
  p.select_character(37);equip_weapon(37,"sword");planted();Skills.set_level(p,Catalog.MEDITATION,1)
  p.hp=p.max_hp*.4;press_meditation()
- var original=p.model.motions.clips["6:0"]
- check(is_equal_approx(p.active_ability.duration,original.duration) and is_equal_approx(p.active_ability.state.meditation_release,original.release),"Meditation retains the original casting duration and release marker")
- p.active_ability.tick(3.0/60)
- check(p.model.combo_glow.frame==1 and p.hp==p.max_hp*.4,"Original seven-frame art advances every two source ticks before healing")
+ check(is_equal_approx(p.active_ability.duration,MeditationArt.CAST_DURATION) and is_equal_approx(p.active_ability.state.meditation_release,MeditationArt.CAST_DURATION),"Meditation keeps its casting shine until the one-second release")
+ p.active_ability.tick(p.active_ability.state.meditation_release/7.0+.001)
+ check(p.model.combo_glow.frame==1 and p.hp==p.max_hp*.4,"Original seven-frame art stretches across the windup before healing")
  Skills.set_level(p,Catalog.MEDITATION,30);p.hp=p.max_hp*.2
  check(p.model.combo_glow.texture==MeditationArt.textures["110183"],"A level change retains the original drawing already casting")
  finish_cast()

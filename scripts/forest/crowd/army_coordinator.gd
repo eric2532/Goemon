@@ -218,6 +218,9 @@ func import_arrivals():
    var assigned:bool=native.set_pet_skin(handle,int(row.skin))
    assert(assigned,"Invalid Cross Gate enemy appearance")
    native.set_pose(handle,row.pos,row.facing)
+  if row.has("survival_tune"):
+   var tuned:bool=native.set_survival_balance(handle,row.survival_tune)
+   assert(tuned,"Invalid Survival balance profile")
   if row.has("patrol_radius"):native.set_guard(handle,row.pos,row.patrol_radius)
   native.set_enemy_scaling(handle,float(row.get("health_scale",1.0)),float(row.get("damage_scale",1.0)))
   if row.get("cursed_arrival",false):
@@ -359,7 +362,7 @@ func pet_stats(skin:int)->Dictionary:
   "mana":state.get("mana",recalled_pet_mana.get(skin,mana_max)),"max_mana":state.get("max_mana",mana_max),
   "summoned":not state.is_empty(),"damage":Pets.BASE_DAMAGE*progression.pet_damage_multiplier(key),
   "level":level_,"xp":xp.experience() if xp!=null else 0.0,"xp_required":progression.Experience.xp_required(level_),
-  "attack_speed":1.0+.10*progression.pet_rank(key,"attack_speed"),"dodge_chance":state.get("dodge_chance",.01*progression.pet_rank(key,"dodge_chance")),"counter_chance":state.get("counter_chance",.01*progression.pet_rank(key,"counter_chance")),
+  "attack_speed":progression.pet_attack_speed(key),"defense":progression.pet_defense(key),"dodge_chance":state.get("dodge_chance",.01*progression.pet_rank(key,"dodge_chance")),"counter_chance":state.get("counter_chance",.01*progression.pet_rank(key,"counter_chance")),
   "speed":profile.speed*progression.multiplier("pet_speed")*(1+.05*progression.pet_rank(key,"speed")),"duration":pattern.duration,"contacts":pattern.contacts.size()}
 
 func record_pet_participation(event:Dictionary):
@@ -383,15 +386,16 @@ func award_pet_kill(source_id:int,reward_tenths:int,enemy_id:int=0)->bool:
   leveled=true
   var handle:int=handles.get(HOUND_ID-Pets.skin(key),0)
   if handle!=0 and valid(handle):apply_pet_growth(handle,key,true)
-  game.toast("%s · Level %d · HP, MP and attack increased"%[Pets.display_name(Pets.skin(key),game.settings.forest_pet_names),game.model.team_progression.pet_experience[key].level])
+  game.toast("%s · Level %d · Stats updated"%[Pets.display_name(Pets.skin(key),game.settings.forest_pet_names),game.model.team_progression.pet_experience[key].level])
  return leveled
 
 func apply_pet_growth(handle:int,key:String,heal:bool=false):
  var progression=game.model.team_progression
- var applied:bool=native.set_pet_growth(handle,progression.pet_health_bonus(key),progression.pet_damage_bonus(key))
- assert(applied,"Invalid companion growth")
- applied=native.set_pet_training(handle,1.0+.05*progression.pet_rank(key,"speed"),1.0+.10*progression.pet_rank(key,"attack_speed"),progression.pet_mana_bonus(key),heal)
- assert(applied,"Invalid companion training")
+ var applied:bool=native.set_pet_balance(handle,PackedFloat64Array([
+  Pets.BASE_HEALTH*progression.multiplier("pet_health")+progression.pet_health_bonus(key),
+  Pets.BASE_DAMAGE*progression.pet_damage_multiplier(key),Pets.BASE_MANA+progression.pet_mana_bonus(key),
+  progression.pet_attack_speed(key),progression.pet_defense(key),1.0+.05*progression.pet_rank(key,"speed")]),heal)
+ assert(applied,"Invalid companion balance")
  var row=unit_state(handle)
  var dodge=.01*progression.pet_rank(key,"dodge_chance");var counter=.01*progression.pet_rank(key,"counter_chance")
  if not is_equal_approx(row.dodge_chance,dodge) or not is_equal_approx(row.counter_chance,counter):
@@ -471,6 +475,13 @@ func import_guards(pending:Array[int],kind:int):
  var forward:Vector3=game.player.facing.normalized()
  var right=Vector3(-forward.z,0,forward.x)
  var hp:float=Pets.BASE_HEALTH*(game.model.team_progression.multiplier("pet_health") if kind==Roles.GATEKEEPER_HOUND else 1.0)
+ var arrival_extent=1.0
+ if kind==Roles.GATEKEEPER_HOUND:
+  var radii=PackedFloat32Array()
+  for key_ in selected:
+   var body=preload("res://scripts/forest/crowd/pet_dimensions.gd").companion_body(Pets.skin(key_))
+   radii.append(Vector2(body.size.x,body.size.z).length()*.5)
+  arrival_extent=preload("res://scripts/forest/party_formation.gd").summon_extent(radii)
  var batch_size=pending.size() if kind==Roles.GATEKEEPER_HOUND and not beast_pet_orders.is_empty() else mini(3,pending.size())
  var ordinary_left=3
  for member in batch_size:
@@ -494,6 +505,7 @@ func import_guards(pending:Array[int],kind:int):
   for attempt in (2 if beast else 28):
    var yaw=angle+attempt*2.399963
    var distance=9.0+((ring+attempt/7)%3)*3.0 if kind==Roles.CAVE_BEAR else 5.0+((ring+attempt/7)%4)*3.6
+   if kind==Roles.GATEKEEPER_HOUND and not beast:distance*=arrival_extent
    var point=center+Vector3(sin(yaw),0,cos(yaw))*distance
    if attempt==0 and formation_slot>=0 and formation_slot<PET_FORMATION_POSTS.size():
     var post:Vector3=PET_FORMATION_POSTS[formation_slot]
@@ -513,10 +525,10 @@ func import_guards(pending:Array[int],kind:int):
    if handle==0:return
    var assigned:bool=native.set_pet_skin(handle,skin)
    assert(assigned,"Invalid guard companion appearance")
-   if kind==Roles.GATEKEEPER_HOUND and game.model.team_progression.pet_experience.has(Pets.key(skin)):
+   if kind==Roles.GATEKEEPER_HOUND:
     apply_pet_growth(handle,Pets.key(skin),true)
    if kind==Roles.GATEKEEPER_HOUND and recalled_pet_mana.has(skin):
-    var restored:bool=native.set_pet_mana(handle,recalled_pet_mana[skin])
+    var restored:bool=native.set_pet_mana(handle,minf(recalled_pet_mana[skin],unit_state(handle).max_mana))
     assert(restored,"Invalid recalled pet mana")
     if restored:recalled_pet_mana.erase(skin)
    native.set_pose(handle,point,yaw+PI);native.set_guard(handle,point,HOUND_GUARD_RADIUS)
@@ -614,8 +626,18 @@ func external_targets()->Dictionary:
   rows.player_attack_reach=maxf(6.0,game.player.active_ability.melee_visual_reach())
   rows.player_guarding=game.player.crossgate_guarding() and game.player.invuln<=0 and not game.tuning.invincible
   rows.player_evading=game.player.timed_dodge.evading_charge()
-  rows.player_bodyguard=game.player.timed_dodge.bodyguard_equipped and game.player.cursed_afflictions[1]<=0 and game.player.cursed_afflictions[2]<=0
+  rows.player_bodyguard=game.player.timed_dodge.bodyguard_equipped and game.player.cursed_afflictions[1]<=0 and game.player.cursed_afflictions[2]<=0 and game.player.spell_loadout.added_cooldown_left(game.player.spell_loadout.Catalog.BODYGUARD)<=0.0
   rows.player_bodyguard_level=clampi(preload("res://scripts/spells/skill_balance.gd").level_for(game.player,preload("res://scripts/spells/spell_catalog.gd").BODYGUARD),1,30)
+  if rows.player_bodyguard and not preload("res://scripts/forest/balance_lab_values.gd").values_for(game).is_empty():
+   const Skills=preload("res://scripts/spells/skill_balance.gd")
+   const ID=Skills.Catalog.BODYGUARD
+   var chance_scale:float=game.player.lab_skill(ID,"rule_chance",1.0)
+   var defense_scale:float=game.player.lab_skill(ID,"rule_defense_bonus",1.0)
+   if chance_scale!=1.0:
+    rows.player_bodyguard_chance=clampi(roundi((49+rows.player_bodyguard_level)*chance_scale),0,100)
+   if defense_scale!=1.0:
+    rows.player_bodyguard_defense=clampf(.01*(rows.player_bodyguard_level-1)*defense_scale,0.0,1.0)
+   rows.player_bodyguard_reach=game.player.lab_skill(ID,"rescue_reach",12.0)
  rows.hound_order_serial=hound_order_serial
  if hound_order==HoundOrder.ATTACK and hound_attack_move.is_finite():rows.hound_attack_move=hound_attack_move
  if hound_focus_target!=0:rows.hound_focus_target=hound_focus_target

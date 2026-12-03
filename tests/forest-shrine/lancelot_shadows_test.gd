@@ -56,7 +56,9 @@ func check_bw033(home:Vector3,enemy:Ninja):
  var special=normal_arrow(enemy)
  check(is_equal_approx(special.x-ordinary.x,500.0) and special.y>0 and special.y<ordinary.y,"Real LMB arrows gain exactly 500 base damage and release sooner")
  check(Balance.level_for(p,shadow_skill)==30 and Balance.level_for(p,Balance.Catalog.RANDOM_SHOT)==1 and p.team_progression.skill_levels["barrage-shadows"]==2,"Only the shadow skill is effectively maxed and its learned level stays saved")
- check(mirrors.bodies.size()>=21,"The maximum mana-supported shadow overlap is prepared before input")
+ check(mirrors.bodies.size()>=7,"The mana-supported initial shadow group is prepared before input")
+ # This ownership test funds overlapping casts explicitly; dodge/regen tests cover income.
+ while mirrors.bodies.size()<21:mirrors.make_body(p.character_id,true)
  kit.mirror_cooldown=22.0;p.mana=p.max_mana
  var cost=Balance.Catalog.mana_cost(shadow_skill)
  press(KEY_1)
@@ -75,6 +77,7 @@ func check_bw033(home:Vector3,enemy:Ninja):
   var previous=mirrors.handles.duplicate()
   var before_threshold=(cast_frames[i]-cast_frames[i-1]-1)*STEP
   p.tick_mana(before_threshold);mirrors.tick(before_threshold)
+  p.mana=cost-p.MANA_REGEN*STEP
   var mana_before:float=p.mana
   press(KEY_1)
   check(mirrors.handles==previous and p.mana==mana_before,"BW033 recast waits until the full mana cost is available")
@@ -94,7 +97,7 @@ func check_bw033(home:Vector3,enemy:Ninja):
    if arrow.pool_live:arrow._physics_process(STEP)
   live_arrows=live_arrows.filter(func(arrow):return arrow.pool_live)
   game.crowd.army.presentation.tick(STEP)
- var boosted=arrow_samples.all(func(sample):return sample.ticket.skill_level==1 and is_equal_approx(sample.damage,750.0*.85*p.damage_multiplier()*1.29))
+ var boosted=arrow_samples.all(func(sample):return sample.ticket.skill_level==1 and is_equal_approx(sample.damage,730.0*.85*p.damage_multiplier()*1.29))
  check(shot_counts.size()==21 and boosted,"Overlapping shadows fire boosted arrows at the caster's separate 亂射 level (%d shooters, %d arrows)"%[shot_counts.size(),arrow_samples.size()])
  check(pool.created==created and pool.misses==misses,"The overlapping volleys fit the warmed arrow pool")
  measure_shadows=false
@@ -267,6 +270,7 @@ func run():
  check(game.hit_stop==0 and p.impact_pause==0,"Simultaneous shadow impacts do not pause the player")
  settle(home)
  var first_left:float=mirrors.left
+ p.mana=maxf(p.mana,Balance.Catalog.mana_cost(Balance.Catalog.BARRAGE_SHADOWS))
  var mana_before:float=p.mana
  var first_shots=arrow_samples.size()
  press(KEY_1)

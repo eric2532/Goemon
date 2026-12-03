@@ -367,6 +367,17 @@ func present(events:Array,snapshot:Dictionary={}):
    play_sound(event.position,preload("res://assets/audio/crossgate/cgefc01.wav"),1.0,65.0,true,true)
   var kind=str(event.get("kind",""));var point:Vector3=event.get("position",Vector3.ZERO)
   var type:int=event.get("unit_kind",-1)
+  if kind=="status" and event.get("source_sound",false):
+   var cue=int(event.action_index)-500
+   if type==Roles.GATEKEEPER_HOUND:play_sound(point,Pets.sounds.get(cue),1.5,35,true,true)
+   elif type==Roles.CAVE_BEAR:play_sound(point,Habaru.sounds.get("%d:%d"%[Habaru.VENOA_BEAR_SKIN,cue]),.85,35,false,true)
+   elif type==Roles.SLIME:
+    var stream=Slime.sounds.get(cue)
+    if cave_sprites!=null:
+     var skin:int=game.model.enemies.get(int(event.get("source_id",0)),{}).get("skin",1)
+     stream=cave_sprites.sounds.get("%d:%d"%[skin,cue])
+    play_sound(point,stream,.85,35,false,true)
+   continue
   if kind=="status" and event.get("action_index",0)==802:
    var missed=label_damage(point+Vector3.UP*2,0)
    if missed!=null:missed.text="MISS";missed.font=ThemeDB.fallback_font;missed.font_size=28
@@ -1203,7 +1214,9 @@ func pet_motion_cues(clip:Dictionary,point:Vector3,before:float,after:float,id:i
  var duration=float(clip.duration_ms)/1000.0
  for cue in clip.sounds:
   var at=float(cue.atMs)/1000.0
-  if floorf((after-at)/duration)<=floorf((before-at)/duration):continue
+  if int(clip.action)==9:
+   if not (before<at and at<=after):continue
+  elif floorf((after-at)/duration)<=floorf((before-at)/duration):continue
   var stream:AudioStream=Pets.sounds.get(int(cue.id))
   if stream==null:continue
   var previous=pet_audio[id].get("voice")
@@ -1214,9 +1227,9 @@ func present_pet_motion(s:Dictionary,i:int,camera_yaw:float):
  var id:int=s.handles[i];var skin:int=s.pose_rows[i]
  var pose:Color=get_parent().pose_sample(s,i)
  var slot=int(pose.g)%8
- if slot not in [0,1,5] or s.positions[i].distance_squared_to(game.player.position)>35*35:
+ if slot not in [0,1,5,6] or s.positions[i].distance_squared_to(game.player.position)>35*35:
   stop_pet_motion(id);pet_audio.erase(id);return
- var action=0 if slot==0 else int(Pets.motions().variants[skin].get("run_action",3)) if slot==1 else 1
+ var action=9 if slot==6 else 0 if slot==0 else int(Pets.motions().variants[skin].get("run_action",3)) if slot==1 else 1
  var direction=posmod(roundi((camera_yaw-float(s.yaw[i]))*4/PI)+1,8)
  var clip:Dictionary=Pets.audio_clips[skin].get(action*8+direction,{})
  if clip.is_empty():stop_pet_motion(id);pet_audio.erase(id);return

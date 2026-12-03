@@ -1,0 +1,99 @@
+{
+  "source": 43500,
+  "graphic": 11082,
+  "source_cell": [
+    135,
+    110
+  ],
+  "source_rgba_sha256": "6a526de422f1c1aae97fd113290b824c1a83678bdf6a97abf0e3a716e5b9b4d2",
+  "inputs": {
+    "assets/maps/falan/east_region/landmarks/profiles.json": "0cbb2c2c01d55490d370d43d0c3f33f0a77f9dbb704f5ea6f5d75281c6e4d7c8",
+    "assets/maps/original_crossgate/east/catalog.json": "554a2dbae3de1aaae3b05f5bde293c5c5d01054f5f68cc1d8efd3fa85379e0bc",
+    "assets/maps/original_crossgate/east/atlas-0.png": "1dea43dd40ae1921d1e18e4ee96f322c4877d9a3e4eae13aa97470fff84db2ea",
+    "assets/maps/falan/east_region/landmarks/surfaces.png": "5f0444835ffbba84173c7578e43ec612fc2dda7350f18531630c73f61d6ed6bd",
+    "assets/maps/original_crossgate/building-surfaces.png": "0023a5ae2b69ca1bd30d3e59ce02caf2e20f91cc0a7735ae4c4b8bb60092b515"
+  },
+  "reused_library_crops": [
+    {
+      "crop": [
+        256,
+        1664,
+        384,
+        1792
+      ],
+      "tile": [
+        384,
+        128
+      ]
+    },
+    {
+      "crop": [
+        0,
+        128,
+        128,
+        256
+      ],
+      "tile": [
+        256,
+        1152
+      ]
+    },
+    {
+      "crop": [
+        384,
+        2176,
+        512,
+        2304
+      ],
+      "tile": [
+        128,
+        768
+      ]
+    },
+    {
+      "crop": [
+        256,
+        1664,
+        384,
+        1792
+      ],
+      "tile": [
+        128,
+        256
+      ]
+    }
+  ],
+  "native_pail_crop": [
+    59,
+    215,
+    74,
+    231
+  ],
+  "horse_coat_samples": {
+    "brown": {
+      "native_crop": [
+        88,
+        192,
+        94,
+        198
+      ],
+      "tile": [
+        128,
+        512
+      ]
+    },
+    "black": {
+      "native_crop": [
+        257,
+        321,
+        263,
+        327
+      ],
+      "tile": [
+        256,
+        512
+      ]
+    }
+  },
+  "inference": "Hidden stall depth and static horse volume follow observed front details; source art/placement/collision stay unchanged."
+}

@@ -165,9 +165,10 @@ func hold_case(character:int,weapon:String):
   mouse_attack(true)
   var decoy=place_target(15,8)
   camera.look_at(AttackChain.effect_anchor(decoy).position)
-  target.take_hit(target.hp*2,Vector3.FORWARD,true)
+  target.take_hit(target.hp*2,Vector3.FORWARD,true,{"tower":true,"accuracy":100.0})
+  await physics_frame;await physics_frame
   await driver.advance(1,func(_dt):advance(100,false))
-  check(kit.primary_hold_target==null and shots.size()==launches and decoy.hp==decoy.max_hp,"Losing the held bow target stops fire without switching to another enemy")
+  check(kit.primary_hold_target!=null and kit.primary_hold_target.get_ref()==decoy and decoy.hp<decoy.max_hp,"Holding the bow follows the newly aimed enemy after the old target dies")
   mouse_attack(false)
  for shot in shots:
   if shot.pool_live:shot.retire()

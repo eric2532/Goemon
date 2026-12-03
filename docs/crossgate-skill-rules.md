@@ -4,6 +4,18 @@ Status: The agreed first pass is implemented for all skills below. 乾坤 was
 reviewed first; the remaining skills use the same run-level and modifier path.
 Skills without agreed new numbers retain their existing behavior.
 
+Casting presentation, 2026-12-03: character skill shines now use a one-second
+base windup, stretching the selected original ordinary/EX frames across that
+time before releasing the attack. Existing cast-speed bonuses still apply.
+This includes the shared melee/bow charge, Bee Flurry's opening (its strikes
+retain their faster clock), Blade Dance, Assassination, Qi, Moon, elemental
+skills, Recovery and meditation. Meditation's body clip and seven shine frames
+stretch across the windup, with healing at its end. Spirit retains its already longer windup.
+Ordinary staff casts and the accessory's basic bow volley keep their prior
+cadence. Native pet attack timelines and reactive counters are unchanged.
+Damage, level tiers, impact dimensions and prepared resources retain their
+existing rules. This supersedes shorter character windups described below.
+
 EX audit, 2026-11-16: the four ordinary size tiers below do not exhaust the
 original artwork. Fresh source-instruction checks identify a separate EX branch
 at internal skill values >=12. The operator's
@@ -1065,3 +1077,25 @@ Choose plain **護衛** for this progression. Its native wire ID stays 22. The
 separate November 23 Tina NPC removal retired the older teaching techniques;
 codes 12–21 remain unused so this skill and the original eleven pet attack codes
 do not move.
+
+## 連擊 normal hits and random Explosion cards — 2026-12-03
+
+This supersedes older descriptions of built-in 連擊 splash. Base 連擊 repeats
+the equipped weapon's normal hit geometry and native contact markers, retaining
+its skill damage, hit budget, charge, movement and prepared impact art. A normal
+melee swing can still cleave bodies inside its real hit area. The effect image
+does not add a damaging radius. Native pet 連擊 also has no built-in splash.
+
+Equipped player skills can separately offer a level-up **Explosion +1** card for
+連擊, 乾坤 and 諸刃. Each pick adds one distinct random nearby enemy per accepted
+skill hit, with the same +1 for Silver, Gold and Diamond. The existing pick limit
+is three per skill by default; Balance Lab can edit the count, limit and bag.
+Each extra target takes the triggering hit's damage through native combat and
+displays that skill's prepared impact. It does not hit the original victim again
+or create another explosion. Targets must be alive, visible, within the local
+search radius and clear of cover. Draws are shuffled without replacement within
+each bag; unused targets carry into later hits until the bag is exhausted.
+Targets are distinct within a hit and stop when nearby targets run out. The base
+search is 5.4m before the skill's hit-area modifier; 連擊 retains its saved Character Balance radius
+as the card search setting. Cards are snapshotted on cast and clear on a new run.
+These player card bonuses do not grant upgrades to native pets or mirror copies.

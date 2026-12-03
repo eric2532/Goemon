@@ -6,9 +6,10 @@
 namespace army {
 // Historical hound owner shares one prepared bank with all selectable companions.
 inline bool companion_contact_cue(int cue){return cue<20000&&(cue>=10000||cue==143||cue==138||cue==133||cue==135||cue==137||cue==131||cue==132||cue==264||cue==267||cue==290);}
-constexpr int HOUND_KIND=19, SLIME_KIND=20, BEAR_KIND=21, ENEMY_KIND_COUNT=22, HOUND_SKINS=617, HOUND_TIMELINE_STRIDE=42, HOUND_BLINK_CUE=499, HOUND_CUE_BASE=500;
+constexpr int HOUND_KIND=19, SLIME_KIND=20, BEAR_KIND=21, ENEMY_KIND_COUNT=22, HOUND_SKINS=2560, HOUND_TIMELINE_STRIDE=42, HOUND_BLINK_CUE=499, HOUND_CUE_BASE=500;
 // Retired NPC-teaching codes 12–21 stay unused; shared Bodyguard retains its wire ID.
 constexpr int PET_BEE_FLURRY=11,PET_BODYGUARD=22,PET_SKILL_COUNT=22;
+constexpr int PET_SOURCE_CAST=785;
 constexpr int BODYGUARD_START=6010,BODYGUARD_PUSH=6011;
 inline constexpr bool pet_ranged_skill(int skill){return skill>=3&&skill<PET_BEE_FLURRY;}
 constexpr double BEE_FLURRY_RATE=1.5;
@@ -44,11 +45,12 @@ struct KitData {
     std::vector<int32_t> soldier_pose_meta,soldier_pose_rows,finale_meta,snow_patrol_skins;
     std::vector<double> ally_profiles,ally_primaries,walk_cadence,blademaster,ninja,dragoon,ranger,knight,bunker,skullpion,dark_lumina,finale_shots,finale_ranges;
     std::vector<Vec3> ranger_muzzles,ranger_motion_muzzles;
-    std::vector<float> soldier_profiles,phase_ticks,contact_ticks,enemy_kits,enemy_contact_ends,finale_frames,dark_lumina_spin,hound_attacks,slime_attacks,bear_attacks;
+    std::vector<float> soldier_profiles,phase_ticks,contact_ticks,enemy_kits,enemy_contact_ends,finale_frames,dark_lumina_spin,hound_attacks,slime_attacks,bear_attacks,hound_casts;
     Vec3 melee_from,melee_to,muzzle;
     std::vector<double> enemy_evasion; // Per native kind, in percentage points.
     std::vector<float> pet_geometry; // Per skin: fitted min/max and visual/melee scale; empty preserves ordinary mode.
     std::vector<float> pet_skill_costs;
+    std::vector<float> survival_chase_speeds; // Empty outside Survival; per source slime skin.
     float enemy_size=1,hound_move_scale=1,map_enemy_scale=1;
     float hound_hp=0,hound_damage=0,bear_damage=0,pet_mana=0,pet_mana_regen=0;
     float pet_ranged_reach=16;

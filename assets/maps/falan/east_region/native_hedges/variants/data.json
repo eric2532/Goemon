@@ -1,0 +1,181 @@
+{
+  "appearances": [
+    10466,
+    10469,
+    10470,
+    10471
+  ],
+  "graphics": {
+    "10466": {
+      "page": 2,
+      "rect": [
+        1362,
+        1379,
+        60,
+        101
+      ],
+      "origin": [
+        -31,
+        -79
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "ground": 0,
+      "family": "",
+      "pack": "original",
+      "row": 7667,
+      "rgba_sha256": "bb763995077c55d923226515bce913922cf7345968f135e1c12ec9cd7a718baa",
+      "native_leaf_mean_linear": [
+        0.06309698733959228,
+        0.1859994518426882,
+        0.05751744804521544
+      ],
+      "green_pixels": 2077,
+      "shape": "x_run",
+      "inferred_base": [
+        3.01,
+        0.48,
+        2.2
+      ],
+      "inferred_center": [
+        0,
+        0,
+        0
+      ]
+    },
+    "10469": {
+      "page": 2,
+      "rect": [
+        1534,
+        1379,
+        44,
+        101
+      ],
+      "origin": [
+        -16,
+        -79
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "ground": 0,
+      "family": "",
+      "pack": "original",
+      "row": 7670,
+      "rgba_sha256": "131f2c03b10f47f4fa8c9e28b530842692bbafa974ee08eb332918251a20ce35",
+      "native_leaf_mean_linear": [
+        0.09566013386432023,
+        0.2980237993548184,
+        0.08039371792780171
+      ],
+      "green_pixels": 1807,
+      "shape": "corner_positive",
+      "inferred_base": [
+        2.6,
+        0.48,
+        2.6
+      ],
+      "inferred_center": [
+        0.2,
+        0,
+        0.2
+      ]
+    },
+    "10470": {
+      "page": 5,
+      "rect": [
+        1438,
+        1120,
+        60,
+        100
+      ],
+      "origin": [
+        -31,
+        -79
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "ground": 0,
+      "family": "",
+      "pack": "original",
+      "row": 7671,
+      "rgba_sha256": "fa370e0df9044f4bd0f020d90023175c87b72dcff01290c163de79718459ff02",
+      "native_leaf_mean_linear": [
+        0.09371977834275502,
+        0.2918025816787668,
+        0.07938038825203664
+      ],
+      "green_pixels": 2447,
+      "shape": "z_junction",
+      "inferred_base": [
+        2.2,
+        0.48,
+        3.01
+      ],
+      "inferred_center": [
+        0,
+        0,
+        0
+      ]
+    },
+    "10471": {
+      "page": 2,
+      "rect": [
+        1582,
+        1379,
+        56,
+        100
+      ],
+      "origin": [
+        -32,
+        -79
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "ground": 0,
+      "family": "",
+      "pack": "original",
+      "row": 7672,
+      "rgba_sha256": "24003c6b156d790e1c2b5b6a23439c636d3a50a0d40b835630c284b4d4816c32",
+      "native_leaf_mean_linear": [
+        0.08057147331200418,
+        0.2736783711252966,
+        0.07086976688913009
+      ],
+      "green_pixels": 2080,
+      "shape": "corner_negative",
+      "inferred_base": [
+        2.6,
+        0.48,
+        2.6
+      ],
+      "inferred_center": [
+        -0.2,
+        0,
+        0.2
+      ]
+    }
+  },
+  "source_hashes": {
+    "tools/prepare_east_hedge_variants.py": "7daa6da229b0602ed3c5a19491e2d769233219797a864f31924c2d3af0fb993a",
+    "build/Other Files/Asset Toolkit/East Gate Region/region-checklist.json": "7c44ffba9794130c39fcc49bdbf9e6a7b203e6f5c833038aa055dd0029ffc298",
+    "assets/maps/original_crossgate/east/catalog.json": "554a2dbae3de1aaae3b05f5bde293c5c5d01054f5f68cc1d8efd3fa85379e0bc"
+  },
+  "accepted_resources": {
+    "10465": "15700717985ae9b0a5273216ef1d0577c20e348684bdca50a3ae23a682bc8c01",
+    "10467": "e239f12644a2cba7475adef84ebd1f42de150ec5a1b64ba369715c4213a0f7a0",
+    "10468": "85ec81a521ef1b1ef68d70edc3dbb685b18c921edb30d1e35f4d2bf27f8ace01"
+  },
+  "inferences": [
+    "10466retains the source X-oriented straight run. Other variants reuse the existing dense volume for bounded junction/corner depth within the original cell.",
+    "Native pixels, source origins, anchors and original closed-walk cells remain unchanged; unseen back faces and compact corner depth are inferred.",
+    "Existing three hedge resources remain byte-identical."
+  ]
+}

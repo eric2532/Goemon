@@ -29,6 +29,8 @@ const SpurEndPaint=preload("res://assets/maps/falan/city_fort_spur_ends.png")
 static var stone_paint:ShaderMaterial
 static var base_paint:ShaderMaterial
 static var meshes={}
+static var foundation_meshes={}
+static var foundation_paint:ShaderMaterial
 static var beams={}
 static var supports={}
 static var square_tooth:Mesh
@@ -287,15 +289,17 @@ static func cpu_arrays(mesh:Mesh,part:int)->Array:
  mesh.set_meta("source_surface_arrays_all",cached);mesh.set_meta("source_surface_arrays",cached[0])
  return arrays
 
-static func cpu_append(tool:SurfaceTool,mesh:Mesh,part:int,pose:Transform3D):
+static func cpu_append(tool:SurfaceTool,mesh:Mesh,part:int,pose:Transform3D,fitted_normals:bool=false):
  var arrays=cpu_arrays(mesh,part);var vertices:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
  var normals:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL];var colors:PackedColorArray=arrays[Mesh.ARRAY_COLOR]
  var tangents:PackedFloat32Array=arrays[Mesh.ARRAY_TANGENT];var uv=arrays[Mesh.ARRAY_TEX_UV];var uv2=arrays[Mesh.ARRAY_TEX_UV2]
  var indices=arrays[Mesh.ARRAY_INDEX]
  assert(indices==null or indices.is_empty(),"Fort CPU append preserves the original unindexed raw input contract")
+ var normal_pose=pose.basis.inverse().transposed() if fitted_normals else pose.basis
  for index in indices if indices is PackedInt32Array and not indices.is_empty() else range(vertices.size()):
-  # Match SurfaceTool.append_from's existing basis transform exactly.
-  tool.set_normal(pose.basis*normals[index]);tool.set_color(colors[index])
+  # Correct native fitting without changing the source cap's established UV-axis construction.
+  var normal=normal_pose*normals[index]
+  tool.set_normal(normal.normalized() if fitted_normals else normal);tool.set_color(colors[index])
   if not tangents.is_empty():tool.set_tangent(Plane(pose.basis*Vector3(tangents[index*4],tangents[index*4+1],tangents[index*4+2]),tangents[index*4+3]))
   if uv is PackedVector2Array and not uv.is_empty():tool.set_uv(uv[index])
   if uv2 is PackedVector2Array and not uv2.is_empty():tool.set_uv2(uv2[index])
@@ -812,7 +816,7 @@ static func hood_point(serial:int,pixel:Vector2,plane:float)->Vector3:
  var z=plane-pixel.x/Fit.HORIZONTAL if serial==10656 else plane
  return Vector3(x,((x+z)*Fit.FLOOR-pixel.y)/Fit.VERTICAL,z)
 
-static func tower_braces(serial:int)->Mesh:
+static func tower_braces(serial:int,solid_backing:bool=false)->Mesh:
  var square=serial<10655;var edge:Array=SQUARE_BRACE_EDGE if square else ROUND_BRACE_EDGE
  var plane=(edge[-1].y-.75*edge[-1].x)/16.0
  var step=Vector3(.234375,0,-2.484375) if square else Vector3(0,0,-2.25)
@@ -830,7 +834,7 @@ static func tower_braces(serial:int)->Mesh:
   # Native tower art is symmetric about u=1, including the paired rib rows.
   var mirror=Transform3D.IDENTITY if side>0 else Transform3D(Basis(Vector3.BACK,Vector3.UP,Vector3.RIGHT),Vector3(.09375,0,-.09375))
   for offset in [Vector3.ZERO,step]:
-   pieces.append([fin,lean*mirror*Transform3D(Basis.IDENTITY,Vector3(0,0,plane-.10)+offset)])
+   pieces.append([fin,lean*mirror*Transform3D(Basis.IDENTITY,Vector3(0,0,plane-.10)+offset),true])
    var top=cap_top+offset;var at=top-Vector3.UP*.38
    pieces.append([merlon(),lean*mirror*Transform3D(Basis.IDENTITY.scaled(Vector3(.52,1,.52)),at)])
    heads.append(lean*mirror*top)
@@ -846,10 +850,21 @@ static func tower_braces(serial:int)->Mesh:
   if pose.basis.determinant()<0:
    for i in range(0,order.size(),3):var swap=order[i+1];order[i+1]=order[i+2];order[i+2]=swap
   var normal_pose=pose.basis.inverse().transposed()
+  var solid=solid_backing and not square and piece.size()>2
+  var points=[]
   for i in order:
-   var p:Vector3=pose*vertices[i];var n:Vector3=(normal_pose*normals[i]).normalized();var axis=n.abs()
-   var uv=Vector2(p.x,p.z) if axis.y>maxf(axis.x,axis.z) else Vector2(p.z,-p.y) if axis.x>axis.z else Vector2(p.x,-p.y)
-   tool.set_normal(n);tool.set_uv(uv/2);tool.set_color(colors[i] if colors!=null else Color.WHITE);tool.add_vertex(p)
+   var p:Vector3=pose*vertices[i]
+   if solid:
+    # Extend the hidden back into the tower along the native ray, keeping every projected point exact.
+    var depth=clampf((.10-vertices[i].z)/.20,0,1)*.80*smoothstep(0.0,1.60,p.y)
+    p-=ray*depth
+   points.append(p)
+  for k in range(0,order.size(),3):
+   var face:Vector3=(points[k+2]-points[k]).cross(points[k+1]-points[k]).normalized()
+   for j in 3:
+    var i:int=order[k+j];var p:Vector3=points[k+j];var n:Vector3=face if solid else (normal_pose*normals[i]).normalized();var axis=n.abs()
+    var uv=Vector2(p.x,p.z) if axis.y>maxf(axis.x,axis.z) else Vector2(p.z,-p.y) if axis.x>axis.z else Vector2(p.x,-p.y)
+    tool.set_normal(n);tool.set_uv(uv/2);tool.set_color(colors[i] if colors!=null else Color.WHITE);tool.add_vertex(p)
  var result=tool.commit();result.set_meta("falan_brace_caps",heads);result.set_meta("falan_brace_controls",controls)
  return result
 
@@ -1086,6 +1101,11 @@ static func square_courses()->Mesh:
  square_course_mesh.set_meta("falan_square_course_controls",controls)
  return square_course_mesh
 
+static func retained_surface(mesh:ArrayMesh,arrays:Array):
+ mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+ var retained:Array=mesh.get_meta("source_surface_arrays_all",[]);retained.append(arrays)
+ mesh.set_meta("source_surface_arrays_all",retained)
+
 static func prepare(serial:int)->Mesh:
  if meshes.has(serial):return meshes[serial]
  var source=raw(serial);var reference:Rect2=Data.PARTS[serial][1]
@@ -1115,7 +1135,7 @@ static func prepare(serial:int)->Mesh:
  var spur=wall_spur(serial) if Data.WALL_SPURS.has(serial) else null
  var result=ArrayMesh.new()
  for part in source.get_surface_count():
-  var tool=SurfaceTool.new();tool.begin(Mesh.PRIMITIVE_TRIANGLES);cpu_append(tool,source,part,pose)
+  var tool=SurfaceTool.new();tool.begin(Mesh.PRIMITIVE_TRIANGLES);cpu_append(tool,source,part,pose,true)
   if part==0 and windows!=null:
    var frames=windows.surface_get_arrays(0);var vertices:PackedVector3Array=frames[Mesh.ARRAY_VERTEX];var normals:PackedVector3Array=frames[Mesh.ARRAY_NORMAL];var uvs:PackedVector2Array=frames[Mesh.ARRAY_TEX_UV];var colors:PackedColorArray=frames[Mesh.ARRAY_COLOR]
    for i in vertices.size():tool.set_normal(normals[i]);tool.set_uv(uvs[i]);tool.set_color(colors[i]);tool.add_vertex(vertices[i])
@@ -1177,23 +1197,23 @@ static func prepare(serial:int)->Mesh:
     # Added cloth rims invalidate the old tangents; this painted material has no normal map.
     arrays[Mesh.ARRAY_TANGENT]=null
     arrays[Mesh.ARRAY_VERTEX]=points;arrays[Mesh.ARRAY_NORMAL]=normals
-  result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays);result.surface_set_material(part,source.surface_get_material(part))
+  retained_surface(result,arrays);result.surface_set_material(part,source.surface_get_material(part))
  if windows!=null:
-  result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,windows.surface_get_arrays(1));result.surface_set_material(result.get_surface_count()-1,windows.surface_get_material(1))
+  retained_surface(result,windows.surface_get_arrays(1));result.surface_set_material(result.get_surface_count()-1,windows.surface_get_material(1))
  if lower!=null:
-  result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,lower.surface_get_arrays(1));result.surface_set_material(result.get_surface_count()-1,lower.surface_get_material(1))
+  retained_surface(result,lower.surface_get_arrays(1));result.surface_set_material(result.get_surface_count()-1,lower.surface_get_material(1))
   result.set_meta("falan_arrow_panes",lower.get_meta("falan_arrow_panes"));result.set_meta("falan_arrow_controls",lower.get_meta("falan_arrow_controls"))
  if courses!=null:
-  result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,courses.surface_get_arrays(1));result.surface_set_material(result.get_surface_count()-1,courses.surface_get_material(1))
+  retained_surface(result,courses.surface_get_arrays(1));result.surface_set_material(result.get_surface_count()-1,courses.surface_get_material(1))
  if wall!=null:
-  result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,wall.surface_get_arrays(1));result.surface_set_material(result.get_surface_count()-1,wall.surface_get_material(1))
+  retained_surface(result,wall.surface_get_arrays(1));result.surface_set_material(result.get_surface_count()-1,wall.surface_get_material(1))
   result.set_meta("falan_wall_panes",wall.get_meta("falan_wall_panes"));result.set_meta("falan_wall_opening_controls",wall.get_meta("falan_wall_opening_controls"))
  if brackets!=null:
-  result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,brackets.surface_get_arrays(1));result.surface_set_material(result.get_surface_count()-1,brackets.surface_get_material(1))
+  retained_surface(result,brackets.surface_get_arrays(1));result.surface_set_material(result.get_surface_count()-1,brackets.surface_get_material(1))
   result.set_meta("falan_wall_supports",brackets.get_meta("falan_wall_supports"))
  if spur!=null:
-  result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,spur.surface_get_arrays(1));result.surface_set_material(result.get_surface_count()-1,spur.surface_get_material(1))
-  result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,spur.surface_get_arrays(2));result.surface_set_material(result.get_surface_count()-1,spur.surface_get_material(2))
+  retained_surface(result,spur.surface_get_arrays(1));result.surface_set_material(result.get_surface_count()-1,spur.surface_get_material(1))
+  retained_surface(result,spur.surface_get_arrays(2));result.surface_set_material(result.get_surface_count()-1,spur.surface_get_material(2))
  if LEAF_QUADS.has(serial):
   # Grounded doors use their own native corners, independently of the common tower crown scale.
   var quad:Array=LEAF_QUADS[serial];var corners=[]
@@ -1207,7 +1227,7 @@ static func prepare(serial:int)->Mesh:
   var body=pier_loft(bottom,top,INF);var arrays=body.surface_get_arrays(0);var body_points:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX];var body_uvs=PackedVector2Array();var colors=PackedColorArray()
   for p in body_points:body_uvs.append(Vector2(p.x+p.z,-p.y)/2);colors.append(Color("394547"))
   arrays[Mesh.ARRAY_TEX_UV]=body_uvs;arrays[Mesh.ARRAY_COLOR]=colors
-  result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays);result.surface_set_material(result.get_surface_count()-1,stone_paint)
+  retained_surface(result,arrays);result.surface_set_material(result.get_surface_count()-1,stone_paint)
   for rear in [false,true]:
    var tool=SurfaceTool.new();tool.begin(Mesh.PRIMITIVE_TRIANGLES);var face_normal=-normal if rear else normal
    # A trapezoid needs bilinear UV samples between its corners, matching the rectified original.
@@ -1220,7 +1240,7 @@ static func prepare(serial:int)->Mesh:
      var order=[0,1,2,0,2,3]
      if (face_points[2]-face_points[0]).cross(face_points[1]-face_points[0]).dot(face_normal)<0:order=[0,2,1,0,3,2]
      for i in order:tool.set_normal(face_normal);tool.set_uv(uvs[i]);tool.add_vertex(face_points[i])
-   result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,tool.commit().surface_get_arrays(0))
+   retained_surface(result,tool.commit().surface_get_arrays(0))
    var front_texture=LeafFrontPaint if serial==10647 else LeafPaint;var rear_texture=LeafPaint if serial==10647 else LeafFrontPaint
    result.surface_set_material(result.get_surface_count()-1,Paint.material(rear_texture if rear else front_texture))
   result.set_meta("falan_leaf_body_volume",(corners[0].y+corners[3].y)*.5*(corners[2]-corners[1]).length()*.176)
@@ -1272,7 +1292,33 @@ static func stone_section(serial:int,pose:Transform3D,height:float,z_limits:Vect
      bounds=bounds.expand(point) if found else Rect2(point,Vector2.ZERO);found=true
  return bounds
 
-static func batch(parent:Node3D,serial:int,poses:Array):
+static func foundation_material()->ShaderMaterial:
+ if foundation_paint==null:
+  foundation_paint=Court.Fort.material(Color("8b8970")).duplicate()
+  foundation_paint.set_shader_parameter("masonry_tile",Vector2(.82,.34))
+  foundation_paint.set_shader_parameter("weathered_masonry",true)
+ return foundation_paint
+
+static func foundation_mesh(serial:int)->Mesh:
+ if foundation_meshes.has(serial):return foundation_meshes[serial]
+ var original:Mesh=prepare(serial);var result:ArrayMesh
+ if serial in [10655,10656,10658,10659,10660]:
+  result=load("res://assets/maps/falan/east_region/round_buttress_depth/"+str(serial)+".res")
+  assert(result!=null and result.get_meta("round_buttress_solid_depth",false) and result.get_meta("source_graphic")==serial and result.get_aabb()==original.get_aabb(),"Keep native round tower identity and bounds")
+  for path in result.get_meta("source_inputs"):assert(FileAccess.get_sha256(path)==result.get_meta("source_inputs")[path],"Rebuild stale round buttress: "+path)
+ else:
+  result=ArrayMesh.new()
+  for part in original.get_surface_count():retained_surface(result,cpu_arrays(original,part))
+ assert(result.get_surface_count()==original.get_surface_count(),"Keep original tower surface ownership")
+ for part in original.get_surface_count():
+  var paint=original.surface_get_material(part)
+  result.surface_set_material(part,foundation_material() if paint.get_shader_parameter("base_texture")==BasePaint else paint)
+ for name_ in original.get_meta_list():
+  if name_!="source_surface_arrays_all":result.set_meta(name_,original.get_meta(name_))
+ result.set_meta("falan_source_mesh",original);foundation_meshes[serial]=result
+ return result
+
+static func batch(parent:Node3D,serial:int,poses:Array,finish_foundation:bool=false):
  if poses.is_empty():return
  var groups={}
  for pose:Transform3D in poses:
@@ -1282,7 +1328,7 @@ static func batch(parent:Node3D,serial:int,poses:Array):
  for key in groups:
   var node=MultiMeshInstance3D.new();node.name="RecoveredFalanFort%d_%d_%d"%[serial,key.x,key.y]
   node.set_meta("falan_fort_graphic",serial)
-  var multi=MultiMesh.new();multi.transform_format=MultiMesh.TRANSFORM_3D;multi.mesh=prepare(serial);multi.instance_count=groups[key].size()
+  var multi=MultiMesh.new();multi.transform_format=MultiMesh.TRANSFORM_3D;multi.mesh=foundation_mesh(serial) if finish_foundation else prepare(serial);multi.instance_count=groups[key].size()
   for i in groups[key].size():multi.set_instance_transform(i,groups[key][i])
   node.multimesh=multi;parent.add_child(node)
 

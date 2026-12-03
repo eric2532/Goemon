@@ -111,6 +111,8 @@ static func section_mesh(cells:Dictionary,section:Array,offset:Vector3,cache:Dic
  var atlas=texture(context)
  var skin=Paint.new([Rect2(Vector2.ZERO,atlas.get_size()),Vector2.ZERO,Vector2.ONE,0],atlas,.045)
  skin.surface.set_smooth_group(0)
+ var subdivisions:int=context.get("wall_subdivisions",4)
+ assert(subdivisions in [2,4],"Cliff wall detail must use a reviewed subdivision count")
  for cell:Vector2i in section:
   var serial=int(cells[cell][1]);var native:Dictionary=data(context)[str(serial)]
   var anchor:Vector2i=cells[cell][2] if cells[cell].size()>2 else cell
@@ -127,34 +129,38 @@ static func section_mesh(cells:Dictionary,section:Array,offset:Vector3,cache:Dic
    uv[i]+=Vector2(cap[0],cap[1])
   var record:Array=cells[cell] if cells[cell].size()>2 else [cells[cell][0],serial,cell]
   var middle=Vector3(cell.x*3,height_at(record,Vector2(cell)*3,context),cell.y*3)+offset
-  for edge in 4:
-   var vertices=[points[edge],points[(edge+1)%4],middle]
-   var pixels=[uv[edge],uv[(edge+1)%4],Vector2(cap[0]+64,cap[1]+64)]
-   for i in 3:
-    skin.surface.set_normal(Vector3.UP);skin.surface.set_uv(pixels[i]/atlas.get_size());skin.surface.add_vertex(vertices[i])
+  if context.get("cap_fan",true):
+   for edge in 4:
+    var vertices=[points[edge],points[(edge+1)%4],middle]
+    var pixels=[uv[edge],uv[(edge+1)%4],Vector2(cap[0]+64,cap[1]+64)]
+    for i in 3:
+     skin.surface.set_normal(Vector3.UP);skin.surface.set_uv(pixels[i]/atlas.get_size());skin.surface.add_vertex(vertices[i])
+  else:
+   for i in [0,1,2,0,2,3]:
+    skin.surface.set_normal(Vector3.UP);skin.surface.set_uv(uv[i]/atlas.get_size());skin.surface.add_vertex(points[i])
   for face in 4:
    var edge:Array=EDGES[face]
    if cells.has(cell+edge[2]):continue
    var a:Array=corner(cell*2+edge[0],cells,cache,context);var b:Array=corner(cell*2+edge[1],cells,cache,context)
    var normal=Vector3(edge[2].x,0,edge[2].y);var wall=[];var pixels=[]
-   for level in 5:
-    var v=level/4.0
-    for step in 5:
-     var u=step/4.0
+   for level in subdivisions+1:
+    var v=float(level)/subdivisions
+    for step in subdivisions+1:
+     var u=float(step)/subdivisions
      var base:Vector3=a[0].lerp(b[0],u);var top:Vector3=a[1].lerp(b[1],u)
      var p=base;var bevel=smoothstep(.75,1.0,v)
      p.x=lerpf(base.x,top.x,bevel);p.z=lerpf(base.z,top.z,bevel);p.y=lerpf(base.y,top.y,v)
-     if step>0 and step<4 and level>0 and level<4:
+     if step>0 and step<subdivisions and level>0 and level<subdivisions:
       var source_vertex:Array=native.vertices[roundi(v*6)*16+(24-face*4)%16]
       var g:Dictionary=graphic(serial,context)
       var radius=Vector2((float(source_vertex[0])-float(native.crown[0]))/(float(g.footprint[0])*1.5),(float(source_vertex[2])-float(native.crown[2]))/(float(g.footprint[1])*1.5)).length()
       p+=normal*clampf(.12+radius*.20,.18,.30)*sin(v*PI)*sin(u*PI)
      var painted=p;painted.y=(p.y-base.y)*float(native.height)/float(cells[cell][0])
      wall.append(p+offset);pixels.append(wall_pixel(native,anchor,face,painted,context))
-   for level in 4:
-    for step in 4:
-     var i=level*5+step
-     Parts.painted_quad(skin,wall[i],wall[i+5],wall[i+6],wall[i+1],[pixels[i],pixels[i+5],pixels[i+6],pixels[i+1]])
+   for level in subdivisions:
+    for step in subdivisions:
+     var i=level*(subdivisions+1)+step
+     Parts.painted_quad(skin,wall[i],wall[i+subdivisions+1],wall[i+subdivisions+2],wall[i+1],[pixels[i],pixels[i+subdivisions+1],pixels[i+subdivisions+2],pixels[i+1]])
  skin.surface.generate_normals()
  var result=skin.finish();result.surface_set_material(0,material(context))
  return result

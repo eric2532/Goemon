@@ -303,6 +303,9 @@ static func group_from_data(zone:Dictionary,bags:Dictionary,rng:RandomNumberGene
   var level=int(Snow.draw(bags,"south-level:%s:%s:%s:%s"%[id,m[0],levels[0],levels[1]],range(int(levels[0]),int(levels[1])+1),rng))
   var member=[int(m[0]),level]
   if not source.is_empty():member.append_array([source[index].enemy_id,id])
-  elif g.has("details"):member.append_array([g.details[index].enemy_id,id])
+  elif g.has("details"):
+   var detail:Dictionary=g.details[index];var enemy:Variant=detail.enemy_id if detail.has("enemy_id")else detail.enemy
+   assert(enemy is String or enemy is int or enemy is float,"Source enemy identity must keep its recorded scalar type")
+   member.append_array([enemy,id])
   result.append(member)
  return result

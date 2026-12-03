@@ -60,7 +60,7 @@ func run():
  p.select_character(37);fresh();rewards.reset()
  p.position=home;p.velocity=Vector3.ZERO
  await driver.advance(20,advance)
- check(Loot.FOOD_NAMES[Loot.OYAKODON]=="親子丼" and Loot.FOODS.size()==9,"親子丼 appends without changing existing food IDs")
+ check(Loot.FOOD_NAMES[Loot.OYAKODON]=="親子丼" and Loot.FOODS.size()==13,"親子丼 retains its original food ID")
  var base=p.attack_chain.make_ticket("shin_sure_strike")
  check(base.skill_size==1 and base.skill_hit_area==1,"A new run starts at the authored slime-size baseline")
  var hp:float=p.hp
@@ -73,12 +73,14 @@ func run():
  check(grown.skill_size==2 and grown.skill_hit_area==2,"Twenty servings add up to twice the starting size, without compounding")
  check(grown.skill_damage==base.skill_damage and not grown.has("skill_count"),"Growth changes neither damage nor explosion count")
  p.tick_food_buffs(3600)
- check(rewards.skill_food_stacks==20,"Run growth does not expire with temporary food timers")
+ check(rewards.skill_food_stacks==0 and grown.skill_size==2,"Twenty-second expiry clears growth without changing an existing cast snapshot")
+ for i in 20:loot.eat(Loot.OYAKODON)
  p.select_character(Skills.Catalog.Roster.RUBY_ID)
  check(rewards.skill_food_stacks==20 and Skills.effective(p,"kazi/combo","size")==2,"Growth follows character switches and shared skills")
  check(Skills.effective(p,Skills.Catalog.RECOVERY,"hit_area")==1,"An unsupported utility area stays unchanged")
  loot.sync_buffs()
- check(loot.buff_counts.back().text=="×20" and loot.buff_tiles.back().tooltip_text.contains("Rest of run"),"The shared food HUD shows permanent stacks and lifetime")
+ var food_row=Loot.BUFF_FOODS.find(Loot.OYAKODON)
+ check(loot.buff_counts[food_row].text=="×20" and loot.buff_tiles[food_row].tooltip_text.contains("0:20"),"The shared food HUD shows timed stacks and lifetime")
  await capture("oyakodon-run-stacks")
  for id in [37,40]:
   p.select_character(id);fresh();rewards.reset();game.reset_character_tuning(id)

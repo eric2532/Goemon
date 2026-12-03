@@ -2,7 +2,7 @@ extends "res://tests/forest-shrine/pet_attack_skills_test.gd"
 func simultaneous_skins()->Array:
  var result=[];var groups=[]
  for i in range(82,Pets.COUNT):
-  if Pets.category(i) not in groups:groups.append(Pets.category(i));result.append(i)
+  if Pets.family(i) not in groups:groups.append(Pets.family(i));result.append(i)
   if result.size()==5:break
  return result
 func capture(name_:String):

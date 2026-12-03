@@ -45,8 +45,18 @@ const GroundResponse=preload("res://scripts/ground_movement_response.gd")
 var model: HeroModel
 var hp=100.0
 var max_hp=100.0
+const LabBalance=preload("res://scripts/forest/balance_lab_values.gd")
 const BASE_MANA=50.0
-const MANA_REGEN=2.0
+func lab_character(key:String,original:float)->float:return LabBalance.character(game,character_id,key,original)
+func lab_weapon(key:String,original:float)->float:return LabBalance.weapon(self,key,original)
+func lab_skill(id:String,key:String,original:float)->float:
+	var value=LabBalance.skill(self,id,key,original)
+	if team_progression==null or ai_controlled or mirror_copy:return value
+	if key=="mana_cost":return team_progression.skill_upgrade_value("mana",LabBalance.canonical_skill(id),value)
+	if key=="cooldown":return team_progression.skill_upgrade_value("cooldown",LabBalance.canonical_skill(id),value)
+	return value
+func skill_mana_cost(id:String)->float:return lab_skill(id,"mana_cost",spell_loadout.Catalog.mana_cost(id))
+const MANA_REGEN=0.5
 var mana=BASE_MANA
 var max_mana=BASE_MANA
 var progression=preload("res://scripts/level_progression.gd").new()
@@ -132,10 +142,11 @@ const MAX_ATTACK_SPEED_STACKS=4
 var attack_speed_stacks=0
 var elemental_orbs={"ice":0,"fire":0}
 var powerups={"damage":0.0,"range":0.0,"attack_speed":0.0}
-const FOOD_BUFF_SECONDS=600.0
+const FOOD_BUFF_SECONDS=20.0
 const FOOD_MULTIPLIERS={"damage_mult":1.3,"max_hp":1.3,"attack_speed":1.2,"movement_speed":1.2,"jelly_damage":1.5,"jelly_magic":1.5,"jelly_speed":1.5}
 const FOOD_DEFENSE_PER_STACK=20.0
 var food_buffs={"damage_mult":0.0,"max_hp":0.0,"attack_speed":0.0,"movement_speed":0.0,"defense":0.0,"jelly_damage":0.0,"jelly_magic":0.0,"jelly_speed":0.0}
+var food_buff_steps:Dictionary={}
 var double_edge_left=0.0
 var double_edge_penalty=0.0
 var food_buff_stacks={"damage_mult":0,"max_hp":0,"attack_speed":0,"movement_speed":0,"defense":0,"jelly_damage":0,"jelly_magic":0,"jelly_speed":0}
@@ -219,6 +230,7 @@ static func with_crossgate_fighters(entries:Dictionary)->Dictionary:
 
 func _notification(what:int):
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(game) and is_instance_valid(model):
+		if RogueRoster.is_crossgate_fighter(character_id) and is_instance_valid(active_ability):active_ability.clear_primary_hold()
 		if combined_power_busy():
 			primary_down=false;active_ability.primary_hold_target=null
 			active_ability.combined_queued=false;active_ability.combined_queue_target=null
@@ -245,11 +257,14 @@ func _unhandled_input(event):
 	if event.is_action_pressed("heavy_attack") and RogueRoster.is_crossgate_fighter(character_id) and game.has_method("issue_hound_order") and game.model.phase=="wave":
 		game.issue_hound_order(game.army_runtime.HoundOrder.ATTACK)
 		get_viewport().set_input_as_handled();return
-	if combat_hold_left>0 or timed_dodge.rescue_left>0:return
+	if combat_hold_left>0 or timed_dodge.rescue_left>0:
+		if RogueRoster.is_crossgate_fighter(character_id) and event.is_action_pressed("light_attack") and not event.is_echo() and active_ability.uses_primary_targeting():
+			active_ability.primary_held=true;active_ability.primary_hold_retry=0.0
+		return
 	clear_character_cooldowns()
 	if event.is_action("timed_dodge",true):
 		if event.is_action_pressed("timed_dodge",false,true) and not event.is_echo():
-			if timed_dodge.press() and RogueRoster.is_crossgate_fighter(character_id):active_ability.primary_hold_target=null
+			if timed_dodge.press() and RogueRoster.is_crossgate_fighter(character_id):active_ability.clear_primary_hold()
 		get_viewport().set_input_as_handled();return
 	if RogueRoster.is_crossgate_fighter(character_id):
 		if event.is_action("dodge"):
@@ -257,7 +272,7 @@ func _unhandled_input(event):
 		if event.is_action_pressed("defend"):
 			if not event.is_echo():
 				defend_held=true
-				active_ability.primary_hold_target=null
+				active_ability.clear_primary_hold()
 				active_ability.state.erase("next_primary_target")
 				active_ability.state.erase("next_area_skill")
 			get_viewport().set_input_as_handled();return
@@ -266,7 +281,7 @@ func _unhandled_input(event):
 			return
 	if shin_cast_planted() and event.is_action_pressed("jump"):
 		get_viewport().set_input_as_handled();return
-	if RogueRoster.has_crossgate_throws(character_id) and active_ability.assassinating():return
+	if RogueRoster.is_crossgate_fighter(character_id) and active_ability.assassinating():return
 	if event.is_action_pressed("auto_attack_toggle") and not event.is_echo():
 		if game.camera_combat() and not is_master_chief():set_auto_attack(not auto_attack_enabled)
 		get_viewport().set_input_as_handled();return
@@ -556,7 +571,9 @@ func combined_move_requested()->bool:
 	return not ai_controlled and not Input.get_vector("move_left","move_right","move_forward","move_back").is_zero_approx()
 
 func break_combined_recovery():
-	if combined_power_busy() and game.army_runtime.combined_contacted and combined_move_requested():game.army_runtime.finish_combined_power(true)
+	if combined_power_busy() and game.army_runtime.combined_contacted and combined_move_requested():
+		active_ability.clear_primary_hold()
+		game.army_runtime.finish_combined_power(true)
 
 func shin_cast_planted()->bool:
 	return combined_power_busy() or (RogueRoster.is_crossgate_fighter(character_id) and active_ability.shin_cast_planted())
@@ -622,6 +639,10 @@ func take_hit_from(amount:float,direction:Vector3,projectile:bool,source_id:int,
 	if hp<=0:
 		if (character_id in [16,17,28,29,31,32,33] or RogueRoster.is_crossgate_fighter(character_id)) and active_ability!=null:active_ability.die()
 		game.defeat()
+
+func running_requested()->bool:
+	if ai_controlled or Input.is_action_pressed("walk_modifier"):return false
+	return Input.is_action_pressed("sprint") or (game.has_method("player_auto_runs") and game.player_auto_runs())
 
 func _physics_process(delta):
 	var original_pipe_tick:Dictionary={}
@@ -741,7 +762,7 @@ func _physics_process(delta):
 	if character_id==2 and musashi.is_casting_meteors():input=Vector2.ZERO
 	var yaw=0.0 if ai_controlled else game.camera_rig.yaw
 	var dir=Vector3(input.x,0,input.y).rotated(Vector3.UP,yaw)
-	var boosting=not ai_controlled and Input.is_action_pressed("sprint")
+	var boosting=running_requested()
 	var walking=not ai_controlled and Input.is_action_pressed("walk_modifier")
 	var lifting=can_fly() and not ai_controlled and Input.is_action_pressed("jump")
 	flying=can_fly() and (lifting or not is_on_floor())
@@ -766,6 +787,7 @@ func _physics_process(delta):
 			if attack_duration-attack_left<rogue_pipe_combo.CONTACT_TIME:speed*=0.5
 		else:speed*=0.42
 	var accel=GroundResponse.acceleration(Vector3(velocity.x,0,velocity.z),dir,response_speed) if is_on_floor() else (40.0 if jumps_used>=2 else 24.0)*movement_multiplier()
+	accel*=lab_character("movement_response",1.0)
 	var strike_planted=_grounded_pipe_plant(attack_delta)
 	if is_on_floor() and (attack_slows_movement or attack_motion_pending or velocity.y>0) and (not forest_melee or velocity.y>0):
 		# Pipe lunges and the takeoff tick of a hit reaction share this velocity.
@@ -1205,7 +1227,7 @@ func range_multiplier()->float:
 
 func melee_range_multiplier()->float:
 	var fist_reach=CROSSGATE_FIST_REACH if RogueRoster.is_crossgate_fighter(character_id) and model!=null and model.current_weapon()=="unarmed" else 1.0
-	return fist_reach*range_multiplier()*melee_reach_setting()*(CROSSGATE_MELEE_REACH if RogueRoster.is_crossgate_fighter(character_id) else 1.0)*(combat_tuning("surge_range") if attack_charged and surge_left<=0 else 1.0)
+	return lab_weapon("range_scale",1.0)*fist_reach*range_multiplier()*melee_reach_setting()*(CROSSGATE_MELEE_REACH if RogueRoster.is_crossgate_fighter(character_id) else 1.0)*(combat_tuning("surge_range") if attack_charged and surge_left<=0 else 1.0)
 
 func melee_reach_setting()->float:
 	return combat_tuning("melee_reach")*(spell_loadout.melee_multiplier() if spell_loadout!=null and not spell_loadout.dispatching else 1.0)*(team_progression.multiplier("player_range") if team_progression!=null and game.player==self else 1.0)
@@ -1278,7 +1300,7 @@ func set_scarf_equipped(value: bool):
 	# Remove excess momentum immediately when taking the scarf off.
 	if not value:
 		air_turn=0
-		var speed_limit=combat_tuning("sprint_speed") if Input.is_action_pressed("sprint") else combat_tuning("walk_speed")
+		var speed_limit=combat_tuning("sprint_speed") if running_requested() else combat_tuning("walk_speed")
 		speed_limit*=movement_multiplier()
 		var horizontal=Vector2(velocity.x,velocity.z).limit_length(speed_limit)
 		velocity.x=horizontal.x;velocity.z=horizontal.y
@@ -1304,8 +1326,11 @@ func end_surge():
 	if is_instance_valid(model.chain_pipe):model.chain_pipe.powered=false
 	sync_food_glow()
 
+func ignores_character_cooldowns()->bool:
+	return game.settings.get("disable_character_cooldowns",false) and game.get("balance_lab_uses_cooldowns")!=true
+
 func clear_character_cooldowns():
-	if ai_controlled or not game.settings.get("disable_character_cooldowns",false):return
+	if ai_controlled or not ignores_character_cooldowns():return
 	dodge_cooldown=0.0
 	if active_ability!=null:active_ability.clear_cooldowns()
 	if spell_loadout!=null:spell_loadout.clear_cooldowns()
@@ -1422,37 +1447,50 @@ func damage_multiplier()->float:
 func magic_damage_multiplier()->float:
 	return base_damage_multiplier()*(team_progression.stat_magic_multiplier() if uses_level_stats() else 1.0)*food_multiplier("jelly_magic")+float(accessory_bonuses.get("magic_power",0.0))/BASE_MAGIC_DAMAGE
 func base_magic_damage()->float:
-	return BASE_MAGIC_DAMAGE*magic_damage_multiplier()
+	var base=lab_character("base_magic",BASE_MAGIC_DAMAGE)
+	if base==BASE_MAGIC_DAMAGE:return base*magic_damage_multiplier()
+	var gear=float(accessory_bonuses.get("magic_power",0.0))
+	return base*(magic_damage_multiplier()-gear/BASE_MAGIC_DAMAGE)+gear
 func magic_spell_damage(spell_base:float)->float:
-	var amount=spell_base*base_damage_multiplier()+base_magic_damage()
+	var amount=preload("res://scripts/spells/skill_balance.gd").scale_skill_damage(self,spell_base)*base_damage_multiplier()+base_magic_damage()
 	return amount
 func base_attack_speed_multiplier()->float:
 	var melee_speed=CROSSGATE_MELEE_SPEED if RogueRoster.is_crossgate_fighter(character_id) and model!=null and model.current_weapon() not in ["bow","kunai","boomerang"] else 1.0
 	if RogueRoster.is_crossgate_fighter(character_id) and model!=null and model.current_weapon()=="unarmed":melee_speed*=CROSSGATE_FIST_SPEED
-	return melee_speed*combat_tuning("attack_speed")*progression.attack_multiplier()*pickup_multiplier("attack_speed")*(1.0+.05*run_upgrades.tempo)*(team_progression.multiplier("character_speed") if team_progression!=null else 1.0)*(team_progression.stat_attack_multiplier() if uses_level_stats() else 1.0)*(1.0+float(accessory_bonuses.get("attack_speed",0.0)))
+	return lab_weapon("tempo_scale",1.0)*melee_speed*combat_tuning("attack_speed")*progression.attack_multiplier()*pickup_multiplier("attack_speed")*(1.0+.05*run_upgrades.tempo)*(team_progression.multiplier("character_speed") if team_progression!=null else 1.0)*(team_progression.stat_attack_multiplier() if uses_level_stats() else 1.0)*(1.0+float(accessory_bonuses.get("attack_speed",0.0)))
 func attack_speed_multiplier()->float:
 	var chain_rate=active_ability.ranger_fire_rate_multiplier() if is_rogue_character() and active_ability!=null and active_ability.class_id=="ranger" else attack_chain.multiplier()
 	return minf(ATTACK_SPEED_CAP,base_attack_speed_multiplier()*chain_rate*(spell_loadout.attack_multiplier() if spell_loadout!=null and not spell_loadout.dispatching else 1.0))
 
 func uses_level_stats()->bool:return team_progression!=null and game.player==self
+func level_attack_bonus()->float:return team_progression.stat_card_bonus("attack") if uses_level_stats() else 0.0
 func uses_mana()->bool:return not ai_controlled and uses_level_stats() and RogueRoster.is_crossgate_fighter(character_id)
 
 func can_pay_skill(id:String,notify:bool=false)->bool:
-	if not uses_mana() or mana+0.0001>=spell_loadout.Catalog.mana_cost(id):return true
+	if not uses_mana() or mana+0.0001>=skill_mana_cost(id):return true
 	if notify:game.toast("Not enough mana")
 	return false
 
 func spend_skill_mana(id:String,notify:bool=true)->bool:
 	if not can_pay_skill(id,notify):return false
-	if uses_mana():mana=maxf(0.0,mana-spell_loadout.Catalog.mana_cost(id))
+	if uses_mana():mana=maxf(0.0,mana-skill_mana_cost(id))
 	return true
 
 func refund_skill_mana(id:String):
-	if uses_mana():mana=minf(max_mana,mana+spell_loadout.Catalog.mana_cost(id))
+	if uses_mana():mana=minf(max_mana,mana+skill_mana_cost(id))
+
+func mana_regeneration()->float:
+	return lab_character("mana_regen",MANA_REGEN)+(team_progression.stat_mana_regeneration() if uses_level_stats() else 0.0)
+
+func refresh_max_mana(fill_growth:bool=false):
+	var previous=max_mana
+	max_mana=lab_character("base_mana",BASE_MANA)+float(accessory_bonuses.get("mana",0.0))
+	if uses_level_stats():max_mana+=team_progression.stat_max_mana_bonus()
+	mana=minf(max_mana,mana+(maxf(0.0,max_mana-previous) if fill_growth else 0.0))
 
 func tick_mana(delta:float):
-	var drain:float=spell_loadout.Catalog.KAGEROU_MANA_PER_SECOND if active_ability.kagerou_enabled else 0.0
-	mana=clampf(mana+(MANA_REGEN-drain)*delta,0.0,max_mana)
+	var drain:float=lab_skill(spell_loadout.Catalog.KAGEROU,"mana_drain",spell_loadout.Catalog.KAGEROU_MANA_PER_SECOND) if active_ability.kagerou_enabled else 0.0
+	mana=clampf(mana+(mana_regeneration()-drain)*delta,0.0,max_mana)
 	if drain>0 and mana<=0:active_ability.disable_kagerou()
 
 func level_health_bonus()->float:return team_progression.stat_health_bonus() if uses_level_stats() else 0.0
@@ -1500,32 +1538,44 @@ func clear_powerups():
 	clear_food_buffs()
 
 func food_multiplier(kind:String)->float:
-	return 1.0+(FOOD_MULTIPLIERS.get(kind,1.0)-1.0)*food_buff_stacks[kind] if food_buffs.get(kind,0.0)>0 else 1.0
+	return 1.0+food_buff_step(kind)*food_buff_stacks[kind] if food_buffs.get(kind,0.0)>0 else 1.0
 
-func food_defense()->float:return FOOD_DEFENSE_PER_STACK*food_buff_stacks.defense
+func food_buff_step(kind:String)->float:
+	return food_buff_steps.get(kind,FOOD_DEFENSE_PER_STACK if kind=="defense" else FOOD_MULTIPLIERS.get(kind,1.0)-1.0)
+
+func food_defense()->float:return food_buff_step("defense")*food_buff_stacks.defense
 
 func extra_defense(magical:bool=false)->float:
-	return food_defense()+(0.0 if magical else float(accessory_bonuses.get("defense",0.0)))
+	return lab_character("base_magic_defense" if magical else "base_defense",0.0)+food_defense()+(0.0 if magical else float(accessory_bonuses.get("defense",0.0)))
 
-func apply_food_buff(kind:String)->bool:
+func apply_food_buff(kind:String,tune:Dictionary={})->bool:
 	if not food_buffs.has(kind) or hp<=0:return false
-	food_buff_stacks[kind]+=1
-	food_buffs[kind]=300.0 if kind in ["jelly_damage","jelly_magic","jelly_speed"] else FOOD_BUFF_SECONDS
+	food_buff_stacks[kind]=food_buff_stacks[kind]+1 if tune.get("stack",1) else 1
+	if food_buffs[kind]<=0.0 or tune.get("refresh",1):food_buffs[kind]=tune.get("seconds",FOOD_BUFF_SECONDS)
+	if tune.has("amount"):food_buff_steps[kind]=float(tune.amount) if kind=="defense" else float(tune.amount)/100.0
 	if kind=="max_hp":refresh_max_health(true)
 	sync_food_glow()
 	return true
 
 func tick_food_buffs(delta:float):
+	if uses_level_stats() and team_progression.tick_food_effects(delta):
+		game.exploration_loot.Nutrition.refresh(game)
+		for effect in team_progression.expired_food_effects:game.exploration_loot.record_food("Effect expired · "+effect)
 	var health_was_active=food_buffs.max_hp>0
 	for kind in food_buffs:
+		if food_buffs[kind]<=0:continue
 		food_buffs[kind]=maxf(0,food_buffs[kind]-maxf(0,delta))
-		if food_buffs[kind]<=0:food_buff_stacks[kind]=0
+		if food_buffs[kind]<=0:
+			food_buff_stacks[kind]=0;food_buff_steps.erase(kind)
+			var loot=game.get("exploration_loot")
+			if is_instance_valid(loot):loot.record_food("Effect expired · "+str(loot.FOOD_NAMES[loot.BUFFS.find(kind)]))
 	if health_was_active and food_buffs.max_hp<=0:refresh_max_health()
 	sync_food_glow()
 
 func clear_food_buffs():
 	var health_was_active=food_buffs.max_hp>0
 	for kind in food_buffs:food_buffs[kind]=0.0;food_buff_stacks[kind]=0
+	food_buff_steps.clear()
 	if health_was_active:refresh_max_health()
 	sync_food_glow()
 
@@ -1603,7 +1653,9 @@ func combat_tuning(key: String)->float:
 	if key=="accuracy":
 		value+=float(accessory_bonuses.get(key,0.0))
 		if uses_level_stats():value+=team_progression.stat_chance_bonus(key)
-		if RogueRoster.is_crossgate_fighter(character_id) and model!=null and model.current_weapon()=="axe":value-=10.0
+		if RogueRoster.is_crossgate_fighter(character_id):
+			var weapon_accuracy:float=-10.0 if model!=null and model.current_weapon()=="axe" else 0.0
+			value+=lab_weapon("accuracy_adjustment",weapon_accuracy)
 	if key=="damage_mult":value*=food_multiplier(key)+food_multiplier("jelly_damage")-1.0
 	if key=="attack_speed":value*=food_multiplier(key)+food_multiplier("jelly_speed")-1.0
 	return value*sqrt(game.balance_value(character_id,"jump_height")) if key in ["jump_speed","second_jump_speed"] else value
@@ -1619,7 +1671,7 @@ func pet_passive_bonus(stat:String)->float:
 	return team_progression.party_passive_bonus(game.settings.forest_pet_loadout,stat)
 
 func health_regeneration()->float:
-	return team_progression.stat_regeneration()+pet_passive_bonus("regeneration") if uses_level_stats() else 0.0
+	return lab_character("health_regen",0.0)+team_progression.stat_regeneration()+pet_passive_bonus("regeneration") if uses_level_stats() else 0.0
 
 func movement_jump_available()->bool:
 	return is_on_floor() or coyote>0 or jumps_used<maximum_jumps() or wall_jump_grace>0

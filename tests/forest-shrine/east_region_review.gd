@@ -42,7 +42,7 @@ func run():
 
 func normal_gate_round_trip():
  # Position once inside the city approach, then use actual player movement.
- await position_at(Vector2(-138,-273))
+ await position_at(Tour.Frontier.CITY_ARRIVAL.east_gate+Vector2(0,-6))
  game.camera_rig.yaw=0.0
  Input.action_press("move_forward")
  for i in 1500:
@@ -59,7 +59,9 @@ func normal_gate_round_trip():
  await fixed_capture("east-gate-second-angle",game.model.world_point(landing+Vector2(9,4))+Vector3.UP*8,game.model.world_point(landing+Vector2(0,-9))+Vector3.UP*4,"fixed second angle from the walkable gate approach")
  game.camera_rig.yaw=PI
  Input.action_press("move_forward")
- for i in 18:await physics_frame
+ for i in 90:
+  await physics_frame
+  if (Tour.Regions.frame("east_gate")*map_position()/3.0).x>475.6:break
  Input.action_release("move_forward")
  check((Tour.Regions.frame("east_gate")*map_position()/3.0).x>475.3,"Forward continues east after the normal exit")
  game.camera_rig.yaw=0.0

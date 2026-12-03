@@ -31,13 +31,17 @@ func chest(id:String):
  var loot=game.exploration_loot;loot.clear();serial+=1
  check(loot.spawn_chest(serial%3,game.player.position,"nutrition-%d"%serial),"Spawn chest for "+id)
  loot.slots[0].reward=id
+ game.toast("Waiting to eat")
  var event=InputEventKey.new();event.physical_keycode=KEY_F;event.pressed=true
  game._input(event)
  check(loot.slots[0].active and loot.slots[0].get("flying",false),"F reveals food before consuming: "+id)
+ check(game.forest_ui.message=="Waiting to eat","Food message waits until consumption finishes: "+id)
  check(not loot.open_nearest(),"Airborne chest food cannot be opened twice")
  loot._process(Loot.CONSUME_TIME)
  check(not loot.slots[0].active and loot.opened_chests.has("nutrition-%d"%serial),"F consumes saved reward exactly once: "+id)
- check(loot.food_text.text.contains("Rest of run"),"Reward receipt explains run lifetime: "+id)
+ check(loot.food_text.text.contains(Nutrition.lifetime(id)),"Food message explains timed or instant lifetime: "+id)
+ game.forest_ui.sync()
+ check(game.forest_ui.hint.visible and game.forest_ui.hint.text==loot.food_text.text and game.forest_ui.message_left>0,"Eaten chest food shows its effect in the top bar: "+id)
 
 func picture(stem:String):
  if DisplayServer.get_name()=="headless":return
@@ -117,8 +121,10 @@ func run():
  check(game.save_settings()==OK,"Preserve a legacy nutrition save for restart coverage")
  game.load_settings()
  check(p.food_ranks==saved.stats and p.pet_food_ranks==saved.pets and p.stat_points==points,"Settings reload keeps current run food and ignores legacy saved bonuses")
- loot.clear();loot.spawn_chest(1,game.player.position,"nutrition-boss",true);loot.slots[0].bonus="";loot.slots[0].reward="weapon";loot.sword_bag=["weapon:SW016"]
+ loot.clear();loot.spawn_chest(1,game.player.position,"nutrition-boss",true);loot.slots[0].bonus="power-steak";loot.slots[0].reward="weapon";loot.sword_bag=["weapon:SW016"]
  loot.open_nearest();check("weapon:SW016" in game.settings.chest_swords,"Weapon rewards retain the same persistent collection route")
+ check(game.forest_ui.message=="Power steak · +15% physical damage · 20 sec" and game.forest_ui.message_left>0,"Boss chest bonus food also posts its effect to the top bar")
+ check(loot.receipt.visible and not loot.food_text.text.contains("Power steak"),"Weapon receipt keeps the gear reward without repeating its bonus food effect")
  var cap=p.level;p.level=99
  check(not Nutrition.eligible(game,"growth-rice") and not Nutrition.eligible(game,"royal-feast"),"Max-level characters cannot waste a level meal")
  p.level=cap
@@ -146,9 +152,9 @@ func run():
  game.show_equipment_hub(true);await frames()
  await picture("character-stats");game.equipment_hub.select_owner(1);await picture("pet-stats")
  game.back_from_equipment();game.paused=false;paused=false
- chest("royal-feast");await picture("royal-feast-receipt")
- root.size=Vector2i(960,640);chest("pet-feast");await picture("pet-feast-receipt-small")
- check(root.get_visible_rect().encloses(loot.food_text.get_global_rect()),"Long permanent food receipt fits the small viewport")
+ chest("royal-feast");await picture("royal-feast-top-message")
+ root.size=Vector2i(960,640);chest("pet-feast");await picture("pet-feast-top-message-small")
+ check(not loot.receipt.visible and game.forest_ui.message==loot.food_text.text,"Permanent food reports its effect once in the top HUD")
  var before_travel=game.model.team_progression
  game.preview_forest_map(doc.data,false,false,true)
  check(game.model.team_progression==before_travel,"Travel retains food and existing run progression")

@@ -11,6 +11,7 @@ var base_bed=PackedFloat32Array()
 var modified:Dictionary={}
 var bank_cells:Dictionary={}
 var dry_floors:Dictionary={}
+var water_floors:Dictionary={}
 
 static func unpack(value:Dictionary)->PackedByteArray:
  var result=Marshalls.base64_to_raw(value.deflate).decompress(int(value.raw_bytes),FileAccess.COMPRESSION_DEFLATE)
@@ -18,19 +19,31 @@ static func unpack(value:Dictionary)->PackedByteArray:
  return result
 
 func setup(data:Dictionary):
- proposal=data;variant=data.area;horizontal_scale=2.;private_geometry.clear();modified.clear();bank_cells.clear();dry_floors.clear();private_mask=null;private_image=null
+ set_meta("east_source100_exact_il_owner",false)
+ proposal=data;variant=data.area;horizontal_scale=2.;private_geometry.clear();modified.clear();bank_cells.clear();dry_floors.clear();water_floors.clear();private_mask=null;private_image=null
+ private_geometry.bridge_owner_cells={}
+ if int(data.get("schema",1))>=2:
+  for index_ in data.protected_bridge_cells:private_geometry.bridge_owner_cells[int(index_)]=true
  raw=FileAccess.get_file_as_bytes(data.source_raw_path);assert(FileAccess.get_sha256(data.source_raw_path)==data.raw_sha256,"Private composite uses one merged original100 source")
  scope_bits=unpack(data.scope_bits);base_bed=unpack(data.base_bed).to_float32_array()
  private_field=Resource.new()
  for item in [["width",int(data.width)],["spacing",float(data.spacing)],["heights",unpack(data.heights).to_float32_array()],["bed",unpack(data.bed).to_float32_array()],["covered",unpack(data.covered)],["bridges",unpack(data.bridges)]]:private_field.set_meta(item[0],item[1])
  if data.has("diagonal_flips"):private_field.set_meta("diagonal_flips",unpack(data.diagonal_flips))
  var floors=[]
- for r:Array in data.water_rectangles:
-  var a=source_point(Vector2(r[0]-.5,r[1]+r[3]*.5-.5));var axis=Vector2.RIGHT if variant=="north_coast" else Vector2.DOWN;var b=a+axis*float(r[2])*3.
-  floors.append({"ax":a.x/6.,"az":a.y/6.,"bx":b.x/6.,"bz":b.y/6.,"width":r[3]*.5,"h0":2.,"h1":2.,"cap_start":false,"cap_end":false,"joined":true})
+ if int(data.get("schema",1))>=2:
+  assert(data.get("requires_component_height_consumers",false),"Component field requires explicit floor heights")
+  for row:Dictionary in data.water_floor_rectangles:
+   var r:Array=row.rect;var high=float(row.height)
+   for z in range(r[1],r[1]+r[3]):
+    for x in range(r[0],r[0]+r[2]):
+     var cell=Vector2i(x,z)
+     assert(source_open(cell) and serial(cell,0) in range(5000,5009) and serial(cell,1) in [250,251,252],"Only original-open strict-water controls receive a component floor")
+     water_floors[index_of(cell)]=high
+   floors.append(floor_piece(r,high))
+ else:
+  for r:Array in data.water_rectangles:floors.append(floor_piece(r,2.))
  for row:Dictionary in data.get("source_dry_floor_rectangles",[]):
-  var r:Array=row.rect;var a=source_point(Vector2(r[0]-.5,r[1]+r[3]*.5-.5));var axis=Vector2.RIGHT if variant=="north_coast" else Vector2.DOWN;var b=a+axis*float(r[2])*3.
-  floors.append({"ax":a.x/6.,"az":a.y/6.,"bx":b.x/6.,"bz":b.y/6.,"width":r[3]*.5,"h0":row.height,"h1":row.height,"cap_start":false,"cap_end":false,"joined":true})
+  var r:Array=row.rect;floors.append(floor_piece(r,float(row.height)))
   for z in range(r[1],r[1]+r[3]):
    for x in range(r[0],r[0]+r[2]):dry_floors[z*840+x]=float(row.height)
  configure(floors)
@@ -40,6 +53,11 @@ func setup(data:Dictionary):
  for index in data.modified_quads:modified[int(index)]=true
  for index in data.bank_cells:bank_cells[int(index)]=true
  set_meta("east_source100_context_private",true);set_meta("source_raw_sha256",data.raw_sha256)
+
+func floor_piece(r:Array,high:float)->Dictionary:
+ var a=source_point(Vector2(r[0]-.5,r[1]+r[3]*.5-.5));var axis=Vector2.RIGHT if variant=="north_coast" else Vector2.DOWN;var b=a+axis*float(r[2])*3.
+ return {"ax":a.x/6.,"az":a.y/6.,"bx":b.x/6.,"bz":b.y/6.,"width":r[3]*.5,"h0":high,"h1":high,"cap_start":false,"cap_end":false,"joined":true}
+func bank_height(index:int)->float:return float(proposal.get("bank_cell_heights",{}).get(str(index),2.1))
 
 func source_point(cell:Vector2)->Vector2:return Vector2(cell.x*3.-1902.,cell.y*3.-333.) if variant=="north_coast" else Vector2(591.-cell.y*3.,cell.x*3.-1251.)
 func source_cell(at:Vector2)->Vector2i:return Vector2i(((at+Vector2(1902,333))/3.).round()) if variant=="north_coast" else Vector2i(roundi((at.y+1251.)/3.),roundi((591.-at.x)/3.))
@@ -72,6 +90,8 @@ func mask_image()->Image:
 func height(x:float,z:float)->float:
  var cell=source_cell(Vector2(x,z))
  if scoped(cell):
+  var anchors:Dictionary=private_geometry.get("interface_visual_anchor_heights",{})
+  if not source_open(cell) and anchors.has(str(index_of(cell))):return float(anchors[str(index_of(cell))])
   if not source_open(cell) and proposal.visual_anchor_heights.has(str(index_of(cell))):return float(proposal.visual_anchor_heights[str(index_of(cell))])
   var support=_covered_height(x,z)
   if is_finite(support):return support
@@ -150,10 +170,17 @@ func collision()->ConcavePolygonShape3D:
    for dz in 2:
     for dx in 2:
      var fx=x*2+dx;var fz=z*2+dz;var middle=Vector2(proposal.origin[0],proposal.origin[1])+Vector2(fx+.5,fz+.5)*spacing;var cell=source_cell(middle)
-     if dry_floors.has(index_of(cell)):continue
+     if private_geometry.has("exact_il_owner_bounds") and private_geometry.exact_il_owner_bounds.has_point(middle):continue
+     if dry_floors.has(index_of(cell)) or int(proposal.get("schema",1))>=2 and water_floors.has(index_of(cell)):continue
      if scoped(cell) and not source_open(cell):continue
+     if int(proposal.get("schema",1))>=2 and scoped(cell):
+      # The unchanged whole bridge owns its deck collision. Frozen field
+      # samples alone are not permission to add a duplicate6m floor.
+      if private_geometry.bridge_owner_cells.has(index_of(cell)):continue
+      var at=fz*width+fx
+      if covered[at]==0 or covered[at+1]==0 or covered[at+width]==0 or covered[at+width+1]==0:continue
      var points=fine_points(fx,fz,heights) if scoped(cell) else old_fine_points(fx,fz)
-     if scoped(cell) and serial(cell,1)==252:
+     if int(proposal.get("schema",1))<2 and scoped(cell) and serial(cell,1)==252:
       for index in points.size():
        var p:Vector3=points[index];p.y=2.;points[index]=p
      var flipped=not diagonal_flips.is_empty() and diagonal_flips[fz*width+fx]!=0
@@ -161,6 +188,10 @@ func collision()->ConcavePolygonShape3D:
  for index:int in dry_floors:
   var points=source_floor_points(index,dry_floors[index])
   for corner in [0,1,3,1,2,3]:faces.append(points[corner])
+ if int(proposal.get("schema",1))>=2:
+  for index:int in water_floors:
+   var points=source_floor_points(index,water_floors[index])
+   for corner in [0,1,3,1,2,3]:faces.append(points[corner])
  for index in faces.size():faces[index]=faces[index].snappedf(.0001)
  var result=ConcavePolygonShape3D.new();result.set_faces(faces);private_geometry.collision=result;return result
 
@@ -172,4 +203,6 @@ func native_data()->Dictionary:
  for r:Array in proposal.closed_rectangles:
   var a=source_point(Vector2(r[0]-.5,r[1]-.5));var b=source_point(Vector2(r[0]+r[2]-.5,r[1]+r[3]-.5))
   result.obstacle_min.append(Vector3(minf(a.x,b.x),-10,minf(a.y,b.y)));result.obstacle_max.append(Vector3(maxf(a.x,b.x),30,maxf(a.y,b.y)))
+ for box:AABB in private_geometry.get("exact_il_owner_rail_boxes",[]):
+  result.obstacle_min.append(box.position);result.obstacle_max.append(box.end)
  return result

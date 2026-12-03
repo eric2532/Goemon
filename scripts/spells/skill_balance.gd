@@ -4,6 +4,7 @@ const Catalog=preload("res://scripts/spells/spell_catalog.gd")
 const Levels=preload("res://scripts/spells/skill_levels.gd")
 const BASE_DIAMETER=10.8
 const BASIC_ATTACK_DAMAGE=50.0
+const BASE_ATTACK_DAMAGE_FIELD="base_attack_damage"
 const ROWS=[["size","Visual size ×",.1,5,.1],["hit_area","Hit area ×",.1,5,.1],["travel_speed","Travel speed ×",.1,5,.1],["damage","Damage ×",0,10,.1]]
 const COUNTS={
  "blademaster/mirror-image":[5,"Copies"],
@@ -39,19 +40,20 @@ static func all()->Dictionary:
     add_native(source,"counter","反擊",combat,1)
    if fighter.get("throwing",false):
     add_native(source,"blade-dance","刀刃亂舞",["size","hit_area","travel_speed","damage"],6)
-    add_native(source,"assassination","暗殺",combat)
+    add_native(source,"assassination","暗殺",["size","hit_area"])
    if fighter.get("kagerou",false):add_native(source,"kagerou","陽炎",[])
  return definitions
 
 static func add_native(source:int,suffix:String,name_:String,controls:Array,count_:int=0):
  var id:String=Catalog.Roster.CROSSGATE[source].id+"/"+suffix
- definitions[id]={"id":id,"source":source,"name":name_,"native":true,"controls":controls}
+ definitions[id]={"id":id,"source":source,"name":Catalog.ASSASSINATION_NAME if id==Catalog.ASSASSINATION else name_,"native":true,"controls":controls}
  if count_>0:definitions[id].count=[count_,{"combo":"Combo hits","counter":"Counter hits","barrage-shadows":"Shadows","random-shot":"Arrows per volley"}.get(suffix,"Daggers / target limit")]
 
 static func count_spec(id:String)->Array:
  return COUNTS.get(id,all().get(id,{}).get("count",[]))
 
 static func rows(id:String)->Array:
+ if Levels.family(id)=="assassination":return ROWS.filter(func(row):return row[0] in ["size","hit_area"])
  var count_=count_spec(id)
  return ROWS if count_.is_empty() else ROWS+[["count",count_[1],1,32,1]]
 
@@ -98,9 +100,11 @@ static func value(game:Node,id:String,key:String)->float:
  return float(profile.get(key,baseline(id,key)))
 
 static func effective(hero:Hero,id:String,key:String,extra_card:String="",extra_ranks:int=0,level_override:int=0)->float:
- var base=value(hero.game,id,key)
- var rules=Levels.stats(id,level_override) if level_override>0 else rules_for(hero,id)
- if key=="count" and rules.has("count"):base+=float(rules.count)-baseline(id,"count")
+ var base=hero.lab_skill(id,key,-1.0 if key=="count" else value(hero.game,id,key))
+ var rules=tuned_rules(hero,id,level_override) if level_override>0 else rules_for(hero,id)
+ if key=="count" and base<0.0:
+  base=value(hero.game,id,key)
+  if rules.has("count"):base+=float(rules.count)-baseline(id,"count")
  if key=="count" and Levels.family(id)=="moon":base+=float(hero.accessory_bonuses.get("moon_extra",0.0))
  if key in ["size","hit_area"]:base*=float(rules.get(key,1.0))
  if hero.team_progression==null:return base
@@ -122,7 +126,24 @@ static func pet_level_for(progression:RefCounted,pet_key:String,id:String)->int:
 static func rules_for(hero:Hero,id:String)->Dictionary:
  if not Catalog.Roster.is_crossgate_fighter(hero.character_id):return {}
  if id!="blademaster/mirror-image" and not Catalog.Roster.is_crossgate_fighter(int(all().get(id,{}).get("source",0))):return {}
- return Levels.stats(id,level_for(hero,id))
+ return tuned_rules(hero,id,level_for(hero,id))
+
+static func tuned_rules(hero:Hero,id:String,level_:int)->Dictionary:
+ var rules=Levels.stats(id,level_)
+ for key in RULE_SCALES:
+  if not rules.has(key):continue
+  var base=float(rules[key])
+  var value=base*hero.lab_skill(id,"rule_"+key,1.0)
+  if key in ["healing","chance","defense_penalty","defense_bonus"]:value=clampf(value,0.0,1.0)
+  rules[key]=value
+ return rules
+
+const RULE_SCALES={
+ "damage":"Damage from skill level ×","secondary_damage":"Follow-up damage from skill level ×",
+ "base_damage":"Spell power from skill level ×","chance":"Status chance from skill level ×",
+ "healing":"Healing from skill level ×","defense_penalty":"Defense penalty from skill level ×",
+ "defense_bonus":"Intercepted damage reduction ×","critical_bonus":"Critical bonus from skill level ×"
+}
 
 static func modifier(hero:Hero,id:String,key:String)->float:
  if hero.team_progression==null:return 0.0
@@ -169,13 +190,25 @@ static func qi_color(hero:Hero)->Color:
  return Color.WHITE
 
 static func basic_damage(_pattern:Dictionary,hero:Hero=null)->float:
- if hero==null or (is_instance_valid(hero.model) and hero.model.get("gear_weapon")=="beast-master"):return BASIC_ATTACK_DAMAGE
- return BASIC_ATTACK_DAMAGE+float(hero.accessory_bonuses.get("attack",0.0))
+ if hero==null:return BASIC_ATTACK_DAMAGE
+ var attack_bonus=float(hero.accessory_bonuses.get("attack",0.0))
+ if is_instance_valid(hero.model) and hero.model.get("gear_weapon")=="beast-master":attack_bonus=minf(0.0,attack_bonus)
+ return (character_base_damage(hero)+attack_bonus+hero.level_attack_bonus())*hero.lab_weapon("damage_scale",1.0)
+
+static func character_base_damage(hero:Hero)->float:
+ return BASIC_ATTACK_DAMAGE if hero.get("pet_key") is String else hero.lab_character(BASE_ATTACK_DAMAGE_FIELD,BASIC_ATTACK_DAMAGE)
+
+static func scale_skill_damage(hero:Hero,original:float)->float:
+ return original*(character_base_damage(hero)/BASIC_ATTACK_DAMAGE)
+
+static func skill_reference_damage(staff:bool)->float:
+ return 100.0 if staff else 250.0
 
 static func normal_damage(hero:Hero)->float:
  if Catalog.Roster.is_crossgate_fighter(hero.character_id) and hero.model.get("gear_weapon") is String:
-  return (100.0 if hero.model.gear_weapon=="staff" or hero.model.fighter.strike=="staff" else 250.0)+float(hero.accessory_bonuses.get("attack",0.0))
- return 100.0 if Catalog.Roster.crossgate_profile(hero.character_id).get("strike","")=="staff" else 250.0
+  var reference=skill_reference_damage(hero.model.gear_weapon=="staff" or hero.model.fighter.strike=="staff")
+  return (scale_skill_damage(hero,reference)+float(hero.accessory_bonuses.get("attack",0.0))+hero.level_attack_bonus())*hero.lab_weapon("damage_scale",1.0)
+ return scale_skill_damage(hero,skill_reference_damage(Catalog.Roster.crossgate_profile(hero.character_id).get("strike","")=="staff"))
 
 static func level_skills()->Array[String]:
  var result:Array[String]=[];var seen={}
@@ -195,10 +228,49 @@ static func active_slots(hero:Hero)->Array[String]:
  for i in mini(6,slots.size()):
   if slots[i].is_empty():continue
   var action:String=Catalog.SLOTS.keys()[i]
-  if equipped.has(action):result[i]=equipped[action]
+  var native_lab_id:String=loadout.lab_native_skill(action)
+  if not native_lab_id.is_empty():result[i]=native_lab_id
+  elif equipped.has(action):result[i]=equipped[action]
   elif i==0 and Catalog.Roster.has_crossgate_throws(hero.character_id) and not hero.model.gear_external:result[i]=source+("/blade-dance" if hero.model.daggers else "/assassination")
   elif native_names.has(slots[i][0]):result[i]=source+"/"+native_names[slots[i][0]]
  return result
+
+const UPGRADE_KINDS=["mana","cooldown","explosion"]
+const EXPLOSION_FAMILIES=["combo","sure-strike","double-edge"]
+static var stock_cooldowns:Dictionary={}
+
+static func stock_cooldown(id:String)->float:
+ var family=Levels.family(id)
+ if not stock_cooldowns.has(family):stock_cooldowns[family]=cooldown_for_family(family)
+ return stock_cooldowns[family]
+
+static func cooldown_for_family(family:String)->float:
+ match family:
+  "qigong","fire","ice","wind","meteor","moon","spirit":return load("res://scripts/qigong_combat.gd").COOLDOWN
+  "combo","blink-flurry","blade-dance":return load("res://scripts/crossgate_combat.gd").COMBO_COOLDOWN
+  "sure-strike","double-edge","two-birds":return load("res://scripts/crossgate_combat.gd").SHIN_SKILL_COOLDOWN
+  "meditation":return load("res://scripts/crossgate_combat.gd").SHIN_MEDITATION_COOLDOWN
+  "recovery":return load("res://scripts/spells/uru_recovery.gd").COOLDOWN_DURATION
+  "random-shot":return load("res://scripts/crossgate_combat.gd").RANDOM_SHOT_COOLDOWN
+  "mirror-image","barrage-shadows":return Catalog.Warcraft.MIRROR_COOLDOWN
+  "assassination","guard-break","counter","bodyguard","kagerou","cave-bears":return 0.0
+ return -1.0
+
+static func cooldown_baseline(id:String,gear:Dictionary)->float:
+ if id==Catalog.BARRAGE_SHADOWS and float(gear.get("barrage_shadows_max",0.0))>0.0:return 0.0
+ return stock_cooldown(id)
+
+static func can_use_equipped_skill(hero:Hero,id:String)->bool:
+ if hero.spell_loadout.beast_master_equipped():return false
+ var spec:Dictionary=Catalog.all().get(id,{})
+ if not spec.is_empty():return Catalog.weapon_compatible(spec,hero.model)
+ var native:Dictionary=all().get(id,{})
+ if native.get("source",-1)!=hero.character_id:return false
+ match Levels.family(id):
+  "two-birds":return hero.model.current_weapon()=="polearm"
+  "assassination":return Catalog.weapon_matches("melee",hero.model.current_weapon())
+  "blade-dance":return not hero.model.gear_external and hero.model.daggers
+ return false
 
 static func effect_tier_name(id:String,tier:int)->String:
  var highest="Large + shine"
@@ -224,7 +296,7 @@ static func level_preview(id:String,level_:int)->String:
 
 static func damage(hero:Hero,ticket:Dictionary,original:float)->float:
  var rules:Dictionary=ticket.get("skill_rules",{})
- return normal_damage(hero)*float(rules.damage) if rules.has("damage") else original
+ return normal_damage(hero)*float(rules.damage) if rules.has("damage") else scale_skill_damage(hero,original)
 
 static func summary(hero:Hero,id:String)->String:
  var rules=rules_for(hero,id)
@@ -261,6 +333,7 @@ static func identify(hero:Hero,action:String)->String:
   if not suffix.is_empty() and all().has(native_id):return native_id
   if suffix=="combo":return Catalog.COMBO
   if suffix=="meditation":return Catalog.MEDITATION
+  if suffix=="assassination":return Catalog.ASSASSINATION
  if all().has(action):return action
  var kit=hero.active_ability
  if hero.character_id==13 and kit!=null and not kit.combo_skill.is_empty():return "musashi/"+kit.combo_skill
@@ -288,12 +361,14 @@ static func decorate(hero:Hero,ticket:Dictionary,action:String,level_override:in
  if id.is_empty():return
  ticket.skill_id=id
  for row in rows(id):ticket["skill_"+row[0]]=effective(hero,id,row[0],"",0,level_override)
- var rules=Levels.stats(id,level_override) if level_override>0 else rules_for(hero,id)
+ var rules=tuned_rules(hero,id,level_override) if level_override>0 else rules_for(hero,id)
  if Catalog.Roster.is_crossgate_fighter(hero.character_id):ticket.skill_level=level_override if level_override>0 else level_for(hero,id)
- if Levels.family(id)=="ice":ticket.accessory_ice_hits=int(hero.accessory_bonuses.get("ice_hits",3))
+ if Levels.family(id)=="ice":ticket.accessory_ice_hits=int(hero.lab_skill(id,"ice_pulses",float(hero.accessory_bonuses.get("ice_hits",3))))
  if Levels.family(id)=="moon":ticket.accessory_moon_extra=int(hero.accessory_bonuses.get("moon_extra",0))
  if Levels.family(id)=="wind":ticket.accessory_wind_extra=int(hero.accessory_bonuses.get("wind_extra",0))
  if Levels.family(id)=="sure-strike" and hero.accessory_bonuses.get("sure_explosion",0)>0:ticket.accessory_sure_explosion=true
+ if Levels.family(id) in EXPLOSION_FAMILIES and hero.team_progression!=null and not hero.ai_controlled and not hero.mirror_copy:
+  ticket.skill_explosions=int(hero.team_progression.skill_upgrade_bonuses.get("explosion:"+hero.LabBalance.canonical_skill(id),0))
  if rules.is_empty():return
  ticket.skill_rules=rules
  if rules.has("healing"):ticket.skill_healing=clampf(float(rules.healing)+modifier(hero,id,"healing"),0,1)

@@ -113,7 +113,7 @@ static func build(root:Node3D,ground:ShaderMaterial,terrain,map_scale:float,city
  river_ground.name="WaterWalkingGround"
  if terrain.bridge_bounds().has_area():
   bridge(root,terrain.bridge_bounds(),exterior)
- if river_bridge.has_area():il_bridge(root,ground,terrain)
+ if river_bridge.has_area() and not terrain.get_meta("east_source100_exact_il_owner",false):il_bridge(root,ground,terrain)
  if city_fort:
   var pond=PlaneMesh.new()
   pond.size=Terrain.CITY_POND.size
@@ -174,7 +174,15 @@ static func il_bridge(root:Node3D,ground:ShaderMaterial,terrain):
  var span=Node3D.new()
  span.name="IlRiverBridge"
  root.add_child(span)
- Geo.mesh(span,deck.commit(),Vector3.ZERO,ground,true).name="ArchivedGrassDeck"
+ var arrays=deck.commit_to_arrays();var mesh=deck.commit()
+ mesh.set_meta("source_surface_arrays",arrays)
+ var visual=Geo.mesh(span,mesh,Vector3.ZERO,ground);visual.name="ArchivedGrassDeck"
+ var body=StaticBody3D.new();var shape=CollisionShape3D.new();var surface=ConcavePolygonShape3D.new()
+ var faces:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX].duplicate()
+ # Match Mesh.create_trimesh_shape's TriangleMesh snapping without a GPU readback.
+ for i in faces.size():faces[i]=faces[i].snappedf(.0001)
+ surface.set_faces(faces);surface.backface_collision=true;shape.shape=surface
+ visual.add_child(body);body.add_child(shape)
  var center:Vector2=local*source.get_center()
  var along:Vector2=local.basis_xform(Vector2.RIGHT)
  var arch=Geo.mesh(span,arch_mesh(source.size.y),Vector3(center.x,terrain.height(center.x,center.y)-5.25,center.y),

@@ -1,0 +1,37 @@
+{
+  "graphics": {
+    "10047": {
+      "origin": [
+        -128,
+        -342
+      ],
+      "size": [
+        180,
+        362
+      ],
+      "source_rgba_sha256": "0e02e6091eb97ced06495aa6b26d579301f78d96e8cfca1bf4f79bf72315728f"
+    },
+    "10048": {
+      "origin": [
+        -47,
+        -225
+      ],
+      "size": [
+        92,
+        244
+      ],
+      "source_rgba_sha256": "f8708606e3487c85c50cf03c3b648d80d4285ac418a5bd13fb41a1560fd92464"
+    }
+  },
+  "source_axis": "Z",
+  "paired_cell_delta": [
+    0,
+    -5
+  ],
+  "original_height_per_pixel": 0.045,
+  "reuse": "forest_east_fallback_families.profile; independent native shaft/cap material; existing Shapes.extrude for carved header.",
+  "inferences": [
+    "Hidden post depth, bevels and sections reconstruct the visible moulded profile. The header retains its original alpha outline above the column capitals.",
+    "Do not activate from this data alone. Original anchors/navigation, actual reachable paired views and normal gateway crossings require verification."
+  ]
+}

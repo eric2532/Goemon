@@ -8,6 +8,7 @@ func native_attacks():
  var model=load("res://scripts/forest/forest_model.gd").new();model.reset(42)
  var runtime=load("res://scripts/forest/crowd/army_runtime.gd").new();runtime.configure(null);runtime.configure_kits(Kit.from_model(model))
  for skin in Pets.COUNT:
+  if skin%100==0:print("PET_NATIVE_CUES_PROGRESS ",skin,"/",Pets.COUNT)
   for direction in 8:
    runtime.clear();runtime.set_navigation(skin*8+direction+1,{"width":0})
    var handle=runtime.spawn(10001,0,19,Vector3.ZERO,100000,.5);runtime.native.set_pet_skin(handle,skin)
@@ -26,7 +27,7 @@ func native_attacks():
    if matches:
     for j in got.size():matches=matches and got[j][0]==expected[j][0] and absf(got[j][1]-expected[j][1])<.0001
    if not matches and failures<3:print("PET_AUDIO_TRACE skin=",skin," direction=",direction," got=",got," expected=",expected," finished=",finished)
-   check(matches,"Original native attack cues: skin %d direction %d"%[skin,direction])
+   check(matches,"Prepared native attack cues: skin %d direction %d"%[skin,direction])
  runtime.clear();runtime.free()
 
 func silence(fx):
@@ -79,7 +80,9 @@ func native_reactions(fx):
 func run():
  create_timer(300).timeout.connect(func():printerr("PET_AUDIO_TIMEOUT");quit(1))
  DirAccess.make_dir_recursive_absolute(OUT)
- native_attacks()
+ var prepared_only="--prepared-audio-only"in OS.get_cmdline_user_args()
+ if not prepared_only:native_attacks()
+ print("PET_AUDIO_SCOPE native_attack_directions=",0 if prepared_only else Pets.COUNT*8," prepared_forms=",Pets.COUNT)
  var doc=load("res://scripts/forest/forest_map_document.gd").new();doc.load_wind_meadow();await setup_fixture(doc.data)
  game.player.select_character(34);game.set_process(false);game.army_runtime.set_process(false);game.army_runtime.set_physics_process(false);game.camera_rig.set_process(false);game.music.stop()
  game.settings.forest_pet_loadout=[];game.army_runtime.clear();game.model.enemies.clear()
@@ -159,4 +162,4 @@ func run():
   await process_frame;await RenderingServer.frame_post_draw
   root.get_texture().get_image().save_png(OUT+"desktop-audio-check.png")
  game.queue_free();current_scene=null;await frames(4);driver.queue_free();await frames(2);DirAccess.remove_absolute(ProjectSettings.globalize_path(cfg))
- print("PET_AUDIO_RESULT checks=",checks," failures=",failures);quit(1 if failures else 0)
+ print("PET_AUDIO_RESULT checks=",checks," failures=",failures," native_attack_directions=",0 if prepared_only else Pets.COUNT*8," prepared_forms=",Pets.COUNT);quit(1 if failures else 0)

@@ -441,6 +441,15 @@ func unequip():
   if draft[wearer_key].get("active_weapon","")==selected_slot:draft[wearer_key].erase("active_weapon")
   if draft[wearer_key].is_empty():draft.erase(wearer_key)
  selected_item="";apply_changes()
+func weapon_type(loadouts:Dictionary)->String:
+ var character=int(wearer_key.trim_prefix("character:"));var settings=preview_settings()
+ var item=Gear.equipped(loadouts,character)
+ var weapon:String=Gear.ITEMS[item].weapon if not item.is_empty() else Gear.default_weapon(character,settings)
+ return Gear.allowed(character,settings).get(weapon,{}).get("base_weapon",weapon)
+func clear_weapon_skills():
+ var key=Gear.Roster.loadout_key(int(wearer_key.trim_prefix("character:")),preview_settings())
+ if ":" in key:spell_draft[key]={}
+ else:spell_draft.erase(key)
 func describe(data:Dictionary)->String:
  var title=str(data.get("name",""));var lines=[]
  var description=str(data.get("description",""))
@@ -647,6 +656,7 @@ func read_loadouts():
 
 func apply_changes()->bool:
  var settings=preview_settings()
+ if page=="weapons" and wearer_key.begins_with("character:") and weapon_type(draft)!=weapon_type(game.settings.get("gear_loadouts",{})):clear_weapon_skills()
  var issue=Gear.skill_weapon_error(draft,spell_draft,Gear.Roster.skin_character(game.player.character_id,settings),settings)
  var saved=game.save_equipment_loadouts(draft,skill_draft,cosmetic_draft,appearance_draft,spell_draft,pet_skill_draft)
  if saved:appearance_draft.clear()

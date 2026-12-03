@@ -7,6 +7,7 @@ const SPEED_PER_LINK=.05
 const MAX_MULTIPLIER=1.5
 const DAMAGE_PER_LINK=.05
 const MAX_DAMAGE_MULTIPLIER=1.5
+const LabBalance=preload("res://scripts/forest/balance_lab_values.gd")
 var milestone=0
 var announced_milestone=0
 var count=0
@@ -86,8 +87,12 @@ func tick(delta: float,attacking: bool=false):
 		count=0;milestone=0;announced_milestone=0;last_hit_action="";previous="";sequence+=1
 
 func multiplier()->float:
-	if not enabled():return 1.0
-	return minf(MAX_MULTIPLIER,1.0+maxi(0,count-1)*SPEED_PER_LINK)
+	if count<=1 or not enabled():return 1.0
+	var hero=hero_owner.get_ref() if hero_owner!=null else null
+	var step=SPEED_PER_LINK
+	if is_instance_valid(hero) and hero.RogueRoster.is_crossgate_fighter(hero.character_id):
+		step=LabBalance.attack_speed_step(hero.game,LabBalance.ATTACK_CHAIN_SPEED_FIELD,step)
+	return minf(MAX_MULTIPLIER,1.0+(count-1)*step)
 
 func damage_multiplier()->float:
 	if not enabled():return 1.0
@@ -149,6 +154,16 @@ static func segment_contact(enemy: Ninja,from: Vector3,to: Vector3,radius: float
 	if nearest.distance_to(center)>radius+enemy.body_radius:return {}
 	var length=from.distance_to(to)
 	return {"point":nearest,"t":from.distance_to(nearest)/length if length>.0001 else 0.0}
+
+static func targeted_melee_contact(enemy:Ninja,from:Vector3,to:Vector3,radius:float)->Dictionary:
+	if enemy.has_method("local_combat_box"):
+		# Reach a hovering body at the same terrain level with the usual horizontal reach.
+		var hover:float=enemy.local_combat_box().position.y
+		if hover>0.0:
+			var lift=clampf(enemy.global_position.y+hover-from.y,0.0,hover)
+			from.y+=lift
+			to.y+=lift
+	return segment_contact(enemy,from,to,radius)
 
 static func aim_point(enemy: Ninja,from: Vector3=Vector3.INF)->Vector3:
 	if enemy.has_method("combat_aim_point"):

@@ -27,12 +27,13 @@ const RANDOM_SHOT_NAME="亂射"
 const RANDOM_SHOT="lancelot/random-shot"
 const BARRAGE_SHADOWS_NAME="亂射影分身"
 const BARRAGE_SHADOWS="lancelot/barrage-shadows"
-const KAZ_COMBO_DESCRIPTION="Charge and blink between reachable enemies. Remaining hits finish on a defeated target. Level sets hit count, per-hit damage and size. Consecutive casts strengthen the next combo; another skill resets the streak. Each hop needs a clear path within 32m. 5s cooldown."
+const KAZ_COMBO_DESCRIPTION="Charge and blink between living reachable enemies, repeating normal weapon hits with special effects. No extra splash without an upgrade. Level sets hit count, per-hit damage and size. Consecutive casts strengthen the next combo; another skill resets the streak. Each hop needs a clear path within 32m. 5s cooldown."
 const KAZ_COMBO_ICON=preload("res://assets/characters/crossgate/kazi/icons/combo.png")
 const BLADE_DANCE="maze/blade-dance"
 const MAZE_QI="maze/qigong"
+const ASSASSINATION="maze/assassination"
 const ASSASSINATION_NAME="暗殺 · Assassination"
-const ASSASSINATION_DESCRIPTION="Press 1 with Katana to attempt an assassination on the nearest reachable enemy within 96m, then return. Instant-kill chance grows from 25% to 100%; bosses remain excluded. Each kill speeds up the next attempt. Invulnerable during the sequence."
+const ASSASSINATION_DESCRIPTION="Passive with a melee weapon. Regular attacks have a 25% to 99% chance to trigger an assassination as the skill levels up. Costs no mana. A triggered strike can instantly defeat an ordinary enemy. Bosses take damage. Each kill speeds up the next attempt."
 const BLADE_DANCE_NAME="刀刃亂舞"
 const BLADE_DANCE_DESCRIPTION="With Dagger equipped, flash and throw one dagger at each of the six closest visible enemies. Solid cover stops the shots. 5s cooldown."
 const KAGEROU="kazi/kagerou"
@@ -45,7 +46,7 @@ const MANA_COSTS={
  "guard-break":5,"counter":6,"sure-strike":8,"qigong":8,"fire":10,"meditation":10,
  "ice":12,"wind":12,"double-edge":12,"random-shot":12,"blade-dance":12,"moon":14,
  "two-birds":16,"recovery":16,"combo":18,"meteor":18,"blink-flurry":20,
- "assassination":22,"spirit":26,"mirror-image":35,"barrage-shadows":35,"cave-bears":40,"kagerou":5
+ "spirit":26,"mirror-image":35,"barrage-shadows":35,"cave-bears":40,"kagerou":5
 }
 
 static func mana_cost(id:String)->int:
@@ -58,6 +59,7 @@ static func mana_description(id:String)->String:
  if id==COUNTER:return "%d mana per retaliation"%cost
  return "%d mana"%cost
 const KAZI_ICONS={
+ ASSASSINATION:preload("res://assets/ui/crossgate/skills/assassination.png"),
  BEE_FLURRY:preload("res://assets/ui/crossgate/skills/bee-blink-flurry.svg"),
  BODYGUARD:preload("res://assets/characters/crossgate/hit_feedback/exclamation.png"),
  COUNTER:preload("res://assets/characters/crossgate/shin/counter-icon.png"),
@@ -94,6 +96,7 @@ const SPECIALS=[
  [BEARS,Roster.BOG_ID,"召喚穴熊","summon_cave_bears"],
  [RANDOM_SHOT,Roster.LANCELOT_ID,RANDOM_SHOT_NAME,"start_random_shot"],
  [MOON,34,MOON_NAME,"start_cast"],
+ [ASSASSINATION,Roster.MAZE_ID,ASSASSINATION_NAME,""],
  [MAZE_QI,Roster.MAZE_ID,"氣功蛋 · Qi Orbs","start_cast"],
  ["kazi/qigong",34,"氣功蛋 · Qi Orbs","start_cast"],
  ["kazi/fire",34,"Fire","start_cast"],
@@ -180,13 +183,15 @@ static func all()->Dictionary:
  for key in ["crosswise","tenderize","desperado"]:
   _spells["musashi/"+key].description="One press performs the complete Fusion/Lumina sequence. Each cut keeps its windup and must physically connect. Grounded start; interruption cancels the remaining cuts."
  _spells[COMBO].description=KAZ_COMBO_DESCRIPTION+" Uses the receiving fighter's attack gesture and weapon sounds."
- _spells[BEE_FLURRY].description="Shine, then blink around one enemy for five single hits, alternating random opposing sides. Completes all five hits even if the target dies. Invulnerable from shine through return to your starting position; the whole sequence runs at 1.5× speed. Starts within twice your current attack range; every blink uses the Assassination teleport sound. Levels 1–30 add 5 percentage points of critical chance per level, capped at 100% final chance. Damage, five hits, size, range and 5s cooldown stay fixed."
+ _spells[BEE_FLURRY].description="Shine for a base one second, then blink around one enemy for five single hits, alternating random opposing sides. Completes all five hits even if the target dies. Invulnerable from shine through return to your starting position; the strikes run at 1.5× speed. Starts within twice your current attack range; every blink uses the Assassination teleport sound. Levels 1–30 add 5 percentage points of critical chance per level, capped at 100% final chance. Damage, five hits, size, range and 5s cooldown stay fixed."
  _spells[SURE_STRIKE].description="Approach the aimed or Tab-targeted enemy and use your empowered normal attack. Damage grows from 1.1× to 4× base damage. Confirmed-hit explosions are visual feedback. 5s cooldown."
  _spells[GUARD_BREAK].required_weapon="melee"
  _spells[GUARD_BREAK].description="With a melee weapon, aim or Tab-target an enemy and rush in. A frontal hit while the guard holds breaks it and staggers the enemy. Damage starts at 1.8× normal per hit and gains 0.2× per level, up to 7.6× at level 30. The charge and impact grow with each level. A miss spends the attack and 5 mana without dealing damage."
  _spells[DOUBLE_EDGE].description="Approach the aimed or Tab-targeted enemy and use your empowered normal attack with 1.6× to 7.4× base damage. Reduce your defense by 10% to 39% for 10s. Works with any weapon. Independent 5s cooldown."
  _spells[MEDITATION].description="Restore 5% of current missing HP at level 1, +1 percentage point per level, reaching 34% at level 30. Heal once when the original cast completes; interruption cancels the heal. Original effects change at levels 10, 19, and 28. EX unlocks at level 30. Works with any weapon. 10s cooldown."
  _spells[KAGEROU].description=KAGEROU_DESCRIPTION
+ _spells[ASSASSINATION].required_weapon="melee"
+ _spells[ASSASSINATION].description=ASSASSINATION_DESCRIPTION
  _spells[BEARS].description="Summon five fast 穴熊 guards with 150 HP, 50 mana and 50 damage per basic hit. They spread out to protect you. Repeat casts add more guards without a cooldown."
  _spells[RANDOM_SHOT].required_weapon="bow"
  _spells[BARRAGE_SHADOWS].required_weapon="bow"
@@ -221,7 +226,7 @@ static func available(spec:Dictionary)->bool:
  return Roster.is_crossgate_fighter(spec.source) or spec.id=="blademaster/mirror-image"
 
 static func weapon_matches(required:String,weapon:String)->bool:
- if required=="melee":return weapon not in ["bow","kunai","boomerang"]
+ if required=="melee":return weapon not in ["","beast-master","bow","kunai","boomerang"]
  return required==weapon
 
 static func has_required_weapon(spec:Dictionary,weapons:Array)->bool:

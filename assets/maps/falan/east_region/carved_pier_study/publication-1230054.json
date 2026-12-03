@@ -1,0 +1,115 @@
+{
+  "appearance": 1230054,
+  "date": "2026-12-02",
+  "status": "published_bounded_visual_acceptance",
+  "dispatch_group": 25,
+  "source_fixed_placements": 119,
+  "source_fixed_maps": 5,
+  "actual_counts": {
+    "33600": 6,
+    "33601": 14,
+    "33604": 39,
+    "33608": 6,
+    "35003": 54
+  },
+  "canonical_checks": 170,
+  "failures": 0,
+  "fixture_mesh_swap": false,
+  "private_source_context": null,
+  "source_changed_during_run": [],
+  "review_json": "build/Other Files/Asset Toolkit/East Gate Region/Mouse Room Piers/Carved 54 Five Maps 2026-12-02/Canonical/review.json",
+  "review_sha256": "eaf4d8483d25c8e48e31bd7a7a84c749dea322c7d13248875ce89f77ab14048e",
+  "matched_before_after_json": "build/Other Files/Asset Toolkit/East Gate Region/Mouse Room Piers/Carved 54 Five Maps 2026-12-02/review.json",
+  "matched_before_after_sha256": "1c914829e0717c3e422b2629e8f09c433820d30d8d44ea2bbdff4da40d6fc8df",
+  "matched_checks": 281,
+  "source_hashes": {
+    "assets/characters/crossgate/east_region/motions.json": "39666027f4ab1fc8b5d5b5116a7765499c5035bda07c7bdb05012ec2100bd3de",
+    "assets/characters/crossgate/falan_encounters/motions.json": "368851e47f2520452a9438799520956839c627ce9931527aef2aeb274c63aa93",
+    "assets/maps/falan/east_region/carved_pier_study/inferred-1230054-front-provenance-v1.json": "9fc67eb8b6dff1feb677671ea8949c6d46ae0cf3352538662325a32d61ef6c3d",
+    "assets/maps/falan/east_region/carved_pier_study/inferred-1230054-front-v1.png": "34d5c150c8c8c76123c4960bc5f5f14e8c6445624115e668f85f8ca17ad5ef6a",
+    "assets/maps/falan/east_region/carved_pier_study/inferred-masonry-albedo-v1.png": "59b7ae89e9ea14a95e5055849197594027e0d61587fe6b56e304120f95df8b2c",
+    "assets/maps/falan/east_region/carved_pier_study/inferred-masonry-albedo-v1.res": "083fb53129ec908a46aeb2ed03b1e3240439a7f8c4aaecc577e00f3c11eb9eb0",
+    "assets/maps/falan/east_region/carved_pier_study/inferred-profiles.json": "9855842ae9c68e613328438336667db7d895ecc7f25071dc997092ac87115ec6",
+    "assets/maps/falan/east_region/landmarks/profiles.json": "0cbb2c2c01d55490d370d43d0c3f33f0a77f9dbb704f5ea6f5d75281c6e4d7c8",
+    "assets/maps/falan/east_region/mounted_details/10567-back.png": "525d0692bfe7db014d8d82d7e2f50ec1cc1fb8dad8e527f9562e020b4e27e23a",
+    "assets/maps/falan/east_region/mounted_details/10567-front.png": "3ab8c74bbeeb2ad8381332882800974763df1f9a6acdb42fb8ca98a6472e6504",
+    "assets/maps/falan/east_region/mounted_details/data.json": "9f4929f0876ea75b7a97c4455db2247c027cc2195261eefd2feefff383610a9f",
+    "assets/maps/falan/east_region/mouse_room_piers/data.json": "324974711d1f8cbb9ab48c0d5e9ea81d9af15833e93828dd988070554be452f5",
+    "assets/maps/falan/east_region/room_casework/data.json": "48db174360ba3936b110fec0268cd4b2aeff04fde1d72050ec5c2b02d7e059f9",
+    "assets/maps/original_crossgate/east/carved-cpu-pages/east-atlas-13.res": "5ec3c156bdbb47d90244e7ff320a397db77b4cb7b66195dc1390b07df4064daf",
+    "assets/maps/original_crossgate/east/catalog.json": "554a2dbae3de1aaae3b05f5bde293c5c5d01054f5f68cc1d8efd3fa85379e0bc",
+    "build/Other Files/Asset Toolkit/East Gate Region/Mouse Room Piers/Carved 54 Five Maps 2026-12-02/native-placements.json": "b27a65fd31dfffebdce9c6254f55ccebe83535843c895c2585190ec95951c32c",
+    "native/terrain_math/bin/libgoemon_terrain_math.macos.universal.dylib": "a946749e0dcc973390ea95ccc65c3233ae2d5b6c0914f4f8526166b7d6dc6cd1",
+    "scripts/camera.gd": "b54cbbd2de305922db196abe3aaa5b29060db8c273cf345b22fc273ef2b3dd44",
+    "scripts/forest/crowd/army_kit_data.gd": "181c1c1a3527a1f07ca24b162668e3b7b16a2d6f2a83321945bed4d87ffc95dd",
+    "scripts/forest/crowd/army_runtime.gd": "1bbaa6d7041e8a74ff5e8d7ce76ab4002f65e0d56f2644ba2c1a84db850d3b80",
+    "scripts/forest/crowd/east_region_sprites.gd": "3afb8017e6b72af018e07ce7275b13caa0a6c1c56f3df88633276d529db7f1c5",
+    "scripts/forest/crowd/falan_frontier_sprites.gd": "a4e31591b406b29853205749d30748812404fd5c3160782ef506676241220e15",
+    "scripts/forest/forest_coastal_mesh.gd": "5f7901e2b1454903757663c7c14f862a0467f29db5692d13f7e2b7a8c23f35f3",
+    "scripts/forest/forest_east_carved_pier_study.gd": "fcdcb4cc176aa76bf9f52cdc64fd851da2caa56245e3a4a0fd75be19b50b48c0",
+    "scripts/forest/forest_east_embedded_carved_piers.gd": "dae7399d6834996b65849192beef1bea1c036951f4c924ce1f40532bc33048b8",
+    "scripts/forest/forest_east_lektal_annexes.gd": "59a9cf4cdd9b980025b2ead0a73b136d293f01e60c37083dfaaa8c356f1be153",
+    "scripts/forest/forest_east_mounted_details.gd": "d4d2e2d5a31cdc847cb7c48e26c7acfe7817b2bc77f2e92588552a1258e3c9fb",
+    "scripts/forest/forest_east_mouse_room_piers.gd": "f4dd8f30bfeb8ba46008b0c323e42576877f37f1d70d68445fb8b8ba5811773c",
+    "scripts/forest/forest_east_region_art.gd": "ae482b81e8e189a038f83a5e3befa2f0c2e0774d892ea0a38d0c1e12741d822e",
+    "scripts/forest/forest_east_room_casework.gd": "36bebf9d259f030f8a1a60b69fcb70b5e95de2371c13d8dbd1ebd5f08ead15e6",
+    "scripts/forest/forest_east_room_columns.gd": "c4f26e6a99b8df9205babf5d8d404b112239b921639f88a0a1d68b03b59fe991",
+    "scripts/forest/forest_east_room_counters.gd": "49d234d668fe0119c9f29154ea942b9c5f6ce6d98ac06b7e4a9540ce81a7bc49",
+    "scripts/forest/forest_east_ruin_sections.gd": "bfbce281681a7f12f1d835adab0ddd80543f1af869e4737eaf27e1eedbb8583b",
+    "scripts/forest/forest_east_tree_families.gd": "bb15eda2fef7ffd3e292e470116b812aebcaeb9c22ad9aa870a191ecbc2f0db4",
+    "scripts/forest/forest_enemy_roles.gd": "8d90c698e3baf25857d889f2de1fecdef51ebdec348ce34c3a0eff506f42b0db",
+    "scripts/forest/forest_original_map_art.gd": "d49283a6ff6a1e8acf980b3b840e3cdb01231969881a6150ea0b62ebade0d7e5",
+    "scripts/forest/forest_original_map_solids.gd": "5296cf8144b8c3ac0085ee50f83fc184d739c9b5ba02dbb7f4fbec05bab5f0ef",
+    "scripts/forest/forest_original_maps.gd": "0c09a0f696c6bb3844e38f6d25646d9b494057ed09d334dbf54640ff4228ab0c",
+    "scripts/forest/forest_original_water_camera.gd": "360b79f3262dda474902132207f316eb8c20b44e7b5862951749f3da6550d8e0",
+    "tests/forest-shrine/east_carved_54_default_review.gd": "410937c7824494f5f488d3278deaba8cba2662699996295d081d60917e2c6b39",
+    "tests/forest-shrine/east_carved_54_region_review.gd": "fc451f69a92576e02bdcc814c308b0fce5d08a10feec7b5075e82b662fe78f3a",
+    "tests/forest-shrine/east_casework_maps_review.gd": "6544ee5e604ed21ac4eb223e5646e9ae67789129f3a3a0c3ef5e7655cbfa6f28",
+    "tests/forest-shrine/east_embedded_carved_piers_maps_review.gd": "08af7230d5ebd4b9e0eb39e3dc2abc9f8822cb9a58b65716f55a11f1aa069c54",
+    "tests/forest-shrine/east_embedded_wall_profile_review.gd": "dd9efde30e0ae32ba2036d3a270075e78926835f0b8219d7f12746d9dbe4d31b",
+    "tests/forest-shrine/east_landmark_review.gd": "f218d0fe79905c7830660e79c3696df8663934b2343bdf7f9540d436b4f83aae",
+    "tools/fit_east_carved_pier_profiles.py": "b1250e85f7a9e0c3c05cb914d27edb1461d7dd342126ca3249057f3abe7e5ee2"
+  },
+  "geometry": {
+    "scope": "One immutable prepared mesh; original instances share it. No per-instance geometry copies or combat-time preparation.",
+    "shared_mesh_source": 1230054,
+    "surfaces": 2,
+    "triangles": 6072,
+    "vertices": 16166
+  },
+  "visual_judgment": {
+    "clear_gameplay_normal_sources": [
+      33600,
+      33601,
+      33604,
+      33608,
+      35003
+    ],
+    "clear_reachable_second_sources": [
+      33600,
+      33604,
+      33608
+    ],
+    "occluded_extra_second_sources": {
+      "33601": "Original giant wing/body occludes the extra camera; normal view is clear.",
+      "35003": "Original NPC and interaction caption occlude the extra camera; normal view is clear."
+    },
+    "native_axis_views": "Reviewed diagnostics, not normal-route or reachable-camera proof."
+  },
+  "inferred": [
+    "Closed source-guided depth and shallow relief fitted to the unchanged native alpha silhouette, with the original variant straight-infill corners retained.",
+    "Higher-resolution front derivative inferred from original1230054; added grain/interpreted ornament are not recovered original pixels or verified writing.",
+    "Independent fixed-pitch hidden masonry, reusing the published1230051material and existing painted-surface shader."
+  ],
+  "preserved": [
+    "Original source graphics and alpha references",
+    "Original map cells, anchors, footprint, walk, links, actors, event ownership and complete Native terrain payload",
+    "Published1230051master, other current source owners and original shared stone shader"
+  ],
+  "limits": [
+    "1230052/55/56remain private and visually unfinished.",
+    "All five whole maps still contain unfinished surrounding wall, floor, prop and room art.",
+    "Short capped static-room timing only, with concurrent CPU audit; no speedup, army/forest smoothness or long-session claim.",
+    "No app export."
+  ]
+}
