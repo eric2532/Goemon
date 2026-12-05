@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "graphics": {
+    "11077": {
+      "native_rgba_sha256": "10155c717c84e4feff26e1063a890ac8c9da7cc40e3db6e76b5434339f628f32",
+      "origin": [
+        -22,
+        -151
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "size": [
+        64,
+        174
+      ]
+    },
+    "11078": {
+      "native_rgba_sha256": "96b8a7895830ee5a139a203f3d5982154360792e9f1c62361f3cbda4d672b133",
+      "origin": [
+        -30,
+        -136
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "size": [
+        92,
+        154
+      ]
+    }
+  },
+  "maps": {
+    "33000": {
+      "size": [
+        800,
+        600
+      ],
+      "placements": [
+        {
+          "serial": 11078,
+          "cell": [
+            627,
+            303
+          ]
+        },
+        {
+          "serial": 11077,
+          "cell": [
+            627,
+            307
+          ]
+        },
+        {
+          "serial": 11078,
+          "cell": [
+            627,
+            330
+          ]
+        },
+        {
+          "serial": 11077,
+          "cell": [
+            627,
+            334
+          ]
+        }
+      ],
+      "counts": {
+        "11078": 2,
+        "11077": 2
+      },
+      "source_raw_sha256": "3d748556a718dd51d210ba92361d08f0480504e03f198e123e5493bae520b300",
+      "source_walk_sha256": "925efd0f0444d2d305a5042d38fff89a968806577b7d43d6b3c99e50b8346916"
+    },
+    "33298": {
+      "size": [
+        800,
+        600
+      ],
+      "placements": [
+        {
+          "serial": 11078,
+          "cell": [
+            627,
+            303
+          ]
+        },
+        {
+          "serial": 11077,
+          "cell": [
+            627,
+            307
+          ]
+        },
+        {
+          "serial": 11078,
+          "cell": [
+            627,
+            330
+          ]
+        },
+        {
+          "serial": 11077,
+          "cell": [
+            627,
+            334
+          ]
+        }
+      ],
+      "counts": {
+        "11078": 2,
+        "11077": 2
+      },
+      "source_raw_sha256": "378e6354b39bb9c9ba82c620c6d3d1e4a85a29f60cf88f4320df46b056665157",
+      "source_walk_sha256": "151d31096bc1545b88531dcb7fbcbaf25782503d3cf40bbdf8047b3c3dd9700b"
+    },
+    "33500": {
+      "size": [
+        120,
+        120
+      ],
+      "placements": [
+        {
+          "serial": 11078,
+          "cell": [
+            13,
+            46
+          ]
+        },
+        {
+          "serial": 11077,
+          "cell": [
+            13,
+            50
+          ]
+        },
+        {
+          "serial": 11078,
+          "cell": [
+            13,
+            73
+          ]
+        },
+        {
+          "serial": 11077,
+          "cell": [
+            13,
+            77
+          ]
+        }
+      ],
+      "counts": {
+        "11078": 2,
+        "11077": 2
+      },
+      "source_raw_sha256": "0ff0b68976b27ebebae419157b68a974af1d690854cd1a6bdc62aa888e3d6741",
+      "source_walk_sha256": "e3d5783d38b74534b5e1f323e75f5b7272fdd9f0ea08a94bc42dd8cd99cd91e6"
+    },
+    "43000": {
+      "size": [
+        1000,
+        1020
+      ],
+      "placements": [
+        {
+          "serial": 11078,
+          "cell": [
+            557,
+            312
+          ]
+        },
+        {
+          "serial": 11077,
+          "cell": [
+            602,
+            789
+          ]
+        },
+        {
+          "serial": 11078,
+          "cell": [
+            323,
+            903
+          ]
+        },
+        {
+          "serial": 11077,
+          "cell": [
+            323,
+            906
+          ]
+        }
+      ],
+      "counts": {
+        "11078": 2,
+        "11077": 2
+      },
+      "source_raw_sha256": "e420a4153d35018abece203047b45b6371f63426acba3de6f19ed1362d9b52af",
+      "source_walk_sha256": "81f84022247cfbbc20f335887ee09f479e04c4576e85d6156953e77989c7ff3d"
+    },
+    "43600": {
+      "size": [
+        130,
+        130
+      ],
+      "placements": [
+        {
+          "serial": 11078,
+          "cell": [
+            61,
+            49
+          ]
+        },
+        {
+          "serial": 11077,
+          "cell": [
+            61,
+            52
+          ]
+        }
+      ],
+      "counts": {
+        "11078": 1,
+        "11077": 1
+      },
+      "source_raw_sha256": "7cdebeb72249dfd03ee1568fcfa2b571c675f75a9268efed8c5f4a1c479f4fe3",
+      "source_walk_sha256": "18763e50fb7e3583951fa3a5ebf072198029d038959b4f8263d4a486a089e0e0"
+    },
+    "43700": {
+      "size": [
+        137,
+        137
+      ],
+      "placements": [
+        {
+          "serial": 11078,
+          "cell": [
+            57,
+            40
+          ]
+        }
+      ],
+      "counts": {
+        "11078": 1
+      },
+      "source_raw_sha256": "ed968ecd457ce13036a09359009b15e3ffff2d070ac30102677b98efdf4b259d",
+      "source_walk_sha256": "7a934670d788243bbaf1e9e7d33f789fa78ff50ed4f58599226c95ac182e5111"
+    }
+  },
+  "source_maps": 6,
+  "placements": 19,
+  "source_census_sha256": "439a3a52a23674ca47cecc132b60ffe29c6b617252e5de60ce018dfa5ab32c8d",
+  "geometry_source": "assets/maps/falan/east_region/il_gate_parts/",
+  "scope": "Reuse the two original Il leaf/post masters at exact OriginalMaps PG1tuples. Source2000has a separate existing owner, reviewed separately. Source100/Survival excluded; no actor/route/collision edit."
+}

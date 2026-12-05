@@ -27,9 +27,12 @@ static func solid_quad(skin,a:Vector3,b:Vector3,c:Vector3,d:Vector3):
 static func mesh(serial:int)->Mesh:
  assert(owns(serial))
  if meshes.has(serial):return meshes[serial]
+ return build(serial,data().graphics[str(serial)],ROOT)
+static func build(serial:int,spec:Dictionary,asset_root:String)->Mesh:
+ if meshes.has(serial):return meshes[serial]
  Furniture.Parts.prepare_primitives()
- var spec:Dictionary=data().graphics[str(serial)];var g={"origin":spec.origin,"rect":[0,0,spec.size[0],spec.size[1]],"footprint":spec.footprint}
- var face=native(g,load(ROOT+str(serial)+"-leaf-front.png"));var wood=native(g,load(ROOT+str(serial)+"-leaf-back.png"));var reverse=native(g,load(ROOT+str(serial)+"-leaf-back.png"));var sides=tiled(load(ROOT+str(serial)+"-wood.png"));var post=tiled(load(ROOT+str(serial)+"-stone.png"));var stone_front=native(g,load(ROOT+str(serial)+"-post-front.png"))
+ var g={"origin":spec.origin,"rect":[0,0,spec.size[0],spec.size[1]],"footprint":spec.footprint}
+ var face=native(g,load(asset_root+str(serial)+"-leaf-front.png"));var wood=native(g,load(asset_root+str(serial)+"-leaf-back.png"));var reverse=native(g,load(asset_root+str(serial)+"-leaf-back.png"));var sides=tiled(load(asset_root+str(serial)+"-wood.png"));var post=tiled(load(asset_root+str(serial)+"-stone.png"));var stone_front=native(g,load(asset_root+str(serial)+"-post-front.png"))
  var pixels=PackedVector2Array();var polygon=[]
  for p:Array in spec.leaf_polygon:
   pixels.append(Vector2(p[0],p[1]));polygon.append(projected(Vector2(p[0],p[1]),g,spec.leaf_plane_slope,spec.leaf_plane_offset))
@@ -64,9 +67,10 @@ static func mesh(serial:int)->Mesh:
  for p:Vector3 in ring:top.append(center+(p-center)*1.07+Vector3.UP*cap_height)
  Furniture.Shapes.quad(caps,top[0],top[1],top[2],top[3])
  for index in[0,1,2,0,2,3]:stone_front.projected_vertex(top[index]+Vector3.UP*.012,Vector3.UP,top[index])
- var metal=Furniture.tool();var rim=tiled(load(ROOT+str(serial)+"-wood.png"));var shift=float(spec.shift)
- for level in[42.,82.,117.]:
-  var a=projected(Vector2(6.+shift,level+24.),g,spec.leaf_plane_slope,spec.leaf_plane_offset);var b=projected(Vector2(49.+shift,level),g,spec.leaf_plane_slope,spec.leaf_plane_offset)
+ var metal=Furniture.tool();var rim=tiled(load(asset_root+str(serial)+"-wood.png"));var shift=float(spec.shift)
+ var bands=spec.get("hinge_runs",[[[6.+shift,66.],[49.+shift,42.]],[[6.+shift,106.],[49.+shift,82.]],[[6.+shift,141.],[49.+shift,117.]]])
+ for band:Array in bands:
+  var a=projected(Base.v(band[0]),g,spec.leaf_plane_slope,spec.leaf_plane_offset);var b=projected(Base.v(band[1]),g,spec.leaf_plane_slope,spec.leaf_plane_offset)
   for depth in[.035,-float(spec.leaf_thickness)-.035]:
    Base.Harbor.Parts.rod(metal,a+normal*depth,b+normal*depth,.055)
  # The arched rim is a real reused timber rod, not a frame stretched onto a box.

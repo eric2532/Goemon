@@ -37,7 +37,7 @@ func _ready():
  var remove=Button.new();remove.text="Remove from slot";actions.add_child(remove);remove.pressed.connect(remove_slot)
  title=Label.new();title.add_theme_font_size_override("font_size",21);editor.add_child(title)
  var note=Label.new();note.text="Edits save automatically as this pet's defaults in Explore and Survival.\nBlank gains keep original growth; entered gains add each level after Lv 1.
-Attack speed uses percentage points.\nDefense reduces incoming damage by Defense / (100 + Defense).";note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;editor.add_child(note)
+Attack speed uses percentage points. Size: 100% is original; range 10–200%, with no level growth.\nDefense reduces incoming damage by Defense / (100 + Defense).";note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;editor.add_child(note)
  var scroll=ScrollContainer.new();scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;editor.add_child(scroll)
  fields=VBoxContainer.new();fields.size_flags_horizontal=Control.SIZE_EXPAND_FILL;scroll.add_child(fields)
  status=Label.new();status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;editor.add_child(status)
@@ -115,10 +115,12 @@ func refresh_editor():
  var pet_key=selected
  var stock=Balance.defaults(pet_key)
  var saved:Dictionary=game.settings.forest_pet_balance.get(selected,{})
- for row in Balance.FIELDS:
+ for row in [Balance.SIZE_FIELD]+Balance.FIELDS:
   var label=Label.new();label.text=row[1];label.custom_minimum_size.x=150;grid.add_child(label)
   var edits=[]
   for growth in [false,true]:
+   if growth and row==Balance.SIZE_FIELD:
+    var unused=Label.new();unused.text="—";grid.add_child(unused);continue
    var field:String=row[0]+("_per_level" if growth else "")
    var input=LineEdit.new();input.name=field;input.custom_minimum_size.x=132;input.text=str(saved[field]) if saved.has(field) else ("" if growth else str(stock[field]));input.placeholder_text="Original curve" if growth else "";grid.add_child(input)
    input.tooltip_text="Original: %s"%stock[field]

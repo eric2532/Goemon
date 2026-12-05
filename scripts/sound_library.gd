@@ -135,6 +135,7 @@ static func slots_for(id: int)->Dictionary:
 	if Roster.is_crossgate_fighter(id):
 		result.shin_target_select="Basic attack · target selected"
 		result.cg_dodge_warning="Space dodge · 護衛 warning"
+		result.cg_staff_teleport="Staff · Space teleport"
 	var uru=crossgate.get("magic","")=="ruby"
 	if crossgate_spell_profile(id)==id:
 		result.qigong_charge="Qi Blast · charge"
@@ -406,6 +407,7 @@ static func crossgate_spell_profile(id:int)->int:
 static func original_for(id: int,slot: String)->AudioStream:
 	if Roster.is_crossgate_fighter(id) and slot=="shin_target_select":return preload("res://assets/audio/crossgate/cgsys00.wav")
 	if Roster.is_crossgate_fighter(id) and slot=="cg_dodge_warning":return preload("res://assets/audio/crossgate/cgefc01.wav")
+	if Roster.is_crossgate_fighter(id) and slot=="cg_staff_teleport":return preload("res://assets/audio/crossgate/cgsys10a.wav")
 	if slot in ["qigong_hit","cg_moon_hit"]:return QIGONG_IMPACT
 	if slot=="cg_dagger_hit":return KUNAI_IMPACT
 	if slot=="qigong_charge" or CROSSGATE_FLASH_CHARGES.has(slot):return CROSSGATE_FLASH

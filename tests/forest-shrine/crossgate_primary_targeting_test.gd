@@ -110,7 +110,7 @@ func verify_weapon(character:int,weapon:String):
     for i in 100:
      advance(1,false)
      if not shots.is_empty():break)
-   check(not shots.is_empty() and kit.selected_primary_enemy()==target,"Auto attack shoots the explicit Tab target")
+   check(not shots.is_empty() and kit.selected_primary_enemy()==target,"Auto attack shoots the mouse-aimed target")
    p.set_auto_attack(false);kit.cancel(true)
  else:check(p.position.distance_to(start)>.5 and shots.is_empty(),stem+" closes the gap and hits in melee")
  for shot in shots:

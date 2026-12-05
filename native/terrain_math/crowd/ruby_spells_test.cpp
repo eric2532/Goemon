@@ -19,15 +19,16 @@ int main(){
  auto boss=c.spawn(1,0,SLIME_KIND,{0,0,0},60000,1);c.unit(boss)->hp=30000;
  for(int i=0;i<5;++i){auto h=c.spawn(10+i,0,SLIME_KIND,{float(i*3+15),0,0},12000,1);c.unit(h)->pose_row=1;c.unit(h)->frozen=1000;}
  c.combat.set_targets({ExternalTarget{0,0,{0,0,10},10000,true}});
- std::set<int> seen;
- for(int tick=0;tick<7200;++tick){c.step(1.0/60);for(const auto& e:c.combat.events())if(e.kind==STATUS_EVENT&&e.source_id==1&&e.source_tick==30)seen.insert(e.action_index);c.combat.clear_events();}
+ std::set<int> seen,elements;
+ for(int tick=0;tick<7200;++tick){c.step(1.0/60);for(const auto& e:c.combat.events())if(e.kind==STATUS_EVENT&&e.source_id==1){if(e.source_tick==30)seen.insert(e.action_index);if(e.action_index==ENEMY_ELEMENT_CAST)elements.insert(int(e.amount));}c.combat.clear_events();}
+ assert(elements==std::set<int>({ELEMENT_ICE,ELEMENT_METEOR}));
  int missing=0;for(int spell:{707,750,751,752,753,754,755,756,757,758,759})if(!seen.count(spell)){++missing;std::cout<<"MISSING_RUBY_SPELL "<<spell<<"\n";}
 
  if(missing)return 1;
  for(int i=0;i<3;++i){for(auto h:c.query({-100,-5,-100},{100,5,100},0))if(c.unit(h)->logical_id==10+i)c.despawn(h);}
- seen.clear();
- for(int tick=0;tick<2400;++tick){c.step(1.0/60);for(const auto& e:c.combat.events())if(e.kind==STATUS_EVENT&&e.source_id==1&&e.source_tick==30)seen.insert(e.action_index);c.combat.clear_events();}
- assert(seen.count(RUBY_FROST)&&seen.count(RUBY_METEOR)&&seen.count(RUBY_CONFUSION));
+ seen.clear();elements.clear();
+ for(int tick=0;tick<2400;++tick){c.step(1.0/60);for(const auto& e:c.combat.events())if(e.kind==STATUS_EVENT&&e.source_id==1){if(e.source_tick==30)seen.insert(e.action_index);if(e.action_index==ENEMY_ELEMENT_CAST)elements.insert(int(e.amount));}c.combat.clear_events();}
+ assert(elements==std::set<int>({ELEMENT_ICE,ELEMENT_METEOR})&&seen.count(RUBY_CONFUSION));
  auto cast=[&](int spell){auto u=c.unit(boss);u->stun=u->frozen=0;u->skill_left=1000;u->action=spell;u->action_active=true;u->action_time=.99;u->target_goal={0,0,10};c.combat.clear_events();c.step(.02);};
  auto clean=[&](){auto u=c.unit(boss);u->ruby_ward_left={};u->ruby_ward_hits={};u->ruby_holy_left=0;u->recover_left=0;u->hp=40000;u->stun=0;u->action_active=false;};
  int checks=0;

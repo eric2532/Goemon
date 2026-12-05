@@ -8,7 +8,7 @@
 #include <unordered_set>
 #include <unordered_map>
 namespace army {
-inline bool magical_attack(int kind,int action,bool projectile){return kind==18||(kind==17&&projectile)||(kind==4&&(action==103||action==105))||(kind==SLIME_KIND&&(ruby_magic_attack(action)||action==GUARDIAN_CAST));}
+inline bool magical_attack(int kind,int action,bool projectile){return action==ENEMY_ELEMENT_HIT||kind==18||(kind==17&&projectile)||(kind==4&&(action==103||action==105))||(kind==SLIME_KIND&&(ruby_magic_attack(action)||action==GUARDIAN_CAST));}
 class Crowd;
 struct Unit;
 struct Hit {
@@ -43,6 +43,9 @@ struct Projectile {
     int64_t id=0,source_id=0;
     Vec3 position,direction;
     double age=0,life=0,damage=0;
+    int64_t source_handle=0;
+    double element_impact=-1;
+    int element_pulse=0;
     float speed=0,tail=0,radius=0,vertical_speed=0;
     std::shared_ptr<ProjectileCast> cast;
     int owner_kind=0,effect_kind=0;
@@ -177,6 +180,9 @@ private:
     bool habaru_boss(const Unit& unit) const;
     bool habaru_decide(Crowd& crowd,Unit& unit,double delta);
     bool zombie_boss(const Unit& unit) const;
+    bool source_rule(const Unit& unit,int mask,bool original) const;
+    int source_skin(const Unit& unit) const;
+    bool falken_boss(const Unit& unit) const;
     bool grave_boss(const Unit& unit) const;
     int guardian(const Unit& u) const;
     bool guardian_decide(Crowd& crowd,Unit& u,Vec3 foot);
@@ -192,7 +198,11 @@ private:
     void ruby_spell(Crowd& crowd,Unit& unit,double delta);
     bool ruby_defense(Crowd& crowd,Unit& unit,const Hit& incoming,HitResult& result);
     void ruby_confusion(Crowd& crowd,Unit& unit);
-    void zombie_cue(const Unit& unit,int action,double amount=0,double tick=0);
+    int enemy_elements(const Unit& unit) const;
+    bool begin_element(Crowd& crowd,Unit& unit,Vec3 foot);
+    void release_element(Crowd& crowd,Unit& unit,int element);
+    bool advance_element(Crowd& crowd,Projectile& shot,double delta);
+    void zombie_cue(const Unit& unit,int action,double amount=0,double tick=0,int64_t caster=0);
     void zombie_explode(Crowd& crowd,Unit& unit,double dt);
     void boss_area(Crowd& crowd,Unit& unit,Vec3 center,float reach,double damage,float arc,bool poison=false,bool low=false,bool wind=false,std::vector<Vec3>* wind_targets=nullptr);
     uint64_t nearest_contact_tests_=0,nearest_position_reads_=0;
@@ -226,6 +236,8 @@ private:
     std::vector<PetApproach> hound_approaches_;
     std::vector<uint32_t> hound_approach_units_;
     std::array<KitProfile,ENEMY_KIND_COUNT> soldiers_{};
+    std::array<KitProfile,SLIME_SKINS> survival_profiles_{};
+    const KitProfile& enemy_profile(const Unit& unit) const;
     std::array<AllyProfile,32> allies_{};
     std::vector<Projectile> projectiles_;
     std::vector<LandingPulse> pulses_;

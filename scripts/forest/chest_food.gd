@@ -19,6 +19,7 @@ const ITEMS={
 	"pet-skewers":{"name":"Pet power skewers","pet_stat":"damage","effect":"Party pets: +5 attack each"},
 	"pet-melon":{"name":"Pet mana broth","pet_stat":"mana","effect":"Party pets: +10 max MP each"},
 	"pet-feast":{"name":"Pet celebration feast","pet_levels":1,"effect":"Party pets: +1 level each"},
+	"mana-soup":{"name":"MP soup","restore_mana":.25,"effect":"Restores 25% max MP"},
 }
 const ICONS={
 	"vitality-bread":preload("res://assets/items/crossgate/vitality-bread.png"),
@@ -37,6 +38,7 @@ const ICONS={
 	"pet-skewers":preload("res://assets/items/crossgate/pet-skewers.png"),
 	"pet-melon":preload("res://assets/items/crossgate/pet-mana-broth.png"),
 	"pet-feast":preload("res://assets/items/crossgate/pet-feast.png"),
+	"mana-soup":preload("res://assets/items/crossgate/pet-mana-broth.png"),
 }
 
 static func count(value,maximum:int=10000)->int:
@@ -65,6 +67,7 @@ static func sanitized(value)->Dictionary:
 static func eligible(game,id:String)->bool:
 	if not ITEMS.has(id):return false
 	var item:Dictionary=ITEMS[id];var state=game.model.team_progression
+	if item.has("restore_mana"):return game.player.uses_mana()
 	if item.has("stat"):
 		return state.food_ranks.get(item.stat,0)<(100 if item.stat.ends_with("chance") else 10000) and (not item.stat.ends_with("chance") or (game.player.effective_dodge_chance() if item.stat=="dodge_chance" else game.player.combat_tuning(item.stat))<100)
 	if item.has("levels"):return state.level<99
@@ -76,6 +79,9 @@ static func eligible(game,id:String)->bool:
 
 static func reward(game,id:String,tune:Dictionary={})->bool:
 	if not eligible(game,id):return false
+	if ITEMS[id].has("restore_mana"):
+		game.player.mana=minf(game.player.max_mana,game.player.mana+game.player.max_mana*float(tune.get("amount",ITEMS[id].restore_mana*100.0))/100.0)
+		return true
 	var state=game.model.team_progression
 	var saved=sanitized({"stats":state.food_ranks,"levels":state.food_levels,"pets":state.pet_food_ranks});var item:Dictionary=ITEMS[id]
 	if item.has("stat"):saved.stats[item.stat]=saved.stats.get(item.stat,0)+1 if tune.get("stack",1) else 1
@@ -106,7 +112,7 @@ static func reward(game,id:String,tune:Dictionary={})->bool:
 	return true
 
 static func lifetime(id:String)->String:
-	return "Instant" if ITEMS[id].has("levels") or ITEMS[id].has("pet_levels") else "20 sec"
+	return "Instant" if ITEMS[id].has("levels") or ITEMS[id].has("pet_levels") or ITEMS[id].has("restore_mana") else "20 sec"
 
 static func refresh(game,heal_player:bool=false,heal_pets:bool=false):
 	if not game.model.team_progression.food_effects.has("map-swarm"):game.model.waves.end_map_invite()

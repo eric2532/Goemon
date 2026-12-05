@@ -3,6 +3,7 @@ extends "res://scripts/forest/experience_progression.gd"
 const Experience=preload("res://scripts/forest/experience_progression.gd")
 const Pets=preload("res://scripts/forest/pet_catalog.gd")
 const Lab=preload("res://scripts/forest/balance_lab_values.gd")
+const SkillLevels=preload("res://scripts/spells/skill_levels.gd")
 const QI_SKILLS=["kazi/qigong","maze/qigong"]
 const CARDS={
 	"pet_damage":{"category":"Pet","title":"Stronger strikes","description":"All your hounds and mantises gain %d%% of base damage.","step":.30},
@@ -43,8 +44,8 @@ const RESOURCE_STAT_CARDS={
 	"mana_regen":{"title":"Mana Regeneration","gain":1.0,"unit":" MP/s","icon":"regeneration"},
 	"health_regen":{"title":"Health Regeneration","gain":1.0,"unit":" HP/s","icon":"regeneration"},
 }
-const SKILL_UPGRADE_TYPES={"level":2,"mana":1,"cooldown":1,"explosion":1}
-const SKILL_UPGRADE_DEFAULTS={"mana":1.0,"cooldown":.25,"explosion":1.0}
+const SKILL_UPGRADE_TYPES={"level":2,"mana":1,"cooldown":1,"explosion":1,"count":1}
+const SKILL_UPGRADE_DEFAULTS={"mana":1.0,"cooldown":.25,"explosion":1.0,"count":1.0}
 const SKILL_UPGRADE_RANK_CAP=3
 var ranks:Dictionary={}
 var skills:Array[String]=[]
@@ -258,6 +259,7 @@ func pet_health_bonus(key:String)->float:return pet_value(key,"hp")-Pets.BASE_HE
 func pet_damage_bonus(key:String)->float:return pet_value(key,"damage")-Pets.BASE_DAMAGE+pet_food_gain(key,"damage",Pets.BASE_DAMAGE*.10)
 func pet_attack_speed(key:String)->float:return clampf(pet_value(key,"attack_speed")/100.0+.10*pet_rank(key,"attack_speed"),.1,11)
 func pet_defense(key:String)->float:return pet_value(key,"defense")
+func pet_size(key:String)->float:return float(pet_defaults.get(key,{}).get("size",100.0))/100.0
 func pet_passive_level(key:String)->int:return 1+pet_rank(key,"passive")
 func party_passive_bonus(selected:Array,stat:String)->float:
 	var bonus=0.0
@@ -319,7 +321,7 @@ func stat_card_available(stat:String)->bool:
 	return bool(profile.get("enabled",1)) and int(profile.get("copies",1))>0 and int(stat_card_ranks.get(stat,0))<int(profile.get("max_rank",MAX_LEVEL-1))
 
 static func skill_card_profile(values:Dictionary,target:String)->Dictionary:
-	return values.get(SKILL_CARD_PREFIX+target.get_slice("|",0),{})
+	return values.get(SKILL_CARD_PREFIX+Lab.canonical_skill(target.get_slice("|",0)),{})
 
 static func skill_card_gain(values:Dictionary,target:String,rarity:int)->int:
 	var field:String=RARITY_KEYS[rarity]+"_gain"
@@ -374,6 +376,7 @@ func draw_stat_card(eligible:Array[String])->String:
 	return id
 
 static func skill_upgrade_type(target:String)->String:
+	if target.begins_with("count:"):return "count"
 	if target.begins_with("mana:"):return "mana"
 	if target.begins_with("cooldown:"):return "cooldown"
 	if target.begins_with("explosion:"):return "explosion"
@@ -392,7 +395,7 @@ static func skill_upgrade_cap(values:Dictionary,skill:String,kind:String)->int:
 	return int(skill_card_profile(values,skill).get(kind+"_upgrade_max_rank",SKILL_UPGRADE_RANK_CAP))
 
 static func skill_upgrade_gain(values:Dictionary,target:String,rarity:int)->float:
-	if skill_upgrade_type(target)=="explosion":return skill_upgrade_step(values,skill_upgrade_id(target),"explosion")
+	if skill_upgrade_type(target) in ["explosion","count"]:return skill_upgrade_step(values,skill_upgrade_id(target),skill_upgrade_type(target))
 	return skill_upgrade_step(values,skill_upgrade_id(target),skill_upgrade_type(target))*CARD_LEVELS[rarity]
 
 func skill_upgrade_value(kind:String,skill:String,base:float)->float:
@@ -401,8 +404,9 @@ func skill_upgrade_value(kind:String,skill:String,base:float)->float:
 
 func skill_upgrade_available(target:String,current:float)->bool:
 	var kind=skill_upgrade_type(target)
-	if kind!="explosion" and (not survival_card_upgrades or current<=0.0001):return false
+	if kind not in ["explosion","count"] and (not survival_card_upgrades or current<=0.0001):return false
 	var skill=skill_upgrade_id(target)
+	if kind=="count" and (skill.get_slice("/",1) not in ["fire","ice","wind","meteor"] or current>=128.0):return false
 	if kind=="explosion" and skill.get_slice("/",1) not in ["combo","sure-strike","double-edge"]:return false
 	return bool(skill_card_profile(balance_cards,skill).get("enabled",1)) and skill_upgrade_copies(balance_cards,kind)>0 and skill_upgrade_step(balance_cards,skill,kind)>0.0 and int(skill_upgrade_ranks.get(target,0))<skill_upgrade_cap(balance_cards,skill,kind)
 
@@ -427,13 +431,16 @@ func roll_offer(targets:Array[String],stats:Array[String]=[]):
 	var remaining=stats.filter(stat_card_available)
 	var skill_slots=3 if remaining.is_empty() else 2
 	for slot in mini(skill_slots,available.size()):
+		if available.is_empty():break
 		var group=available if slot==2 else available.filter(func(id):return id.contains("|")==(slot==1))
 		if group.is_empty():group=available
-		if group.any(func(id):return skill_upgrade_type(id)=="explosion" or (survival_card_upgrades and skill_upgrade_type(id)!="level")):
+		if group.any(func(id):return skill_upgrade_type(id) in ["explosion","count"] or (survival_card_upgrades and skill_upgrade_type(id)!="level")):
 			var kind=draw_skill_upgrade_kind(group.map(skill_upgrade_type))
 			group=group.filter(func(id):return skill_upgrade_type(id)==kind)
 		var id:String=group[rng.randi_range(0,group.size()-1)]
-		offer.append(id);offer_rarities.append(draw_rarity());available.erase(id)
+		offer.append(id);offer_rarities.append(draw_rarity())
+		var family=SkillLevels.family(skill_upgrade_id(id))
+		available=available.filter(func(target):return SkillLevels.family(skill_upgrade_id(target))!=family)
 	for slot in mini(3-offer.size(),remaining.size()):
 		var id=draw_stat_card(remaining)
 		if id.is_empty():break

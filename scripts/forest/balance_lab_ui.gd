@@ -8,8 +8,8 @@ const Icons=preload("res://scripts/forest/forest_hud_icons.gd")
 const COLUMNS=[240,84,116,104,76]
 const WAVES_TAB=4
 const PETS_TAB=8
-const WAVE_COLUMNS=["Enemy type","Count","HP","Attack damage","XP per kill","Move speed (m/s)"]
-const WAVE_WIDTHS=[150,64,94,146,102,158]
+const WAVE_COLUMNS=["Enemy type","Count","HP","Attack damage","XP per kill","Move speed (m/s)","Size (%)"]
+const WAVE_WIDTHS=[150,64,94,146,102,158,88]
 const FIELD_ICONS={
 	"max_hp":"vitality","hp":"vitality","hp_fraction":"vitality","health_per_level":"vitality",
 	"vitality_health":"vitality","hp_per_level":"vitality","hp_scale":"vitality",
@@ -62,7 +62,8 @@ var wave_range:LineEdit
 var wave_gap:LineEdit
 var spawn_gap:LineEdit
 var wave_settings_error:Label
-var wave_tuning:CheckButton
+var wave_tools:Control
+var wave_range_help:Label
 var field_heading:HBoxContainer
 var wave_heading:HBoxContainer
 var extension_tools:HBoxContainer
@@ -89,11 +90,14 @@ func _ready():
 	catalog=Data.new(game)
 	storage=Lab.read(game.balance_lab_path)
 	if not storage.get("presets") is Dictionary:storage.presets={}
+	if not storage.get("preset_loadouts") is Dictionary:storage.preset_loadouts={}
 	var memory:Dictionary=get_tree().get_meta("balance_lab_session",{})
 	draft=catalog.sanitize(memory.get("draft",{}))
+	catalog.set_waves(draft)
 	var fighter:int=game.player.character_id
 	if not Data.Roster.CROSSGATE.has(fighter):fighter=Data.Roster.KAZI_ID
 	recipe=memory.get("recipe",{"character":fighter,"weapon":"","wave":1,"level":1,"skill_level":1,"saved_gear":false,"skills":{}}).duplicate(true)
+	recipe.wave=clampi(int(recipe.wave),1,catalog.encounters.size())
 	category=clampi(int(memory.get("category",0)),0,PETS_TAB)
 	selected=str(memory.get("selected",""))
 	editing_pair=bool(memory.get("editing_pair",false))
@@ -101,6 +105,7 @@ func _ready():
 	make_setup()
 	make_editor()
 	make_wave_settings()
+	if draft.has(Lab.WAVE_SETTINGS_GROUP):load_wave_settings()
 	pets_panel=preload("res://scripts/forest/balance_lab_pets.gd").new()
 	pets_panel.game=game
 	root.add_child(pets_panel)
@@ -169,8 +174,6 @@ func make_setup():
 		choice(wave_picker,"%d · %s"%[i+1,spec.name],i+1,i+1==int(recipe.wave))
 	wave_picker.item_selected.connect(func(i):
 		recipe.wave=wave_picker.get_item_metadata(i)
-		if category==Data.FOOD_TAB and selected.begins_with("food_drop/") and selected.get_slice_count("/")==3:
-			selected="food_drop/%s/%s"%[selected.get_slice("/",1),catalog.encounters[i].key]
 		if category==WAVES_TAB and selected!="wave/default":
 			selected="wave/"+catalog.encounters[i].key
 			search.set_text("")
@@ -206,6 +209,9 @@ func make_editor():
 	for i in labels.size():
 		var tab=button(categories,labels[i],change_category.bind(i))
 		tab.toggle_mode=true
+	wave_tools=preload("res://scripts/forest/balance_lab_waves.gd").new()
+	wave_tools.lab=self
+	root.add_child(wave_tools)
 	var split=HSplitContainer.new()
 	editor_split=split
 	split.size_flags_vertical=Control.SIZE_EXPAND_FILL
@@ -223,12 +229,6 @@ func make_editor():
 	title=add_label(tool,"",20);title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	title.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	compatibility=button(tool,"Who can use it?",show_compatibility)
-	wave_tuning=CheckButton.new();wave_tuning.text="Advanced tuning";tool.add_child(wave_tuning)
-	wave_tuning.toggled.connect(func(pressed):
-		if not pressed and selected=="wave/default":selected="wave/"+catalog.encounters[int(recipe.wave)-1].key
-		scroll.scroll_vertical=0
-		refresh_entries()
-		remember())
 	pair=CheckButton.new();pair.text="Override for playtest pairing";tool.add_child(pair)
 	pair.tooltip_text="Set the selected weapon's values for this fighter, or the selected skill's values for the active weapon."
 	pair.toggled.connect(func(pressed):editing_pair=pressed;refresh_editor();remember())
@@ -270,14 +270,14 @@ func make_wave_settings():
 	root.add_child(wave_settings_panel)
 	wave_range=wave_setting("Wave range","Example 10-30")
 	if recipe.has("wave_start"):wave_range.text="%d-%d"%[recipe.wave_start,recipe.wave_end]
-	add_label(wave_settings_panel,"Enter one wave or a range from 1 to %d. Leave blank to start at the Wave picker and play to the end."%catalog.encounters.size(),15)
+	wave_range_help=add_label(wave_settings_panel,"Enter one wave or a range from 1 to %d. Leave blank to start at the Wave picker and play to the end."%catalog.encounters.size(),15)
 	wave_gap=wave_setting("Time between waves (s)","Use wave balance")
 	if recipe.has("wave_gap"):wave_gap.text=format_value(recipe.wave_gap)
 	add_label(wave_settings_panel,"Leave blank for the wave's balance setting. Stock waits %d seconds. Enter 0 to advance immediately."%Data.Survival.INTERMISSION_SECONDS,15)
 	spawn_gap=wave_setting("Time between enemy spawns (s)","Use wave balance")
 	if recipe.has("spawn_gap"):spawn_gap.text=format_value(recipe.spawn_gap)
 	add_label(wave_settings_panel,"One timer shared by all incoming enemies. Leave blank to use the wave's arrival pace.",15)
-	add_label(wave_settings_panel,"These settings apply to Play stock and Play draft.",15)
+	add_label(wave_settings_panel,"Saved with your preset. Times also apply to normal Survival; the range is for playtests.",15)
 	wave_settings_error=add_label(wave_settings_panel,"",15)
 	wave_settings_error.add_theme_color_override("font_color",Color("#f3a991"))
 
@@ -326,9 +326,24 @@ func save_wave_settings()->bool:
 		recipe.wave_end=last
 	if not gap_text.is_empty():recipe.wave_gap=float(gap_text)
 	if not spawn_text.is_empty():recipe.spawn_gap=float(spawn_text)
+	var saved={}
+	for key in ["wave_start","wave_end","wave_gap","spawn_gap"]:
+		if recipe.has(key):saved[key]=recipe[key]
+	if saved.is_empty():draft.erase(Lab.WAVE_SETTINGS_GROUP)
+	else:draft[Lab.WAVE_SETTINGS_GROUP]=saved
 	wave_settings_error.text=""
 	remember()
 	return true
+
+func load_wave_settings():
+	var saved:Dictionary=draft.get(Lab.WAVE_SETTINGS_GROUP,{})
+	for key in ["wave_start","wave_end","wave_gap","spawn_gap"]:
+		recipe.erase(key)
+		if saved.has(key):recipe[key]=saved[key]
+	wave_range.text="%d-%d"%[saved.wave_start,saved.wave_end] if saved.has("wave_start") else ""
+	wave_gap.text=format_value(saved.wave_gap) if saved.has("wave_gap") else ""
+	spawn_gap.text=format_value(saved.spawn_gap) if saved.has("spawn_gap") else ""
+	wave_settings_error.text=""
 
 func valid_wave_delay(text:String)->bool:
 	var delay=float(text)
@@ -338,11 +353,25 @@ func context_changed():
 	refresh_entries()
 	remember()
 
+func refresh_wave_choices(structural_change:bool=false):
+	catalog.set_waves(draft)
+	recipe.wave=clampi(int(recipe.wave),1,catalog.encounters.size())
+	for i in catalog.encounters.size():
+		if selected=="wave/"+catalog.encounters[i].key:recipe.wave=i+1;break
+	wave_picker.clear()
+	for i in catalog.encounters.size():
+		var spec:Dictionary=catalog.encounters[i]
+		choice(wave_picker,"%d · %s"%[i+1,spec.name],i+1,i+1==int(recipe.wave))
+	wave_range_help.text="Enter one wave or a range from 1 to %d. Leave blank to start at the Wave picker and play to the end."%catalog.encounters.size()
+	if structural_change and int(recipe.get("wave_end",0))>catalog.encounters.size():
+		wave_range.clear();recipe.erase("wave_start");recipe.erase("wave_end")
+		for key in ["wave_start","wave_end"]:draft.get(Lab.WAVE_SETTINGS_GROUP,{}).erase(key)
+
 func change_category(index:int,keep:bool=false):
 	category=index
 	match index:
 		WAVES_TAB:search.placeholder_text="Search waves"
-		Data.FOOD_TAB:search.placeholder_text="Search foods or sources"
+		Data.FOOD_TAB:search.placeholder_text="Search food settings or effects"
 		Data.CARDS_TAB:search.placeholder_text="Search cards or rarity"
 		_:search.placeholder_text="Search names, source IDs or fields"
 	editor_split.visible=index not in [wave_settings_tab,PETS_TAB]
@@ -353,7 +382,7 @@ func change_category(index:int,keep:bool=false):
 		selected=""
 		search.set_text("")
 		if index==WAVES_TAB:selected="wave/"+catalog.encounters[int(recipe.wave)-1].key
-		elif wave_tuning.button_pressed:wave_tuning.set_pressed_no_signal(false)
+		elif index==Data.FOOD_TAB:selected=preload("res://scripts/forest/balance_lab_food.gd").DROP_GROUP
 	refresh_entries()
 	remember()
 
@@ -376,7 +405,9 @@ func current_entry()->Dictionary:
 	return detail
 
 func refresh_entries():
+	wave_tools.visible=category==WAVES_TAB
 	if category in [wave_settings_tab,PETS_TAB]:return
+	if category==WAVES_TAB and selected=="wave/default":selected="wave/"+catalog.encounters[int(recipe.wave)-1].key
 	entries.allow_reselect=category==0
 	entries.clear()
 	var query=Array(search.text.to_lower().strip_edges().split(" ",false))
@@ -388,10 +419,10 @@ func refresh_entries():
 			return 0 if row.key.begins_with("boss/") else 1 if row.key.begins_with("enemy/") else 2
 		ordered.sort_custom(func(a,b):return rank.call(a)<rank.call(b) if rank.call(a)!=rank.call(b) else a.label.naturalnocasecmp_to(b.label)<0)
 	for detail in ordered:
-		if category==WAVES_TAB and detail.index<0 and not wave_tuning.button_pressed:continue
+		if category==WAVES_TAB and detail.index<0:continue
 		var haystack:String=(detail.label+" "+detail.key+" "+str(detail.get("search",""))).to_lower()
 		if not query.is_empty() and not query.all(func(word):return word in haystack):
-			if category==1 or is_extension or (category==WAVES_TAB and not wave_tuning.button_pressed):continue
+			if category==1 or is_extension or category==WAVES_TAB:continue
 			if not query.all(func(word):return word in haystack or catalog.fields(detail,recipe).any(func(row):return word in str(row.title).to_lower())):continue
 		var symbol:Texture2D=Icons.STATS.attack_speed if detail.key==Lab.ATTACK_SPEED_GROUP else detail.get("icon")
 		var i=entries.add_item(detail.label+("  •" if draft.has(detail.key) else ""),symbol)
@@ -432,6 +463,7 @@ func select_playtest_character(id:int):
 
 func refresh_editor():
 	if category in [wave_settings_tab,PETS_TAB]:return
+	wave_tools.sync()
 	var v=scroll.scroll_vertical
 	for child in rows.get_children():rows.remove_child(child);child.queue_free()
 	var original:Dictionary=catalog.entry(selected)
@@ -443,8 +475,7 @@ func refresh_editor():
 	extension_test.disabled=detail.is_empty() or (category==Data.FOOD_TAB and not selected.begins_with("food/")) or (category==Data.CARDS_TAB and int(recipe.level)>=Data.Team.MAX_LEVEL)
 	extension_preview.disabled=detail.is_empty()
 	card_ranks.hide()
-	var roster_visible=category==WAVES_TAB and not wave_tuning.button_pressed
-	wave_tuning.visible=category==WAVES_TAB
+	var roster_visible=category==WAVES_TAB
 	field_heading.visible=not roster_visible and not detail.is_empty()
 	wave_heading.visible=roster_visible and not detail.is_empty()
 	pair.visible=category in [2,3] and not detail.is_empty()
@@ -521,12 +552,15 @@ func show_wave_roster(at:int):
 			line.set_meta("member",member.key)
 			add_wave_cells(line,[member.name],15)
 			var index=1
-			for stat in ["count","hp","damage","xp","speed"]:
+			for stat in ["count","hp","damage","xp","speed","size"]:
 				var edit=LineEdit.new()
 				edit.custom_minimum_size.x=WAVE_WIDTHS[index]
 				edit.alignment=HORIZONTAL_ALIGNMENT_RIGHT
 				edit.add_theme_font_size_override("font_size",15)
 				line.add_child(edit)
+				if stat=="size" and not member.boss:
+					edit.text="—";edit.editable=false;edit.tooltip_text="Size is editable for bosses."
+					index+=1;continue
 				sync_roster_cell(edit,member,stat,wave_key)
 				edit.text_submitted.connect(func(_text):commit_roster_cell(edit,member.key,stat,wave_key,at))
 				edit.focus_exited.connect(func():commit_roster_cell(edit,member.key,stat,wave_key,at))
@@ -534,6 +568,7 @@ func show_wave_roster(at:int):
 	update_roster_summary(roster)
 	wave_heading.get_child(3).tooltip_text="Base damage per attack before attack-specific effects or the target's defense."
 	wave_heading.get_child(5).tooltip_text="Base approach speed before close-range charges, slows and scripted moves."
+	wave_heading.get_child(6).tooltip_text="Boss size relative to its original body. 100% is original; 10–200% is allowed. Clear the field to reset."
 
 func sync_roster_cell(edit:LineEdit,member:Dictionary,stat:String,wave_key:String):
 	var value=String.num(float(member[stat]),3).trim_suffix(".0")
@@ -711,11 +746,14 @@ func set_override(group:String,field:String,value:Variant,reset:bool=false):
 			if draft[group].is_empty():draft.erase(group)
 	else:
 		draft.get_or_add(group,{})[field]=value
-	if category==WAVES_TAB and not wave_tuning.button_pressed:
+	if category==WAVES_TAB:
 		refresh_editor()
 		remember()
 		return
 	update_summary()
+	if group==preload("res://scripts/forest/balance_lab_food.gd").DROP_GROUP:
+		var error=preload("res://scripts/forest/balance_lab_food.gd").validation_error(draft)
+		msg("Food percentages total 100%." if error.is_empty() else error)
 	sync_final_values(current_entry())
 	remember()
 
@@ -749,11 +787,6 @@ func final_value(detail:Dictionary,definition:Dictionary)->Variant:
 			var result:Dictionary=catalog.enemy_result(draft,detail,int(recipe.wave)-1)
 			if key in ["hp","damage","level"]:return result[key]
 			if key=="xp":return result.xp_reward_tenths/10.0
-			if key=="food_rate":
-				var context:Dictionary=catalog.enemy_context(detail,int(recipe.wave)-1)
-				var has_wave_override:bool=draft.get("wave/default",{}).has(key) or draft.get("wave/"+context.spec.key,{}).has(key)
-				var inherited:float=Data.Survival.wave_values(draft,context.spec,context.at).food_rate if has_wave_override else float(original)
-				return result.tune.get(key,inherited)
 			return result.tune.get(key,original)
 		2:
 			if detail.has("character"):return Lab.weapon_value(draft,detail.character,detail.item,key,original)
@@ -817,7 +850,7 @@ func skill_damage_preview(id:String,item:String,rules:Dictionary)->String:
 
 func update_summary():
 	if category in [wave_settings_tab,PETS_TAB]:return
-	if category==WAVES_TAB and not wave_tuning.button_pressed:return
+	if category==WAVES_TAB:return
 	var detail=current_entry()
 	if detail.is_empty():return
 	if category in [Data.FOOD_TAB,Data.CARDS_TAB]:
@@ -903,14 +936,6 @@ func update_summary():
 					else:readout.append("%s %s"%[name.replace("_"," ").capitalize(),format_value(value)])
 			summary.text="Skill Lv %d · %s\n%s"%[level_," · ".join(readout) if not readout.is_empty() else "Base controls below",catalog.weapon_names_for(id)]
 			summary.tooltip_text=summary.text
-		4:
-			var at:int=detail.index if detail.index>=0 else int(recipe.wave)-1
-			var spec:Dictionary=catalog.encounters[at]
-			var wave=Data.Survival.wave_values(draft,spec,at)
-			var boss=Data.Survival.resolve_member(draft,spec,wave,spec.bank,spec.phases[0][0],0)
-			summary.text="Wave %d · %s · %d copies · %s HP, %s damage and %s XP per opening boss copy\n%d ordinary enemies · %d live cap · %d themed extras per copy · %s food drop rate"%[
-				at+1,spec.name,wave.boss_copies,format_value(boss.hp),format_value(boss.damage),format_value(boss.xp_reward_tenths/10.0),
-				wave.enemy_count,wave.live_cap,wave.themed_count,format_value(wave.food_rate)+"%"]
 
 func refresh_loadout():
 	weapon_picker.clear()
@@ -922,13 +947,13 @@ func refresh_loadout():
 func refresh_skill_slots():
 	var item:String=catalog.active_item(recipe)
 	var list:Array=catalog.skill_ids.filter(func(id):return catalog.skill_compatible(id,item,recipe.character,not recipe.weapon.is_empty()))
-	list.erase("saizo/assassination")
 	for i in skill_pickers.size():
 		var slot=skill_pickers[i]
 		slot.clear()
 		var key:String=Spells.SLOTS.keys()[i]
 		var selected_skill:String=recipe.skills.get(key,"")
-		if selected_skill=="saizo/assassination":selected_skill=Spells.ASSASSINATION;recipe.skills[key]=selected_skill
+		selected_skill=Spells.canonical_id(selected_skill)
+		if not selected_skill.is_empty():recipe.skills[key]=selected_skill
 		if selected_skill not in list:recipe.skills.erase(key);selected_skill=""
 		choice(slot,"%d · Empty"%(i+1),"",selected_skill.is_empty())
 		for id in list:
@@ -954,6 +979,9 @@ func use_saved_skills():
 	remember()
 
 func play(stock:bool,action:Dictionary={}):
+	var wave_error=Data.CustomWaves.validation_error(draft)
+	if not wave_error.is_empty():msg(wave_error);return
+	if not stock and not validate_food_mix(draft):return
 	if not save_wave_settings():
 		change_category(wave_settings_tab)
 		return
@@ -964,7 +992,7 @@ func play(stock:bool,action:Dictionary={}):
 		setup.wave_end=int(recipe.wave)
 	setup.draft=catalog.sanitize(draft)
 	setup.stock=stock
-	setup.values={} if stock else setup.draft
+	setup.values=Data.CustomWaves.stock_values(setup.draft) if stock else setup.draft
 	game.launch_balance_trial(setup)
 
 func refresh_presets(name_:String):
@@ -979,14 +1007,20 @@ func load_named():
 	if id.is_empty():return
 	draft=catalog.sanitize(storage.presets[id])
 	preset_name.text=id
+	refresh_wave_choices()
+	load_wave_settings()
+	load_preset_loadout(storage.get("preset_loadouts",{}).get(id,{}))
 	refresh_entries();remember()
 	msg("Opened %s in the draft."%id)
 
 func save_named():
+	if not save_wave_settings():change_category(wave_settings_tab);return
+	if not validate_food_mix(draft):return
 	var id=preset_name.text.strip_edges()
 	if id.is_empty():msg("Enter a name for this preset.");return
 	var next=storage.duplicate(true)
 	next.presets[id]=catalog.sanitize(draft)
+	next.get_or_add("preset_loadouts",{})[id]=preset_loadout()
 	if commit_storage(next):
 		refresh_presets(id);remember()
 		msg("Saved %s."%id)
@@ -995,10 +1029,14 @@ func restore_stock():
 	draft={}
 	preset_name.clear()
 	presets.select(0)
+	refresh_wave_choices(true)
+	load_wave_settings()
 	refresh_entries();remember()
 	msg("Stock values restored in the draft. Use Apply to Survival to activate them.")
 
 func apply_preset():
+	if not save_wave_settings():change_category(wave_settings_tab);return
+	if not validate_food_mix(draft):return
 	var next=storage.duplicate(true)
 	next.active=catalog.sanitize(draft)
 	var id=preset_name.text.strip_edges()
@@ -1011,6 +1049,22 @@ func commit_storage(next:Dictionary)->bool:
 	storage=next
 	return true
 
+func load_preset_loadout(data:Variant):
+	var loadout:Dictionary=catalog.sanitize_loadout(data)
+	if loadout.is_empty():return
+	recipe.merge(loadout,true)
+	for i in character_picker.item_count:
+		if character_picker.get_item_metadata(i)==int(recipe.character):character_picker.select(i);break
+	level_picker.value=recipe.level
+	skill_level_picker.value=recipe.skill_level
+	use_saved.set_pressed_no_signal(recipe.saved_gear)
+	refresh_loadout()
+
+func preset_loadout()->Dictionary:
+	var setup=recipe.duplicate()
+	setup.weapon=catalog.active_item(recipe)
+	return catalog.sanitize_loadout(setup)
+
 func select_file(exporting:bool):
 	var dialog=FileDialog.new()
 	dialog.title="Export Balance Lab preset" if exporting else "Import Balance Lab preset"
@@ -1022,14 +1076,20 @@ func select_file(exporting:bool):
 	dialog.canceled.connect(dialog.queue_free)
 	dialog.file_selected.connect(func(path):
 		if exporting:
-			var error=Lab.write(path,{"name":preset_name.text,"overrides":catalog.sanitize(draft)})
+			if not save_wave_settings():dialog.queue_free();change_category(wave_settings_tab);return
+			if not validate_food_mix(draft):dialog.queue_free();return
+			var error=Lab.write(path,{"name":preset_name.text,"overrides":catalog.sanitize(draft),"loadout":preset_loadout()})
 			msg("Exported "+path if error==OK else "Export failed: "+error_string(error))
 		else:
 			var imported=Lab.read(path)
 			if not imported.get("overrides") is Dictionary:msg("This file is not a Balance Lab preset.")
+			elif not validate_food_mix(imported.overrides):pass
 			else:
 				draft=catalog.sanitize(imported.overrides)
 				preset_name.text=str(imported.get("name","")).left(80)
+				refresh_wave_choices()
+				load_wave_settings()
+				load_preset_loadout(imported.get("loadout",{}))
 				refresh_entries();remember()
 				msg("Imported the draft." if field_count(draft)==field_count(imported.overrides) else "Imported recognized, in-range fields.")
 		dialog.queue_free())
@@ -1043,6 +1103,14 @@ static func field_count(groups:Dictionary)->int:
 func remember():
 	get_tree().set_meta("balance_lab_session",{"draft":draft,"recipe":recipe,"category":category,"selected":selected,
 		"editing_pair":editing_pair,"query":search.text,"preset":preset_name.text})
+
+func validate_food_mix(values:Dictionary)->bool:
+	var wave_error=Data.CustomWaves.validation_error(values)
+	if not wave_error.is_empty():msg(wave_error);return false
+	var error=preload("res://scripts/forest/balance_lab_food.gd").validation_error(values)
+	if error.is_empty():return true
+	msg(error)
+	return false
 
 func msg(words:String):status.text=words
 

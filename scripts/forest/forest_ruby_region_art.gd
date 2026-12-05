@@ -10,8 +10,12 @@ static var walls:Dictionary={}
 static var wall_meshes:Dictionary={}
 static var caves:Dictionary={}
 static var cave_meshes:Dictionary={}
+static var sea_native_cliff_meshes:Dictionary={}
 static var annex_data:Dictionary={}
 static var annex_meshes:Dictionary={}
+static var annex_fence_materials:Dictionary={}
+const NATIVE_ANNEX_FENCES=[11363,11364,11365,11366,11367,11368,11375,11376]
+static var annex_native_fence_meshes:Dictionary={}
 static var palm_materials:Dictionary={}
 static var palm_shader:Shader
 static var palm_meshes:Dictionary={}
@@ -174,6 +178,13 @@ static func cave_mesh(serial:int)->Mesh:
  cave_meshes[serial]=mesh
  return mesh
 
+static func native_sea_cliff(serial:int)->Mesh:
+ assert(serial>=13000 and serial<=13035,"Only original sea cliff profiles use this frame")
+ if not sea_native_cliff_meshes.has(serial):
+  var mesh=Fit.transformed(cave_mesh(serial),Fit.native_coastal_frame().affine_inverse())
+  mesh.set_meta("height_frame","original-owner");sea_native_cliff_meshes[serial]=mesh
+ return sea_native_cliff_meshes[serial]
+
 static func build_cave_walls(root:Node3D,id:int,model=null):
  if caves.is_empty():
   caves=JSON.parse_string(FileAccess.get_file_as_string("res://assets/maps/falan/black_prayer/region-cave-walls.json"))
@@ -202,9 +213,12 @@ static func build_cave_walls(root:Node3D,id:int,model=null):
   var point:Vector2=frame*(Vector2(cell)*3.) if outdoor else origin+Vector2(cell)*3.
   groups[serial].append(Transform3D(turn,Vector3(point.x,model.surface_height(point.x,point.y) if outdoor else 0.,point.y)))
  var count=0
+ var finish_rock=id in [15003,15004,15005] or (id==100 and model!=null and model.falan_area=="south_lakes")
  for serial in groups:
   var node=MultiMeshInstance3D.new();node.name="RubyRegionNativeCaveWall_"+str(serial)
-  node.multimesh=MultiMesh.new();node.multimesh.transform_format=MultiMesh.TRANSFORM_3D;node.multimesh.mesh=cave_mesh(serial)
+  node.multimesh=MultiMesh.new();node.multimesh.transform_format=MultiMesh.TRANSFORM_3D;node.multimesh.mesh=native_sea_cliff(serial) if id in [15003,15004,15005] else cave_mesh(serial)
+  if finish_rock and node.multimesh.mesh.get_aabb().size.y>.05:
+   node.material_override=load("res://scripts/forest/forest_venoa_cliff_material.gd").material(node.multimesh.mesh.surface_get_material(0),not outdoor,not outdoor)
   node.multimesh.instance_count=groups[serial].size()
   for i in groups[serial].size():node.multimesh.set_instance_transform(i,groups[serial][i]);count+=1
   root.add_child(node)
@@ -224,6 +238,7 @@ static func finish(root:Node3D,model):
  if interior and (model.falan_floor in [15003,15004,15005] or prayer.owns(model.falan_floor)):
   build_cave_walls(root,model.falan_floor)
   if model.falan_floor==15004:build_annex(root)
+  if model.falan_floor in [15003,15004,15005]:load("res://scripts/forest/forest_sea_cliff_backing.gd").build(root,model.falan_floor)
   var native_height=138.0/Fit.VERTICAL
   var materials={}
   for node in root.find_children("*","MeshInstance3D",true,false):
@@ -232,13 +247,22 @@ static func finish(root:Node3D,model):
    if node.name=="ArchivedCaveRockWalls":node.scale.y=native_height/10.
    elif node.name=="ArchivedUnderseaEdges":node.scale.y=native_height/8.46
    elif node.name=="VenoaStoneCrags":node.scale.y=native_height/6.35
-   elif "Ceiling" in node.name:node.position.y+=native_height-8.5
+   elif "Ceiling" in node.name:node.position.y+=(138.*.045 if model.falan_floor in [15003,15004,15005] else native_height)-8.5
    var material:Material=node.material_override
    if material is ShaderMaterial and material.shader.resource_path.get_file() in ["habaru_ceiling.gdshader","forest_painterly_surface.gdshader"]:
     if not materials.has(material):
-     var owned:ShaderMaterial=material.duplicate();owned.set_shader_parameter("route_finish",0.)
+     var owned:ShaderMaterial
+     if model.falan_floor in [15003,15004,15005] and "Ceiling" in node.name:
+      owned=load("res://scripts/forest/forest_venoa_cliff_material.gd").ceiling(material)
+     elif model.falan_floor in [15003,15004,15005] and node.name=="ArchivedRoomFloor":
+      owned=load("res://scripts/forest/forest_sea_floor_material.gd").material(material)
+     else:
+      owned=material.duplicate();owned.set_shader_parameter("route_finish",0.)
      materials[material]=owned
     node.material_override=materials[material]
+  if model.falan_floor in [15003,15004,15005]:
+   load("res://scripts/forest/forest_sea_stair_material.gd").apply(root)
+   load("res://scripts/forest/forest_sea_pool_material.gd").apply(root)
   return
  if model.falan_area not in ["kili","ghana"] and not load("res://scripts/forest/forest_sokia_scenery.gd").owns(model.falan_area):return
  for node in root.find_children("NativeSokiaPalm_*","MultiMeshInstance3D",true,false):
@@ -258,6 +282,38 @@ static func finish(root:Node3D,model):
   var serial=int(node.get_meta("kili_wall_graphic",0))
   if serial>=11230 and serial<=11250:node.mesh=wall_mesh(serial,node.mesh)
 
+static func annex_fence_surface(original:ShaderMaterial)->ShaderMaterial:
+ if not annex_fence_materials.has(original):
+  var paint:ShaderMaterial=original.duplicate();paint.set_shader_parameter("original_palette",false);paint.set_shader_parameter("route_finish",0.)
+  annex_fence_materials[original]=paint
+ return annex_fence_materials[original]
+
+static func annex_gate(g:Dictionary)->Mesh:
+ var gates=load("res://scripts/forest/forest_east_regional_gate_leaves.gd");var spec:Dictionary=gates.data().graphics["11078"]
+ assert(Vector2(g.origin[0],g.origin[1])==Vector2(spec.origin[0],spec.origin[1]) and Vector2(g.footprint[0],g.footprint[1])==Vector2(spec.footprint[0],spec.footprint[1]),"Reuse only the matching native gate frame")
+ # This saved master already uses the native .045m/pixel owner frame.
+ return gates.mesh(11078,{"rgba_sha256":spec.native_rgba_sha256,"origin":spec.origin,"footprint":spec.footprint})
+
+static func annex_native_fence(serial:int,city:Mesh)->Mesh:
+ assert(serial in NATIVE_ANNEX_FENCES)
+ if not annex_native_fence_meshes.has(serial):
+  # Keep the source-fitted XZ/rail geometry; this owner uses native height, not the city camera frame.
+  var mesh=Fit.transformed(city,Fit.native_coastal_frame().affine_inverse())
+  mesh.set_meta("height_frame","original-owner");annex_native_fence_meshes[serial]=mesh
+ return annex_native_fence_meshes[serial]
+
+static func annex_ground_art(g:Dictionary)->Mesh:
+ assert(g.rgba_sha256=="56caa91ea12afb75ac2744fe9cf8df71feaf462533a249e88032cdf49c0d08b8" and g.origin==[-16.,-22.] and g.footprint==[1.,1.],"Review changed source11030 ground art")
+ var atlas:Texture2D=load("res://assets/maps/falan/black_prayer/undersea-annex.png");var mask:Texture2D=load("res://assets/maps/falan/black_prayer/undersea-annex-mask.png");var r:Array=g.rect;var rect=Rect2i(r[0],r[1],r[2],r[3]);var image=atlas.get_image().get_region(rect);var alpha=mask.get_image().get_region(rect)
+ for y in image.get_height():
+  for x in image.get_width():
+   var color=image.get_pixel(x,y);color.a=alpha.get_pixel(x,y).r;image.set_pixel(x,y,color)
+ var corners=[Vector2.ZERO,Vector2(r[2],0),Vector2(r[2],r[3]),Vector2(0,r[3])];var tool=SurfaceTool.new();tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for i in [0,1,2,0,2,3]:
+  var pixel:Vector2=corners[i];var u=(pixel.x+g.origin[0])*3./32.;var v=(pixel.y+g.origin[1]+.035/.045)/8.
+  tool.set_normal(Vector3.UP);tool.set_uv(pixel/Vector2(image.get_size()));tool.add_vertex(Vector3((u-v)*.5,.035,(u+v)*.5))
+ image.generate_mipmaps();var result:Mesh=tool.commit();result.surface_set_material(0,annex_fence_surface(Fit.Source.material(ImageTexture.create_from_image(image))));return result
+
 static func build_annex(root:Node3D):
  if annex_data.is_empty():annex_data=JSON.parse_string(FileAccess.get_file_as_string("res://assets/maps/falan/black_prayer/undersea-annex.json"))
  var forms=load("res://scripts/forest/forest_original_map_solids.gd")
@@ -266,6 +322,8 @@ static func build_annex(root:Node3D):
  var mask:Texture2D=load("res://assets/maps/falan/black_prayer/undersea-annex-mask.png")
  for row in annex_data.placements:
   var serial=int(row[2]);var g:Dictionary=annex_data.graphics[str(serial)]
+  if serial==11030 and not annex_meshes.has(serial):annex_meshes[serial]=annex_ground_art(g)
+  if serial==11078 and not annex_meshes.has(serial):annex_meshes[serial]=annex_gate(g)
   if not annex_meshes.has(serial):
    var source:Dictionary=original.data().graphics.get(str(serial),g)
    var family:String=forms.kind(serial,false,source)
@@ -286,11 +344,33 @@ static func build_annex(root:Node3D):
    var mesh=Fit.transformed(raw,fit);var rgb:Array=g.fallback_rgb
    var paint=Fit.material("",Transform3D(Basis(Vector3.UP,PI*.5),Vector3.ZERO),true,atlas,Rect2(r[0],r[1],r[2],r[3]),mask,Color(rgb[0],rgb[1],rgb[2]),null,Rect2(g.origin[0],g.origin[1],r[2],r[3]))
    paint.set_shader_parameter("original_palette",true);paint.set_shader_parameter("falan_source_contour",true)
-   for slot in mesh.get_surface_count():mesh.surface_set_material(slot,source_surface(paint))
+   for slot in mesh.get_surface_count():
+    mesh.surface_set_material(slot,annex_fence_surface(raw.surface_get_material(slot)) if family=="fence" else source_surface(paint))
    annex_meshes[serial]=mesh
   var node=MeshInstance3D.new();node.mesh=annex_meshes[serial]
   node.name="NativeUnderseaAnnex_"+str(serial);node.position=Vector3(-45+row[0]*3,0,-75+row[1]*3)
   node.set_meta("source_cell",Vector2i(row[0],row[1]));node.set_meta("source_graphic",serial);node.set_meta("ruby_undersea_annex",true);root.add_child(node,true)
+ var furniture=load("res://scripts/forest/forest_venoa_annex_furniture.gd")
+ var stockades=load("res://scripts/forest/forest_venoa_annex_stockades.gd")
+ var barrels=load("res://scripts/forest/forest_venoa_annex_barrels.gd")
+ var post=load("res://scripts/forest/forest_venoa_annex_post.gd")
+ var platform=load("res://scripts/forest/forest_venoa_annex_platform.gd")
+ var columns=load("res://scripts/forest/forest_venoa_annex_columns.gd")
+ var seat=load("res://scripts/forest/forest_venoa_annex_seat.gd")
+ var panel=load("res://scripts/forest/forest_venoa_annex_panel.gd")
+ var log_clusters=load("res://scripts/forest/forest_venoa_annex_log_clusters.gd")
+ for node in root.find_children("NativeUnderseaAnnex_*","MeshInstance3D",true,false):
+  var serial=int(node.get_meta("source_graphic"))
+  if serial in furniture.IDS:node.mesh=furniture.mesh(serial,annex_data.graphics[str(serial)])
+  if serial in stockades.IDS:node.mesh=stockades.mesh(serial,annex_data.graphics[str(serial)])
+  if serial in barrels.IDS:node.mesh=barrels.mesh(serial,annex_data.graphics[str(serial)])
+  if serial in post.IDS:node.mesh=post.mesh(serial,annex_data.graphics[str(serial)])
+  if serial in platform.IDS:node.mesh=platform.mesh(serial,annex_data.graphics[str(serial)])
+  if serial in columns.IDS:node.mesh=columns.mesh(serial,annex_data.graphics[str(serial)])
+  if serial in seat.IDS:node.mesh=seat.mesh(serial,annex_data.graphics[str(serial)])
+  if serial in panel.IDS:node.mesh=panel.mesh(serial,annex_data.graphics[str(serial)])
+  if serial in log_clusters.IDS:node.mesh=log_clusters.mesh(serial,annex_data.graphics[str(serial)])
+  if serial in NATIVE_ANNEX_FENCES:node.mesh=annex_native_fence(serial,node.mesh)
 
 static func build(root:Node3D,model):
  var area:String=model.falan_area

@@ -94,6 +94,9 @@ struct Unit {
     std::array<int,3> pet_skills{};
     int pet_group_mask=0;
     uint64_t pet_skill_bag=0;
+    uint64_t element_bag=0;
+    double element_left=0;
+    int element_kind=0;
     double pet_mana=0;
     double pet_health_bonus=0,pet_damage_bonus=0,pet_defense=0;
     double pet_move_multiplier=1,pet_attack_multiplier=1,pet_mana_bonus=0;

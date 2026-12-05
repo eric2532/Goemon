@@ -10,6 +10,10 @@ constexpr int HOUND_KIND=19, SLIME_KIND=20, BEAR_KIND=21, ENEMY_KIND_COUNT=22, H
 // Retired NPC-teaching codes 12–21 stay unused; shared Bodyguard retains its wire ID.
 constexpr int PET_BEE_FLURRY=11,PET_BODYGUARD=22,PET_SKILL_COUNT=22;
 constexpr int PET_SOURCE_CAST=785;
+constexpr int ENEMY_ELEMENT_CAST=786,ENEMY_ELEMENT_RELEASE=787,ENEMY_ELEMENT_HIT=788;
+constexpr int ELEMENT_FIRE=1,ELEMENT_ICE=2,ELEMENT_WIND=3,ELEMENT_METEOR=4;
+constexpr int ELEMENT_PROJECTILE=800;
+inline constexpr bool element_projectile(int effect){return effect>ELEMENT_PROJECTILE&&effect<=ELEMENT_PROJECTILE+4;}
 constexpr int BODYGUARD_START=6010,BODYGUARD_PUSH=6011;
 inline constexpr bool pet_ranged_skill(int skill){return skill>=3&&skill<PET_BEE_FLURRY;}
 constexpr double BEE_FLURRY_RATE=1.5;
@@ -50,7 +54,12 @@ struct KitData {
     std::vector<double> enemy_evasion; // Per native kind, in percentage points.
     std::vector<float> pet_geometry; // Per skin: fitted min/max and visual/melee scale; empty preserves ordinary mode.
     std::vector<float> pet_skill_costs;
+    std::vector<int32_t> enemy_elements; // Hound identities followed by the active slime bank; four elemental bits.
+    std::vector<double> element_timings; // Shared level-one art clock: lifetime, four cues, flight limit per element.
     std::vector<float> survival_chase_speeds; // Empty outside Survival; per source slime skin.
+    std::vector<int32_t> survival_skin_rules; // Per mixed-wave skin: rule bits, original skin, guardian profile.
+    std::vector<float> survival_profiles; // Original six-value enemy profile per mixed-wave skin.
+    std::vector<float> survival_kits;
     float enemy_size=1,hound_move_scale=1,map_enemy_scale=1;
     float hound_hp=0,hound_damage=0,bear_damage=0,pet_mana=0,pet_mana_regen=0;
     float pet_ranged_reach=16;

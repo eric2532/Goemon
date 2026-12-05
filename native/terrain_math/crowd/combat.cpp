@@ -88,6 +88,12 @@ bool Combat::configure(KitData data,Crowd* crowd){
         }
     }
     if(!data_.soldier_pose_meta.empty())for(size_t i=0;i<data_.soldier_kinds.size();++i)std::copy_n(data_.soldier_pose_meta.data()+i*16,16,soldiers_[data_.soldier_kinds[i]].poses.begin());
+    if(!data_.survival_profiles.empty())for(int skin=0;skin<SLIME_SKINS;++skin){
+        auto& profile=survival_profiles_[skin];profile=soldiers_[SLIME_KIND];
+        const float* row=data_.survival_profiles.data()+skin*6;
+        profile.hp=row[0];profile.speed=row[1];profile.damage=row[2];profile.range=row[3];profile.turn_speed=row[4];profile.stride=row[5];
+        if(!data_.survival_kits.empty())std::copy_n(data_.survival_kits.data()+skin*26,26,profile.kit.begin());
+    }
     for(size_t i=0;i<data_.ally_kinds.size();++i){auto& p=allies_[data_.ally_kinds[i]];const double* r=data_.ally_profiles.data()+i*5;p.active=true;p.hp=r[0];p.speed=r[1];p.damage=r[2];p.rate=r[3];p.critical=r[4];
         if(!data_.walk_cadence.empty())std::copy_n(data_.walk_cadence.data()+i*161,161,p.cadence.begin());
         for(int a=0;a<6;++a){const double* v=data_.ally_primaries.data()+i*42+a*7;p.primary[a]={v[0],v[1],v[2],v[3],v[4],v[5],v[6]};}}
@@ -257,8 +263,20 @@ void Combat::advance_rescues(Crowd& crowd,double delta){
     }
 }
 bool Combat::habaru_boss(const Unit& u) const{
-    return data_.habaru_bears&&u.team==0&&u.kind==SLIME_KIND&&u.pose_row==0;
+    return source_rule(u,1,data_.habaru_bears)&&u.team==0&&u.kind==SLIME_KIND&&source_skin(u)==0;
 }
+const KitProfile& Combat::enemy_profile(const Unit& u) const{
+    return !data_.survival_profiles.empty()&&u.kind==SLIME_KIND&&u.pose_row>=0&&u.pose_row<SLIME_SKINS?survival_profiles_[u.pose_row]:soldiers_[u.kind];
+}
+bool Combat::source_rule(const Unit& u,int mask,bool original) const{
+    const auto& rules=data_.survival_skin_rules;
+    return rules.empty()?original:u.kind==SLIME_KIND&&u.pose_row>=0&&size_t(u.pose_row*3)<rules.size()&&(rules[u.pose_row*3]&mask);
+}
+int Combat::source_skin(const Unit& u) const{
+    const auto& rules=data_.survival_skin_rules;
+    return !rules.empty()&&u.kind==SLIME_KIND&&u.pose_row>=0&&size_t(u.pose_row*3+1)<rules.size()?rules[u.pose_row*3+1]:u.pose_row;
+}
+bool Combat::falken_boss(const Unit& u) const{return source_rule(u,16,data_.falken_boss);}
 bool Combat::habaru_decide(Crowd& crowd,Unit& u,double dt){
     if(!habaru_boss(u)||dt<=0)return false;
     u.habaru_control_left=std::max(0.0,u.habaru_control_left-dt);
@@ -294,16 +312,40 @@ bool Combat::habaru_decide(Crowd& crowd,Unit& u,double dt){
     return true;
 }
 bool Combat::zombie_boss(const Unit& u) const{
-    return data_.zombie_boss&&u.team==0&&u.kind==SLIME_KIND&&u.pose_row==0;
+    return source_rule(u,2,data_.zombie_boss)&&u.team==0&&u.kind==SLIME_KIND&&source_skin(u)==0;
 }
 bool Combat::grave_boss(const Unit& u) const{
-    return data_.grave_boss&&u.team==0&&u.kind==SLIME_KIND&&u.pose_row==2;
+    return source_rule(u,4,data_.grave_boss)&&u.team==0&&u.kind==SLIME_KIND&&source_skin(u)==2;
 }
 int Combat::guardian(const Unit& u) const{
+    if(!data_.survival_skin_rules.empty())return u.team==0&&u.kind==SLIME_KIND&&u.pose_row>=0&&size_t(u.pose_row*3+2)<data_.survival_skin_rules.size()?data_.survival_skin_rules[u.pose_row*3+2]:0;
     if(!data_.cursed_guardian||u.team!=0||u.kind!=SLIME_KIND)return 0;
     if(data_.cursed_guardian<=5)return u.pose_row==2?data_.cursed_guardian:0;
     return u.pose_row==3?6:u.pose_row==4?7:0;
 }
+int Combat::enemy_elements(const Unit& u) const {
+    if(u.team!=0)return 0;
+    const int profile=guardian(u);
+    if(profile==2||profile==7)return 15;
+    if(!profile&&ruby_boss(u)&&!falken_boss(u))return 2|8;
+    const int index=u.kind==HOUND_KIND?u.pose_row:u.kind==SLIME_KIND?HOUND_SKINS+u.pose_row:-1;
+    return index>=0&&size_t(index)<data_.enemy_elements.size()?data_.enemy_elements[index]:0;
+}
+
+bool Combat::begin_element(Crowd& crowd,Unit& u,Vec3 foot){
+    const int mask=enemy_elements(u);
+    if(!mask||u.element_left>0||u.afflictions[5]>0||horizontal(u.position,foot)>16||
+       !crowd.terrain.ray_clear(u.position+Vec3{0,1,0},foot+Vec3{0,1,0}))return false;
+    u.element_kind=1+bag_draw(u.element_bag,uint64_t(mask),random(u));
+    u.element_left=5;u.action=ENEMY_ELEMENT_CAST;
+    u.action_active=true;u.action_time=0;u.has_goal=false;u.hound_attack_direction=-1;
+    u.yaw=std::atan2(u.position.x-foot.x,u.position.z-foot.z);
+    Event event;event.kind=STATUS_EVENT;event.unit_kind=u.kind;event.source_id=u.logical_id;
+    event.action_index=ENEMY_ELEMENT_CAST;event.position=u.position;event.amount=u.element_kind;
+    event.source_tick=20.0;event.ticket_id=u.handle;emit(event);
+    return true;
+}
+
 bool Combat::guardian_decide(Crowd& crowd,Unit& u,Vec3 foot){
     const int profile=guardian(u);
     if(!profile)return false;
@@ -319,6 +361,7 @@ bool Combat::guardian_decide(Crowd& crowd,Unit& u,Vec3 foot){
         }
         uint16_t eligible=0;
         for(int i=0;i<10;++i){const auto& rule=GUARDIAN_RULES[profile-1][i];if(!rule.tech)continue;
+            if(rule.tech>=2700&&rule.tech<3100&&u.element_left>0)continue;
             if(rule.tech==8850&&partner)continue;
             if(rule.tech==8652&&partner)continue;
             if(rule.tech==9301&&attendants>=9)continue;
@@ -362,11 +405,11 @@ void Combat::guardian_status(Crowd& crowd,Unit& u,int status){
         crowd.terrain.ray_clear(u.position+Vec3{0,1,0},target.foot+Vec3{0,1,0})&&success())emit_status(target.id,target.foot,0);
 }
 void Combat::guardian_spell(Crowd& crowd,Unit& u,double delta){
-    if((u.action_time+=delta)+1e-8<2)return;
     const int tech=u.guardian_tech;const int family=tech/100;
+    if((u.action_time+=delta)+1e-8<(family>=27&&family<=30?2.0/3.0:2.0))return;
     if(family>=27&&family<=30){
-        const double ratio=tech%100==2?96.:173.;
-        boss_area(crowd,u,u.target_goal,6.f/data_.enemy_size,ratio,float(M_PI));
+        release_element(crowd,u,family==27?ELEMENT_METEOR:family==28?ELEMENT_ICE:family==29?ELEMENT_FIRE:ELEMENT_WIND);
+        u.element_left=5;
     }else if(family>=44&&family<=49)guardian_status(crowd,u,family-44);
     else if(tech==8652){
         const Vec3 pad{6,5,6};
@@ -420,10 +463,10 @@ void Combat::guardian_tick(Crowd& crowd,Unit& u,double delta){
 }
 
 bool Combat::ruby_boss(const Unit& u) const{
-    return guardian(u)>0||((data_.ruby_boss||data_.falken_boss)&&u.team==0&&u.kind==SLIME_KIND&&u.pose_row==0);
+    return guardian(u)>0||((source_rule(u,8,data_.ruby_boss)||falken_boss(u))&&u.team==0&&u.kind==SLIME_KIND&&source_skin(u)==0);
 }
 bool Combat::undersea_boss(const Unit& u) const{
-    return data_.undersea_boss&&u.team==0&&u.kind==SLIME_KIND&&u.pose_row==0;
+    return source_rule(u,32,data_.undersea_boss)&&u.team==0&&u.kind==SLIME_KIND&&source_skin(u)==0;
 }
 void Combat::undersea_qigong(Crowd& crowd,Unit& u,double delta){
     double before=u.action_time;u.action_time+=delta;
@@ -435,7 +478,7 @@ void Combat::undersea_qigong(Crowd& crowd,Unit& u,double delta){
             shot.owner_kind=SLIME_KIND;shot.effect_kind=UNDERSEA_QIGONG;shot.source_team=0;
             shot.direction=rotated_y(direction,i*.22f);shot.position=origin+shot.direction*1.4f;
             shot.speed=12;shot.life=2;shot.radius=1.65f;shot.scale=.82f;
-            shot.damage=soldiers_[u.kind].damage*u.enemy_damage_scale;
+            shot.damage=enemy_profile(u).damage*u.enemy_damage_scale;
             projectiles_.push_back(shot);
             Event event;event.kind=BULLET;event.unit_kind=u.kind;event.source_id=u.logical_id;
             event.projectile_id=shot.id;event.action_index=UNDERSEA_QIGONG;event.position=shot.position;
@@ -510,12 +553,11 @@ void Combat::ruby_confusion(Crowd& crowd,Unit& u){
 }
 void Combat::ruby_spell(Crowd& crowd,Unit& u,double delta){
     u.action_time+=delta;
-    if(u.action_time<1.0)return;
     const int spell=u.action;
+    if(u.action_time+1e-8<(spell==RUBY_FROST||spell==RUBY_METEOR?2.0/3.0:1.0))return;
     if(spell==RUBY_FROST||spell==RUBY_METEOR){
-        boss_area(crowd,u,u.target_goal,5.0f/data_.enemy_size,spell==RUBY_FROST?18.0:20.0,float(M_PI));
-        Event e;e.kind=STATUS_EVENT;e.unit_kind=u.kind;e.source_id=u.logical_id;
-        e.action_index=spell==RUBY_FROST?RUBY_FROST_IMPACT:RUBY_METEOR_IMPACT;e.position=u.target_goal;emit(e);
+        release_element(crowd,u,spell==RUBY_FROST?ELEMENT_ICE:ELEMENT_METEOR);
+        u.element_left=5;
     }else if(spell==RUBY_CONFUSION){
         ruby_confusion(crowd,u);
     }else if(spell==FALKEN_SUMMON){
@@ -544,7 +586,7 @@ void Combat::ruby_spell(Crowd& crowd,Unit& u,double delta){
         u.ruby_holy_left=3;zombie_cue(u,RUBY_WARD_ACTIVE,spell,3);
     }else if(spell>=RUBY_PHYSICAL_ABSORB&&spell<=RUBY_MAGIC_NULL){
         const int channel=(spell-RUBY_PHYSICAL_ABSORB)%2;
-        u.ruby_ward[channel]=spell;u.ruby_ward_left[channel]=guardian(u)>0?3+bag_draw(u.guardian_ward_draws,3,random(u)):data_.falken_boss?4:3+int(random(u)*3);
+        u.ruby_ward[channel]=spell;u.ruby_ward_left[channel]=guardian(u)>0?3+bag_draw(u.guardian_ward_draws,3,random(u)):falken_boss(u)?4:3+int(random(u)*3);
         u.ruby_ward_hits[channel]=spell>=RUBY_PHYSICAL_NULL?2:1;
         zombie_cue(u,RUBY_WARD_ACTIVE,spell,u.ruby_ward_left[channel]);
     }else{
@@ -563,11 +605,11 @@ void Combat::ruby_spell(Crowd& crowd,Unit& u,double delta){
         for(auto ally:party){
             if(spell==RUBY_RECOVER||spell==RUBY_GROUP_RECOVER){
                 ally->recover_left=group?10:6;ally->recover_tick=0;ally->recover_ratio=group?.0125:.025;
-                zombie_cue(*ally,RUBY_RECOVER_TICK,ally->recover_left,guardian(u)?u.guardian_tech:0);
+                zombie_cue(*ally,RUBY_RECOVER_TICK,ally->recover_left,guardian(u)?u.guardian_tech:0,u.logical_id);
             }else{
                 const double healed=std::min(ally->max_hp-ally->hp,ally->max_hp*(group?.06:.10));
                 if(healed>0){ally->hp+=healed;zombie_cue(*ally,ZOMBIE_HEAL,healed);}
-                zombie_cue(*ally,RUBY_HEAL_EFFECT,guardian(u)?u.guardian_tech:0);
+                zombie_cue(*ally,RUBY_HEAL_EFFECT,guardian(u)?u.guardian_tech:0,0,u.logical_id);
             }
         }
     }
@@ -575,14 +617,16 @@ void Combat::ruby_spell(Crowd& crowd,Unit& u,double delta){
     u.action_active=false;u.action=data_.actions[0];u.action_time=0;
 }
 
-void Combat::zombie_cue(const Unit& u,int action,double amount,double tick){
+void Combat::zombie_cue(const Unit& u,int action,double amount,double tick,int64_t caster){
     Event event;event.kind=STATUS_EVENT;event.unit_kind=u.kind;event.source_id=u.logical_id;
+    // Healing stays anchored on the recipient; retain its caster for mixed-source artwork.
+    event.target_id=caster;
     event.action_index=action;event.position=u.position;event.amount=amount;event.hp=u.hp;event.source_tick=tick;emit(event);
 }
 void Combat::confirm_zombie_drain(Crowd& crowd,int64_t handle,double damage){
     auto u=crowd.unit(handle);
-    if(!u||(!zombie_boss(*u)&&!grave_boss(*u)&&!((data_.falken_boss||guardian(*u)>0)&&ruby_boss(*u)))||!std::isfinite(damage)||damage<=0)return;
-    double healed=std::min(u->max_hp-u->hp,damage*((data_.falken_boss||guardian(*u)>0)?1.0:ZOMBIE_DRAIN_RATIO));
+    if(!u||(!zombie_boss(*u)&&!grave_boss(*u)&&!((falken_boss(*u)||guardian(*u)>0)&&ruby_boss(*u)))||!std::isfinite(damage)||damage<=0)return;
+    double healed=std::min(u->max_hp-u->hp,damage*((falken_boss(*u)||guardian(*u)>0)?1.0:ZOMBIE_DRAIN_RATIO));
     if(healed<=0)return;
     u->hp+=healed;zombie_cue(*u,ZOMBIE_HEAL,healed);
 }
@@ -679,7 +723,7 @@ HitResult Combat::hit(Crowd& crowd,int64_t handle,const Hit& incoming){
         !incoming.heavy&&!incoming.projectile&&!incoming.magical&&!incoming.counter&&!control&&
         // A surrounding pet's rear hit must not erase a patroller's recovery window.
         incoming.flinch==0&&dot(incoming.impulse,incoming.impulse)==0&&(frontal()||(incoming.joint_pet&&u->guard_radius>0))&&
-        u->kind>=0&&u->kind<ENEMY_KIND_COUNT&&soldiers_[u->kind].active&&
+        u->kind>=0&&u->kind<ENEMY_KIND_COUNT&&enemy_profile(*u).active&&
         u->kind!=1&&u->kind!=4&&u->kind!=17&&u->kind!=18&&
         !habaru&&!zombie_boss(*u)&&!grave_boss(*u)&&!ruby_boss(*u)&&!undersea_boss(*u);
     if(!light_pressure&&(incoming.amount>0||control||incoming.flinch>0||dot(incoming.impulse,incoming.impulse)>0)){
@@ -740,8 +784,8 @@ HitResult Combat::hit(Crowd& crowd,int64_t handle,const Hit& incoming){
         }
     }
     result.accepted=true;u->flash_left=u->kind==SLIME_KIND&&!guarded?1.0:.115;u->hp-=damage;if(u->team==1)u->hp=std::max(0.0,u->hp);
-    if(u->hp<=0&&u->team==0&&u->kind>=0&&u->kind<ENEMY_KIND_COUNT&&soldiers_[u->kind].active){
-        int next=int(soldiers_[u->kind].kit[25]);
+    if(u->hp<=0&&u->team==0&&u->kind>=0&&u->kind<ENEMY_KIND_COUNT&&enemy_profile(*u).active){
+        int next=int(enemy_profile(*u).kit[25]);
         if(next>=0&&soldiers_[next].active){
             int previous=u->kind;u->kind=next;u->hp=u->max_hp=soldiers_[next].hp*u->enemy_health_scale;u->action_active=false;u->action_time=0;u->phase_tick=0;u->pose_time=0;u->has_goal=false;u->action_hits.clear();
             Event changed;changed.kind=STATUS_EVENT;changed.source_id=u->logical_id;changed.target_id=u->logical_id;changed.position=u->position;changed.direction={std::sin(u->yaw),0,std::cos(u->yaw)};changed.unit_kind=next;changed.action_index=17;changed.amount=previous;emit(changed);
@@ -770,7 +814,7 @@ HitResult Combat::hit(Crowd& crowd,int64_t handle,const Hit& incoming){
             const float distance=horizontal(source,u->position);
             u->retaliation_range=std::max(28.f,distance+8);
             // Give a distant hit enough pursuit time to reach ordinary awareness.
-            const float speed=u->kind>=0&&u->kind<ENEMY_KIND_COUNT?soldiers_[u->kind].speed:0;
+            const float speed=u->kind>=0&&u->kind<ENEMY_KIND_COUNT?enemy_profile(*u).speed:0;
             u->retaliation+=distance/std::max(1.f,speed*.35f);
         }
     }
@@ -800,7 +844,7 @@ HitResult Combat::hit(Crowd& crowd,int64_t handle,const Hit& incoming){
         u->knockback=normalized(Vec3{incoming.direction.x,0,incoming.direction.z})*(incoming.heavy?3.0f:1.2f);
         u->knockback_decay=incoming.responsive_recoil?12:8;
         if(incoming.responsive_recoil)u->knockback=u->knockback*1.5f;
-        if(enabled_&&u->frozen<=0&&u->kind>=0&&u->kind<ENEMY_KIND_COUNT&&soldiers_[u->kind].active){u->action=data_.actions[6];u->phase_tick=0;pose_frame(*u);}
+        if(enabled_&&u->frozen<=0&&u->kind>=0&&u->kind<ENEMY_KIND_COUNT&&enemy_profile(*u).active){u->action=data_.actions[6];u->phase_tick=0;pose_frame(*u);}
     }
     refresh_status(*u);
     if(!result.dead){
@@ -842,7 +886,7 @@ bool Combat::begin_counter(Crowd& crowd,Unit& u){
         if(!target(crowd,u,foot)||u.external_kind==2)return false;
     }
     const auto* geometry=pet_geometry(u);
-    float reach=u.kind==4?5.5f*data_.enemy_size:soldiers_[u.kind].range*(geometry?geometry[6]:1);
+    float reach=u.kind==4?5.5f*data_.enemy_size:enemy_profile(u).range*(geometry?geometry[6]:1);
     const auto& terrain=u.team==1?crowd.allied_terrain:crowd.terrain;
     if(horizontal(u.position,foot)>reach||std::abs(u.position.y-foot.y)>3.5f||!terrain.ray_clear(u.position+Vec3{0,1,0},foot+Vec3{0,1,0}))return false;
     if(attacker_handle)u.target_handle=attacker_handle;
@@ -852,7 +896,7 @@ bool Combat::begin_counter(Crowd& crowd,Unit& u){
     if(u.kind==4){boss_enter(u,1,foot);u.counter_contact=.65;u.counter_duration=2.5;}
     else{
         begin(u);
-        const auto& kit=soldiers_[u.kind].kit;
+        const auto& kit=enemy_profile(u).kit;
         u.counter_contact=kit[5]/30;u.counter_duration=kit[0]/30;
         if(pet_skin_count(u.kind)){
             const auto* timeline=pet_timeline(u);u.counter_duration=timeline[0]/30;
@@ -866,7 +910,7 @@ double Combat::soldier_damage(const Unit& u) const{
         if(u.kind==HOUND_KIND)return data_.hound_damage+u.pet_damage_bonus;
         if(u.kind==BEAR_KIND)return data_.bear_damage;
     }
-    return soldiers_[u.kind].damage;
+    return enemy_profile(u).damage;
 }
 void Combat::advance_counter(Crowd& crowd,Unit& u,double dt){
     if(dt<=0||u.stun>0)return;
@@ -947,7 +991,7 @@ bool Combat::target(Crowd& crowd,const Unit& unit,Vec3& foot) const{
 }
 bool Combat::melee_contact(Crowd& crowd,const Unit& unit) const{
     Vec3 foot;if(!target(crowd,unit,foot))return false;
-    const auto& k=soldiers_[unit.kind].kit;
+    const auto& k=enemy_profile(unit).kit;
     const auto* geometry=pet_geometry(unit);float scale=geometry?geometry[6]:1,radius=k[15]*scale;
     Vec3 from=unit.position+rotated_y(Vec3{k[9],k[10],k[11]}*scale,unit.yaw),to=unit.position+rotated_y(Vec3{k[12],k[13],k[14]}*scale,unit.yaw);
     if(unit.team==1&&escort_kind(unit.kind)){
@@ -980,7 +1024,7 @@ bool Combat::melee_contact(Crowd& crowd,const Unit& unit) const{
 bool Combat::gun_contact(Crowd& crowd,const Unit& unit) const{
     Vec3 foot;if(!target(crowd,unit,foot))return false;
     Vec3 aim=foot+Vec3{0,1.3f,0};
-    if(length(aim-unit.position)>soldiers_[unit.kind].range)return false;
+    if(length(aim-unit.position)>enemy_profile(unit).range)return false;
     return crowd.terrain.ray_clear(unit.position+rotated_y(data_.muzzle,unit.yaw),aim,unit.external_kind==2?unit.external_target:-1);
 }
 // Bounds enclose every yaw of the original fitted soldier box. Enemy yaw can
@@ -1013,7 +1057,7 @@ void Combat::rebuild_nearest(Crowd& crowd){
         // old expanding query's eligibility instead of widening its semantics.
         if(u.radius<1.289f*(pet_skin_count(u.kind)?1.f:data_.enemy_size))nearest_fallback_=true;
         if(u.kind==4){const double size=25.0*data_.map_enemy_scale;nearest_radius_=std::max(nearest_radius_,size);nearest_height_=std::max(nearest_height_,size);}
-        else if(u.kind>=0&&u.kind<ENEMY_KIND_COUNT&&soldiers_[u.kind].active){Vec3 low,high;enemy_bounds(u,low,high);
+        else if(u.kind>=0&&u.kind<ENEMY_KIND_COUNT&&enemy_profile(u).active){Vec3 low,high;enemy_bounds(u,low,high);
             nearest_radius_=std::max(nearest_radius_,double(std::hypot(std::max(std::abs(low.x),std::abs(high.x)),std::max(std::abs(low.z),std::abs(high.z)))));nearest_height_=std::max(nearest_height_,double(high.y));}
     }
     if(!nearest_entries_.empty()&&!nearest_fallback_)build_nearest_node(crowd,0,int(nearest_entries_.size()));
@@ -1078,7 +1122,7 @@ bool Combat::target_approach(Crowd& crowd,const Unit& unit,Vec3& goal){
     const auto* building=unit.external_kind==2?external_target(unit):nullptr;
     if(unit.kind==1&&soldiers_[1].active&&gun_contact(crowd,unit)){goal=unit.position;return true;}
     const auto* geometry=pet_geometry(unit);
-    if(!building&&soldiers_[unit.kind].active&&horizontal(unit.position,foot)<=soldiers_[unit.kind].range*(geometry?geometry[6]:1)&&std::abs(unit.position.y-foot.y)<=3.5f&&melee_contact(crowd,unit)){goal=unit.position;return true;}
+    if(!building&&enemy_profile(unit).active&&horizontal(unit.position,foot)<=enemy_profile(unit).range*(geometry?geometry[6]:1)&&std::abs(unit.position.y-foot.y)<=3.5f&&melee_contact(crowd,unit)){goal=unit.position;return true;}
     int layer=unit.support_layer<0?crowd.terrain.choose_layer(unit.position):unit.support_layer;
     if(layer<0)return false;
     // Continuous ground travel preserves this approach; pose/navigation changes invalidate it.
@@ -1232,7 +1276,7 @@ void Combat::march_on_base(Crowd& crowd,Unit& unit){
     int layer=unit.support_layer<0?crowd.terrain.choose_layer(unit.position):unit.support_layer;
     if(layer<0)return;
     // Keep a reachable staging point while the actual castle contact is sealed.
-    float speed=unit.kind==4&&!data_.skullpion.empty()?float(data_.skullpion[0]):float(soldiers_[unit.kind].speed);
+    float speed=unit.kind==4&&!data_.skullpion.empty()?float(data_.skullpion[0]):float(enemy_profile(unit).speed);
     if(unit.base_marching&&unit.approach_ready&&unit.approach_target==base->id&&horizontal(unit.position,unit.target_goal)>2&&crowd.terrain.reachable(unit.position,unit.target_goal,unit.radius,layer)){
         crowd.set_goal(unit.handle,unit.target_goal,speed);return;
     }
@@ -1268,8 +1312,8 @@ void Combat::pet_cue(const Unit& unit,int sound,double tick){
     event.position=unit.position;event.action_index=sound==HOUND_BLINK_CUE?HOUND_BLINK_CUE:HOUND_CUE_BASE+sound;event.source_tick=tick;emit(event);
 }
 bool Combat::crowd_melee_enemy(const Unit& u) const{
-    return u.team==0&&u.kind>=0&&u.kind<ENEMY_KIND_COUNT&&soldiers_[u.kind].active&&
-        soldiers_[u.kind].kit[17]!=FIRE&&u.kind!=4&&u.kind!=17&&u.kind!=18&&
+    return u.team==0&&u.kind>=0&&u.kind<ENEMY_KIND_COUNT&&enemy_profile(u).active&&
+        enemy_profile(u).kit[17]!=FIRE&&u.kind!=4&&u.kind!=17&&u.kind!=18&&
         !habaru_boss(u)&&!zombie_boss(u)&&!grave_boss(u)&&!ruby_boss(u)&&!undersea_boss(u);
 }
 double Combat::crowd_attack_pressure(const Unit& u) const{
@@ -1287,14 +1331,14 @@ void Combat::begin(Unit& unit){
     if(guardian(unit)){unit.guardian_hits=0;if(unit.guardian_tech!=50)unit.guardian_combo=1;if(unit.guardian_tech)zombie_cue(unit,GUARDIAN_CAST,unit.guardian_tech,pet_timeline(unit)[0]);}
     // Give long source windups time to reach their first contact marker.
     if(unit.light_recoil_grace>0)unit.light_recoil_grace=2.0;
-    unit.soldier_phase=int(soldiers_[unit.kind].kit[17]);unit.action=data_.actions[unit.soldier_phase+1];unit.has_goal=false;
+    unit.soldier_phase=int(enemy_profile(unit).kit[17]);unit.action=data_.actions[unit.soldier_phase+1];unit.has_goal=false;
     if(!unit.counter_active&&(zombie_boss(unit)||grave_boss(unit))&&unit.hp<unit.max_hp&&unit.combo_serial++%2==0){
         unit.action=ZOMBIE_DRAIN;zombie_cue(unit,ZOMBIE_DRAIN);
     }
-    if(!unit.counter_active&&data_.grave_boss&&unit.kind==SLIME_KIND&&unit.pose_row==0&&unit.combo_serial++%4==0){
+    if(!unit.counter_active&&source_rule(unit,4,data_.grave_boss)&&unit.kind==SLIME_KIND&&source_skin(unit)==0&&unit.combo_serial++%4==0){
         zombie_cue(unit,GRAVE_MAGIC_SEAL,4.0);
     }
-    if(unit.handle!=enemy_guard_break_owner_&&!unit.counter_active&&data_.habaru_bears&&unit.team==0&&unit.kind==SLIME_KIND&&unit.pose_row==1&&++unit.combo_serial%4==0){
+    if(unit.handle!=enemy_guard_break_owner_&&!unit.counter_active&&source_rule(unit,1,data_.habaru_bears)&&unit.team==0&&unit.kind==SLIME_KIND&&source_skin(unit)==1&&++unit.combo_serial%4==0){
         unit.action=HABARU_DOUBLE_EDGE;
     }
     if(unit.handle!=enemy_guard_break_owner_&&!unit.counter_active&&snow_health_preference(unit)>0&&bag_draw(unit.snow_attack_bag,0b1111,random(unit))==0){
@@ -1328,7 +1372,7 @@ bool Combat::pet_flurry_ready(Crowd& crowd,const Unit& u) const{
     for(int slot=0;slot<3;++slot)equipped|=u.pet_skills[slot]==PET_BEE_FLURRY&&(u.pet_ready_mask&(1<<slot));
     auto foe=crowd.unit(u.target_handle);if(!equipped||!foe||foe->hp<=0)return false;
     const auto* geometry=pet_geometry(u);
-    float range=2*soldiers_[u.kind].range*(geometry?geometry[6]:1);
+    float range=2*enemy_profile(u).range*(geometry?geometry[6]:1);
     Vec3 contact=enemy_contact(*foe,u.position+Vec3{0,1,0});
     return horizontal(u.position,contact)<=range&&std::abs(u.position.y-foe->position.y)<5&&crowd.allied_terrain.ray_clear(u.position+Vec3{0,1,0},contact);
 }
@@ -1485,7 +1529,7 @@ bool Combat::pet_begin(Crowd& crowd,Unit& u,int ranged_slots,bool allow_melee){
 }
 
 bool Combat::can_guard(const Unit& u) const{
-    return snow_health_preference(u)!=0||(data_.slime_guard&&u.kind==SLIME_KIND&&!habaru_boss(u)&&!undersea_boss(u));
+    return snow_health_preference(u)!=0||(source_rule(u,64,data_.slime_guard)&&u.kind==SLIME_KIND&&!habaru_boss(u)&&!undersea_boss(u));
 }
 bool Combat::begin_enemy_guard_break(Unit& u){
     if(enemy_guard_break_owner_||joint_clock_<enemy_guard_break_ready_||u.target_handle||u.external_kind!=0||!can_guard(u))return false;
@@ -1670,6 +1714,7 @@ void Combat::before_move(Crowd& crowd,double delta){
         else if(u.ice_chill>0)u.ice_strength=.42f;
         else if(was_ice){u.ice_thaw=2;Event e;e.kind=STATUS_EVENT;e.unit_kind=u.kind;e.team=u.team;e.source_id=u.logical_id;e.ticket_id=u.handle;e.action_index=6000;e.position=u.position;e.amount=u.ice_strength;emit(e);}
         double dt=u.live_delta;if(u.team==1&&u.kind==HOUND_KIND){for(auto& cooldown:u.pet_cooldowns)cooldown=std::max(0.0,cooldown-dt);if(u.pet_skill==2||u.pet_skill==PET_BEE_FLURRY)u.invuln=std::max(u.invuln,dt+.001);}u.retaliation=std::max(0.0,u.retaliation-dt);u.invuln=std::max(0.0,u.invuln-dt);u.stun=std::max(0.0,u.stun-dt);u.slow_left=std::max(0.0,u.slow_left-dt);
+        u.element_left=std::max(0.0,u.element_left-dt);
         if(ruby_boss(u)||undersea_boss(u))u.skill_left=std::max(0.0,u.skill_left-dt);
         u.confusion_left=std::max(0.0,u.confusion_left-dt);
         guardian_tick(crowd,u,delta);if(u.hp<=0)continue;
@@ -1729,7 +1774,7 @@ void Combat::before_move(Crowd& crowd,double delta){
             if(u.enemy_charge_cooldown>0)u.enemy_charge_cooldown=std::max(0.,u.enemy_charge_cooldown-dt);
             if(u.action_active&&enemy_charge_action(u.action)){u.has_goal=false;continue;}
         }
-        if(u.team==1&&escort_kind(u.kind)&&soldiers_[u.kind].active){hound_guard(crowd,u,dt);continue;}
+        if(u.team==1&&escort_kind(u.kind)&&enemy_profile(u).active){hound_guard(crowd,u,dt);continue;}
         if(u.mirror_actions>0){if(u.afflictions[5]<=0)mirror_decide(crowd,u,dt);else u.has_goal=false;continue;}
         if(u.team==0&&((u.kind==4&&!data_.skullpion.empty())||(u.kind==18&&!data_.finale_meta.empty())||(u.kind==17&&!data_.dark_lumina.empty()))){
             if(data_.enemy_charge&&!enemy_charge_owner_&&dt>0&&begin_enemy_charge(crowd,u))continue;
@@ -1739,7 +1784,7 @@ void Combat::before_move(Crowd& crowd,double delta){
             continue;
         }
         if(u.team==1&&u.kind>=0&&u.kind<int(allies_.size())&&allies_[u.kind].active){if(!shelter(crowd,u,dt))ally_decide(crowd,u,dt);continue;}
-        if(u.team!=0||u.kind<0||u.kind>=ENEMY_KIND_COUNT||!soldiers_[u.kind].active)continue;
+        if(u.team!=0||u.kind<0||u.kind>=ENEMY_KIND_COUNT||!enemy_profile(u).active)continue;
         if(u.light_recoil_grace>0)u.light_recoil_grace=std::max(0.0,u.light_recoil_grace-dt);
         if(habaru_decide(crowd,u,dt))continue;
         if(enemy_guard(crowd,u,dt))continue;
@@ -1749,10 +1794,10 @@ void Combat::before_move(Crowd& crowd,double delta){
         if(u.action_active){u.has_goal=false;continue;}
         u.crowd_attack_wait=crowd_attack_pressure(u)>0?std::max(0.0,u.crowd_attack_wait-dt):0;
         if(guardian(u)&&(u.blocking||u.ruby_holy_left>0)){u.action=data_.actions[13];u.has_goal=false;continue;}
-        if(data_.enemy_charge&&!enemy_charge_owner_&&u.light_recoil_grace<=0&&begin_enemy_charge(crowd,u))continue;
+        if(data_.enemy_charge&&!enemy_charge_owner_&&u.light_recoil_grace<=0&&(u.element_left>0||!enemy_elements(u))&&begin_enemy_charge(crowd,u))continue;
         u.action=data_.actions[0];u.think_left-=dt;
         if(u.guard_radius>0&&!player_map_swarm()){
-            const auto& profile=soldiers_[u.kind];
+            const auto& profile=enemy_profile(u);
             const bool returning=horizontal(u.position,u.guard_post)>2*u.guard_radius;
             const auto* hero=hero_row_>=0?&targets_[hero_row_]:nullptr;
             const bool alerted=(hero&&horizontal(hero->foot,u.guard_post)<=2*u.guard_radius&&
@@ -1792,7 +1837,8 @@ void Combat::before_move(Crowd& crowd,double delta){
         Vec3 foot;
         if(u.think_left<=0||((u.target_handle||u.external_kind>=0)&&!target(crowd,u,foot))){choose_target(crowd,u);u.think_left=.1;}
         if(!target(crowd,u,foot)){continue;}
-        const auto& profile=soldiers_[u.kind];Vec3 direction=foot-u.position;
+        const auto& profile=enemy_profile(u);Vec3 direction=foot-u.position;
+        if(begin_element(crowd,u,foot))continue;
         if(undersea_boss(u)&&horizontal(u.position,foot)<=20.0f&&
            crowd.terrain.ray_clear(u.position+Vec3{0,1.6f,0},foot+Vec3{0,1.2f,0})){
             int support=0;
@@ -1822,9 +1868,10 @@ void Combat::before_move(Crowd& crowd,double delta){
             int blades=0;
             for(auto handle:crowd.query(u.position-pad,u.position+pad,0)){
                 const auto ally=crowd.unit(handle);
-                if(ally&&ally->kind==SLIME_KIND&&(ally->pose_row==1||(data_.falken_boss&&ally->pose_row==2)))++blades;
+                if(ally&&ally->kind==SLIME_KIND&&source_rule(*ally,falken_boss(u)?16:8,true)&&
+                   (source_skin(*ally)==1||(falken_boss(u)&&source_skin(*ally)==2)))++blades;
             }
-            if(data_.falken_boss){
+            if(falken_boss(u)){
                 // Source AI 11037 weights, drawn without replacement; turn timing is fitted to real time.
                 static constexpr int spells[]={RUBY_GROUP_RECOVER,FALKEN_SUMMON,FALKEN_DEATH,RUBY_PHYSICAL_REFLECT,RUBY_MAGIC_REFLECT,1,FALKEN_DRAIN,RUBY_HOLY_SHIELD};
                 static constexpr int weights[]={3,6,4,4,4,5,5,10};
@@ -1847,11 +1894,10 @@ void Combat::before_move(Crowd& crowd,double delta){
             }else{
             static constexpr int support[]={RUBY_MEND,RUBY_PHYSICAL_ABSORB,RUBY_MAGIC_ABSORB,RUBY_RECOVER,
                 RUBY_PHYSICAL_REFLECT,RUBY_MAGIC_REFLECT,RUBY_HEAL,RUBY_PHYSICAL_NULL,RUBY_MAGIC_NULL,RUBY_GROUP_RECOVER,RUBY_HOLY_SHIELD};
-            static constexpr int offense[]={RUBY_FROST,RUBY_METEOR,RUBY_CONFUSION};
             if(blades<=2&&!u.ruby_enraged){u.ruby_enraged=true;u.ruby_phase_casts=0;}
             // shortcut: Paired real-time casts use a fixed rotation; replace when original AI probabilities and turn scheduling are recovered.
             const bool attack=u.ruby_enraged&&(u.ruby_phase_casts++%2==0);
-            u.action=attack?offense[u.ruby_offense++%3]:support[u.ruby_support++%11];
+            u.action=attack?RUBY_CONFUSION:support[u.ruby_support++%11];
             u.action_active=true;u.action_time=0;u.has_goal=false;u.skill_left=0;
             u.target_goal=foot;u.yaw=std::atan2(-direction.x,-direction.z);
             Event event;event.kind=STATUS_EVENT;event.unit_kind=u.kind;event.source_id=u.logical_id;
@@ -1910,7 +1956,7 @@ void Combat::before_move(Crowd& crowd,double delta){
     }
     // Multiple Codes in one frame coalesce to one retarget pass. A later Code
     // wins immediately; ordinary reacquisition still picks the oldest taunter.
-    if(latest_taunt_)for(auto& u:crowd.units_)if(u.alive&&u.team==0&&u.kind>=0&&u.kind<ENEMY_KIND_COUNT&&soldiers_[u.kind].active&&u.action!=ZOMBIE_CHARGE&&!(habaru_boss(u)&&u.habaru_phase)){u.target_handle=latest_taunt_;u.external_kind=-1;u.action_active=false;u.action=data_.actions[0];u.action_time=0;u.has_goal=false;u.routing=false;u.think_left=0;}
+    if(latest_taunt_)for(auto& u:crowd.units_)if(u.alive&&u.team==0&&u.kind>=0&&u.kind<ENEMY_KIND_COUNT&&enemy_profile(u).active&&u.action!=ZOMBIE_CHARGE&&!(habaru_boss(u)&&u.habaru_phase)){u.target_handle=latest_taunt_;u.external_kind=-1;u.action_active=false;u.action=data_.actions[0];u.action_time=0;u.has_goal=false;u.routing=false;u.think_left=0;}
     if(beast_pet_rush_count_)land_beast_pet_rushes(crowd);
 }
 void Combat::mirror_decide(Crowd& crowd,Unit& u,double dt){
@@ -2020,7 +2066,7 @@ void Combat::advance(Crowd& crowd,Unit& u,double delta){
     double remaining=starting?0:delta*(double_edge?22:30);
     if(u.team==0&&pet_skin_count(u.kind))remaining=survival_attack_ticks(u,pet_timeline(u),remaining);
     while(u.action_active&&(starting||remaining>1e-9)){
-        const auto& kit=soldiers_[u.kind].kit;
+        const auto& kit=enemy_profile(u).kit;
         int phase=u.soldier_phase;
         const float* timeline=pet_skin_count(u.kind)?pet_timeline(u):nullptr;
         double duration=timeline?timeline[0]:kit[phase],before=u.phase_tick;
@@ -2028,12 +2074,12 @@ void Combat::advance(Crowd& crowd,Unit& u,double delta){
         auto marker=[&](double tick,EventKind kind){
             if(!(before+1e-8<tick&&after+1e-8>=tick))return;
             Event event;event.kind=kind;event.source_id=u.logical_id;event.source_tick=start+tick;event.target_id=u.target_handle?crowd.unit(u.target_handle)?crowd.unit(u.target_handle)->logical_id:0:u.external_target;event.position=u.position;event.unit_kind=u.kind;
-            if(kind==MELEE){u.light_recoil_grace=0;emit(event);if(soldiers_[u.kind].contact_end==0&&melee_contact(crowd,u))deliver(crowd,u,soldiers_[u.kind].damage,false,u.position);}
+            if(kind==MELEE){u.light_recoil_grace=0;emit(event);if(enemy_profile(u).contact_end==0&&melee_contact(crowd,u))deliver(crowd,u,enemy_profile(u).damage,false,u.position);}
             else{
                 event.position=u.position+rotated_y(data_.muzzle,u.yaw);
                 if(kind==MUZZLE){emit(event);return;}
                 if(!gun_contact(crowd,u))return;
-                Vec3 foot;target(crowd,u,foot);Projectile shot;shot.id=next_projectile_++;shot.source_id=u.logical_id;shot.owner_kind=u.kind;shot.position=event.position;shot.direction=normalized(foot+Vec3{0,1.3f,0}-shot.position);shot.life=data_.bullet_life;shot.speed=data_.bullet_speed;shot.tail=data_.bullet_tail;shot.radius=data_.bullet_radius;shot.damage=soldiers_[u.kind].damage*u.enemy_damage_scale;shot.source_team=0;shot.scale=data_.enemy_size;shot.target_kind=u.external_kind;shot.target_id=u.external_target;
+                Vec3 foot;target(crowd,u,foot);Projectile shot;shot.id=next_projectile_++;shot.source_id=u.logical_id;shot.owner_kind=u.kind;shot.position=event.position;shot.direction=normalized(foot+Vec3{0,1.3f,0}-shot.position);shot.life=data_.bullet_life;shot.speed=data_.bullet_speed;shot.tail=data_.bullet_tail;shot.radius=data_.bullet_radius;shot.damage=enemy_profile(u).damage*u.enemy_damage_scale;shot.source_team=0;shot.scale=data_.enemy_size;shot.target_kind=u.external_kind;shot.target_id=u.external_target;
                 for(const auto& ext:targets_)if(ext.id==u.external_target&&ext.kind==u.external_kind){shot.ignore_building=ext.ignore_building;break;}
                 projectiles_.push_back(shot);event.projectile_id=shot.id;event.direction=shot.direction;event.amount=shot.damage;emit(event);
             }
@@ -2089,8 +2135,8 @@ void Combat::advance(Crowd& crowd,Unit& u,double delta){
         // Begin already delivered frame-zero audio; dispatch its impact without advancing the pose.
         if(starting)return;
         // A source active window can catch a late arrival, but never hit twice.
-        if(phase==MELEE_A&&!u.primary_hit&&soldiers_[u.kind].contact_end>0&&before<soldiers_[u.kind].contact_end&&after+1e-8>=kit[5]&&melee_contact(crowd,u)){
-            u.primary_hit=true;deliver(crowd,u,soldiers_[u.kind].damage,false,u.position);
+        if(phase==MELEE_A&&!u.primary_hit&&enemy_profile(u).contact_end>0&&before<enemy_profile(u).contact_end&&after+1e-8>=kit[5]&&melee_contact(crowd,u)){
+            u.primary_hit=true;deliver(crowd,u,enemy_profile(u).damage,false,u.position);
         }
         u.phase_tick=after;u.attack_tick+=step;u.action_time=u.phase_tick/30;remaining-=step;
         if(after+1e-8<duration)break;
@@ -2111,6 +2157,10 @@ void Combat::advance(Crowd& crowd,Unit& u,double delta){
 void Combat::projectiles(Crowd& crowd,double delta,size_t start){
     size_t count=start;
     for(size_t index=start;index<projectiles_.size();++index){auto shot=std::move(projectiles_[index]);
+        if(element_projectile(shot.effect_kind)){
+            if(advance_element(crowd,shot,delta))projectiles_[count++]=std::move(shot);
+            continue;
+        }
         if(shot.owner_kind==8&&shot.source_team==1){
             dragon_flight(crowd,shot,delta);
             if(shot.age+1e-8<shot.life)projectiles_[count++]=std::move(shot);
@@ -2218,7 +2268,7 @@ void Combat::projectiles(Crowd& crowd,double delta,size_t start){
 bool Combat::begin_enemy_charge(Crowd& crowd,Unit& u){
     if(guardian(u)||u.action_active||u.blocking||u.guard_reaction>0||u.stun>0||u.air_phase||u.habaru_phase||u.dodge_left>0||u.enemy_charge_cooldown>0||
        u.external_kind!=0||u.external_target!=0||u.target_handle||hero_row_<0||
-       !((u.kind>=0&&u.kind<ENEMY_KIND_COUNT&&soldiers_[u.kind].active)||(u.kind==4&&!data_.skullpion.empty())))return false;
+       !((u.kind>=0&&u.kind<ENEMY_KIND_COUNT&&enemy_profile(u).active)||(u.kind==4&&!data_.skullpion.empty())))return false;
     const auto& hero=targets_[hero_row_];
     const float gap=horizontal(u.position,hero.foot), minimum=std::max(4.5f,u.radius+1.f);
     if(!hero.targetable||hero.hp<=0||gap<minimum||gap>std::max(10.f,minimum+4.f)||std::abs(u.position.y-hero.foot.y)>2.5f||
@@ -2257,7 +2307,7 @@ void Combat::advance_enemy_charge(Crowd& crowd,Unit& u,double dt){
         if(can_hit&&!u.primary_hit&&charge_contact(u,*hero,u.dash_previous,u.position)>=0&&
            crowd.terrain.ray_clear(u.dash_previous+Vec3{0,1,0},hero->foot+Vec3{0,1,0})){
             u.primary_hit=true;
-            const double damage=u.kind==4&&!data_.skullpion.empty()?data_.skullpion[1]:soldiers_[u.kind].damage;
+            const double damage=u.kind==4&&!data_.skullpion.empty()?data_.skullpion[1]:enemy_profile(u).damage;
             deliver(crowd,u,damage,false,u.dash_previous);
             u.action=ENEMY_CHARGE_RECOVERY;u.action_time=0;return;
         }
@@ -2299,7 +2349,7 @@ void Combat::warn_melee(Crowd& crowd,const Unit& u,double delta){
                 bool contact=u.kind==HOUND_KIND?companion_contact_cue(cue):(cue>=10000?companion_contact_cue(cue):(cue==135||cue==138||cue==164||cue==165));
                 if(contact&&timeline[2+i*2]>u.phase_tick+1e-8){ticks=(timeline[2+i*2]-u.phase_tick)*(u.primary_hit?1:u.survival_windup);break;}
             }
-        }else ticks=soldiers_[u.kind].kit[u.soldier_phase==MELEE_B?6:5]-u.phase_tick;
+        }else ticks=enemy_profile(u).kit[u.soldier_phase==MELEE_B?6:5]-u.phase_tick;
     }
     const double seconds=ticks/((u.kind==HOUND_KIND&&u.action==HABARU_DOUBLE_EDGE?22:30)*u.attack_slow_factor*u.survival_attack_speed)-delta;
     if(seconds>0&&seconds<=.55&&melee_contact(crowd,u))warn_hero(crowd,u.logical_id,u.position,seconds);
@@ -2335,6 +2385,11 @@ void Combat::after_move(Crowd& crowd,double delta){
             continue;
         }
         const double attack_delta=u.live_delta*(u.team==1&&u.kind==HOUND_KIND?u.pet_attack_multiplier:u.survival_attack_speed);
+        if(u.action==ENEMY_ELEMENT_CAST){
+            u.action_time+=attack_delta;
+            if(u.stun<=0&&u.action_time+1e-8>=2.0/3.0){release_element(crowd,u,u.element_kind);u.action_active=false;u.action=data_.actions[0];u.action_time=0;}
+            continue;
+        }
         if(u.pet_skill==PET_BEE_FLURRY){advance_pet_flurry(crowd,u,attack_delta);continue;}
         warn_melee(crowd,u,delta);
         if(u.counter_active){advance_counter(crowd,u,attack_delta);continue;}
@@ -2401,15 +2456,16 @@ const float* Combat::pet_geometry(const Unit& u) const{
     return u.scaled_geometry.data();
 }
 void Combat::include_body_bounds(const Unit& u){
-    if(const auto* p=pet_geometry(u)){
-        const float radius=std::hypot(std::max(std::abs(p[0]),std::abs(p[3])),std::max(std::abs(p[2]),std::abs(p[5])));
-        pet_query_padding_.x=pet_query_padding_.z=std::max(pet_query_padding_.x,radius);
-        pet_query_padding_.y=std::max(pet_query_padding_.y,std::max(std::abs(p[1]),std::abs(p[4])));
-    }
+    Vec3 low,high;
+    if(!pet_geometry(u)&&!(u.team==0&&u.kind>=0&&u.kind<ENEMY_KIND_COUNT&&soldiers_[u.kind].active))return;
+    enemy_bounds(u,low,high);
+    const float radius=std::hypot(std::max(std::abs(low.x),std::abs(high.x)),std::max(std::abs(low.z),std::abs(high.z)));
+    pet_query_padding_.x=pet_query_padding_.z=std::max(pet_query_padding_.x,radius);
+    pet_query_padding_.y=std::max(pet_query_padding_.y,std::max(std::abs(low.y),std::abs(high.y)));
 }
 void Combat::enemy_bounds(const Unit& u,Vec3& low,Vec3& high) const{
     if(const auto* p=pet_geometry(u)){low={p[0],p[1],p[2]};high={p[3],p[4],p[5]};return;}
-    const auto& k=soldiers_[u.kind].kit;low={k[19],k[20],k[21]};high={k[22],k[23],k[24]};
+    const auto& k=enemy_profile(u).kit;low=Vec3{k[19],k[20],k[21]}*u.body_scale;high=Vec3{k[22],k[23],k[24]}*u.body_scale;
 }
 Vec3 Combat::enemy_contact(const Unit& victim,Vec3 from) const{
     Vec3 local=rotated_y(from-victim.position,-victim.yaw);
@@ -2852,7 +2908,7 @@ void Combat::hound_guard(Crowd& crowd,Unit& u,double dt){
         }
         if(u.pet_skill==2&&foe){u.has_goal=false;return;}
     }
-    const auto& profile=soldiers_[u.kind];
+    const auto& profile=enemy_profile(u);
     auto face=[&](Vec3 direction){
         float desired=std::atan2(-direction.x,-direction.z);
         float turn=std::remainder(desired-u.yaw,float(2*M_PI)),step=float(dt*profile.turn_speed);
@@ -3383,7 +3439,7 @@ bool Combat::move_special(Crowd& crowd,Unit& u,double dt,Vec3& next){
         if(!u.air_phase){u.air_phase=1;u.special_time=13;u.sweep_marker=1;}
         if(!u.action_active)u.special_time=std::min(0.0,u.special_time);
         u.special_time-=30*dt;
-        auto moved=crowd.terrain.air_move(u.position,Vec3{0,float(u.special_time*dt),0},u.radius,2.5f*data_.finale_scale*data_.enemy_size,1.25f*data_.finale_scale*data_.enemy_size);
+        auto moved=crowd.terrain.air_move(u.position,Vec3{0,float(u.special_time*dt),0},u.radius,2.5f*data_.finale_scale*data_.enemy_size*u.body_scale,1.25f*data_.finale_scale*data_.enemy_size*u.body_scale);
         next=moved.position;if(moved.floor){u.air_phase=0;u.support_layer=crowd.terrain.choose_layer(next);}return true;
     }
     if(enabled_&&u.team==0&&u.kind==18&&u.action_active&&u.stun<=0&&!data_.finale_meta.empty()){
@@ -3412,8 +3468,8 @@ bool Combat::move_special(Crowd& crowd,Unit& u,double dt,Vec3& next){
             next=crowd.terrain.direct_move(u.position,Vec3{-std::sin(u.yaw),0,-std::cos(u.yaw)}*travel,u.radius,u.support_layer);return true;
         }
     }
-    if(enabled_&&u.team==0&&u.kind>=0&&u.kind<ENEMY_KIND_COUNT&&soldiers_[u.kind].active&&u.action_active&&u.stun<=0){
-        const auto& kit=soldiers_[u.kind].kit;
+    if(enabled_&&u.team==0&&u.kind>=0&&u.kind<ENEMY_KIND_COUNT&&enemy_profile(u).active&&u.action_active&&u.stun<=0){
+        const auto& kit=enemy_profile(u).kit;
         if(kit[16]>0&&u.phase_tick>=kit[5]&&u.phase_tick<kit[5]+7){
             next=crowd.terrain.direct_move(u.position,Vec3{-std::sin(u.yaw),0,-std::cos(u.yaw)}*float(kit[16]*dt),u.radius,u.support_layer);return true;
         }
@@ -3693,7 +3749,7 @@ void Combat::animation_step(Crowd& crowd,double delta){
         u.pose_time+=u.live_delta;
         if(u.live_delta>0)u.pose_velocity=u.velocity;
         u.flash_left=std::max(0.0,u.flash_left-delta);
-        double stride=u.team==0&&u.kind>=0&&u.kind<ENEMY_KIND_COUNT&&soldiers_[u.kind].active?soldiers_[u.kind].stride:2.4;
+        double stride=u.team==0&&u.kind>=0&&u.kind<ENEMY_KIND_COUNT&&enemy_profile(u).active?enemy_profile(u).stride:2.4;
         double speed=std::hypot(u.velocity.x,u.velocity.z);
         if(u.team==1&&u.kind>=0&&u.kind<int(allies_.size())&&allies_[u.kind].active&&!data_.walk_cadence.empty()){
             if(u.live_delta>0&&!u.air_phase&&u.action!=data_.actions[9]&&speed>.001){double sample=std::min(160.0,speed*4);int low=int(sample),high=std::min(160,low+1);const auto& c=allies_[u.kind].cadence;u.walk_phase+=(c[low]+(c[high]-c[low])*(sample-low))*u.live_delta*2*M_PI;}
@@ -3713,12 +3769,12 @@ void Combat::refresh_status(Unit& u) const{
     if(enabled_)u.status=(u.frozen>0?data_.status_bits[0]:0)|(u.slow_left>0?data_.status_bits[1]:0)|(u.stun>0?data_.status_bits[2]:0)|((u.invuln>0||(u.kind==8&&u.landing_attack))?data_.status_bits[3]:0)|(u.blocking?data_.status_bits[4]:0)|(u.buff_left>0?data_.status_bits[5]:0)|(u.shelter_mode==2?data_.status_bits[6]:0);
 }
 void Combat::pose_frame(Unit& u){
-    if(!enabled_||u.team!=0||u.kind<0||u.kind>=ENEMY_KIND_COUNT||!soldiers_[u.kind].active||data_.soldier_pose_meta.empty())return;
+    if(!enabled_||u.team!=0||u.kind<0||u.kind>=ENEMY_KIND_COUNT||!enemy_profile(u).active||data_.soldier_pose_meta.empty())return;
     if(pet_skin_count(u.kind))return; // The sprite shader resolves direction and pose from the packed clock.
-    if(u.frozen>0&&soldiers_[u.kind].poses[15]>0){const auto& meta=soldiers_[u.kind].poses;int frame=int(std::min(u.ice_time*30,double(meta[15]-1)));u.pose_row=data_.soldier_pose_rows[meta[14]+frame];return;}
+    if(u.frozen>0&&enemy_profile(u).poses[15]>0){const auto& meta=enemy_profile(u).poses;int frame=int(std::min(u.ice_time*30,double(meta[15]-1)));u.pose_row=data_.soldier_pose_rows[meta[14]+frame];return;}
     if(u.kind==18&&u.action>=300&&u.action<306&&u.action_active&&!data_.finale_meta.empty()){u.pose_row=int(finale_frame(u)[0]);return;}
     if(u.kind==17&&u.action==LUMINA_SPIN_ACTION&&u.action_active){u.pose_row=int(data_.dark_lumina_spin[std::clamp(int(u.phase_tick+1e-6),0,27)*3+(u.chain_count==1?0:1)]);return;}
-    const auto& meta=soldiers_[u.kind].poses;int clip=0;double tick=u.pose_time*30;bool loop=true;
+    const auto& meta=enemy_profile(u).poses;int clip=0;double tick=u.pose_time*30;bool loop=true;
     if(u.action==data_.actions[6]){clip=7;tick=(16.0/30-u.stun)*30;loop=false;}
     else if(u.action==ENEMY_CHARGE_WINDUP){clip=2;tick=u.phase_tick;loop=false;}
     else {

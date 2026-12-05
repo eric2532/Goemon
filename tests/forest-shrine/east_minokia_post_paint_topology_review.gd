@@ -12,7 +12,8 @@ func key(points:Array,step:float)->String:
  names.sort();return str(names)
 func run():
  var rows=[];var after="--after"in OS.get_cmdline_user_args();var checks=0;var failures=0
- for serial in [10424,10718,10719,10720,10721]:
+ # The lamp-only topology regression keeps its original immutable solids; current vanes have a separate square-base/ornament contract.
+ for serial in [10424]:
   var mesh:Mesh=load(DIR+str(serial)+("-lamp.res"if serial==10424 else"-post.res"));var arrays:Array=mesh.get_meta("prepared_arrays");var paint=vertices(arrays[-1]);var resolutions=[]
   for step in [.001,.01]:
    var faces={}
@@ -43,4 +44,5 @@ func run():
    for passed in [same,valid,inputs_current]:checks+=1;failures+=int(not passed)
    proof["original_solids_unchanged"]=same;proof["paint_is_complete_source_triangles"]=valid;proof["source_inputs_current"]=inputs_current
   rows.append(proof)
- var path="res://build/Other Files/Asset Toolkit/Waterfront Screenshot Defects 2026-12-03/post-paint-topology-"+("after"if after else"before")+".json";var f=FileAccess.open(path,FileAccess.WRITE);f.store_string(JSON.stringify({"checks":checks,"failures":failures,"scope":"CPU saved geometry topology diagnostic; undo5mm paint offset and match original solid triangles at1mm coordinate quantization. Coarser10mm bins are diagnostic only. After mode also verifies original solid arrays and source-input hashes. No scene or gameplay mutation.","assets":rows},"  "));print(JSON.stringify(rows));print("POST_PAINT_TOPOLOGY checks=",checks," failures=",failures);quit(1 if failures else 0)
+ var output="res://build/Other Files/Asset Toolkit/Waterfront Screenshot Defects 2026-12-03/Lamp Paint Triangles Current/";DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output))
+ var path=output+"post-paint-topology-"+("after"if after else"before")+".json";var f=FileAccess.open(path,FileAccess.WRITE);f.store_string(JSON.stringify({"checks":checks,"failures":failures,"scope":"Current10424lamp-only topology diagnostic; undo5mm paint offset and match original solid triangles at1mm coordinate quantization. Coarser10mm bins are diagnostic only. After mode verifies original lamp solids/source hashes; current vane shape preservation has its separate base/ornament contract. Historical five-prop reports remain untouched. No scene or gameplay mutation.","assets":rows},"  "));print(JSON.stringify(rows));print("POST_PAINT_TOPOLOGY checks=",checks," failures=",failures);quit(1 if failures else 0)

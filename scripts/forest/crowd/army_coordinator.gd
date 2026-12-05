@@ -124,7 +124,7 @@ func prepare_pet_navigation():
  var radii={.5:true} # Native right-click focus also checks reachability with the player's radius.
  for key in Pets.sanitized(game.settings.forest_pet_loadout):
   var body=preload("res://scripts/forest/crowd/pet_dimensions.gd").companion_body(Pets.skin(key))
-  radii[Vector2(body.size.x,body.size.z).length()*.5]=true
+  radii[Vector2(body.size.x,body.size.z).length()*.5*game.model.team_progression.pet_size(key)]=true
  var prepared:bool=native.prepare_routes(PackedFloat32Array(radii.keys()),1)
  assert(prepared,"Invalid companion routing preparation")
 func begin_integration(delta:float,overlap:bool=true)->bool:
@@ -211,13 +211,13 @@ func import_arrivals():
   if not pet_geometry.is_empty() and row.variant in [19,20,21]:radius*=pet_geometry[preload("res://scripts/forest/crowd/pet_dimensions.gd").offset(row.variant,int(row.get("skin",0)))+6]
   var handle:int=spawn(row.id,0,row.variant,row.pos,row.hp,radius)
   if handle==0:queue_enemy_arrival(row);continue # Retry a live capacity-limited arrival.
-  if row.has("body_scale"):
-   var scaled:bool=native.set_body_scale(handle,float(row.body_scale))
-   assert(scaled,"Invalid elite body scale")
   if row.has("skin") and row.variant in [Roles.GATEKEEPER_HOUND,Roles.SLIME,Roles.CAVE_BEAR]:
    var assigned:bool=native.set_pet_skin(handle,int(row.skin))
    assert(assigned,"Invalid Cross Gate enemy appearance")
    native.set_pose(handle,row.pos,row.facing)
+  if row.has("body_scale"):
+   var scaled:bool=native.set_body_scale(handle,float(row.body_scale))
+   assert(scaled,"Invalid enemy body scale")
   if row.has("survival_tune"):
    var tuned:bool=native.set_survival_balance(handle,row.survival_tune)
    assert(tuned,"Invalid Survival balance profile")
@@ -397,6 +397,11 @@ func apply_pet_growth(handle:int,key:String,heal:bool=false):
   progression.pet_attack_speed(key),progression.pet_defense(key),1.0+.05*progression.pet_rank(key,"speed")]),heal)
  assert(applied,"Invalid companion balance")
  var row=unit_state(handle)
+ var size_:float=progression.pet_size(key)
+ if not is_equal_approx(row.body_scale,size_):
+  applied=native.set_body_scale(handle,size_)
+  assert(applied,"Invalid companion size")
+  reaction_dirty=true;presentation_dirty=true
  var dodge=.01*progression.pet_rank(key,"dodge_chance");var counter=.01*progression.pet_rank(key,"counter_chance")
  if not is_equal_approx(row.dodge_chance,dodge) or not is_equal_approx(row.counter_chance,counter):
   applied=native.set_boss_reactions(handle,dodge,counter)
@@ -480,7 +485,7 @@ func import_guards(pending:Array[int],kind:int):
   var radii=PackedFloat32Array()
   for key_ in selected:
    var body=preload("res://scripts/forest/crowd/pet_dimensions.gd").companion_body(Pets.skin(key_))
-   radii.append(Vector2(body.size.x,body.size.z).length()*.5)
+   radii.append(Vector2(body.size.x,body.size.z).length()*.5*game.model.team_progression.pet_size(key_))
   arrival_extent=preload("res://scripts/forest/party_formation.gd").summon_extent(radii)
  var batch_size=pending.size() if kind==Roles.GATEKEEPER_HOUND and not beast_pet_orders.is_empty() else mini(3,pending.size())
  var ordinary_left=3
@@ -497,6 +502,8 @@ func import_guards(pending:Array[int],kind:int):
   if kind==Roles.GATEKEEPER_HOUND:
    var body=preload("res://scripts/forest/crowd/pet_dimensions.gd").companion_body(skin)
    radius=Vector2(body.size.x,body.size.z).length()*.5
+  var size_:float=game.model.team_progression.pet_size(Pets.key(skin)) if kind==Roles.GATEKEEPER_HOUND else 1.0
+  radius*=size_
   var pad=Vector3(radius+.15,1,radius+.15)
   var ring=(member_id%21)/7
   var angle=(member_id%7)*TAU/7+ring*.34+floori(member_id/21.0)*.21
@@ -521,7 +528,7 @@ func import_guards(pending:Array[int],kind:int):
    if not beast:
     var bounds=AABB(point-pad,pad*2)
     if not native.query_aabb(bounds,1).is_empty() or not native.query_aabb(bounds,0).is_empty():continue
-   var handle=spawn((HOUND_ID if kind==Roles.GATEKEEPER_HOUND else CAVE_BEAR_ID)-member_id,1,kind,point,hp,radius)
+   var handle=spawn((HOUND_ID if kind==Roles.GATEKEEPER_HOUND else CAVE_BEAR_ID)-member_id,1,kind,point,hp,radius/size_)
    if handle==0:return
    var assigned:bool=native.set_pet_skin(handle,skin)
    assert(assigned,"Invalid guard companion appearance")

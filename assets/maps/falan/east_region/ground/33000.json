@@ -1,5 +1,5 @@
 {
-  "bake_ms": 31273.237,
+  "bake_ms": 31091.401,
   "batches": 1144,
   "checks": 2,
   "failures": 0,
@@ -18,13 +18,13 @@
     "res://scripts/forest/forest_east_region_art.gd": "8be0eacba3a00dc7716d20a42b102a57a8e62b66f12361bc19b1326eec62a254",
     "res://scripts/forest/forest_original_map_art.gd": "d49283a6ff6a1e8acf980b3b840e3cdb01231969881a6150ea0b62ebade0d7e5",
     "res://scripts/forest/forest_original_map_solids.gd": "5296cf8144b8c3ac0085ee50f83fc184d739c9b5ba02dbb7f4fbec05bab5f0ef",
-    "res://scripts/forest/forest_original_maps.gd": "9d1a69b905a3f079965a67eb54ffe22f9eca7d7e1f9f1f4c4d7e8f37c16e5fd7",
+    "res://scripts/forest/forest_original_maps.gd": "68af10d6f1a7e02db9d9c06aacf4156f1cd644f0f305b9b2aa553a2a5c3397aa",
     "res://scripts/forest/forest_painterly_environment.gd": "a9c92c62700fc2aca863edddd183d7ca7f20a7cdcf26f1e640c69db917a91c1d",
     "res://scripts/forest/forest_painterly_surface.gdshader": "f577f4d15ebe31e1cbd7a020d24fad6adbcb4140a33bd2f54035768a03a87170",
     "res://scripts/geo.gd": "29de9eb0caa83ec2b8817fc807d4c5a49b795bea8ef76e9556de2d570eebf40f"
   },
   "plane0_floor_placements": 479709,
-  "scene_sha256": "d3b0c87af1cf3a2b2e3a40a18422b82e3d1d09c3a46c91a3fbd74d5cea85fa04",
+  "scene_sha256": "88a3b94ce86a82a46cb969fa1ade206d84619ae61ba395ddc357cbf529150c1f",
   "scope": "Every source ground chunk serialized and reloaded with identical vertex, normal, UV, transform, primitive and shader/texture-path fingerprints. Static and native collision remain with the existing runtime owner.",
   "source": 33000,
   "source_placements": 497815

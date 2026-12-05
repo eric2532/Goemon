@@ -32,6 +32,7 @@ const METEOR_CONTACT=[Rect2(1,13,148,120),Rect2(7,9,144,134),Rect2(14,0,121,140)
 const BODY_PIXELS={"fire":165.0,"ice":205.0,"wind":214.0}
 var kind="fire"
 var target:Ninja
+var primary_target_id=0
 var velocity=Vector3.ZERO
 var damage=0.0
 var flight_life=2.5
@@ -50,9 +51,21 @@ var tier_cues:Array=[]
 var start_delay=0.0
 var age=0.0
 var impact_age=-1.0
+var impact_offset=Vector3.ZERO
 var marker=0
 var ice_hit_count=3
 var wind_spread=Vector3.ZERO
+
+static func native_level_one_timings()->PackedFloat64Array:
+ Tiers.prepare()
+ var fire:Dictionary=Tiers.clip(Tiers.element("fire",0).targets[0])
+ var ice:Dictionary=Tiers.clip(Tiers.element("ice",0).targets[0])
+ var fire_tick=float(fire.duration)/1000.0/float(fire.frames)
+ var ice_tick=float(ice.duration)/1000.0/float(ice.frames)
+ return PackedFloat64Array([fire.duration/1000.0,fire.hit_frames[0]*fire_tick,0,0,0,0,
+  ice.duration/1000.0+19.0/60.0,5*ice_tick,7*ice_tick,10*ice_tick,0,0,
+  4*WIND_INTERVAL,0,WIND_INTERVAL,2*WIND_INTERVAL,3*WIND_INTERVAL,2.5,
+  METEOR_FALL+METEOR_SECOND+7.0/30.0,METEOR_FALL,METEOR_FALL+METEOR_SECOND,0,0,0])
 
 func _ready():
  Tiers.prepare()
@@ -158,9 +171,9 @@ func set_ice_anchor(frame:int):
 
 func set_wind_anchor():
  var spread=wind_spread*smoothstep(0.0,.12,age)
- if is_instance_valid(target) and not target.dead:
+ if impact_age>=0.0:spread=Vector3.ZERO
+ elif is_instance_valid(target) and not target.dead:
   spread*=smoothstep(0.0,4.0,global_position.distance_to(target.global_position))
- elif impact_age>=0.0:spread=Vector3.ZERO
  # Only the artwork fans out; contacts keep the original homing path.
  sprite.position=spread
  sprite.position.y=game.world.surface_height_at(global_position+spread)-global_position.y+.04
@@ -170,6 +183,8 @@ func set_wind_anchor():
 func _physics_process(delta:float):
  if not is_instance_valid(hero) or not game.playing:retire();return
  if game.paused or game.transitioning:return
+ if is_instance_valid(target) and not target.dead and (kind!="wind" or impact_age>=0.0):
+  global_position=target.global_position+(impact_offset if kind=="wind" else Vector3.ZERO)
  if start_delay>0.0:
   var waiting=minf(delta,start_delay)
   start_delay-=waiting
@@ -213,7 +228,7 @@ func _physics_process(delta:float):
   else:next_frame=floori(fposmod(age*fps,frames)*visual_frames/frames)
  if sprite.frame!=next_frame:
   sprite.frame=next_frame
-  if not fire:set_ice_anchor(next_frame)
+ if not fire:set_ice_anchor(next_frame)
  if frame>=total_frames:sprite.modulate.a=.5
 
 func step_meteor():
@@ -264,7 +279,7 @@ func step_wind(delta:float):
  if tracking:
   var hit=AttackChain.segment_contact(target,from,end,.48*skill_factor("hit_area"))
   if not hit.is_empty() and (ignore_cover or AttackChain.clear_line(self,from,hit.point)):
-   global_position=hit.point;target=null;impact_age=0.0
+   global_position=hit.point;impact_offset=hit.point-target.global_position;impact_age=0.0
    set_sheet(echo_sprite,BURSTS[burst_index],7,1,effect_height/131.0)
    echo_sprite.position=Vector3.ZERO;echo_sprite.show()
    sound("cg_wind_hit")
@@ -278,15 +293,21 @@ func step_wind(delta:float):
 
 func pulse(center:Vector3,radius:float,struck:Dictionary):
  radius*=skill_factor("hit_area")
+ var splash=float(attack_ticket.get("skill_rules",{}).get("splash_radius",0.0))*skill_factor("hit_area")
  var half_height=effect_height*tier_ratio*.5*skill_factor("hit_area")
- var reach=sqrt(radius*radius+half_height*half_height)
+ var query_radius=maxf(radius,splash)
+ var reach=sqrt(query_radius*query_radius+half_height*half_height)
+ var selected:Dictionary=attack_ticket.get("element_target_ids",{})
+ var limited=attack_ticket.has("skill_rules") or attack_ticket.has("element_target_ids")
  for enemy in AttackChain.enemy_candidates(game,center,reach):
   if not is_instance_valid(enemy) or enemy.dead or struck.has(enemy.get_instance_id()):continue
-  if attack_ticket.has("element_target_ids") and not attack_ticket.element_target_ids.has(enemy.get_instance_id()):continue
+  var primary=enemy.get_instance_id()==primary_target_id if primary_target_id!=0 else selected.has(enemy.get_instance_id())
+  if limited and not primary and splash<=0.0:continue
   if game.has_method("forest_enemy_visible") and not game.forest_enemy_visible(enemy):continue
   var point=AttackChain.aim_point(enemy,center)
   var offset=point-center
-  if absf(offset.y)>half_height or Vector2(offset.x,offset.z).length_squared()>radius*radius:continue
+  var hit_radius=radius if primary or not attack_ticket.has("skill_rules") else splash
+  if absf(offset.y)>half_height or Vector2(offset.x,offset.z).length_squared()>hit_radius*hit_radius:continue
   if not ignore_cover and not AttackChain.clear_line(self,center,point):continue
   struck[enemy.get_instance_id()]=true
   var direction=velocity.normalized() if kind=="wind" else Vector3(offset.x,0,offset.z).normalized()

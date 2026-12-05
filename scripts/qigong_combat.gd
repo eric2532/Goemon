@@ -30,7 +30,7 @@ const SPEED=30.0
 const DAMAGE=750.0
 const CHARGE=preload("res://scripts/spells/skill_effects.gd").CAST_DURATION
 const FOLLOW_THROUGH=.12
-const ELEMENT_CHARGE=CHARGE
+const ELEMENT_CHARGE=CHARGE/1.5
 const COOLDOWN=5.0
 const EFFECT_SIZE=1.1
 const BASE_DIAMETER=preload("res://scripts/spells/skill_balance.gd").BASE_DIAMETER
@@ -282,14 +282,14 @@ func focused_target(origin:Vector3,reach:float,terrain_exclude:Array[RID]=[])->N
 func nearest_targets(origin:Vector3,terrain_exclude:Array[RID],limit:int=SHOTS,preferred:Ninja=null)->Array[Ninja]:
  var reach=float(ticket.get("pet_cast_reach",RANGE*range_multiplier()))
  var focus=focused_target(origin,reach,terrain_exclude) if preferred==null else null
- if focus!=null:return [focus]
+ if focus!=null and (kind.is_empty() or limit==1):return [focus]
  var candidates=[]
  for enemy in AttackChain.enemy_candidates(game,origin if preferred==null else hero.global_position,reach):
   if not is_instance_valid(enemy) or enemy.dead:continue
   var distance=hero.global_position.distance_squared_to(enemy.global_position)
   if distance>reach*reach:continue
   if preferred==null and game.has_method("forest_enemy_visible") and not game.forest_enemy_visible(enemy):continue
-  if enemy==preferred:distance=-1.0
+  if enemy==preferred or enemy==focus:distance=-1.0
   candidates.append([distance,enemy.get_instance_id(),enemy])
  candidates.sort_custom(func(a,b):return a[1]<b[1] if a[0]==b[0] else a[0]<b[0])
  var targets:Array[Ninja]=[]
@@ -482,12 +482,13 @@ func release_element(origin:Vector3,targets:Array[Ninja],height:float,flight_lif
    if i>=base_count and target!=null and ticket.has("magic_result"):ticket.magic_result.pending+=1
    pool.launch(hero,Element,projectile_profile(),{"kind":kind,"position":origin,"velocity":direction*SPEED,"target":target,
     "flight_life":flight_life if target!=null else Shot.LIFE,"ignore_cover":ignore_cover,"start_delay":delays[i] if i<base_count else .015*(i-base_count+1),"wind_spread":spread,
+    "primary_target_id":target.get_instance_id() if target!=null else 0,
     "effect_height":height,"effect_tier":tier,"cast_hits":[{}, {}, {}, {}] if i>=base_count else ticket.get("element_hits",[{}, {}, {}, {}]),"burst_index":i%Element.BURSTS.size(),"damage":damage,"attack_ticket":ticket if target!=null else stray_ticket})
   return
  if kind=="meteor" and not targets.is_empty():sound("cg_meteor_fall")
  var cast_hits=ticket.get("element_hits",[{},{},{}])
  for i in targets.size():
-  pool.launch(hero,Element,projectile_profile(),{"kind":kind,"position":targets[i].global_position,"sound_lead":i==0,
+  pool.launch(hero,Element,projectile_profile(),{"kind":kind,"position":targets[i].global_position,"target":targets[i],"primary_target_id":targets[i].get_instance_id(),"sound_lead":i==0,
    "ignore_cover":ignore_cover,"effect_height":height,"effect_tier":tier,"cast_hits":cast_hits,"start_delay":delays[i],
    "ice_hit_count":int(ticket.get("accessory_ice_hits",3)),"burst_index":i%Element.BURSTS.size(),"damage":damage,"attack_ticket":ticket})
 

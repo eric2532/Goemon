@@ -251,20 +251,24 @@ func _input(event):
 func _unhandled_input(event):
 	if ai_controlled:return
 	if not game.playing or game.paused or game.transitioning or hp<=0: return
+	if event.is_action_pressed("auto_attack_toggle") and not event.is_echo():
+		if game.camera_combat() and not is_master_chief():set_auto_attack(not auto_attack_enabled)
+		get_viewport().set_input_as_handled();return
 	if combined_power_busy():
 		if event.is_action_pressed("light_attack") and not event.is_echo():active_ability.queue_combined_primary()
+		elif spell_loadout.number_event(event) or spell_loadout.input(event):pass
 		get_viewport().set_input_as_handled();return
 	if event.is_action_pressed("heavy_attack") and RogueRoster.is_crossgate_fighter(character_id) and game.has_method("issue_hound_order") and game.model.phase=="wave":
 		game.issue_hound_order(game.army_runtime.HoundOrder.ATTACK)
 		get_viewport().set_input_as_handled();return
-	if combat_hold_left>0 or timed_dodge.rescue_left>0:
-		if RogueRoster.is_crossgate_fighter(character_id) and event.is_action_pressed("light_attack") and not event.is_echo() and active_ability.uses_primary_targeting():
-			active_ability.primary_held=true;active_ability.primary_hold_retry=0.0
-		return
+	# Record the button before recovery or a spell consumes this press.
+	if RogueRoster.is_crossgate_fighter(character_id) and event.is_action_pressed("light_attack") and not event.is_echo() and active_ability.uses_primary_targeting() and game.model.phase=="wave" and not defend_held and not game.siege_building():
+		active_ability.primary_held=true;active_ability.primary_hold_retry=0.0
+	if combat_hold_left>0 or timed_dodge.rescue_left>0:return
 	clear_character_cooldowns()
 	if event.is_action("timed_dodge",true):
 		if event.is_action_pressed("timed_dodge",false,true) and not event.is_echo():
-			if timed_dodge.press() and RogueRoster.is_crossgate_fighter(character_id):active_ability.clear_primary_hold()
+			timed_dodge.press()
 		get_viewport().set_input_as_handled();return
 	if RogueRoster.is_crossgate_fighter(character_id):
 		if event.is_action("dodge"):
@@ -274,7 +278,6 @@ func _unhandled_input(event):
 				defend_held=true
 				active_ability.clear_primary_hold()
 				active_ability.state.erase("next_primary_target")
-				active_ability.state.erase("next_area_skill")
 			get_viewport().set_input_as_handled();return
 		if defend_held and not (event.is_action("jump") or event.is_action("character_toggle")):
 			if spell_loadout.number_event(event):get_viewport().set_input_as_handled()
@@ -282,9 +285,6 @@ func _unhandled_input(event):
 	if shin_cast_planted() and event.is_action_pressed("jump"):
 		get_viewport().set_input_as_handled();return
 	if RogueRoster.is_crossgate_fighter(character_id) and active_ability.assassinating():return
-	if event.is_action_pressed("auto_attack_toggle") and not event.is_echo():
-		if game.camera_combat() and not is_master_chief():set_auto_attack(not auto_attack_enabled)
-		get_viewport().set_input_as_handled();return
 	if game.siege_building() and (event.is_action_pressed("light_attack") or event.is_action_pressed("heavy_attack") or event.is_action_pressed("weapon_pipe") or event.is_action_pressed("weapon_coin") or event.is_action_pressed("weapon_chain") or event.is_action_pressed("surge") or event.is_action_pressed("sky_strike")):return
 	if jump_style.active() and event.is_action("jump"):
 		if event.is_action_pressed("jump") and not event.is_echo():jump_buffer=.15
@@ -1591,14 +1591,12 @@ func auto_attack_running()->bool:
 	if is_master_chief():return false
 	if ai_controlled:return auto_attack_enabled and is_instance_valid(ai_target) and not ai_target.dead and hp>0 and game.model.phase=="wave"
 	if not auto_attack_enabled or not game.camera_combat() or not game.playing or game.paused or game.transitioning or hp<=0:return false
+	if RogueRoster.is_crossgate_fighter(character_id) and game.has_method("issue_hound_order") and game.army_runtime.hound_order==game.army_runtime.HoundOrder.COMBINED and combined_move_requested():return false
 	if game.siege_building() or Input.is_action_pressed("weapon_chain"):return false
 	if Input.is_action_pressed("heavy_attack") and not (RogueRoster.is_crossgate_fighter(character_id) and game.has_method("issue_hound_order")):return false
 	if dodge_time>0 or impact_pause>0 or forward_dash.active or sky_strike.active:return false
 	if active_ability!=null and active_ability.blocks_movement():return false
-	if RogueRoster.is_crossgate_fighter(character_id) and active_ability.uses_primary_targeting():return active_ability.locked_primary_enemy()!=null
-	if RogueRoster.is_crossgate_fighter(character_id) and model.current_weapon() not in ["bow","kunai","boomerang"] and accessory_bonuses.get("primary","")!="fire":
-		var target=auto_aim_target()
-		return target!=null and game.aimed_enemy_in_melee_range({"collider":target,"position":AttackChain.aim_point(target)})
+	if RogueRoster.is_crossgate_fighter(character_id):return auto_aim_target()!=null
 	return true
 
 func auto_aim_origin()->Vector3:
@@ -1608,8 +1606,13 @@ func auto_aim_origin()->Vector3:
 func auto_aim_target(muzzle: Vector3=Vector3.INF)->Ninja:
 	if ai_controlled:return ai_target if is_instance_valid(ai_target) and not ai_target.dead else null
 	if not auto_attack_enabled or not game.camera_combat() or not game.playing or game.paused or game.transitioning or hp<=0:return null
-	if RogueRoster.is_crossgate_fighter(character_id) and active_ability.uses_primary_targeting():return active_ability.locked_primary_enemy()
 	var lost=auto_lock_had_target and (not is_instance_valid(auto_lock_target) or auto_lock_target.dead or not game.camera_rig.camera.is_position_in_frustum(AttackChain.aim_point(auto_lock_target)) or (game.has_method("forest_enemy_visible") and not game.forest_enemy_visible(auto_lock_target)))
+	if RogueRoster.is_crossgate_fighter(character_id) and game.has_method("enemy_near_crosshair"):
+		if auto_lock_refresh<=0 or lost:
+			auto_lock_target=game.enemy_near_crosshair(active_ability.PRIMARY_SELECTION_DISTANCE,game.CHASE_CLICK_PADDING,false,active_ability.PRIMARY_CLICK_SCREEN_MARGIN)
+			if not active_ability.primary_target_offset(auto_lock_target).is_finite():auto_lock_target=null
+			auto_lock_refresh=.1;auto_lock_had_target=is_instance_valid(auto_lock_target)
+		return auto_lock_target
 	if auto_lock_refresh<=0 or lost:
 		auto_lock_target=AttackChain.screen_target(self,auto_aim_origin(),120.0,true)
 		auto_lock_refresh=.15
@@ -1623,19 +1626,20 @@ func auto_aim_target(muzzle: Vector3=Vector3.INF)->Ninja:
 	return auto_lock_target
 
 func set_auto_attack(enabled: bool):
+	reset_auto_attack()
 	auto_attack_enabled=enabled
-	auto_attack_clock=0
-	auto_lock_target=null;auto_lock_refresh=0;auto_lock_had_target=false
 	if enabled:auto_aim_target()
 	if not enabled and character_id==2 and is_instance_valid(musashi) and not Input.is_action_pressed("light_attack"):
 		musashi.release_primary()
-	var manual_lock=RogueRoster.is_crossgate_fighter(character_id) and active_ability.uses_primary_targeting()
-	game.toast(("AUTO ATTACK ON · Tab to select an enemy" if manual_lock else "AUTO LOCK ON · Closest visible enemy · J to stop") if enabled else "AUTO ATTACK OFF · J to enable")
+	game.toast(("AUTO ATTACK ON · Aim at an enemy · ` to stop" if RogueRoster.is_crossgate_fighter(character_id) else "AUTO LOCK ON · Closest visible enemy · ` to stop") if enabled else "AUTO ATTACK OFF · ` to enable")
 
 func reset_auto_attack():
 	auto_lock_target=null;auto_lock_refresh=0;auto_lock_had_target=false
 	auto_attack_enabled=false
 	auto_attack_clock=0
+	if RogueRoster.is_crossgate_fighter(character_id) and is_instance_valid(active_ability) and not active_ability.primary_held:
+		active_ability.primary_hold_target=null
+		if not active_ability.state.has("approach_skill"):active_ability.stop_primary_approach()
 
 func combat_attack_direction()->Vector3:
 	if ai_controlled:
@@ -1686,7 +1690,9 @@ func interrupt_attack_for_movement(preserve_motion: bool=false):
 	guard_reply_left=0.0
 	if spell_loadout!=null:spell_loadout.interrupt()
 	if weapon_controls!=null:weapon_controls.cancel()
-	if RogueRoster.is_crossgate_fighter(character_id):active_ability.stop_primary_approach()
+	if RogueRoster.is_crossgate_fighter(character_id):
+		if combined_power_busy():game.army_runtime.finish_combined_power(true)
+		active_ability.stop_primary_approach()
 	# A normal running jump retains its momentum. Cancels strip attack impulses.
 	if character_id==19 and active_ability.mode=="jump":active_ability.cancel()
 	if not has_offensive_action():return
@@ -1720,7 +1726,7 @@ func apply_cursed_affliction(index:int,seconds:float,source_id:int):
 	cursed_afflictions[index]=maxf(cursed_afflictions[index],seconds);cursed_status_active=true;cursed_status_source=source_id
 	if index==4:confusion_left=maxf(confusion_left,seconds)
 	if index in [1,2,5]:
-		cancel_charge();spell_loadout.interrupt()
+		cancel_charge(RogueRoster.is_crossgate_fighter(character_id));spell_loadout.interrupt()
 	if index in [1,2]:combat_hold_source=-3;combat_hold_left=maxf(combat_hold_left,seconds)
 
 func tick_cursed_afflictions(delta:float):

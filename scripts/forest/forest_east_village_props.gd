@@ -389,6 +389,18 @@ static func batch(root:Node3D,groups:Dictionary):
  var ready={}
  for serial in groups:
   if flowering_tree(serial):build_flowering_trees(root,serial,groups[serial])
+  elif serial in [11075,11076]:
+   ready[serial]=load("res://scripts/forest/forest_east_minokia_arch_gates.gd").mesh(serial,data().graphics[str(serial)])
+  elif serial==11079:
+   ready[serial]=load("res://scripts/forest/forest_east_minokia_timber.gd").mesh(serial,data().graphics[str(serial)])
+  elif serial==11080:
+   ready[serial]=load("res://scripts/forest/forest_east_gate_11080.gd").mesh(data().graphics[str(serial)])
+  elif serial==11082:
+   ready[serial]=load("res://scripts/forest/forest_east_minokia_stable.gd").mesh(load("res://scripts/forest/forest_original_map_art.gd").data().graphics[str(serial)])
+  elif serial in [11143,11145,11146]:
+   var g:Dictionary=data().graphics[str(serial)];var native:Dictionary=load("res://scripts/forest/forest_original_map_art.gd").data().graphics[str(serial)]
+   assert(g.rgba_sha256==native.rgba_sha256 and Vector2(g.origin[0],g.origin[1])==Vector2(native.origin[0],native.origin[1])and Vector2(g.footprint[0],g.footprint[1])==Vector2(native.footprint[0],native.footprint[1]),"Original village stockade source/frame")
+   ready[serial]=load("res://scripts/forest/forest_east_ghana_stockade.gd").mesh(native,serial)
   else:ready[serial]=mesh(serial)
  var flat={}
  for serial in groups:

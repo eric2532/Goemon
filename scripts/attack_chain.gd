@@ -58,6 +58,11 @@ func bonus_ticket(source: Dictionary)->Dictionary:
 	return ticket
 
 func confirm(ticket: Dictionary):
+	var stop=SkillBalance.impact_stop(ticket)
+	var source=hero_owner.get_ref() if stop>0 and hero_owner!=null else null
+	if is_instance_valid(source) and not source.ai_controlled:
+		# impact_pause counts attack time, so compensate to keep a real-time beat.
+		source.impact_pause=maxf(source.impact_pause,stop*source.attack_speed_multiplier())
 	if not enabled() or not ticket.get("chain_enabled",true):return
 	if ticket.is_empty() or ticket.get("generation",-1)!=generation:return
 	if ticket.has("primary_combo_credit"):

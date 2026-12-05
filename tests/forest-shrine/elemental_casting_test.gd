@@ -35,7 +35,7 @@ func run():
    for id in ELEMENTS:
     var spell=p.spell_loadout._instance(id);var skill=spell.controller
     for level_ in [1,10,19,30]:
-     Skills.set_level(p,id,level_);p.spell_loadout.cancel();skill.clear_cooldowns();skill.start_cast();p.spell_loadout.current=spell
+     Skills.set_level(p,id,level_);p.spell_loadout.cancel();skill.clear_cooldowns();p.mana=p.max_mana;skill.start_cast();p.spell_loadout.current=spell
      check(skill.charge_fx.global_position.is_equal_approx(p.global_position),"Element starts at the caster's feet")
      var pattern=p.model.normal_attack_pattern()
      check(skill.native_pattern.contacts==pattern.contacts,"Casting presentation preserves consecutive elemental contacts")

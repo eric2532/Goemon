@@ -31,7 +31,7 @@ func legendary_rewards():
 	m.gold=0;m.starting_food=0
 	legendary_offer();await create_timer(.3).timeout
 	var picker=game.team_upgrade_picker
-	for button in picker.buttons:
+	for button in picker.cards:
 		check(button.find_child("Rarity",true,false).text=="LEGENDARY","Legendary uses a distinct badge without misleading 5× bonus text")
 		check(button.get_node("Shine").offset_left<0 and button.get_node("Shine").material.get_shader_parameter("rarity")==4.0,"Legendary has a larger rainbow halo")
 		for label_ in ["Rarity","Title","Description","Rank"]:
@@ -140,14 +140,14 @@ func run():
 	await create_timer(.3).timeout
 	var picker=game.team_upgrade_picker
 	print("TEAM_CARD_LAYOUT viewport=",root.size," overlay=",picker.size," panel=",picker.panel.size," position=",picker.panel.position)
-	for button in picker.buttons:
+	for button in picker.cards:
 		check(picker.get_global_rect().encloses(button.get_global_rect()),"Each entire card fits inside the viewport")
 		check(button.find_child("Icon",true,false).texture!=null,"Each category has a prepared icon")
 		for label_ in ["Category","Rarity","Title","Description","Rank"]:
 			check(button.get_global_rect().encloses(button.find_child(label_,true,false).get_global_rect()),"Card text fits: "+label_)
 		check(button.get_node("Shine").visible,"Rare cards have a visible shine")
-	check(picker.buttons[0].find_child("Description",true,false).text.contains("60%") and picker.buttons[1].find_child("Description",true,false).text.contains("60%") and picker.buttons[2].find_child("Description",true,false).text.contains("120%"),"Silver, gold and diamond descriptions show stronger multiplied bonuses")
-	check(picker.buttons[2].find_child("Rank",true,false).text=="RANK 0 → 4\nTEAM TOTAL ×1.00 → ×2.20","Rank and total preview include the diamond bonus")
+	check(picker.cards[0].find_child("Description",true,false).text.contains("60%") and picker.cards[1].find_child("Description",true,false).text.contains("60%") and picker.cards[2].find_child("Description",true,false).text.contains("120%"),"Silver, gold and diamond descriptions show stronger multiplied bonuses")
+	check(picker.cards[2].find_child("Rank",true,false).text=="RANK 0 → 4\nTEAM TOTAL ×1.00 → ×2.20","Rank and total preview include the diamond bonus")
 	check(picker.heading.get_global_rect().position.y>=0,"Level heading fits inside the viewport")
 	await capture("02-three-team-cards")
 	var shine_frames=[];var last_frame=Time.get_ticks_usec()
@@ -156,13 +156,13 @@ func run():
 		var now=Time.get_ticks_usec();shine_frames.append((now-last_frame)/1000.0);last_frame=now
 	shine_frames.sort()
 	if DisplayServer.get_name()!="headless":
-		var before_shine=root.get_texture().get_image().get_region(Rect2i(picker.buttons[1].get_global_rect())).get_data()
+		var before_shine=root.get_texture().get_image().get_region(Rect2i(picker.cards[1].get_global_rect())).get_data()
 		await create_timer(.6).timeout;await RenderingServer.frame_post_draw
-		var after_shine=root.get_texture().get_image().get_region(Rect2i(picker.buttons[1].get_global_rect())).get_data()
+		var after_shine=root.get_texture().get_image().get_region(Rect2i(picker.cards[1].get_global_rect())).get_data()
 		check(before_shine!=after_shine and paused,"Shiny effects animate while combat is paused")
 		await capture("02-rarity-shimmer")
 		root.size=Vector2i(960,640);await frames(8)
-		for button in picker.buttons:check(picker.get_global_rect().encloses(button.get_global_rect()),"Cards fit a smaller window")
+		for button in picker.cards:check(picker.get_global_rect().encloses(button.get_global_rect()),"Cards fit a smaller window")
 		await capture("02-cards-small-window")
 		root.size=Vector2i(1280,800);await frames(8)
 	var key=InputEventKey.new();key.physical_keycode=KEY_3;key.pressed=true;game._input(key)
@@ -173,7 +173,7 @@ func run():
 	p.award_kills(80);game._process(0)
 	check(p.pending()==2,"Two earned levels queue two choices")
 	p.offer_rarities.fill(0);game.team_upgrade_picker.refresh()
-	check(game.team_upgrade_picker.buttons.all(func(button):return not button.get_node("Shine").visible),"Normal cards have no leftover rare shine")
+	check(game.team_upgrade_picker.cards.all(func(button):return not button.get_node("Shine").visible),"Normal cards have no leftover rare shine")
 	await capture("02-normal-team-cards")
 	choose("character_speed");check(game.paused and is_instance_valid(game.team_upgrade_picker),"First queued choice keeps the world paused")
 	choose("pet_speed",3)

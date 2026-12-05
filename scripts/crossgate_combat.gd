@@ -18,7 +18,6 @@ const PRIMARY_CLOSE_SELECTION_DISTANCE=4.0
 const PRIMARY_COMBO_WINDOW=5.0
 const PRIMARY_COMBO_SPEED_PER_HIT=.1
 const GUARD_REPLY_SPEED=1.5
-const SKILL_LINK_SPEED=1.5
 const GUARD_BREAK=preload("res://scripts/spells/spell_catalog.gd").GUARD_BREAK
 const GUARD_BREAK_CHARGE=ShineTiers.CAST_DURATION
 const SHIN_POLEARM_REACH=6.6
@@ -166,7 +165,7 @@ func bow_target(randomize:bool=false)->Ninja:
 
 func start_random_shot(basic:bool=false):
  if hero.model.current_weapon()!="bow":return
- if cast_model().fighter.strike!="bow" or hero.hp<=0 or hero.dodge_time>0 or not hero.is_on_floor() or (is_attacking() and not primary_hit_can_link_skill()) or (not basic and random_shot_cooldown>0):return
+ if cast_model().fighter.strike!="bow" or hero.hp<=0 or hero.dodge_time>0 or not hero.is_on_floor() or (is_attacking() and not primary_can_yield_to_skill()) or (not basic and random_shot_cooldown>0):return
  if bow_target()==null:return
  if not basic:
   if not hero.spend_skill_mana(Skills.Catalog.RANDOM_SHOT):return
@@ -202,8 +201,9 @@ func shadow_mirror_cooldown()->float:
 
 func start_shadow_mirrors():
  if hero.model.current_weapon()!="bow":return
- if mirrors==null or hero.hp<=0 or hero.dodge_time>0 or not hero.is_on_floor() or is_attacking() or shadow_mirror_cooldown()>0:return
+ if mirrors==null or hero.hp<=0 or hero.dodge_time>0 or not hero.is_on_floor() or (is_attacking() and not primary_can_yield_to_skill()) or shadow_mirror_cooldown()>0:return
  if not hero.spend_skill_mana(Skills.Catalog.BARRAGE_SHADOWS):return
+ hero.interrupt_attack_for_movement()
  if mirrors.cast():
   var baseline=0.0 if hero.accessory_bonuses.get("barrage_shadows_max",0)>0 else preload("res://scripts/warcraft_kit.gd").MIRROR_COOLDOWN
   mirror_cooldown=hero.lab_skill(Skills.Catalog.BARRAGE_SHADOWS,"cooldown",baseline)
@@ -278,6 +278,10 @@ func clear_primary_hold():
 
 func held_primary_enemy()->Ninja:
  if not uses_primary_targeting() or game.model.phase!="wave":return null
+ if hero.auto_attack_enabled and not primary_held:
+  var pointed:Ninja=hero.auto_aim_target()
+  primary_hold_target=weakref(pointed) if pointed!=null else null
+  return pointed
  if not primary_held and primary_hold_target==null:return null
  var enemy:Ninja=primary_hold_target.get_ref() as Ninja if primary_hold_target!=null else null
  var offset=primary_target_offset(enemy)
@@ -388,7 +392,7 @@ func close_primary_target(nearest:bool=false)->Ninja:
 
 func start_targeted_primary(allow_approach:bool,manual:bool=true,held:WeakRef=null)->Ninja:
  if hero.hp<=0 or mode in ["dead","hurt"] or game.model.phase!="wave" or hero.timed_dodge.reacting or hero.dodge_time>0 or hero.defend_held:return null
- if state.has("approach_skill") or state.has("next_area_skill"):return null
+ if state.has("approach_skill"):return null
  var finishing=is_attacking() and mode!="primary_approach"
  if finishing and (not manual or not normal_swing()):return null
  if cast_model().fighter.strike=="bow" and bow_primary_cooldown>0:return null
@@ -423,7 +427,8 @@ func start_guard_break():
  if hero.spell_loadout.added_cooldown_left(GUARD_BREAK)>0.0:return
  if state.has("approach_skill"):return
  if is_attacking() and mode!="primary_approach":
-  if not normal_swing() or ticket.get("guard_reply",false):return
+  if not primary_can_yield_to_skill():return
+ if not hero.can_pay_skill(GUARD_BREAK,true):return
  var selection=primary_click_target()
  if selection.is_empty():
   charge_guard_break(null,hero.combat_attack_direction(),0.0)
@@ -435,7 +440,6 @@ func start_guard_break():
 func charge_guard_break(enemy:Ninja,toward:Vector3,rush_left:float):
  if not hero.spend_skill_mana(GUARD_BREAK):return
  hero.spell_loadout.start_added_cooldown(GUARD_BREAK)
- clear_primary_hold()
  hero.facing=toward
  cast_model().rotation.y=atan2(-toward.x,-toward.z)
  start_charge(GUARD_BREAK)
@@ -460,7 +464,6 @@ func start_selected_primary(direction:Vector3,enemy:Ninja,rush_left:float=PRIMAR
  if reply:apply_guard_reply()
  if guard_break:
   ticket.guard_break_target=weakref(enemy) if is_instance_valid(enemy) else null
-  clear_primary_hold()
  if cycle_motion:cast_model().advance_weapon_combo()
  if is_instance_valid(enemy):track_selected_primary(enemy,rush_left)
  begin_combined_power(enemy)
@@ -518,10 +521,8 @@ func begin_primary_approach(enemy:Ninja,direction:Vector3):
  state.approach_rushing=false
 
 func begin_skill_approach(enemy:Ninja,direction:Vector3,skill:String):
- # Replace the normal attack intent before moving so a held click cannot fire on arrival.
  hero.interrupt_attack_for_movement()
  begin_primary_approach(enemy,direction)
- clear_primary_hold()
  state.approach_skill=skill
 
 func stop_primary_approach(complete_guard_break:bool=false):
@@ -597,7 +598,8 @@ func move_toward_primary_target(offset:Vector3,direction:Vector3,delta:float)->b
  return true
 
 func controls_primary_facing()->bool:
- return mode=="primary_approach" or (mode=="attack" and state.has("primary_target") and not state.get("primary_committed",false))
+ var followup=cut_index<cut_times.size() and not primary_is_ranged() and not hero.ai_controlled and spell_owner==null and ticket.get("skill_id","")=="" and not ticket.get("guard_reply",false) and not ticket.has("guard_break_target")
+ return mode=="primary_approach" or (mode=="attack" and state.has("primary_target") and (not state.get("primary_committed",false) or followup))
 
 func track_primary_windup(delta:float)->bool:
  if hero.combined_power_busy():
@@ -607,14 +609,14 @@ func track_primary_windup(delta:float)->bool:
  var offset=primary_target_offset(enemy)
  var guard_break=ticket.has("guard_break_target")
  if not offset.is_finite() or offset.length()>PRIMARY_SELECTION_DISTANCE:
-  if guard_break:
+  if guard_break or state.get("primary_committed",false):
    state.erase("approach_velocity")
    return true
   cancel(true)
   return false
  var direction=offset.normalized() if not offset.is_zero_approx() else hero.facing
  var in_range=primary_in_range(enemy,direction)
- if not guard_break and not in_range:
+ if not guard_break and not in_range and not state.get("primary_committed",false):
   var path_enemy=prioritize_primary_path(enemy,offset,delta)
   if path_enemy!=enemy:
    enemy=path_enemy;offset=primary_target_offset(enemy)
@@ -623,6 +625,9 @@ func track_primary_windup(delta:float)->bool:
  hero.facing=direction
  cast_model().rotation.y=atan2(-direction.x,-direction.z)
  if guard_break or in_range:
+  state.erase("approach_velocity")
+  return true
+ if state.get("primary_committed",false) and (primary_manual_move() or not can_approach_primary()):
   state.erase("approach_velocity")
   return true
  # Hold the current swing until its target is back within actual contact reach.
@@ -634,6 +639,7 @@ func summon_cave_bears():
  if hero.character_id!=hero.RogueRoster.BOG_ID or hero.hp<=0 or not game.has_method("forest_enemy_visible") or not is_instance_valid(game.army_runtime) or game.army_runtime.blocked():return
  if hero.spell_loadout.added_cooldown_left(Skills.Catalog.BEARS)>0.0:return
  if not hero.spend_skill_mana(Skills.Catalog.BEARS):return
+ hero.interrupt_attack_for_movement()
  game.army_runtime.queue_cave_bears()
  hero.spell_loadout.start_added_cooldown(Skills.Catalog.BEARS)
 
@@ -641,6 +647,7 @@ func toggle_kagerou():
  if not kagerou_enabled:
   if hero.spell_loadout.added_cooldown_left(Skills.Catalog.KAGEROU)>0.0 or not hero.spend_skill_mana(Skills.Catalog.KAGEROU):return
   hero.spell_loadout.start_added_cooldown(Skills.Catalog.KAGEROU)
+ hero.interrupt_attack_for_movement()
  hero.attack_chain.kazi_combo_streak=0
  kagerou_enabled=not kagerou_enabled
  hero.play_sound("cg_kagerou_dodge")
@@ -742,24 +749,18 @@ func shin_cast_planted()->bool:
 func shin_counter_rate()->float:
  return 1.0+.25*maxi(0,shin_counter_chain-1)
 
-func primary_hit_can_link_skill()->bool:
- return mode=="attack" and ticket.has("primary_combo_credit") and ticket.primary_combo_credit.spent
+func primary_can_yield_to_skill()->bool:
+ return mode=="attack" and clip in ["5","7"] and ticket.get("skill_id","")=="" and not ticket.has("guard_break_target") and ticket.get("action","") in ["kazi_sword","shin_basic","uru_staff","crossgate_bow","crossgate_throw","maze_dagger"]
 
 func start_shin_area_cast(two_birds:bool=false):
  if two_birds and hero.model.current_weapon()!="polearm":return
  if hero.ai_controlled or hero.hp<=0 or hero.dodge_time>0 or hero.defend_held or hero.timed_dodge.reacting or not hero.is_on_floor() or state.has("approach_skill"):return
- var must_finish=is_attacking() and mode!="primary_approach" and not primary_hit_can_link_skill()
- if must_finish and (two_birds or not normal_swing()):return
+ if is_attacking() and mode!="primary_approach" and not primary_can_yield_to_skill():return
  var skill="shin/two-birds" if two_birds else Skills.Catalog.DOUBLE_EDGE if Skills.Levels.family(Skills.identify(hero,"shin_sure_strike"))=="double-edge" else Skills.Catalog.SURE_STRIKE
  if not area_skill_ready(skill) or not hero.can_pay_skill(skill,true):return
  var selection=primary_click_target() if not two_birds and game.has_method("forest_enemy_visible") and game.model.phase=="wave" else {}
  var target:WeakRef=weakref(selection.enemy) if not selection.is_empty() else null
  var toward:Vector3=hero.combat_attack_direction() if selection.is_empty() else hero.facing if selection.offset.is_zero_approx() else selection.offset.normalized()
- if must_finish:
-  state.next_area_skill={"id":skill,"target":target,"direction":toward}
-  state.erase("next_primary_target")
-  clear_primary_hold()
-  return
  dispatch_shin_area_skill(skill,toward,target)
 
 func dispatch_shin_area_skill(skill:String,direction:Vector3,target:WeakRef):
@@ -780,7 +781,6 @@ func area_skill_ready(skill:String)->bool:
 
 func charge_shin_area_skill(skill:String,direction:Vector3,enemy:Ninja=null,rush_left:float=PRIMARY_RUSH_DISTANCE):
  if not area_skill_ready(skill) or not hero.spend_skill_mana(skill):return
- clear_primary_hold()
  var two_birds=skill=="shin/two-birds"
  if two_birds:
   shin_two_birds_cooldown=hero.lab_skill(skill,"cooldown",SHIN_SKILL_COOLDOWN)
@@ -802,7 +802,7 @@ func charge_shin_area_skill(skill:String,direction:Vector3,enemy:Ninja=null,rush
  if enemy!=null:track_selected_primary(enemy,rush_left)
 
 func start_shin_meditation():
- if hero.ai_controlled or hero.hp<=0 or hero.dodge_time>0 or not hero.is_on_floor() or (is_attacking() and not primary_hit_can_link_skill()) or shin_meditation_cooldown>0:return
+ if hero.ai_controlled or hero.hp<=0 or hero.dodge_time>0 or not hero.is_on_floor() or (is_attacking() and not primary_can_yield_to_skill()) or shin_meditation_cooldown>0:return
  if not hero.spend_skill_mana(Skills.Catalog.MEDITATION):return
  shin_meditation_cooldown=hero.lab_skill(Skills.Catalog.MEDITATION,"cooldown",SHIN_MEDITATION_COOLDOWN)
  reset_shin_counter_chain()
@@ -1475,16 +1475,17 @@ func face_assassination(direction:Vector3):
 func tick(delta:float,after_pose:bool=false):
  if after_pose:return
  if mode=="combined_wait":
-  if primary_held and held_primary_enemy()!=null:finish_primary_swing()
+  if (primary_held or hero.auto_attack_enabled) and held_primary_enemy()!=null:finish_primary_swing()
   return
  if mode=="primary_approach":
   tick_primary_approach(delta)
   return
  if mode.is_empty() and uses_primary_targeting():
   if hero.spell_loadout.primary_skill_busy() or not shin_counter.is_empty() or not shin_counter_pending.is_empty():return
+  if hero.auto_attack_enabled and not primary_held and not hero.auto_attack_running():return
   if held_primary_enemy()!=null:start_targeted_primary(not primary_manual_move(),false,primary_hold_target)
   if mode=="primary_approach":return
- if not uses_primary_targeting() and hero.auto_attack_running() and ticket.get("action","")=="lancelot_random_shot":start_attack()
+ if spell_owner==null and not uses_primary_targeting() and hero.auto_attack_running() and ticket.get("action","")=="lancelot_random_shot":start_attack()
  if is_attacking():
   var action_:String=ticket.get("action","")
   if action_==ASSASSINATION:
@@ -1514,22 +1515,19 @@ func tick(delta:float,after_pose:bool=false):
     elif action_=="shin_meditation":finish_shin_meditation()
     else:cancel(true)
    return
- if not is_attacking() and mode!="dead" and hero.auto_attack_running():
-  if uses_primary_targeting():start_targeted_primary(false,false)
-  else:start_attack()
+ if spell_owner==null and not uses_primary_targeting() and not is_attacking() and mode!="dead" and hero.auto_attack_running():start_attack()
  if not is_attacking():return
  advance_attack(delta)
 
 func primary_attack_tempo()->float:
  var rate=RANDOM_SHOT_RATE if ticket.get("action","")=="lancelot_random_shot" else float(ticket.get("primary_combo_speed",ticket.get("shin_cast_speed",1.0)))
  var speed=hero.attack_speed_multiplier()*rate
+ if ticket.get("guard_break_connected",false):return minf(hero.ATTACK_SPEED_CAP,speed)
  if ticket.get("guard_reply",false) or ticket.has("guard_break_target"):return minf(hero.ATTACK_SPEED_CAP,speed*GUARD_REPLY_SPEED)
- if state.has("next_area_skill"):return minf(hero.ATTACK_SPEED_CAP,speed*SKILL_LINK_SPEED)
  return minf(speed,hero.ATTACK_SPEED_CAP) if ticket.has("primary_combo_speed") or ticket.has("shin_cast_speed") else speed
 
 func finish_primary_swing():
  var next:WeakRef=state.get("next_primary_target")
- var skill:Dictionary=state.get("next_area_skill",{})
  var repeat=0 if ticket.has("guard_break_target") or ticket.get("guard_reply",false) else int(ticket.get("sword_repeat",0))
  var direction=hero.facing
  var target=selected_primary_enemy()
@@ -1570,9 +1568,7 @@ func finish_primary_swing():
   if is_instance_valid(missed_target) and not missed_target.dead:
    game.crowd.army.presentation.guard_break_notice("Miss",missed_target.combat_head(),target_ref)
  cancel(true)
- if not skill.is_empty():
-  if hero.is_on_floor() and not hero.defend_held:dispatch_shin_area_skill(skill.id,skill.direction,skill.target)
- elif repeat>0 and hero.hp>0 and not hero.defend_held:
+ if repeat>0 and hero.hp>0 and not hero.defend_held:
   start_basic_attack(direction,target if is_instance_valid(target) and not target.dead else null)
   ticket.sword_repeat=repeat-1
  elif next!=null:start_targeted_primary(true,false,next)
@@ -1765,8 +1761,9 @@ func tick_timers(delta:float):
  if mode=="attack" and clip in ["5","7"] and state.has("primary_target"):
   follows_aim=ticket.get("action","") in ["kazi_sword","shin_basic","uru_staff","crossgate_bow","crossgate_throw","maze_dagger"] and ticket.get("skill_id","")=="" and not ticket.get("guard_reply",false) and not ticket.has("guard_break_target")
  # Read aim during hit-stop too; committed contacts and the attack clock stay frozen.
- if primary_held and uses_primary_targeting() and primary_hold_retry<=0.0 and follows_aim:
+ if (primary_held or hero.auto_attack_enabled) and uses_primary_targeting() and primary_hold_retry<=0.0 and follows_aim:
   var pointed=held_primary_enemy()
+  if pointed==null and hero.auto_attack_enabled and not primary_held and not state.get("primary_committed",false) and not hero.combined_power_busy():cancel(true)
   if pointed!=null and pointed!=selected_primary_enemy() and not state.get("primary_committed",false) and not hero.combined_power_busy():
    track_selected_primary(pointed,state.get("rush_left",PRIMARY_RUSH_DISTANCE))
    if primary_is_ranged():fire_target=weakref(pointed)
@@ -1806,7 +1803,7 @@ func protects_player()->bool:
  # Native contacts can arrive before the player's step advances the cut.
  if cut_guard_left>0:return true
  if cut_index>=cut_times.size():return false
- var speed=primary_attack_tempo() if ticket.get("guard_reply",false) or ticket.has("guard_break_target") or state.has("next_area_skill") else hero.attack_speed_multiplier()
+ var speed=primary_attack_tempo() if ticket.get("guard_reply",false) or ticket.has("guard_break_target") else hero.attack_speed_multiplier()
  return elapsed+speed/Engine.physics_ticks_per_second>=float(cut_times[cut_index])
 func hit():
  cancel(true);mode="hurt";clip="8"

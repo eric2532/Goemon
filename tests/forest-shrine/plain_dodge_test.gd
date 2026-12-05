@@ -19,7 +19,7 @@ func backstep_boots():
   p.mana=p.max_mana-5.
   key();key(false)
   check(p.mana==p.max_mana,"A successful equipped backstep caps its MP reward at maximum for %d"%id)
-  var travel:Vector3=p.model.kagerou_step*p.model.KAGEROU_BACK_TICKS
+  var travel:Vector3=p.model.kagerou_step*p.model.KAGEROU_BACK_TICKS*(p.timed_dodge.STAFF_DISTANCE if p.model.current_weapon()=="staff" else 1.0)
   if id==p.RogueRoster.KAZI_ID:ordinary_distance=travel.length()
   check(p.timed_dodge.reacting and travel.dot(facing)<0 and p.invuln>0,"Boots start a protected backward step without a warning for %d"%id)
   check(p.timed_dodge.counter_source==0 and p.active_ability.shin_counter.is_empty(),"Free backsteps cannot earn a counter at 100%% chance for %d"%id)
@@ -133,10 +133,10 @@ func run():
   check(p.mana==15.,"A successful Space dodge immediately restores 10 MP for %d"%id)
   key();key(false);key(true,true);key(false)
   check(p.mana==15.,"Repeated Space and key echoes cannot duplicate MP for %d"%id)
-  check(game.last_sound_voice.get_meta("kind","")=="cg_kagerou_dodge","The accepted dodge plays its existing retreat cue for %d"%id)
+  check(game.last_sound_voice.get_meta("kind","")==("cg_staff_teleport" if p.model.current_weapon()=="staff" else "cg_kagerou_dodge"),"The accepted dodge plays its weapon's retreat cue for %d"%id)
   if id==p.RogueRoster.SHIN_ID:
    check(p.timed_dodge.reacting and not p.active_ability.is_attacking() and p.dodge_time==0,"Timed Space cancels Shin's attack and uses the timed step")
-  var travel:Vector3=p.model.kagerou_step*p.model.KAGEROU_BACK_TICKS
+  var travel:Vector3=p.model.kagerou_step*p.model.KAGEROU_BACK_TICKS*(p.timed_dodge.STAFF_DISTANCE if p.model.current_weapon()=="staff" else 1.0)
   check(p.timed_dodge.reacting and p.timed_dodge.counter_source==0 and not p.timed_dodge.counter_origin.is_finite(),"Space moves without banking a counter for %d"%id)
   check(not p.model.stat_counter_shadow.visible and p.model.kagerou_shadows.all(func(s):return not s.visible),"Space leaves no shadow for %d"%id)
   await driver.advance(1,func(_dt):advance(50,false))

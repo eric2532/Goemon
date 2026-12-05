@@ -84,6 +84,19 @@ static func painted_atlas(atlas:Texture2D)->ShaderMaterial:
  material.set_shader_parameter("base_color",Color.WHITE)
  return material
 
+static func annex_floor_furnished(furnished:Dictionary,tiles:PackedByteArray,size:Vector2i)->Dictionary:
+ var result=furnished.duplicate()
+ var annex=JSON.parse_string(FileAccess.get_file_as_string("res://assets/maps/falan/black_prayer/undersea-annex.json"))
+ for row in annex.placements:
+  var span:Array=annex.graphics[str(int(row[2]))].footprint
+  for z in int(span[1]):
+   for x in int(span[0]):
+    var cell=Vector2i(int(row[0])+x,int(row[1])-int(span[1])+1+z)
+    assert(Rect2i(Vector2i.ZERO,size).has_point(cell))
+    var tile=tiles.decode_u16((cell.y*size.x+cell.x)*2)
+    if tile>=1396 and tile<=1411:result[cell]=true
+ return result
+
 static func build_floor(root:Node3D,id:int,tiles:PackedByteArray,size:Vector2i,origin:Vector2,walk:PackedByteArray,pools:PackedByteArray,furnished:Dictionary,run_seed:int=0):
  if palace(id):PrayerArt.palace_void(root,size,origin)
  var chamber=id==FalkenArt.Route.ROOM
@@ -95,6 +108,11 @@ static func build_floor(root:Node3D,id:int,tiles:PackedByteArray,size:Vector2i,o
  var roofed=Dungeons.roofed(id) and not palace(id)
  var habaru=id in Dungeons.HABARU_FLOORS+Dungeons.VENOA_FLOORS
  var open_stairs:Array=[Prayer.stairs(id,run_seed)[1]] if id in Prayer.FLOORS else HabaruStairs.DOWN_CELLS.get(id,[])
+ if id in [15004,15005]:
+  # Visual openings only; DOWN_CELLS also owns physical slabs and stays unchanged.
+  open_stairs=open_stairs.duplicate()
+  for row in Data.FREYJA_STAIRS[id]:
+   if row[1]==13269:open_stairs.append(row[0])
  var village_stairs=IlLaruka.stair_openings(id)
  if id in FalkenArt.Route.FLOORS:open_stairs=[FalkenArt.Route.maze(id,run_seed).stairs[0]]
  var arena:Rect2i=BossProps.ARENAS.get(id,Rect2i())

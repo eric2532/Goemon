@@ -38,8 +38,9 @@ func use_stance_skill()->bool:
  return true
 
 func start_blade_dance():
- if not active or hero.model.combo_glow==null or not hero.model.daggers or hero.dodge_time>0 or (is_attacking() and not primary_hit_can_link_skill()) or mode=="dead" or hero.hp<=0 or combo_cooldown>0:return
+ if not active or hero.model.combo_glow==null or not hero.model.daggers or hero.dodge_time>0 or (is_attacking() and not primary_can_yield_to_skill()) or mode=="dead" or hero.hp<=0 or combo_cooldown>0:return
  if not hero.spend_skill_mana("maze/blade-dance"):return
+ hero.interrupt_attack_for_movement()
  prepare_attack_pose(hero.facing)
  ticket=hero.attack_chain.begin(BladeDance.BLADE_DANCE)
  var speed=hero.spell_loadout.primary_combo_cast_speed()

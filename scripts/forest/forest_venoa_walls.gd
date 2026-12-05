@@ -29,6 +29,9 @@ static func prepare(serial:int)->Mesh:
 static func wall_face(skin,along_x:bool,profile:Array):
  var plane=.8 if along_x else -.8
  var rear=plane+(-.6 if along_x else .6)
+ var previous_center=skin.projection_center
+ # Reflect the unseen face about this wall, rather than the graphic origin.
+ skin.projection_center=point(along_x,0,0,(plane+rear)*.5)
  for i in profile.size()-1:
   var a:Vector2=profile[i];var b:Vector2=profile[i+1]
   var low_a=point(along_x,a.x,0,plane);var low_b=point(along_x,b.x,0,plane)
@@ -44,6 +47,7 @@ static func wall_face(skin,along_x:bool,profile:Array):
   var corners=[point(along_x,p.x,0,plane),point(along_x,p.x,0,rear),point(along_x,p.x,p.y,rear),point(along_x,p.x,p.y,plane)]
   if i>0:corners.reverse()
   skin.quad(corners[0],corners[1],corners[2],corners[3])
+ skin.projection_center=previous_center
 static func batch(parent:Node3D,groups:Dictionary):
  for serial in groups:
   var chunks={}

@@ -13,6 +13,12 @@ const PASSIVES={
  "Bees":{"name":"Bee Mirage","stat":"dodge_chance","step":BEE_DODGE_BONUS,"upgrade":false},
 }
 const RANGED_REACH=16.0
+# Recorded elemental affinities of the original ghost, shadow and spirit identities.
+const ENEMY_ELEMENTS={101120:2,101121:1,101122:4,101123:8,101530:1,101531:2,101532:4,101533:8,101510:1,101511:4,101512:2,101513:8}
+static func enemy_elements(variants:Array,count_:int)->PackedInt32Array:
+ var result=PackedInt32Array();result.resize(count_)
+ for i in mini(variants.size(),count_):result[i]=ENEMY_ELEMENTS.get(int(variants[i].get("id",0)),0)
+ return result
 const Spells=preload("res://scripts/spells/spell_catalog.gd")
 const Levels=preload("res://scripts/spells/skill_levels.gd")
 const MAX_SKILLS=3

@@ -11,7 +11,7 @@ SW codes identify catalog selections, not recovered official item names.
 | SW020 | 6 | 150 | 20 percentage points | — |
 | SW042 | 2 | 45 | 30 percentage points | — |
 | SW052 | 6 | 300 | 40 percentage points | — |
-| SW082 | 10 | 400 | — | A connected normal hit adds level 7 Fire |
+| SW082 | 10 | 400 | — | A connected normal hit adds level 10 Fire with 3 m splash |
 | SW101 | 10 | 300 | — | One click performs two normal swings |
 
 Levels are informational, with no player-level requirement. All three chest
@@ -40,10 +40,10 @@ Carried inactive swords add no bonuses. Original character and skin sword
 animations remain in use; these inventory icons do not replace blades baked
 into full-body character frames.
 
-SW082 snapshots the existing level 7 Fire rules and uses the shared projectile
+SW082 snapshots the existing level 10 Fire rules and uses the shared projectile
 pool, original effect art and audio. Each connected normal contact adds a Fire
 effect on the struck enemy, without a casting motion, mana cost or learned-level
-change. Fire cannot trigger itself and does not select unrelated targets.
+change. Fire cannot trigger itself; the struck enemy anchors its 3 m splash.
 SW101 repeats the complete native swing once; characters whose original swing
 contains multiple contacts retain those contacts in both swings. Cancelling
 the attack also cancels the pending repeat. Guard replies and Guard Break do

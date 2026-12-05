@@ -8,6 +8,7 @@ var game
 var panel:VBoxContainer
 var heading:Label
 var subtitle:Label
+var cards:Array[Panel]=[]
 var buttons:Array[Button]=[]
 var offered_level=0
 var ready_at=0
@@ -26,20 +27,12 @@ func _ready():
 	heading=text_label(panel,"",32);subtitle=text_label(panel,"",17)
 	var row=HBoxContainer.new();row.alignment=BoxContainer.ALIGNMENT_CENTER;row.add_theme_constant_override("separation",18);panel.add_child(row)
 	var frame=PreparationSkin.panel()
-	var highlighted_frame=PreparationSkin.panel()
-	highlighted_frame.modulate_color=Color(1.25,1.12,.82)
-	var focus=StyleBoxEmpty.new()
 	for i in 3:
-		var button=Button.new();button.name="TeamCard%d"%(i+1);button.custom_minimum_size=Vector2(284,320)
-		button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
-		button.add_theme_stylebox_override("normal",frame)
-		button.add_theme_stylebox_override("focus",focus)
-		for state in ["hover","pressed","hover_pressed"]:button.add_theme_stylebox_override(state,highlighted_frame)
-		button.focus_entered.connect(func():button.add_theme_stylebox_override("normal",highlighted_frame))
-		button.focus_exited.connect(func():button.add_theme_stylebox_override("normal",frame))
-		row.add_child(button);buttons.append(button);button.pressed.connect(select.bind(i))
+		var card=Panel.new();card.name="TeamCard%d"%(i+1);card.custom_minimum_size=Vector2(284,360)
+		card.mouse_filter=Control.MOUSE_FILTER_IGNORE;card.add_theme_stylebox_override("panel",frame)
+		row.add_child(card);cards.append(card)
 		var contents=VBoxContainer.new();contents.mouse_filter=Control.MOUSE_FILTER_IGNORE
-		button.add_child(contents);contents.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		card.add_child(contents);contents.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		contents.offset_left=20;contents.offset_right=-38;contents.offset_top=54;contents.offset_bottom=-22
 		contents.add_theme_constant_override("separation",14)
 		var category=text_label(contents,"",16);category.name="Category"
@@ -51,13 +44,19 @@ func _ready():
 		text_label(contents,"",22).name="Title"
 		var reward=text_label(contents,"",20);reward.name="Level"
 		reward.custom_minimum_size.y=46
+		var button=Button.new();button.name="Confirm";button.text="✓"
+		button.custom_minimum_size=Vector2(48,40);button.size_flags_horizontal=Control.SIZE_SHRINK_CENTER
+		button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+		PreparationSkin.apply_button(button);button.add_theme_font_size_override("font_size",20)
+		button.tooltip_text="Choose this upgrade"
+		contents.add_child(button);buttons.append(button);button.pressed.connect(select.bind(i))
 	text_label(panel,"Upgrades last for this run",16)
 	resized.connect(layout);refresh();layout.call_deferred()
 	panel.modulate.a=0
 	create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(panel,"modulate:a",1.0,.18)
 
 func layout():
-	var panel_size=Vector2(900,460)
+	var panel_size=Vector2(900,500)
 	var factor=minf(1.0,minf((size.x-40)/panel_size.x,(size.y-40)/panel_size.y))
 	panel.size=panel_size;panel.scale=Vector2.ONE*factor;panel.position=(size-panel_size*factor)*.5
 
@@ -65,16 +64,17 @@ func refresh():
 	ready_at=Time.get_ticks_msec()+250
 	var progression=game.model.team_progression;offered_level=progression.choice_level()
 	heading.text="LEVEL %d"%offered_level
-	subtitle.text="Choose an upgrade" if progression.pending()==1 else "%d upgrades waiting · Choose one at a time"%progression.pending()
+	subtitle.text="Click a check to choose an upgrade" if progression.pending()==1 else "%d upgrades waiting · Click a check to choose"%progression.pending()
 	for i in buttons.size():
 		var button=buttons[i]
-		button.visible=i<progression.offer.size()
-		if not button.visible:continue
+		var view=cards[i]
+		view.visible=i<progression.offer.size()
+		if not view.visible:continue
 		var target:String=progression.offer[i]
-		var category=button.find_child("Category",true,false)
-		var title=button.find_child("Title",true,false)
-		var level=button.find_child("Level",true,false)
-		var icon=button.find_child("Icon",true,false)
+		var category=view.find_child("Category",true,false)
+		var title=view.find_child("Title",true,false)
+		var level=view.find_child("Level",true,false)
+		var icon=view.find_child("Icon",true,false)
 		icon.self_modulate=Color.WHITE
 		if target.begins_with("stat/"):
 			var stat=target.trim_prefix("stat/")
@@ -109,7 +109,7 @@ func refresh():
 			category.text=str(i+1) if wearer.is_empty() else "%d · %s"%[i+1,wearer]
 		else:
 			level_text=game.skill_upgrade_display(target,rarity)
-			category.text="%d · %s"%[i+1,{"mana":"Mana cost","cooldown":"Cooldown","explosion":"Explosion"}[kind]]
+			category.text="%d · %s"%[i+1,{"mana":"Mana cost","cooldown":"Cooldown","explosion":"Explosion","count":"Extra attack"}[kind]]
 		title.text=spec.name
 		level.text=level_text
 		level.add_theme_color_override("font_color",RARITY_COLORS[rarity])

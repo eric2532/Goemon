@@ -1,0 +1,113 @@
+{
+  "graphics": {
+    "11016": {
+      "feet": [
+        [
+          0,
+          82
+        ],
+        [
+          46,
+          116
+        ],
+        [
+          89,
+          85
+        ]
+      ],
+      "height_pixels": 52,
+      "size": [
+        104,
+        119
+      ],
+      "origin": [
+        -43,
+        -106
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "source_rgba_sha256": "78d0701e118cd14b104e2307a211b38bbd9953c03be59d16defdaeb9191da800",
+      "shadow_pixels_removed": 337,
+      "inference": "Three observed ground corners and vertical plank height determine the cuboid. Hidden faces reuse prepared crate wood; plank joints, rim thickness and hidden braces are inferred."
+    },
+    "11018": {
+      "feet": [
+        [
+          0,
+          52
+        ],
+        [
+          29,
+          74
+        ],
+        [
+          56,
+          55
+        ]
+      ],
+      "height_pixels": 32,
+      "size": [
+        76,
+        75
+      ],
+      "origin": [
+        -29,
+        -52
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "source_rgba_sha256": "2fac0db079af2fb4841eaae9851ad6cb079977654b907881c2698dca42ee72a2",
+      "shadow_pixels_removed": 268,
+      "inference": "Three observed ground corners and vertical plank height determine the cuboid. Hidden faces reuse prepared crate wood; plank joints, rim thickness and hidden braces are inferred."
+    }
+  },
+  "placements": [
+    {
+      "serial": 11018,
+      "cell": [
+        18,
+        112
+      ]
+    },
+    {
+      "serial": 11018,
+      "cell": [
+        12,
+        113
+      ]
+    },
+    {
+      "serial": 11018,
+      "cell": [
+        13,
+        113
+      ]
+    },
+    {
+      "serial": 11016,
+      "cell": [
+        14,
+        113
+      ]
+    },
+    {
+      "serial": 11018,
+      "cell": [
+        18,
+        115
+      ]
+    }
+  ],
+  "source": 43500,
+  "source_raw_sha256": "1f5e12aec4d034409b4a24d86ffb783bc8aeb31873941d2105c4cb8bd6adab16",
+  "source_walk_sha256": "30d36d44305b8048d553686c126b5180ee74212d900a9d60634d6ffe36761ad7",
+  "reuse": [
+    "Existing Source.box and Il rectangular bar primitives",
+    "Existing Tina crate plank/trim tiles",
+    "Existing original map batching; no collision, NPC, route or Survival edits"
+  ]
+}

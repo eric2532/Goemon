@@ -261,6 +261,43 @@ func run():
    await driver.advance(1,func(dt):p._physics_process(dt);tick())
    if not army.combined_committed:break
   check(not army.combined_committed and formation_matches() and p.crossgate_attack_serial==hold_serial,"Releasing LMB stops fighter %d after its current group stroke"%character)
+  check(p.spell_loadout.equip(character,"equip",p.spell_loadout.Catalog.MEDITATION),"Fighter %d equips a priority skill"%character)
+  p.active_ability.clear_cooldowns();p.mana=p.max_mana
+  p.active_ability.primary_tab_target=weakref(enemy);mouse(true)
+  var before_skill:float=enemy.hp
+  p._unhandled_input(p.spell_loadout.Instance.event("equip",true))
+  check(not army.combined_committed and p.active_ability.clip=="6" and p.active_ability.ticket.get("action")=="shin_meditation" and enemy.hp==before_skill,"Fighter %d skill press immediately cancels the group windup without a late hit"%character)
+  mouse(false);p.active_ability.cancel(true)
+ p.select_character(p.RogueRoster.KAZI_ID);p.position=home;p.facing=Vector3.FORWARD;p.velocity=Vector3.ZERO
+ p.active_ability.primary_tab_target=null
+ var auto_enemy=enemy_at(Vector3(0,0,-4))
+ game.camera_rig.camera.look_at(AttackChain.aim_point(auto_enemy));await physics_frame;await physics_frame
+ p.set_auto_attack(true)
+ var auto_serial:int=p.crossgate_attack_serial
+ for i in 360:
+  await driver.advance(1,func(dt):game.camera_rig.camera.look_at(AttackChain.aim_point(auto_enemy));p._physics_process(dt);tick())
+  if p.crossgate_attack_serial>=auto_serial+3:break
+ check(p.crossgate_attack_serial>=auto_serial+3 and army.combined_committed and not p.active_ability.primary_held,"Mouse-aim auto attack repeats three native group strokes without holding LMB")
+ for i in 180:
+  await driver.advance(1,func(dt):game.camera_rig.camera.look_at(AttackChain.aim_point(auto_enemy));p._physics_process(dt);tick())
+  if army.combined_contacted:break
+ var auto_move_start:Vector3=p.position
+ Input.action_press("move_right")
+ await driver.advance(30,func(dt):game.camera_rig.camera.look_at(AttackChain.aim_point(auto_enemy));p._physics_process(dt);tick())
+ check(p.auto_attack_enabled and not army.combined_committed and p.position.distance_to(auto_move_start)>.5,"Moving breaks automatic party recovery without clearing auto or immediately re-rooting the player")
+ Input.action_release("move_right")
+ for i in 240:
+  await driver.advance(1,func(dt):game.camera_rig.camera.look_at(AttackChain.aim_point(auto_enemy));p._physics_process(dt);tick())
+  if army.combined_committed:break
+ check(p.auto_attack_enabled and army.combined_committed,"Releasing movement resumes mouse-aimed automatic party attacks")
+ var auto_key=InputEventKey.new();auto_key.physical_keycode=KEY_QUOTELEFT;auto_key.pressed=true;p._unhandled_input(auto_key)
+ check(not p.auto_attack_enabled,"Backtick disables auto attack during a committed group stroke")
+ auto_serial=p.crossgate_attack_serial
+ for i in 240:
+  await driver.advance(1,func(dt):p._physics_process(dt);tick())
+  if not army.combined_committed:break
+ check(not army.combined_committed and p.crossgate_attack_serial==auto_serial,"Toggling off lets the current group stroke finish without restarting")
+ army.despawn(auto_enemy.handle)
  for character in [p.RogueRoster.MAZE_ID,p.RogueRoster.SAIZO_ID]:
   p.select_character(character);p.model.set_maze_weapon(p.RogueRoster.MazeWeapon.KUNAI)
   p.position=home;p.facing=Vector3.FORWARD;p.velocity=Vector3.ZERO

@@ -1,0 +1,544 @@
+{
+  "graphics": {
+    "11079": {
+      "size": [
+        68,
+        174
+      ],
+      "origin": [
+        -42,
+        -152
+      ],
+      "footprint": [
+        1,
+        2
+      ],
+      "source_rgba_sha256": "6fcd04cdb8fb1fe88f63fa046be2a31c19179401b305091f6c63cdec3e223f59",
+      "kind": "arched_gate",
+      "shift": 0,
+      "leaf_polygon": [
+        [
+          0,
+          12
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          24,
+          0
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          30,
+          2
+        ],
+        [
+          36,
+          8
+        ],
+        [
+          38,
+          9
+        ],
+        [
+          40,
+          13
+        ],
+        [
+          42,
+          14
+        ],
+        [
+          44,
+          16
+        ],
+        [
+          48,
+          22
+        ],
+        [
+          50,
+          23
+        ],
+        [
+          52,
+          26
+        ],
+        [
+          54,
+          32
+        ],
+        [
+          56,
+          39
+        ],
+        [
+          56,
+          161
+        ],
+        [
+          0,
+          119
+        ]
+      ],
+      "arch": [
+        [
+          0,
+          12
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          24,
+          0
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          30,
+          2
+        ],
+        [
+          36,
+          8
+        ],
+        [
+          38,
+          9
+        ],
+        [
+          40,
+          13
+        ],
+        [
+          42,
+          14
+        ],
+        [
+          44,
+          16
+        ],
+        [
+          48,
+          22
+        ],
+        [
+          50,
+          23
+        ],
+        [
+          52,
+          26
+        ],
+        [
+          54,
+          32
+        ],
+        [
+          56,
+          39
+        ]
+      ],
+      "leaf_plane_slope": 0.75,
+      "leaf_plane_offset": -1.5,
+      "leaf_thickness": 0.22,
+      "post_feet": [
+        [
+          24,
+          157
+        ],
+        [
+          40,
+          170
+        ],
+        [
+          59,
+          157
+        ]
+      ],
+      "post_height_pixels": 105,
+      "post_body_top_pixels": 98,
+      "hinge_runs": [
+        [
+          [
+            7,
+            41
+          ],
+          [
+            31,
+            61
+          ]
+        ],
+        [
+          [
+            7,
+            82
+          ],
+          [
+            31,
+            102
+          ]
+        ],
+        [
+          [
+            7,
+            119
+          ],
+          [
+            31,
+            139
+          ]
+        ]
+      ],
+      "inference": "Reuse the existing arched leaf/post construction. Hidden leaf bottom continues the observed0,119to29,141floor edge behind its original post; original top contour is sampled directly. Hidden reverse/rim depth is inferred."
+    },
+    "11147": {
+      "size": [
+        56,
+        122
+      ],
+      "origin": [
+        -16,
+        -99
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "source_rgba_sha256": "812dc943c3e5722e457e64e01602a9f79511443f33c7a5765f892b92280aaf08",
+      "feet": [
+        [
+          0,
+          105
+        ],
+        [
+          12,
+          116
+        ],
+        [
+          48,
+          93
+        ]
+      ],
+      "columns": [
+        1.62,
+        2.02,
+        2.42
+      ],
+      "logs": [
+        {
+          "pixel": [
+            12,
+            17
+          ],
+          "along": 0.16666666666666666,
+          "across": 0.5,
+          "radius": 0.4,
+          "base": 1.25
+        },
+        {
+          "pixel": [
+            24,
+            18
+          ],
+          "along": 0.5,
+          "across": 0.5,
+          "radius": 0.44,
+          "base": 1.6
+        },
+        {
+          "pixel": [
+            36,
+            5
+          ],
+          "along": 0.8333333333333334,
+          "across": 0.5,
+          "radius": 0.44,
+          "base": 2.0
+        }
+      ],
+      "stone_polygon": [
+        [
+          0,
+          72
+        ],
+        [
+          5,
+          70
+        ],
+        [
+          7,
+          82
+        ],
+        [
+          16,
+          73
+        ],
+        [
+          17,
+          68
+        ],
+        [
+          23,
+          61
+        ],
+        [
+          28,
+          57
+        ],
+        [
+          32,
+          43
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          54
+        ],
+        [
+          48,
+          58
+        ],
+        [
+          48,
+          68
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          50,
+          93
+        ],
+        [
+          13,
+          117
+        ],
+        [
+          0,
+          106
+        ]
+      ],
+      "kind": "masonry_log_screen",
+      "inference": "Three visible plinth ground corners determine the base. Round log centers/height align to observed native cut-end centers; course seams, hidden masonry/rope and unseen log backs are inferred.",
+      "stone_tint": [
+        0.5050528279076779,
+        0.5624702752421797,
+        0.5042590033485302
+      ]
+    },
+    "11148": {
+      "size": [
+        48,
+        116
+      ],
+      "origin": [
+        -25,
+        -91
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "source_rgba_sha256": "2fb9cf0b44ba4f64bfe38df793de441266fa47489aba01441bab5731223dee38",
+      "feet": [
+        [
+          1,
+          94
+        ],
+        [
+          13,
+          104
+        ],
+        [
+          39,
+          84
+        ]
+      ],
+      "columns": [
+        1.55,
+        1.9,
+        1.72
+      ],
+      "logs": [
+        {
+          "pixel": [
+            9,
+            7
+          ],
+          "along": 0.17846153846153845,
+          "across": 0.28,
+          "radius": 0.36,
+          "base": 1.45
+        },
+        {
+          "pixel": [
+            17,
+            4
+          ],
+          "along": 0.48615384615384616,
+          "across": 0.28,
+          "radius": 0.39,
+          "base": 1.7
+        },
+        {
+          "pixel": [
+            26,
+            11
+          ],
+          "along": 0.8323076923076923,
+          "across": 0.28,
+          "radius": 0.4,
+          "base": 1.5
+        },
+        {
+          "pixel": [
+            17,
+            23
+          ],
+          "along": 0.26,
+          "across": 0.77,
+          "radius": 0.4,
+          "base": 1.25
+        }
+      ],
+      "stone_polygon": [
+        [
+          0,
+          50
+        ],
+        [
+          7,
+          43
+        ],
+        [
+          13,
+          45
+        ],
+        [
+          13,
+          60
+        ],
+        [
+          17,
+          68
+        ],
+        [
+          24,
+          62
+        ],
+        [
+          26,
+          56
+        ],
+        [
+          31,
+          48
+        ],
+        [
+          35,
+          55
+        ],
+        [
+          40,
+          57
+        ],
+        [
+          40,
+          87
+        ],
+        [
+          14,
+          105
+        ],
+        [
+          1,
+          95
+        ]
+      ],
+      "kind": "masonry_log_screen",
+      "inference": "Three visible plinth ground corners determine the base. Round log centers/height align to observed native cut-end centers; course seams, hidden masonry/rope and unseen log backs are inferred.",
+      "stone_tint": [
+        0.6552415961030109,
+        0.7006943237568773,
+        0.6416938857095239
+      ]
+    }
+  },
+  "placements": [
+    {
+      "serial": 11079,
+      "cell": [
+        17,
+        115
+      ]
+    },
+    {
+      "serial": 11147,
+      "cell": [
+        16,
+        116
+      ]
+    },
+    {
+      "serial": 11148,
+      "cell": [
+        17,
+        116
+      ]
+    }
+  ],
+  "source": 43500,
+  "source_raw_sha256": "1f5e12aec4d034409b4a24d86ffb783bc8aeb31873941d2105c4cb8bd6adab16",
+  "source_walk_sha256": "30d36d44305b8048d553686c126b5180ee74212d900a9d60634d6ffe36761ad7",
+  "reuse": [
+    "Existing Il arched leaf/post/metal construction",
+    "Existing Tina closed log/end-grain primitive",
+    "Existing beveled profile/course and source paint builders"
+  ]
+}

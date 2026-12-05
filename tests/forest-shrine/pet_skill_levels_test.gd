@@ -43,7 +43,7 @@ func run():
    launches.append({"ticket":shot.attack_ticket.duplicate(true),"damage":shot.damage}))
  var saved=FileAccess.get_sha256(game.settings_path)
  for id in Pets.SKILLS:
-  if id==Pets.Spells.BEE_FLURRY:continue # Covered by the five-hit native flurry fixture.
+  if id in [Pets.Spells.BEE_FLURRY,Pets.Spells.BODYGUARD]:continue # Flurry has its own fixture; passive Bodyguard has no cast contacts.
   if Skills.Levels.stats(id,1).is_empty():continue
   for level_ in [1,30]:
    await equip_pack([0],[[id,"",""]])
@@ -131,15 +131,21 @@ func run():
  check(is_instance_valid(game.team_upgrade_picker) and combo_card in state.offer,"Level-up offers the equipped pet combo")
  check(game.choose_team_upgrade(combo_card,state.choice_level()) and Skills.level_for(caster,Pets.Spells.COMBO)==30,"Diamond raises the summoned pet's combo level by five")
  handle=army.handles[army.HOUND_ID];at=army.unit_state(handle).position
- var combo_victim=spawn(at-home+Vector3.FORWARD*3,1.0);combo_victim.freeze_for(1000)
+ var combo_victim=spawn(at-home+Vector3.FORWARD*3,1000000.0);combo_victim.freeze_for(1000)
+ # Let the combo start before making the target lethal; an ordinary opening hit can kill a 1-HP spawn.
+ for tick in 360:
+  advance()
+  if caster.current_skill==Pets.Spells.COMBO:break
+ check(caster.current_skill==Pets.Spells.COMBO,"The lethal case starts an actual native combo")
+ army.apply_hit(combo_victim.handle,{"amount":army.unit_state(combo_victim.handle).hp-1.0,"accuracy":100.0,"magical":true,"provoke":false})
  var victim_id:int=combo_victim.forest_id;var kills_before:int=game.kills
  var xp_before:int=state.pet_experience[combo_pet].total_kills if state.pet_experience.has(combo_pet) else 0
  for tick in 1200:advance()
  var combo_starts=army.event_log.filter(func(event):return event.kind=="pet_skill_started" and event.ticket_id==handle)
  var combo_contacts=army.event_log.filter(func(event):return event.kind=="pet_skill_contact" and event.ticket_id==handle)
  var hops=int(Skills.effective(caster,Pets.Spells.COMBO,"count"))
- check(hops==17 and combo_starts.size()==hops and combo_starts.all(func(event):return event.projectile_id==combo_starts[0].projectile_id),"The upgraded pet completes all 17 native hops in one cast")
- check(combo_contacts.size()==hops*Pets.attack_pattern(0).contacts.size() and combo_contacts.all(func(event):return event.target_id==victim_id) and game.kills==kills_before+1,"After a lethal hit, the remaining contacts finish on the same target and award one kill total")
+ check(hops==17 and combo_starts.size()==1,"The upgraded pet keeps its 17-hop budget and ends when its only living target dies")
+ check(combo_contacts.size()==1 and combo_contacts[0].target_id==victim_id and game.kills==kills_before+1,"A lethal combo stops hitting the defeated target and awards one kill total")
  check(state.pet_experience.has(combo_pet) and state.pet_experience[combo_pet].total_kills==xp_before+1,"A real pet skill kill awards XP to that appearance once")
  # Qi color aliases prepare every matching controller before the next cast.
  await equip_pack([0],[[Pets.Spells.MAZE_QI,"",""]])

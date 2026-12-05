@@ -114,9 +114,10 @@ and Diamond by five, capped at level 30. A run draws the rarity of each
 displayed card from a shuffled bag of seven Silver, nine Gold and four
 Diamond, then refills the bag when empty. The bag carries across drafts.
 
-Offers use distinct equipped skill families. With eligible skills on both
-the character and a selected pet, the offer includes each. Pet levels stay
-with the selected companion. When equipped skills yield no candidates,
+Offers use distinct equipped skill families across the character, selected pets,
+saved aliases and upgrade kinds: a skill appears at most once in a draft.
+When possible, different character and pet skills both appear; spare slots use
+stats. Pet levels stay with the selected companion. When equipped skills yield no candidates,
 the draft offers compatible character skills that can be equipped later.
 The panel opens only if there is a skill that can advance. Learned levels,
 unspent stat points and the bag survive retained-run travel and reset on a
@@ -392,8 +393,10 @@ over the existing panel. Text and keyboard focus stay readable; the effect
 continues while combat is paused. Show the level earned and the
 number of queued choices when relevant.
 
-Click a card, press **1 / 2 / 3**, or use keyboard focus and confirm. Briefly guard
-newly presented cards against accidental double clicks. Escape and the ordinary
+Click the small centered **✓** button beneath a card's reward, press **1 / 2 / 3**,
+or use keyboard focus and confirm. Card frames, icons and text do not select an
+upgrade. Reuse the Cross Gate ivory button art and briefly guard newly presented
+choices against accidental double clicks. Escape and the ordinary
 pause/resume flow cannot dismiss an unspent choice. After the last choice,
 restore the current gameplay/preparation pause state and cursor. If the run ends
 before a choice can open, the victory/defeat screen takes priority.

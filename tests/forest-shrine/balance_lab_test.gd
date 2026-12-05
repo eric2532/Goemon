@@ -321,11 +321,11 @@ func run():
 		totals_match=totals_match and roster_total==wave_defaults.enemy_count+wave_defaults.boss_copies*(wave_defaults.themed_count+phase_members)
 	expect(totals_match,"Every wave roster accounts for its full scheduled spawn budget")
 	button(editor,"Waves").pressed.emit()
-	expect(editor.wave_heading.visible and not editor.field_heading.visible and editor.entries.item_count==editor.catalog.encounters.size(),"Waves opens to the simple six-column roster")
+	expect(editor.wave_heading.visible and not editor.field_heading.visible and editor.entries.item_count==editor.catalog.encounters.size(),"Waves opens to the roster with boss size")
 	expect(editor.rows.get_child(1).get_child(1).text=="4" and editor.rows.get_child(1).get_child(2).text=="4050","The visible row shows four copies and HP per copy")
-	editor.wave_tuning.button_pressed=true
-	expect(editor.field_heading.visible and field_row(editor,"enemy_count")!=null,"Advanced tuning keeps the existing wave controls available")
-	editor.wave_tuning.button_pressed=false
+	expect(button(editor,"Advanced tuning")==null,"Wave Advanced tuning is removed")
+	editor.selected="wave/default";editor.refresh_entries()
+	expect(editor.selected=="wave/habaru","An older advanced-page selection reopens on the chosen wave")
 	await screenshot("Wave roster.png")
 	var tuned_draft:Dictionary=editor.draft
 	editor.draft={}
@@ -574,7 +574,7 @@ func run():
 	returned.equipment_hub.enter_map()
 	for i in 6:await physics_frame
 	expect(returned.east_gate_survival.enabled() and returned.player.max_hp==750.0,"Normal Survival uses the applied preset after a fresh launch")
-	expect(returned.east_gate_survival.index==0 and returned.east_gate_survival.last_wave_index()==returned.east_gate_survival.encounters.size()-1 and returned.east_gate_survival.wave_settings.intermission==30.0,"Normal Survival retains the full range and stock wave break")
+	expect(returned.east_gate_survival.index==0 and returned.east_gate_survival.last_wave_index()==returned.east_gate_survival.encounters.size()-1 and returned.east_gate_survival.wave_settings.intermission==2.0,"Normal Survival retains the full range and uses the applied wave break")
 	expect(returned.east_gate_survival.arrival_gap_override<0.0,"Normal Survival keeps its original arrival timing")
 	expect(returned.model.team_progression.kills_required()==120,"Normal Survival uses the applied shared XP amount")
 	expect(Data.Skills.character_base_damage(returned.player)==75.0,"Normal Survival uses the applied character base damage")

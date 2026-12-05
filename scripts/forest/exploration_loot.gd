@@ -6,14 +6,14 @@ const FoodLab=preload("res://scripts/forest/balance_lab_food.gd")
 const CHEST_SOUND=preload("res://assets/audio/crossgate/cgsys02.wav")
 const FOOD_SOUND=preload("res://assets/audio/crossgate/cgsys03.wav")
 const Gear=preload("res://scripts/forest/equipment.gd")
+const DROP_ORIGINS={"swarm":"Ordinary swarm","escort":"Boss escorts","reinforcement":"Boss reinforcements","boss":"Bosses"}
 const FOODS=[preload("res://assets/items/crossgate/bread.png"),preload("res://assets/items/crossgate/roast-chicken.png"),preload("res://assets/items/crossgate/bento.png"),preload("res://assets/items/crossgate/hot-pot.png"),preload("res://assets/items/crossgate/stew.png"),preload("res://assets/items/crossgate/noodles.png"),preload("res://assets/items/crossgate/fruit-salad.png"),preload("res://assets/items/crossgate/dumplings.png"),preload("res://assets/items/crossgate/oyakodon.png"),preload("res://assets/items/crossgate/melon-bread.png"),preload("res://assets/items/crossgate/red-jelly.png"),preload("res://assets/items/crossgate/blue-jelly.png"),preload("res://assets/items/crossgate/green-jelly.png")]
-const FOOD_NAMES=["Bread","Roast chicken","Bento","Hot pot","Hearty stew","Noodles","Fruit salad","Dumplings","親子丼","哈密瓜麵包","Red jello","Blue jello","Green jello"]
+const FOOD_NAMES=["HP bread","Roast chicken","Bento","Hot pot","Hearty stew","Noodles","Fruit salad","Dumplings","親子丼","哈密瓜麵包","Red jello","Blue jello","Green jello"]
 const HEAL=[.25,.5,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]
 const BUFFS=["","","","damage_mult","max_hp","attack_speed","movement_speed","defense","","","jelly_damage","jelly_magic","jelly_speed"]
 const EFFECTS=["","","","Damage +30% · 20 sec","Max HP +30% · 20 sec","Attack speed +20% · 20 sec","Movement speed +20% · 20 sec","Defense +20 · 20 sec","Skill size & hit radius +5% · 20 sec","Invites all enemies on this map · 20 sec","Damage +50% · 20 sec","Magic damage +50% · 20 sec","Attack speed +50% · 20 sec"]
 const OYAKODON=8
 const MELON_BREAD=9
-const EXPLORE_MELON_BREAD_EXTRA_TICKETS=7
 const RED_JELLY=10
 const BLUE_JELLY=11
 const GREEN_JELLY=12
@@ -32,13 +32,9 @@ var batches:Array[MultiMeshInstance3D]=[]
 var opened_chests:Dictionary={}
 var boss_contents:Dictionary={}
 var sword_bag:Array=[]
-var reward_bag:Array=[]
 var boss_bonus_bag:Array=[]
 var elite_chance_bag:Array=[]
 var elite_gear_bag:Array=[]
-var drop_bag:Array=[]
-var explore_drop_bag:Array=[]
-var survival_drop_bag:Array=[]
 var food_gate_bags:Dictionary={}
 var food_item_bags:Dictionary={}
 var prepared_model:WeakRef
@@ -164,27 +160,14 @@ func prepare_world():
 
 func enemy_died(event:Dictionary):
 	if event.team!=0 or game.model.phase!="wave":return
-	var explore=exploring()
 	var enemy:Dictionary=game.model.enemies.get(event.target_id,{})
 	var survival:bool=enemy.has("survival_side")
-	if not explore and not survival and int(event.get("unit_kind",-1))!=game.EnemyRoles.SLIME:return
 	var source="boss" if enemy.get("survival_primary",false) else "reinforcement" if enemy.get("survival_themed",false) or enemy.get("survival_summoned",false) else "escort" if enemy.has("survival_phase") else "swarm"
-	var origin="%s · %s"%[FoodLab.SOURCES[source],enemy.get("enemy_name","Enemy")] if survival else ""
+	var origin="%s · %s"%[DROP_ORIGINS[source],enemy.get("enemy_name","Enemy")] if survival else ""
 	var wave_key=survival_wave_key() if survival else ""
 	if (enemy.get("elite",false) and enemy.get("survival_elite_chest",true)) or enemy.get("survival_gear_chest",false):
 		_spawn(0,event.position,true,"",false,true,wave_key,origin)
-	var rate:int=20
-	if survival:rate=roundi(enemy.get("survival_food_rate",game.east_gate_survival.wave_settings.food_rate))
-	var gated:bool=FoodLab.uses_legacy_gate(rate,survival and enemy.has("survival_food_rate"),int(event.get("unit_kind",-1))!=game.EnemyRoles.SLIME)
-	var tune:Dictionary=FoodLab.drop_tune(game.balance_lab_values,source,wave_key) if survival else {}
-	var kind:int=-1
-	if not tune.is_empty():
-		kind=draw_lab_food(source,tune,rate,gated)
-	elif gated:
-		if game.east_gate_survival.draw_chance("food",rate):
-			kind=draw_survival_food()
-	elif explore or int(event.get("unit_kind",-1))==game.EnemyRoles.SLIME:
-		kind=draw_food_drop(explore)
+	var kind=draw_lab_food(FoodLab.drop_tune(game.balance_lab_values))
 	if kind>=0:spawn_food(kind,event.position,origin)
 
 func survival_wave_key()->String:
@@ -201,40 +184,21 @@ func shuffled_gate(key:String,hits:int,tickets:int)->bool:
 		shuffle_bag(bag)
 	return bag.pop_back()
 
-func draw_lab_food(source:String,tune:Dictionary,legacy_rate:int=20,legacy_gated:bool=false)->int:
-	var gate_size=10000 if tune.has("chance") else 100 if legacy_gated else 145
-	var hits=roundi(float(tune.chance)*100.0) if tune.has("chance") else legacy_rate if legacy_gated else 36
-	if not shuffled_gate("%s/%d/%d"%[source,gate_size,hits],hits,gate_size):return -1
-	return draw_lab_food_ticket("%s/%s/%s"%[source,hash(tune),legacy_gated],source,tune,legacy_gated)
+func draw_lab_food(tune:Dictionary)->int:
+	var hits=roundi(float(tune.get("chance",FoodLab.DEFAULT_CHANCE))*100.0)
+	if not shuffled_gate("food/%d"%hits,hits,10000):return -1
+	return draw_lab_food_ticket(tune)
 
-func draw_lab_food_ticket(scope:String,source:String,tune:Dictionary,legacy_gated:bool=false)->int:
-	var bag:Array=food_item_bags.get_or_add(scope,[])
+func draw_lab_food_ticket(tune:Dictionary)->int:
+	var bag:Array=food_item_bags.get_or_add(hash(tune),[])
 	if bag.is_empty():
-		var ids:Array=FoodLab.item_ids()
-		for kind in ids.size():
-			for copy in FoodLab.tickets(source,ids[kind],tune,legacy_gated):bag.append(kind)
+		for id in FoodLab.item_ids():
+			for copy in FoodLab.tickets(id,tune):bag.append(FoodLab.kind_for(id))
 		shuffle_bag(bag)
 	return int(bag.pop_back()) if not bag.is_empty() else -1
 
-var lab_food_bag:Array=[]
-func draw_survival_food()->int:
-	if lab_food_bag.is_empty():
-		lab_food_bag.assign(range(FOODS.size()+Nutrition.ITEMS.size()))
-		shuffle_bag(lab_food_bag)
-	return lab_food_bag.pop_back()
-
-func draw_food_drop(explore:bool)->int:
-	var survival=game.model.has_meta("east_gate_survival")
-	var bag=survival_drop_bag if survival else explore_drop_bag if explore else drop_bag
-	var food_count=FOODS.size()+(Nutrition.ITEMS.size() if survival else 0)
-	if bag.is_empty():
-		# Extra melon bread takes only miss tickets so the other foods keep their odds.
-		var extra=EXPLORE_MELON_BREAD_EXTRA_TICKETS if explore else 0
-		bag.assign(range(food_count))
-		for i in extra:bag.append(MELON_BREAD)
-		for i in food_count*4-extra:bag.append(-1)
-		shuffle_bag(bag)
-	return bag.pop_back()
+func draw_food_drop(_explore:bool)->int:
+	return draw_lab_food(FoodLab.drop_tune(game.balance_lab_values))
 
 func spawn_chest(kind:int,point:Vector3,key:String="",boss:bool=false,elite:bool=false)->bool:
 	return _spawn(kind,point,true,key,boss,elite)
@@ -255,7 +219,7 @@ func food_tune(id:String)->Dictionary:
 	return FoodLab.item_tune(game.balance_lab_values,id) if game.model.has_meta("east_gate_survival") else {}
 
 func spawn_test_food(id:String)->bool:
-	if game.balance_lab_trial.is_empty():return false
+	if game.balance_lab_trial.is_empty() or id not in FoodLab.item_ids():return false
 	var kind=FoodLab.kind_for(id)
 	return spawn_food(kind,game.player.position+Vector3.RIGHT*.75,"Test spawn") if kind>=0 else false
 
@@ -267,7 +231,7 @@ func spawn_food(kind:int,point:Vector3,origin:String="")->bool:
 	return true
 
 func _spawn(kind:int,point:Vector3,chest:bool,key:String,boss:bool=false,elite:bool=false,drop_wave:String="",origin:String="")->bool:
-	if kind<0 or kind>=(3 if chest else FOODS.size()+(Nutrition.ITEMS.size() if game.model.has_meta("east_gate_survival") else 0)) or not point.is_finite():return false
+	if kind<0 or kind>=(3 if chest else FOODS.size()+Nutrition.ITEMS.size()) or not point.is_finite():return false
 	# Required chest rewards cannot be lost to a full food/chest pool.
 	if chest and slots.all(func(slot):return slot.active):slots.append({"active":false})
 	for slot in slots:
@@ -354,9 +318,9 @@ func open_nearest()->bool:
 		if slot.boss:
 			slot.reward="weapon"
 		else:
-			var tune:Dictionary=FoodLab.drop_tune(game.balance_lab_values,"chest",slot.get("drop_wave",survival_wave_key())) if slot.elite and game.model.has_meta("east_gate_survival") else {}
-			var gear=draw_elite_gear(int(tune.get("chance",-1))) if slot.elite else ""
-			if gear.is_empty() and not tune.is_empty():
+			var tune:Dictionary=FoodLab.drop_tune(game.balance_lab_values)
+			var gear=draw_elite_gear() if slot.elite else ""
+			if gear.is_empty():
 				slot.reward=draw_chest_food(tune)
 				if slot.reward.is_empty():gear=draw_elite_gear(100)
 			if gear in Gear.CHEST_WEAPONS:
@@ -365,11 +329,11 @@ func open_nearest()->bool:
 			elif not slot.has("reward"):slot.reward=draw_reward()
 	if is_accessory(slot.reward):return claim_accessory(slot)
 	if slot.reward!="weapon":
-		if not Nutrition.eligible(game,slot.reward):
+		if not reward_eligible(slot.reward):
 			game.toast("This food needs an eligible character or a selected pet below its cap.")
 			return true
 		begin_consuming(slot)
-		if slot.chest:record_food(str(slot.get("drop_origin","Enemy chest"))+" · Chest offered "+str(Nutrition.ITEMS[slot.reward].name))
+		if slot.chest:record_food(str(slot.get("drop_origin","Enemy chest"))+" · Chest offered "+str(FoodLab.catalog_items()[slot.reward].name))
 		game.sound("pickup",.8,false,{},0,CHEST_SOUND)
 		return true
 	if not slot.has("sword"):slot.sword=draw_sword()
@@ -398,7 +362,11 @@ func open_nearest()->bool:
 	var item:Dictionary=Gear.item_data(slot.sword,game.settings)
 	food_icon.texture=item.icon
 	food_text.text=item.name+(" · Upgraded · ATK +%d"%roundi(item.effects.attack) if duplicate else " · Added to Equipment")
-	if Nutrition.ITEMS.has(bonus) and Nutrition.reward(game,bonus):
+	if bonus in FoodLab.IDS:
+		eat(FoodLab.kind_for(bonus),false)
+		food_text.text=item.name+(" · Upgraded · ATK +%d"%roundi(item.effects.attack) if duplicate else " · Added to Equipment")
+		food_icon.texture=item.icon
+	elif Nutrition.ITEMS.has(bonus) and Nutrition.reward(game,bonus):
 		game.toast(Nutrition.ITEMS[bonus].name+" · "+Nutrition.ITEMS[bonus].effect+" · "+Nutrition.lifetime(bonus))
 	elif is_accessory(bonus):food_text.text+="\n+ "+Gear.ITEMS[bonus].name
 	consume_chest(slot);return true
@@ -416,33 +384,39 @@ func is_accessory(id:String)->bool:
 	return Gear.ITEMS.get(id,{}).get("category","")=="accessories"
 
 func reward_eligible(id:String)->bool:
-	return is_accessory(id) or Nutrition.eligible(game,id)
+	return is_accessory(id) or id in FoodLab.IDS or Nutrition.eligible(game,id)
 
 func begin_consuming(slot:Dictionary):
 	slot.flying=true;slot.flight=0.0;slot.ground=slot.pos
-	if slot.chest:slot.batch=CHESTS.size()+FOODS.size()+Nutrition.ICONS.keys().find(slot.reward)
+	if slot.chest:slot.batch=CHESTS.size()+FoodLab.kind_for(slot.reward)
 	slot.offset=slot.pos-game.player.position
 	if slot.offset.length()<.5:slot.offset=Vector3.RIGHT*1.4
 
 func finish_nutrition(slot:Dictionary)->bool:
 	var before_level:int=game.model.team_progression.level
+	var before_mana:float=game.player.mana
 	var tune=food_tune(slot.reward)
-	if not Nutrition.reward(game,slot.reward,tune):
+	var regular=slot.reward in FoodLab.IDS
+	var accepted=eat(FoodLab.kind_for(slot.reward),false,slot.get("drop_origin","")) if regular else Nutrition.reward(game,slot.reward,tune)
+	if not accepted:
 		slot.pos=slot.ground
 		for key in ["flying","flight","offset","ground","batch"]:slot.erase(key)
 		return false
-	var food:Dictionary=Nutrition.ITEMS[slot.reward]
-	food_icon.texture=Nutrition.ICONS[slot.reward]
-	var effect:String=("+%d character levels"%(game.model.team_progression.level-before_level)) if food.has("levels") else food.effect
-	if tune.has("amount") and not food.has("levels"):
-		var definition:Dictionary=FoodLab.catalog_items()[slot.reward]
-		effect="+%s %s"%[tune.amount,definition.effect]
-	if tune.has("regen"):effect+=" · +%s HP/sec"%tune.regen
-	var duration="%s sec"%tune.seconds if tune.has("seconds") and not food.has("levels") and not food.has("pet_levels") else Nutrition.lifetime(slot.reward)
-	food_text.text=food.name+" · "+effect+" · "+duration
-	game.toast(food_text.text)
-	var origin:String=slot.get("drop_origin","")
-	record_food("Picked up · "+food_text.text+(" · from "+origin if not origin.is_empty() else ""))
+	if not regular:
+		var food:Dictionary=Nutrition.ITEMS[slot.reward]
+		food_icon.texture=Nutrition.ICONS[slot.reward]
+		var effect:String=("+%d character levels"%(game.model.team_progression.level-before_level)) if food.has("levels") else food.effect
+		if food.has("restore_mana"):
+			effect="+%d MP"%ceili(game.player.mana-before_mana) if game.player.mana>before_mana else "MP full"
+		elif tune.has("amount") and not food.has("levels"):
+			var definition:Dictionary=FoodLab.catalog_items()[slot.reward]
+			effect="+%s %s"%[tune.amount,definition.effect]
+		if tune.has("regen"):effect+=" · +%s HP/sec"%tune.regen
+		var duration="%s sec"%tune.seconds if tune.has("seconds") and not food.has("levels") and not food.has("pet_levels") and not food.has("restore_mana") else Nutrition.lifetime(slot.reward)
+		food_text.text=food.name+" · "+effect+" · "+duration
+		game.toast(food_text.text)
+		var origin:String=slot.get("drop_origin","")
+		record_food("Picked up · "+food_text.text+(" · from "+origin if not origin.is_empty() else ""))
 	receipt_left=0.;receipt.hide()
 	if not slot.key.is_empty():opened_chests[slot.key]=true
 	slot.active=false
@@ -455,25 +429,29 @@ func consume_chest(slot:Dictionary):
 	slot.active=false;_sync_batches()
 
 func draw_reward(include_accessories:bool=false)->String:
-	var rewards=Nutrition.ITEMS.keys()
-	if include_accessories:rewards+=Gear.ITEMS.keys().filter(is_accessory)
+	if not include_accessories:return draw_chest_food(FoodLab.drop_tune(game.balance_lab_values))
+	var rewards=FoodLab.item_ids().duplicate()
+	rewards+=Gear.ITEMS.keys().filter(is_accessory)
 	if not rewards.any(reward_eligible):return ""
-	var bag=boss_bonus_bag if include_accessories else reward_bag
+	var bag=boss_bonus_bag
 	while true:
 		if bag.is_empty():
 			bag.assign(rewards)
 			shuffle_bag(bag)
 		var id:String=bag.pop_back()
-		if id in rewards and reward_eligible(id):return id
+		if id in FoodLab.item_ids():
+			var food=draw_chest_food(FoodLab.drop_tune(game.balance_lab_values))
+			if not food.is_empty():return food
+		elif id in rewards and reward_eligible(id):return id
 	return ""
 
 func draw_chest_food(tune:Dictionary)->String:
-	if not Nutrition.ITEMS.keys().any(func(id):return FoodLab.tickets("chest",id,tune)>0 and Nutrition.eligible(game,id)):return ""
+	if not FoodLab.item_ids().any(func(id):return FoodLab.tickets(id,tune)>0 and reward_eligible(id)):return ""
 	while true:
-		var kind=draw_lab_food_ticket("chest/"+str(hash(tune)),"chest",tune)
+		var kind=draw_lab_food_ticket(tune)
 		if kind<0:return ""
 		var id=FoodLab.id_for(kind)
-		if Nutrition.eligible(game,id):return id
+		if reward_eligible(id):return id
 	return ""
 
 func draw_elite_gear(chance:int=-1)->String:

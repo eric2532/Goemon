@@ -19,20 +19,20 @@ func run():
  game.settings.chest_swords=[];game.settings.sword_upgrades={};game.settings.accessory_drops={}
  check(Gear.sanitized_accessory_drops({"accessory:22":2,"weapon:SW016":3,"accessory:23":-1,"accessory:72":1.5})=={"accessory:22":2},"Collected accessories reject invalid IDs, negative and fractional counts")
  var party=game.settings.forest_pet_loadout
- game.settings.forest_pet_loadout=[];loot.reward_bag.clear()
+ game.settings.forest_pet_loadout=[];loot.food_item_bags.clear()
  for cycle in 2:
   var found={}
-  var eligible=Nutrition.ITEMS.keys().filter(loot.reward_eligible)
-  for i in eligible.size():
+  var eligible=loot.FoodLab.item_ids().filter(loot.reward_eligible)
+  for i in 100:
    var id=loot.draw_reward();found[id]=found.get(id,0)+1
-  check(found.size()==eligible.size() and eligible.all(func(id):return found.get(id,0)==1),"Regular reward bag has every eligible food once")
+  check(found.size()==eligible.size() and eligible.all(func(id):return found.get(id,0)==20),"Regular reward bag has the shared 20 percent food mix")
  game.settings.forest_pet_loadout=party
  for kind in 3:
   var key="regular:%d"%kind
   loot.clear();loot.spawn_chest(kind,game.player.position,key)
   loot.slots[0].reward=accessories[0] if kind==0 else "weapon"
   if kind!=0:loot.slots[0].sword="weapon:SW016"
-  loot.reward_bag=["power-steak"];press_f();loot._process(loot.CONSUME_TIME)
+  press_f();loot._process(loot.CONSUME_TIME)
   check(game.settings.accessory_drops.is_empty() and game.settings.chest_swords.is_empty() and not loot.slots[0].has("sword") and loot.opened_chests.has(key),"Each regular chest color gives food even with stale gear contents")
  var elite_items=Gear.CHEST_WEAPONS+accessories
  loot.rng.seed=622
@@ -47,7 +47,7 @@ func run():
  elite_drops.sort();elite_items.sort()
  check(correct_rate and elite_drops==elite_items,"Elite shuffle bags grant one gear reward per 100 draws and cover all gear before repeating")
  loot.clear();loot.spawn_chest(0,game.player.position,"elite-food",false,true)
- loot.elite_chance_bag=[false];loot.reward_bag=["power-steak"];press_f();loot._process(loot.CONSUME_TIME)
+ loot.elite_chance_bag=[false];press_f();loot._process(loot.CONSUME_TIME)
  check(game.settings.accessory_drops.is_empty() and game.settings.chest_swords.is_empty() and loot.opened_chests.has("elite-food"),"An elite chest without a gear result gives food")
  loot.clear();loot.spawn_chest(0,game.player.position,"elite-accessory",false,true)
  loot.elite_chance_bag=[false,true];loot.elite_gear_bag=[accessories[0]]

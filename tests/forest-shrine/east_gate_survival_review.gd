@@ -71,9 +71,9 @@ func run():
  check(game.model.falan_area=="city"and game.model.phase=="wave"and game.explore_access.enabled(),"Normal Freyja and Falan still launches Explore")
  check(not game.model.has_meta("east_gate_survival")and not game.model.has_meta("survival_combat"),"Normal Explore has no Survival state or combat-bank override")
  var found={}
- for i in Loot.FOODS.size()*5:
+ for i in 10000:
   var food=game.exploration_loot.draw_food_drop(false)
   if food>=0:found[food]=true
- check(found.size()==Loot.FOODS.size(),"Normal Explore retains its original field-food drop pool")
+ check(found.size()==Loot.FoodLab.ACTIVE_IDS.size(),"Normal Explore uses the shared five-food pool")
  print("SURVIVAL_REVIEW_RESULT checks=",checks," failures=",failures)
  quit(1 if failures else 0)

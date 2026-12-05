@@ -1343,3 +1343,22 @@ reproduction commands and limits are in
 Default69/0normal gate exit/return and six literal matched inspected views are
 recorded under Asset Toolkit/East Gate Region/Verification/Round Buttress Depth/.
 Separate painted bands/openings, ground seams and renderer waits remain open.
+
+
+### TreeSea and Earth Cavern connected cliff geometry
+
+The36native137xxcliff/cave-wall parts now use one prepared source family across
+11032..11037, retaining all35475closed cells and original gameplay ownership.
+Source/reproduction rules and visible limits are in
+[east_region/treesea_cliffs/README.md](east_region/treesea_cliffs/README.md).
+The native black faces are hidden/occlusion art, not free-floating plants.
+Default85/0with12literal views/6crossings is recorded under Asset Toolkit/East
+Gate Region/Verification/TreeSea Ground Trace/. Plain stone, crests/bases, cave
+ceilings/stairs and source15022remain unfinished; whole maps are not accepted.
+
+
+### Regional native arches and open gates
+
+`forest_east_regional_arch_gates.gd` enrolls59original PG1placements on22audited maps through OriginalMaps group46. It verifies original raw/walk/size and complete PG1tuples and reuses the four authoritative Minokia resources, while group41keeps Minokia's five placements. Three Il/Alyut pieces remain under separate existing owners and inside the regional goal. No source100/Survival, collision, actor, route, door or terrain change.
+
+`tools/prepare_east_minokia_arch_gates.py` keeps native dark occluded-face pixels in structural stone, never native paint. The resulting crown correction is shared by all12original arch pairs on six maps. Front PNGs, gate arrays/all bounds and source anchors remain exact; prepared16/0,crown11/0and actual177/0with12literal prior-active camera/cell pairs/six normal-road maps pass. All24crown reference/current images inspected, with43700front explicitly occluded. Material/stepped join/surrounding scenery and foreground forest performance remain unfinished. Both continental ground caches are source-current after proper identical-geometry4/0rebuild. Evidence: `build/Other Files/Asset Toolkit/East Gate Region/Regional Arch Gates/`, with per-map limits and the frozen full1522-row checklist retained. No app export.

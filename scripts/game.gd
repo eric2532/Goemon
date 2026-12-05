@@ -475,7 +475,7 @@ func _ready():
 func setup_inputs():
 	for action in ["special_4","special_5","special_6"]:
 		if not InputMap.has_action(action):InputMap.add_action(action)
-	var keys={"walk_modifier":KEY_CTRL,"move_forward":KEY_W,"move_back":KEY_S,"move_left":KEY_A,"move_right":KEY_D,"timed_dodge":KEY_SPACE,"jump":KEY_SPACE,"sprint":KEY_SHIFT,"dodge":KEY_C,"defend":KEY_X,"equip":KEY_E,"assist":KEY_TAB,"pause":KEY_ESCAPE,"character_toggle":KEY_Q,"weapon_pipe":KEY_1,"weapon_coin":KEY_2,"weapon_chain":KEY_3,"weapon_slot_4":KEY_4,"weapon_slot_5":KEY_5,"interact":KEY_F,"surge":KEY_R,"sky_strike":KEY_T,"prototype_lab":KEY_F1,"shuffle_map":KEY_Y,"summon_dogs":KEY_G,"summon_heroes":KEY_H,"siege_build":KEY_B,"siege_start":KEY_Y,"siege_revive":KEY_V,"auto_attack_toggle":KEY_J}
+	var keys={"walk_modifier":KEY_CTRL,"move_forward":KEY_W,"move_back":KEY_S,"move_left":KEY_A,"move_right":KEY_D,"timed_dodge":KEY_SPACE,"jump":KEY_SPACE,"sprint":KEY_SHIFT,"dodge":KEY_C,"defend":KEY_X,"equip":KEY_E,"assist":KEY_TAB,"pause":KEY_ESCAPE,"character_toggle":KEY_Q,"weapon_pipe":KEY_1,"weapon_coin":KEY_2,"weapon_chain":KEY_3,"weapon_slot_4":KEY_4,"weapon_slot_5":KEY_5,"interact":KEY_F,"surge":KEY_R,"sky_strike":KEY_T,"prototype_lab":KEY_F1,"shuffle_map":KEY_Y,"summon_dogs":KEY_G,"summon_heroes":KEY_H,"siege_build":KEY_B,"siege_start":KEY_Y,"siege_revive":KEY_V,"auto_attack_toggle":KEY_QUOTELEFT}
 	for action in keys:
 		if not InputMap.has_action(action): InputMap.add_action(action)
 		var event=InputEventKey.new()
@@ -587,6 +587,8 @@ func sound(kind: String,volume: float=1.0,enemy_source: bool=false,ticket: Dicti
 	var id=source_id if source_id>0 else sound_character_id()
 	var fallback: AudioStream=sounds.get(kind)
 	if fallback==null and not enemy_source:fallback=sound_library.original_for(id,kind)
+	if kind in ["hit","heavy_hit","coin_hit","coin_heavy_hit","cg_dagger_hit"]:
+		volume*=preload("res://scripts/spells/skill_balance.gd").impact_gain(ticket)
 	if ticket.is_empty() and is_instance_valid(player):ticket=player.attack_chain.active_ticket
 	var playback: Dictionary=move_audio.weapon(self,id,kind,fallback,ticket,not enemy_source)
 	if original_override!=null and not playback.recorded:playback.stream=original_override;playback.original=true
@@ -1381,6 +1383,7 @@ func show_skill_balance(from_pause:bool,id:String=""):
 	editor.name="SkillBalance";editor.game=self;editor.from_pause=from_pause;editor.skill_id=id;root.add_child(editor)
 
 func update_skill_balance(id:String,key:String,value):
+	id=SkillBalance.Catalog.canonical_id(id)
 	if not SkillBalance.all().has(id):return
 	var profiles=settings.skill_balance.duplicate(true)
 	if not profiles.has(id):profiles[id]={}
@@ -1389,6 +1392,7 @@ func update_skill_balance(id:String,key:String,value):
 	if key=="count":prepare_skill_count(id)
 
 func reset_skill_balance(id:String):
+	id=SkillBalance.Catalog.canonical_id(id)
 	settings.skill_balance.erase(id);save_settings()
 	if SkillBalance.supports(id,"count"):prepare_skill_count(id)
 
@@ -2343,8 +2347,10 @@ func combat_visual():
 	quit_clean()
 
 # Called only after confirmed damage, never on an animation timer or a miss.
-func confirm_ally_impact(victim: Ninja,point: Vector3,direction: Vector3,strength: int,projectile: bool,source_character: int=0,spawn_visuals: bool=true,impact_sample: AudioStream=null,impact_cue:String=""):
+func confirm_ally_impact(victim: Ninja,point: Vector3,direction: Vector3,strength: int,projectile: bool,source_character: int=0,spawn_visuals: bool=true,impact_sample: AudioStream=null,impact_cue:String="",impact_ticket:Dictionary={}):
+	var skill_stop=preload("res://scripts/spells/skill_balance.gd").impact_stop(impact_ticket)
 	var duration=[.035,.060,.095][clampi(strength,0,2)]
+	if skill_stop>0:duration=skill_stop
 	victim.impact_pause=maxf(victim.impact_pause,duration)
 	impact_confirmed.emit(victim,strength,duration)
 	# The held Ed beam owns its continuous source audio and native contact
@@ -2361,14 +2367,16 @@ func confirm_ally_impact(victim: Ninja,point: Vector3,direction: Vector3,strengt
 	if has_contact_sound and move_audio.ally_nearby(self,point):
 		if kazi_melee:
 			var slot="heavy_hit" if strength==2 else "hit"
-			sound(slot,.65 if strength==2 else .55,false,{},source_character,impact_sample if impact_sample!=null else SoundLibrary.KAZ_SWORD_IMPACTS[slot])
+			sound(slot,.65 if strength==2 else .55,false,impact_ticket,source_character,impact_sample if impact_sample!=null else SoundLibrary.KAZ_SWORD_IMPACTS[slot])
 		else:
 			var slot=impact_cue if not impact_cue.is_empty() else ("coin_hit" if projectile else "hit")
-			sound(slot,.35,source_character<=0,{},source_character,impact_sample)
+			sound(slot,.35,source_character<=0,impact_ticket,source_character,impact_sample)
 
 # An explicit cue supplies the complete contact sound for a skill.
-func confirm_impact(victim: Ninja, point: Vector3, direction: Vector3, strength: int, projectile: bool, source_character:int=0,spawn_visuals: bool=true,impact_sample: AudioStream=null,primary_feedback:bool=true,impact_cue:String=""):
+func confirm_impact(victim: Ninja, point: Vector3, direction: Vector3, strength: int, projectile: bool, source_character:int=0,spawn_visuals: bool=true,impact_sample: AudioStream=null,primary_feedback:bool=true,impact_cue:String="",impact_ticket:Dictionary={}):
+	var skill_stop=preload("res://scripts/spells/skill_balance.gd").impact_stop(impact_ticket)
 	var duration=[0.035,0.060,0.095][clampi(strength,0,2)]
+	if skill_stop>0:duration=skill_stop
 	impact_confirmed.emit(victim,strength,duration)
 	victim.impact_pause=maxf(victim.impact_pause,duration)
 	if not primary_feedback:return
@@ -2380,13 +2388,13 @@ func confirm_impact(victim: Ninja, point: Vector3, direction: Vector3, strength:
 	if not projectile and (rogue_battle_mode or not (player.character_id==1 and player.weapon_slot==1 and player.attack_chain.energized())):
 		var self_pause=duration
 		# Kazi's heavier blast stays within the previous recovery pause.
-		if Hero.RogueRoster.crossgate_profile(source_character).get("strike","")=="cuts":self_pause=minf(self_pause,.060)
+		if skill_stop<=0 and Hero.RogueRoster.crossgate_profile(source_character).get("strike","")=="cuts":self_pause=minf(self_pause,.060)
 		var responsive_pipe=has_method("forest_enemy_visible") and player.character_id==1 and (player.pipe_contact_phase>=0 or player.uses_original_goemon_attack())
 		if responsive_pipe:self_pause=minf(duration,.045 if player.attack_heavy or player.combo==3 else .025)
 		# Later victims in the same sweep must not restart the player's impact beat.
 		var pipe_swing=responsive_pipe and player.attack_ticket.has("pipe_impact_paused")
 		if not pipe_swing or not player.attack_ticket.get("pipe_impact_paused",false):
-			player.impact_pause=maxf(player.impact_pause,self_pause)
+			player.impact_pause=maxf(player.impact_pause,self_pause*(player.attack_speed_multiplier() if skill_stop>0 else 1.0))
 			if pipe_swing:player.attack_ticket.pipe_impact_paused=true
 	hit_stop=maxf(hit_stop,duration)
 	camera_rig.kick(direction,[0.035,0.065,0.12][clampi(strength,0,2)])
@@ -2404,7 +2412,7 @@ func confirm_impact(victim: Ninja, point: Vector3, direction: Vector3, strength:
 		if sample==null and kazi_melee:sample=SoundLibrary.KAZ_SWORD_IMPACTS.get(impact_sound)
 		if sample==null and source_character==player.character_id and Hero.RogueRoster.crossgate_profile(source_character).get("strike","")=="timed" and not projectile:
 			sample=SoundLibrary.shin_weapon_sound(player.model.motions.weapon,int(player.model.motions.source_id),true)
-		sound(impact_sound,impact_volume,foreign_projectile,{},source_character,sample)
+		sound(impact_sound,impact_volume,foreign_projectile,impact_ticket,source_character,sample)
 	if impact_cue.is_empty() and source_character not in [16,17] and not (projectile and Hero.RogueRoster.has_crossgate_throws(source_character)):
 		sound("enemy_reaction",0.22 if strength<2 else 0.38,foreign_projectile,{},source_character)
 	if spawn_visuals and (projectile or not _has_pooled_hit_feedback(victim)):

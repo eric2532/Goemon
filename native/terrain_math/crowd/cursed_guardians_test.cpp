@@ -43,7 +43,7 @@ assert(c.unit(victim)->hp<100000);++checks;
     if(tech==1104||tech==1105)assert(u->counter_chance>0);
     if(tech==1000)assert(u->guardian_magic_guard>0);
     if(tech==3105){assert(c.unit(victim)->hp==100000-288);assert(u->hp==30288);}
-    if(tech>=2702&&tech<=3005)assert(c.unit(victim)->hp<100000);
+    if(tech>=2702&&tech<=3005){steps(c,60);assert(c.unit(victim)->hp<100000);}
    }
   }
   if(profile==5){

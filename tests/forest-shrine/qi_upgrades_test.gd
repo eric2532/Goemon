@@ -78,10 +78,10 @@ func run():
  var before_ticket=p.attack_chain.begin(Qi.ID)
  present()
  var picker=game.team_upgrade_picker
- check(picker.buttons[0].find_child("Rank",true,false).text.contains("ORBS 10 → 12"),"Orb card previews the actual custom baseline")
- check(picker.buttons[1].find_child("Rank",true,false).text.contains("1.50 → ×1.80"),"Area card previews its multiplier above the custom baseline")
- check(picker.buttons[0].find_child("Icon",true,false).texture==Skills.Catalog.KAZI_ICONS[Qi.ID],"Skill cards reuse the recovered Qi icon")
- for button in picker.buttons:
+ check(picker.cards[0].find_child("Rank",true,false).text.contains("ORBS 10 → 12"),"Orb card previews the actual custom baseline")
+ check(picker.cards[1].find_child("Rank",true,false).text.contains("1.50 → ×1.80"),"Area card previews its multiplier above the custom baseline")
+ check(picker.cards[0].find_child("Icon",true,false).texture==Skills.Catalog.KAZI_ICONS[Qi.ID],"Skill cards reuse the recovered Qi icon")
+ for button in picker.cards:
   for label_ in ["Title","Description","Rank"]:
    check(button.get_global_rect().encloses(button.find_child(label_,true,false).get_global_rect()),"Card text fits: "+label_)
  await capture("Qi upgrade choices")

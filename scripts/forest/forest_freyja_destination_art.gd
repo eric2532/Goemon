@@ -152,7 +152,14 @@ static func il_gate(parent:Node3D,model,gate:Vector2,yaw:float=0.0):
  var stone=Fort.material(Color("959480"))
  for stretch in [Rect2(-.35,-16.5,.7,12),Rect2(-.35,4.5,.7,3),Rect2(0,5.65,13.5,.7)]:
   palisade(root,boxes,stretch,stone,timber,end_grain)
- open_gate_leaves(boxes,0.0,3.0,stone,timber,end_grain)
+ var original=load("res://scripts/forest/forest_il_laruka_art.gd")
+ var leaves=load("res://scripts/forest/forest_east_regional_gate_leaves.gd")
+ assert(original.point(2000,[45,31])==Regions.IL_GATE,"Il original gate warp center")
+ for pair in [[11078,Vector2i(45,30)],[11077,Vector2i(45,32)]]:
+  var serial:int=pair[0];var cell:Vector2i=pair[1]
+  assert(original.Data.MAPS[2000].any(func(row):return int(row[0])==cell.x and int(row[1])==cell.y and int(row[2])==serial),"Il original gate PG1tuple")
+  var leaf=MeshInstance3D.new();leaf.name="IlNativeGateLeaf_"+str(serial);leaf.mesh=leaves.mesh(serial,original.graphic(serial))
+  leaf.position=Vector3((cell.x-45)*3,0,(cell.y-31)*3);leaf.set_meta("source_graphic",serial);leaf.set_meta("source_cell",cell);root.add_child(leaf)
  boxes.build(root)
  # The archive places the timber lookout on the north end of the palisade.
  var offset=Vector3(-6,0,-21).rotated(Vector3.UP,yaw)
@@ -221,7 +228,7 @@ static func alyut_gate(parent:Node3D,model,gate:Vector2):
  parent.add_child(root)
  var boxes=preload("res://scripts/forest/forest_static_boxes.gd").new()
  var stone=Fort.material(Color("b7ae92"),false)
- open_gate_leaves(boxes,0.0,4.5,stone,Geo.mat("775538"),Geo.mat("ae8754"))
+ # Native11079/11080supply these leaves/posts through the existing village prop batch.
  for side in [-1,1]:
   var p=Vector3(0,1.25,side*8.1)
   var size_=Vector3(.7,2.5,6.7)
@@ -241,12 +248,7 @@ static func alyut_north_gate(parent:Node3D,model,gate:Vector2):
  for stretch in [Rect2(-30,-.35,24,.7),Rect2(6,-.35,6,.7),Rect2(10.15,0,.7,21.35),Rect2(10.5,20.65,6,.7)]:
   palisade(root,boxes,stretch,stone,timber,trim)
  boxes.build(root)
- var leaves=Node3D.new()
- leaves.position.z=6.0
- leaves.rotation.y=PI*.5
- root.add_child(leaves)
- open_gate_leaves(boxes,0.0,4.5,stone,timber,trim)
- boxes.build(leaves)
+ # Native11075/11076supply these leaves/posts through the existing village prop batch.
  var fence=[]
  var post_basis=Basis(Vector3.UP,PI*.5).scaled(Vector3(.94,1.05,1))
  for offset in range(-12,16,3):

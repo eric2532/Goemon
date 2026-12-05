@@ -148,15 +148,17 @@ void write_events(army::Combat& combat,void* result,bool compact=false){
         cave_special|=event.unit_kind==army::SLIME_KIND&&event.action_index>=army::GUARDIAN_CAST&&event.action_index<army::GUARDIAN_AFFLICTION;
         cave_special|=event.action_index>=army::GUARDIAN_AFFLICTION&&event.action_index<army::GUARDIAN_AFFLICTION+6;
         cave_special|=event.action_index==army::GUARDIAN_ARRIVAL;
+        cave_special|=event.action_index>=army::ENEMY_ELEMENT_CAST&&event.action_index<=army::ENEMY_ELEMENT_HIT;
         cave_special|=event.unit_kind==army::HOUND_KIND&&event.action_index==army::HABARU_DOUBLE_EDGE;
-        cave_special|=event.unit_kind==army::HOUND_KIND&&event.amount>0&&(event.action_index==army::ZOMBIE_HEAL||event.action_index==army::RUBY_RECOVER_TICK||event.action_index==army::RUBY_HEAL_EFFECT);
+        cave_special|=event.kind==army::STATUS_EVENT&&(event.action_index==army::RUBY_HEAL_EFFECT||event.amount>0&&(event.action_index==army::ZOMBIE_HEAL||event.action_index==army::RUBY_RECOVER_TICK));
         cave_special=cave_special&&!event.source_sound;
         bool gameplay=event.kind==army::PET_SKILL_STARTED||event.kind==army::PET_SKILL_CONTACT||event.kind==army::PET_SKILL_MOVE||event.kind==army::DAMAGE||event.kind==army::DEATH||event.kind==army::EXTERNAL_DAMAGE||(event.kind==army::STATUS_EVENT&&(event.action_index==6000||event.action_index==army::BODYGUARD_START||event.action_index==army::BODYGUARD_PUSH||event.action_index==army::ENEMY_GUARD_BREAK_WINDUP||cave_special||(event.unit_kind>=101&&event.action_index>=400)));
         if(!compact||gameplay){
             integer(&dict,SOURCE,event.source_id);integer(&dict,TARGET,event.target_id);integer(&dict,TICKET,event.ticket_id);integer(&dict,PROJECTILE_ID,event.projectile_id);
             store(&dict,POSITION,VEC3,&event.position);store(&dict,DIRECTION,VEC3,&event.direction);store(&dict,HP,FLOAT,&event.hp);store(&dict,AMOUNT,FLOAT,&event.amount);store(&dict,SOURCE_TICK,FLOAT,&event.source_tick);
             boolean(&dict,PROJECTILE,event.projectile);boolean(&dict,HEAVY,event.heavy);if(event.kind==army::DAMAGE)boolean(&dict,CRITICAL,event.critical);integer(&dict,ACTION_INDEX,event.action_index);integer(&dict,UNIT_KIND,event.unit_kind);integer(&dict,TEAM,event.team);integer(&dict,EXTERNAL_KIND,event.external_kind);
-            if(event.intercepted){put_bool(&dict,"intercepted",true);put_bool(&dict,"magical",event.magical);}
+            if(event.intercepted)put_bool(&dict,"intercepted",true);
+            if(event.magical||event.intercepted)put_bool(&dict,"magical",event.magical);
             if(event.kind==army::DEATH&&event.body_scale!=1)put(&dict,"body_scale",FLOAT,&event.body_scale);
             if(event.kind==army::DEATH&&army::length(event.death_launch)>0)put(&dict,"death_launch",VEC3,&event.death_launch);
             if(event.kind==army::DAMAGE&&event.joint_count){put_int(&dict,"joint_count",event.joint_count);put(&dict,"joint_total",FLOAT,&event.joint_total);}
@@ -252,13 +254,19 @@ void snapshot(army::Crowd& crowd,void* dict){
     field(dict,"body_scales",F32,body_scales);field(dict,"ice_visual",F32,ice);field(dict,"ice_time",F32,ice_time);field(dict,"actions",I32,actions);field(dict,"action_time",F32,time);field(dict,"status",I32,status);field(dict,"pose_time",F32,pose);field(dict,"walk_phase",F32,phase);field(dict,"buff_left",F32,buff);field(dict,"action_indices",I32,indices);field(dict,"render_actions",I32,render_actions);field(dict,"render_time",F32,render_time);field(dict,"stun_left",F32,stun);field(dict,"flash_left",F32,flash);field(dict,"air_phase",I32,air_phase);field(dict,"pose_rows",I32,pose_rows);
     const auto projectile_count=crowd.combat.active_projectiles().size();
     PackedField<int64_t> projectile_ids(I64,projectile_count),projectile_sources(I64,projectile_count);PackedField<int32_t> projectile_kinds(I32,projectile_count),projectile_effects(I32,projectile_count);PackedField<uint8_t> projectile_teams(BYTES,projectile_count),projectile_power(BYTES,projectile_count);
-    PackedField<army::Vec3> projectile_positions(V3S,projectile_count),projectile_directions(V3S,projectile_count);PackedField<float> projectile_scales(F32,projectile_count),projectile_yaw_offset(F32,projectile_count),projectile_age(F32,projectile_count);
+    PackedField<army::Vec3> projectile_positions(V3S,projectile_count),projectile_directions(V3S,projectile_count);PackedField<float> projectile_scales(F32,projectile_count),projectile_yaw_offset(F32,projectile_count),projectile_age(F32,projectile_count),element_impact(F32,projectile_count);
     for(const auto& p:crowd.combat.active_projectiles()){
         projectile_ids.push_back(p.id);projectile_sources.push_back(p.source_id);projectile_kinds.push_back(p.owner_kind);projectile_effects.push_back(p.effect_kind);projectile_teams.push_back(uint8_t(p.source_team));projectile_power.push_back(uint8_t(p.power));
-        projectile_yaw_offset.push_back(p.yaw_offset);projectile_age.push_back(float(p.age));projectile_positions.push_back(p.position);projectile_directions.push_back(army::length(p.flight_direction)>0?p.flight_direction:p.direction);projectile_scales.push_back(p.scale*(p.ranger?2.4f*(p.power?1.35f:1.0f):1.0f));
+        auto point=p.position;
+        if(p.effect_kind==army::ELEMENT_PROJECTILE+army::ELEMENT_ICE||p.effect_kind==army::ELEMENT_PROJECTILE+army::ELEMENT_WIND){
+            const double floor=crowd.terrain.height(point.x,point.z);if(std::isfinite(floor))point.y=float(floor)+.04f;
+        }
+        element_impact.push_back(float(p.element_impact));
+        projectile_yaw_offset.push_back(p.yaw_offset);projectile_age.push_back(float(p.age));projectile_positions.push_back(point);projectile_directions.push_back(army::length(p.flight_direction)>0?p.flight_direction:p.direction);projectile_scales.push_back(p.scale*(p.ranger?2.4f*(p.power?1.35f:1.0f):1.0f));
     }
     field(dict,"projectile_yaw_offset",F32,projectile_yaw_offset);field(dict,"projectile_ids",I64,projectile_ids);field(dict,"projectile_sources",I64,projectile_sources);field(dict,"projectile_kinds",I32,projectile_kinds);field(dict,"projectile_effects",I32,projectile_effects);field(dict,"projectile_teams",BYTES,projectile_teams);field(dict,"projectile_power",BYTES,projectile_power);
     field(dict,"projectile_positions",V3S,projectile_positions);field(dict,"projectile_directions",V3S,projectile_directions);field(dict,"projectile_scales",F32,projectile_scales);field(dict,"projectile_age",F32,projectile_age);
+    field(dict,"element_impact",F32,element_impact);
     const auto shield_capacity=crowd.combat.active_counters().size()*3;
     PackedField<army::Vec3> shield_positions(V3S,shield_capacity);PackedField<float> shield_yaw(F32,shield_capacity),shield_age(F32,shield_capacity),shield_scales(F32,shield_capacity);
     const auto& shield_tune=crowd.combat.counter_tuning();
@@ -594,6 +602,7 @@ void projectile_buffers(void* snapshot,double bullet_scale,const int32_t* limits
     auto yaw_offset=PackedRead<float>(snapshot,"projectile_yaw_offset",F32);
     auto teams=PackedRead<uint8_t>(snapshot,"projectile_teams",BYTES),power=PackedRead<uint8_t>(snapshot,"projectile_power",BYTES);
     auto age=PackedRead<float>(snapshot,"projectile_age",F32),scales=PackedRead<float>(snapshot,"projectile_scales",F32);
+    auto element_impact=PackedRead<float>(snapshot,"element_impact",F32);
     auto directions=PackedRead<army::Vec3>(snapshot,"projectile_directions",V3S),positions=PackedRead<army::Vec3>(snapshot,"projectile_positions",V3S);
     auto shield_positions=PackedRead<army::Vec3>(snapshot,"shield_positions",V3S);
     auto shield_yaw=PackedRead<float>(snapshot,"shield_yaw",F32),shield_age=PackedRead<float>(snapshot,"shield_age",F32),shield_scales=PackedRead<float>(snapshot,"shield_scales",F32);
@@ -608,9 +617,30 @@ void projectile_buffers(void* snapshot,double bullet_scale,const int32_t* limits
         for(int row=0;row<3;++row){for(int col=0;col<3;++col)buffer.push_back(basis.rows[row][col]);buffer.push_back(row==0?position.x:(row==1?position.y:position.z));}
         buffer.insert(buffer.end(),{age,alpha,0,0});return true;
     };
-    std::array<std::vector<float>,30> batches;std::vector<float> shield;
+    std::array<std::vector<float>,38> batches;std::vector<float> shield;
     for(int i=0;i<limits[0];++i){
         if(!army::finite(positions[i])||!army::finite(directions[i])||!std::isfinite(age[i])||!std::isfinite(scales[i])||(yaw_offset.size()&&!std::isfinite(yaw_offset[i]))){put_bool(result,"valid",false);return;}
+        if(effects.size()==n&&army::element_projectile(effects[i])){
+            if(element_impact.size()!=n||!std::isfinite(element_impact[i])){put_bool(result,"valid",false);return;}
+            Basis basis;constructor(GDEXTENSION_VARIANT_TYPE_BASIS,0)(&basis,nullptr);
+            const int element=effects[i]-army::ELEMENT_PROJECTILE;
+            auto point=positions[i];float alpha=1;
+            constexpr float height=3.2206185f*4.4f,fall=11.f/30,second=10.f/60;
+            if(element==army::ELEMENT_METEOR){
+                float progress=std::clamp(age[i]/fall,0.f,1.f);
+                point=point+army::Vec3{.35f,1.2f,0}*(height*(1-progress*progress));
+                float fade=std::clamp((age[i]-fall)/(second+7.f/30),0.f,1.f);alpha=1-fade*fade*(3-2*fade);
+            }
+            append(batches[29+element],basis,point,age[i],alpha);
+            if(element==army::ELEMENT_WIND){
+                if(element_impact[i]<0)append(batches[34],basis,point-directions[i]*1.05f,age[i],1);
+                else if(element_impact[i]<7.f/30)append(batches[36],basis,point,element_impact[i],1);
+            }else if(element==army::ELEMENT_METEOR){
+                if(age[i]<fall)append(batches[35],basis,point,age[i],1);
+                else {float landed=age[i]-fall;append(batches[37],basis,positions[i],landed-(landed>=second?second:0),1);}
+            }
+            continue;
+        }
         int key=kinds[i]==5?16:(power[i]?18:17);
         if(teams[i]==0){key=int(std::fmod(std::floor(double(age[i])*30),16));if(key<0)key+=16;}
         if(teams[i]==0&&kinds[i]==4)key=19;
@@ -645,7 +675,8 @@ void projectile_buffers(void* snapshot,double bullet_scale,const int32_t* limits
         if(!append(shield,scaled(yaw_basis(shield_yaw[i]),shield_scales[i]),shield_positions[i],shield_age[i],alpha)){put_bool(result,"valid",false);return;}
     }
     Blob output;constructor(DICT,0)(&output,nullptr);
-    for(size_t i=0;i<batches.size();++i){auto key=i==29?std::string("undersea-qi"):i>=22?"finale-shot"+std::to_string(i-22):i<16?"bullet"+std::to_string(i):(i==16?std::string("star"):(i==17?std::string("ranger-arrow"):(i==18?std::string("ranger-power-arrow"):(i==19?std::string("skullpion-ball"):(i==20?std::string("dragon"):std::string("dark-lumina-ball"))))));field(&output,key.c_str(),F32,batches[i]);}
+    const char* elements[]={"element-fire","element-ice","element-wind","element-meteor","element-wind-trail","element-meteor-trail","element-wind-hit","element-meteor-hit"};
+    for(size_t i=0;i<batches.size();++i){auto key=i>=30?std::string(elements[i-30]):i==29?std::string("undersea-qi"):i>=22?"finale-shot"+std::to_string(i-22):i<16?"bullet"+std::to_string(i):(i==16?std::string("star"):(i==17?std::string("ranger-arrow"):(i==18?std::string("ranger-power-arrow"):(i==19?std::string("skullpion-ball"):(i==20?std::string("dragon"):std::string("dark-lumina-ball"))))));field(&output,key.c_str(),F32,batches[i]);}
     put(result,"projectiles",DICT,&output);destructor(DICT)(&output);field(result,"shields",F32,shield);put_bool(result,"valid",true);
 }
 enum Method{CONFIGURE,SPAWN,DESPAWN,VALID,CLEAR,SNAPSHOT,QUERY,NAVIGATION,GOALS,STEP,KITS,HIT,EVENTS,TARGETS,STATE,POSE,RENDER,REST,GUARD,REST_TICK,FILTER_BOXES,INSTANCE_BUFFERS,NEARBY_POINTS,SYNC_FACADES,SYNC_HELPERS,QUERY_STATS,COLLECTORS,STEP_PROFILE,BEGIN_STEP,FINISH_STEP,CAPTURE_HELPERS,SNAPSHOT_HELPERS,PARALLEL_MOVEMENT,SCENE_EVENTS,REGISTER_FACADE,SYNC_REGISTERED,INDEX_ENEMIES,PROJECTILE_BUFFERS,SYNC_MODEL_ROWS,SYNC_MODEL_ROWS_FOR,QUERY_ACTORS,MIRROR,MIRROR_BUSY,ENEMY_SCALING,CAN_REACH,HOUND_SKIN,ALLY_GROUND_CLEAR,CONFIRM_DRAIN,MIRROR_SPELL_REACH,PET_SKILLS,PET_READY,BOSS_DODGE,HERO_DODGE_THREAT,HOUND_FOCUS,PET_MANA,PET_GROWTH,PATROL_COUNTER,BODY_SCALE,ENEMY_ESCORT,PREPARE_ROUTES,ENEMY_ARRIVAL,PET_TRAINING,PET_BODYGUARD_LEVEL,COMBINED_POWER_BEGIN,COMBINED_POWER_READY,COMBINED_POWER_END,COMBINED_POWER_STRIKE,PET_SKILL_GROUPS,BEAST_PET_QUEUE,BEAST_PET_BUSY,CAN_REACH_ALLY,SURVIVAL_BALANCE,PET_BALANCE,COUNT};
@@ -898,8 +929,13 @@ void ptrcall(void* userdata,void* instance,const void* const* args,void* ret){
             data.pet_mana=float(scalar<double>(dict,"pet_mana",FLOAT,0));
             data.pet_mana_regen=float(scalar<double>(dict,"pet_mana_regen",FLOAT,0));
             data.pet_skill_costs=vector<float>(dict,"pet_skill_costs",F32);
+            data.enemy_elements=vector<int32_t>(dict,"enemy_elements",I32);
+            data.element_timings=vector<double>(dict,"element_timings",F64);
             data.pet_ranged_reach=float(scalar<double>(dict,"pet_ranged_reach",FLOAT,data.pet_ranged_reach));
             data.slime_attacks=vector<float>(dict,"slime_attacks",F32);
+            data.survival_skin_rules=vector<int32_t>(dict,"survival_skin_rules",I32);
+            data.survival_profiles=vector<float>(dict,"survival_profiles",F32);
+            data.survival_kits=vector<float>(dict,"survival_kits",F32);
             data.survival_chase_speeds=vector<float>(dict,"survival_chase_speeds",F32);
             data.cursed_guardian=int(scalar<int64_t>(dict,"cursed_guardian",INT,0));
             data.zombie_boss=scalar<GDExtensionBool>(dict,"zombie_boss",BOOL,false);

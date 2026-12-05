@@ -9,6 +9,7 @@ const Regions=Frontier.Regions
 const Document=preload("res://scripts/forest/forest_map_document.gd")
 const Architecture=preload("res://scripts/forest/forest_falan_architecture.gd")
 const Houses=preload("res://scripts/forest/forest_falan_houses.gd")
+const NPC_WORLD_SCALE=.8
 const TITLES={
  "freyja":"Freyja West Gate - Test",
  "east_gate":"Freyja East Gate - Test",
@@ -809,6 +810,7 @@ static func build_npcs(root:Node3D,model,rows:Array,atlas:Texture2D):
  for npc in rows:
   var pos:Vector2=npc[0]
   var rect:Rect2=npc[1]
+  var ground_height:float=model.surface_height(pos.x,pos.y)
   if not textures.has(rect):
    var texture=AtlasTexture.new()
    texture.atlas=atlas
@@ -823,11 +825,16 @@ static func build_npcs(root:Node3D,model,rows:Array,atlas:Texture2D):
   sprite.alpha_cut=SpriteBase3D.ALPHA_CUT_DISCARD
   sprite.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
   sprite.visibility_range_end=85.0
-  sprite.position=Vector3(pos.x,model.surface_height(pos.x,pos.y)+rect.size.y*sprite.pixel_size*.5,pos.y)
+  sprite.position=Vector3(pos.x,ground_height+rect.size.y*sprite.pixel_size*.5,pos.y)
   sprite.set_meta("npc_name",npc[2])
   if npc.size()>3:
-   sprite.position.y=model.surface_height(pos.x,pos.y)
+   sprite.position.y=ground_height
    sprite.offset=npc[3]
+  if npc.size()<5 or not npc[4].get("scenery",false):
+   # Resize around the ground anchor while keeping the interaction node fixed.
+   var lift=sprite.position.y-ground_height
+   sprite.pixel_size*=NPC_WORLD_SCALE
+   sprite.offset.y-=lift*(1.0-NPC_WORLD_SCALE)/sprite.pixel_size
   if npc.size()>4:
    sprite.set_meta("snow_record",npc[4]);sprite.set_meta("npc_record",npc[4])
    if npc[4].scenery and npc[4].get("rendered_elsewhere",true):sprite.transparency=1.0 # Existing solid scenery remains the visible owner.

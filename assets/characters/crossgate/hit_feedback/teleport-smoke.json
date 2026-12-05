@@ -1,0 +1,66 @@
+{
+  "source": "Magic Power/godot/assets/humanoid-spells/110007.png",
+  "resource": 110007,
+  "key": "original:2999",
+  "index": 0,
+  "direction": 0,
+  "file": "humanoid-spells/110007.png",
+  "sha256": "9f05a0ea132a7eee1280e5ea60674821f6deadb84a136a227226e314ad368dc6",
+  "duration": 250,
+  "frames": 7,
+  "columns": 7,
+  "width": 52,
+  "height": 51,
+  "bounds": [
+    -28,
+    -33,
+    24,
+    18
+  ],
+  "nativeFrames": [
+    [
+      16695,
+      0,
+      0,
+      0
+    ],
+    [
+      16696,
+      0,
+      0,
+      0
+    ],
+    [
+      16697,
+      0,
+      0,
+      0
+    ],
+    [
+      16698,
+      0,
+      0,
+      0
+    ],
+    [
+      16699,
+      0,
+      0,
+      0
+    ],
+    [
+      16700,
+      0,
+      0,
+      0
+    ],
+    [
+      16701,
+      0,
+      0,
+      0
+    ]
+  ],
+  "sounds": [],
+  "hitMs": []
+}

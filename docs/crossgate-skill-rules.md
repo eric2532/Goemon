@@ -4,6 +4,35 @@ Status: The agreed first pass is implemented for all skills below. 乾坤 was
 reviewed first; the remaining skills use the same run-level and modifier path.
 Skills without agreed new numbers retain their existing behavior.
 
+Enemy casting, 2026-12-04: Ruby (Ice/Meteor), elemental guardian bosses, and the
+configured ghost/shadow/elemental-spirit identities prioritize shared level-one
+elemental magic when ready. The cast uses the same small art and hit clock,
+2/3-second windup, one tracked target and 100 total base damage over the native
+1/3/4/2 contacts. Five-second cooldowns and shuffle bags govern repeat casts.
+Physical enemy damage growth, player levels/items and splash do not increase
+this level-one budget. Existing magical defenses, invulnerability, cover and
+native lifecycle checks still apply. Between ready casts, other enemy moves
+retain their existing owners.
+
+Elemental targeting and speed, 2026-12-04: Fire, Ice and Meteor remain attached
+to their selected living target throughout their hit sequence. Wind homes during
+flight and keeps its contact offset attached through all four pulses. Extra
+attacks retain their own targets; splash follows the current impact location.
+Dead/freed targets do not transfer the lock. Existing damage ledgers, hit clocks,
+visibility, cover and pooled cleanup remain in the shared owner, including pets.
+Character and mirror elemental windups run at 1.5× their previous speed: the
+one-second base is now 2/3 second, with existing cast-speed bonuses still applied.
+Post-release hit timing, cooldowns, staff basics and native pet clocks retain
+their existing values. This supersedes the elemental windup in the entry below.
+
+Impact presentation, 2026-12-04: confirmed 乾坤 / 崩擊 / 連擊 contacts use
+60 / 120 / 30 ms of player hitstop and 25% / 50% / 15% more hit-sample gain.
+乾坤 guarantees at least 250 ms native stun without shortening longer recoil.
+崩擊 keeps its existing windup/contact timing and slows its connected recovery
+to the normal attack clock, so its finish stays visible longer. Guard Reply keeps its boost.
+Misses/evasion do not trigger this feedback; charge/swing audio and 諸刃 retain
+their prior presentation. Sound Studio recordings/gain/mute continue to apply.
+
 Casting presentation, 2026-12-03: character skill shines now use a one-second
 base windup, stretching the selected original ordinary/EX frames across that
 time before releasing the attack. Existing cast-speed bonuses still apply.
@@ -47,6 +76,23 @@ their level and item bonuses; the missing-health
 amount is read when healing resolves. Existing shared upgrade points, family
 levels, modifiers and fresh-run reset apply. No mana cost was added.
 
+## Shared spell identity — 2026-12-03
+
+Each Cross Gate skill has one shared identity across fighters. The catalog's
+`canonical_id` owns the alias mapping; equipment, attack tickets, skill balance,
+Balance Lab and level-up cards reuse it. 氣功蛋, 一石二鳥, 刀刃亂舞, 暗殺 and
+other repeated native families appear once in skill and card lists. Native
+weapon/character eligibility and receiving-character art, stats and hit contacts
+remain in their existing owners. Pets retain their separately agreed levels.
+
+Saved alias IDs remain readable. Old tuning merges into the shared skill on
+load/validation, retaining nonconflicting fields; explicit shared fields win
+conflicts, and otherwise the first alias in sorted ID order wins. Weapon-specific
+adjustments still apply through that same shared spell. Both hero Qi IDs prepare
+one controller and share its cooldown, so equipping an old alias cannot create a
+second copy. Keep aliases for compatibility instead of adding a new spell entry
+when another fighter learns the same skill.
+
 ## Implemented first pass
 
 ### Full original-art re-audit — 2026-11-16
@@ -76,7 +122,7 @@ Full mappings and retained single-sheet/unverified cases are recorded in
 | --- | --- | --- |
 | 乾坤 | 1.1× per native contact | 4.0× per native contact |
 | 連擊 | 3 hits × 0.8× | 17 hits × 2.3× |
-| Fire / Wind / Ice / Meteor | 100 total per target, 1 target, Small | 3,000 total per target, 7 targets, Large |
+| Fire / Wind / Ice / Meteor | 100 total per target, one single-target attack, Small | 3,000 total per target, one attack with 7 m splash, EX |
 | 暗殺 | 25% instant-kill chance | 100% on eligible targets |
 | 陽炎 | 25% dodge chance | 99% dodge chance |
 | 一石二鳥 | 1.1× impact, 2.1× follow-up | 4.0× impact, 5.0× follow-up |
@@ -432,8 +478,8 @@ ordinary tiers and EX at level 30.
 
 ### Confirmed shared direction
 
-User direction, 2026-11-13: Fire, Wind, Ice and Meteor use the same damage,
-effect-tier and target-growth rules, through level 30.
+User direction, updated 2026-12-04: Fire, Wind, Ice and Meteor use the same
+single-target base, damage, effect tiers and level-based splash through level 30.
 
 - Level 1 total base spell damage is 100 per target per cast.
 - Each additional level adds 100: `total base damage per target per cast = 100 × level`.
@@ -441,8 +487,18 @@ effect-tier and target-growth rules, through level 30.
   additional contacts do not multiply the total budget for a target.
 - Target art and casting shines match at levels 1–9 / 10–18 / 19–27 / 28–29,
   with EX art at level 30.
-- Start with one target. Add one target at levels 5, 10, 15, 20, 25 and 30,
-  reaching seven targets at level 30.
+- Start with one single-target attack. Spell levels do not add primary targets.
+- Splash unlocks at level 10 with a 3 m radius, grows to 5 m at level 20 and
+  7 m at level 30. Splash uses the existing impact center, vertical contact
+  volume, hit-area tuning, visibility and cover rules; it does not chain.
+- Separate Extra Attack level-up cards add +1 attack per pick for the equipped
+  elemental spell, identical for Silver/Gold/Diamond. They prefer distinct nearby
+  targets while retaining the aimed target first. With fewer eligible enemies,
+  Fire/Ice/Meteor launch only at those enemies. Unused unfocused Wind attacks
+  fly forward; with a sole aimed enemy, Winds can share that lock and damage budget.
+  The existing default utility-card cap is three picks per spell (four attacks).
+  Balance Lab exposes the gain, cap and shuffle-bag tokens. Player cards do not
+  change pet or mirror attack counts. Saved explicit count tuning and items remain.
 - Keep every original tier, including the original ranks 4–6 artwork; source pixel dimensions supply size differences.
 - Spend shared stat/skill points to level skills; levels reset on a new run.
 
@@ -534,9 +590,12 @@ If the fighter releases the spell multiple times in its normal attack, divide
 the same budget across those releases too. This is the base budget before other
 damage modifiers; missed or cancelled hits need not deliver the whole budget.
 
-The first release selects nearby eligible targets up to the effective limit.
-Later native releases retain that set, dropping unavailable targets. Pulses can
-only damage selected targets; overlap cannot exceed any target's total budget.
+The first release selects nearby eligible primary targets up to the effective
+attack count. Later native releases retain that set, dropping unavailable
+targets. Below level 10 each effect can damage only its own primary; at higher
+levels its pulses can also damage enemies within the local splash radius.
+Overlapping effects share each pulse's ledger, so extra attacks and splash
+cannot exceed an enemy's total cast budget.
 Missed/cancelled releases may deliver less. Local queries and per-pulse ledgers
 remain in the existing projectile owner.
 

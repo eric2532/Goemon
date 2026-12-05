@@ -1,0 +1,7 @@
+{
+  "source": "Magic Power/data/crossgate/source/BlueCrossgate/bin/se/cgsys10a.wav",
+  "sound_id": 61,
+  "file": "cgsys10a.wav",
+  "sha256": "3f765a0096d995af18232716e4fa6e2a19aa48f600265d1ec0d63935225d7718",
+  "use": "Staff Space teleport; one trigger through SoundLibrary."
+}

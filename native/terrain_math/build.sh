@@ -4,7 +4,7 @@ cd "${0:A:h}"
 mkdir -p bin
 stage="$(mktemp -d /tmp/goemon-terrain-math.XXXXXX)"
 trap 'rm -rf "$stage"' EXIT
-sources=(terrain_math.cpp crowd_binding.cpp crowd/core.cpp crowd/terrain.cpp crowd/air.cpp crowd/kits.cpp crowd/combat.cpp crowd/skullpion.cpp crowd/dark_lumina_3.cpp crowd/dark_lumina.cpp crowd/bunker.cpp crowd/instance_buffers.cpp)
+sources=(terrain_math.cpp crowd_binding.cpp crowd/core.cpp crowd/terrain.cpp crowd/air.cpp crowd/kits.cpp crowd/combat.cpp crowd/elements.cpp crowd/skullpion.cpp crowd/dark_lumina_3.cpp crowd/dark_lumina.cpp crowd/bunker.cpp crowd/instance_buffers.cpp)
 if [[ "${1:-}" == "--windows" ]]; then
   compiler="${CROSS_GATE_WINDOWS_CXX:-x86_64-w64-mingw32-clang++}"
   "$compiler" -std=c++17 -O3 -ffp-contract=off -fno-fast-math -fvisibility=hidden \

@@ -44,12 +44,13 @@ func run():
    var kit=p.spell_loadout._instance(id).controller
    kit.cancel(true);kit.clear_cooldowns();p.attack_chain.reset();p.mana=p.max_mana
    Skills.set_level(p,id,level_);kit.start_cast()
-   check(is_equal_approx(kit.charge_left,1.0),id+" starts with one second of charge")
-   kit.tick(.5)
-   check(kit.charge_fx.visible and kit.native_contact==0,id+" keeps its shine and cannot hit at half a second")
-   if id=="kazi/fire":await picture("fire-lv%d-half-second"%level_)
-   kit.tick(.49)
-   check(kit.charge_fx.visible and kit.native_contact==0,id+" cannot release before one second")
+   var duration=2.0/3.0 if id in ["kazi/fire","kazi/ice","kazi/wind","kazi/meteor"] else 1.0
+   check(is_equal_approx(kit.charge_left,duration),id+" starts with its intended base windup")
+   kit.tick(duration*.5)
+   check(kit.charge_fx.visible and kit.native_contact==0,id+" keeps its shine halfway through the windup")
+   if id=="kazi/fire":await picture("fire-lv%d-half-windup"%level_)
+   kit.tick(duration*.5-.01)
+   check(kit.charge_fx.visible and kit.native_contact==0,id+" cannot release before its full windup")
    kit.tick(.02)
    check(not kit.charge_fx.visible and kit.charge_left==0,id+" hides the shine when the attack starts")
    kit.cancel(true)

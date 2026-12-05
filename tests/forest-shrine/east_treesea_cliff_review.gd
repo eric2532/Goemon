@@ -6,11 +6,11 @@ func review_source_paths()->Array:
  return super.review_source_paths()+["tests/forest-shrine/east_treesea_cliff_review.gd","tests/forest-shrine/east_treesea_cliff_candidate.gd","scripts/forest/forest_original_cliffs.gd","tools/prepare_east_treesea_cliffs.py",Cliff.ROOT+"data.json",Cliff.ROOT+"paint.png"]
 func measure_forest(_angle:int,_stand:Vector2i,_density:Dictionary,_art_phase:String="canonical"):pass
 func measure_old10074_reference(_angle:int,_stand:Vector2i,_density:Dictionary):pass
-func replacement()->Dictionary:return Cliff.apply(game)
+func prepare_cliff()->Dictionary:return Cliff.apply(game)
 func capture(label:String,source:int,stand:Vector2i,method:String):
  var nav=var_to_bytes(game.army_runtime.navigation_data(game.model,true));var obstacles=var_to_bytes(game.model.scenery_obstacles);var links=var_to_bytes(game.model.get_meta("falan_links",[]));var seed_=game.model.seed_value
  if not await capture_frame(label+"-cliff-before",source,stand,method+"; current source137generic props"):return
- var before=render_counters();var replacement=replacement()
+ var before=render_counters();var replacement=prepare_cliff()
  for i in 12:await process_frame
  await capture_frame(label+"-cliff-after",source,stand,method+"; private connected native137cliff mass, same camera")
  var after=render_counters()

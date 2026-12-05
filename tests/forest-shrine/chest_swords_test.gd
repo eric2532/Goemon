@@ -4,6 +4,7 @@ var swing_starts=0
 var sword_step_ms:Array=[]
 
 func _initialize():
+ cfg="/tmp/crossgate-chest-swords-%d.cfg"%OS.get_process_id()
  create_timer(240).timeout.connect(func():printerr("CHEST_SWORDS_TIMEOUT");quit(1))
  run.call_deferred()
 
@@ -118,12 +119,14 @@ func run():
  sword_swing()
  check(swing_starts==1 and enemy.hp<before and not shots.is_empty(),"Fire sword keeps its normal swing and physical contact")
  check(p.spell_loadout.current==null and p.mana==mana and Skills.level_for(p,"kazi/fire")==30,"Proc does not cast, spend mana or change learned Fire")
- check(shots.all(func(shot):return shot.attack_ticket.skill_level==7 and shot.attack_ticket.magical and not shot.attack_ticket.has("sword_fire_ticket")),"Every proc snapshots level 7 with no recursive proc")
+ check(shots.all(func(shot):return shot.attack_ticket.skill_level==10 and shot.attack_ticket.skill_rules.splash_radius==3.0 and shot.attack_ticket.magical and not shot.attack_ticket.has("sword_fire_ticket")),"Every proc snapshots level 10 with 3 m splash and no recursive proc")
  var fire_damage=0.0
  for shot in shots:fire_damage+=shot.damage*p.attack_chain.damage_for(shot.attack_ticket)
+ var splash_enemy=spawn(Vector3(2,0,-2));var splash_hp=splash_enemy.hp
  before=enemy.hp
  resolve_shots()
- check(is_equal_approx(before-enemy.hp,fire_damage) and neighbor.hp==other_hp,"Pooled level 7 Fire adds exact damage only to struck targets (actual %.3f expected %.3f neighbor %.3f)"%[before-enemy.hp,fire_damage,other_hp-neighbor.hp])
+ check(is_equal_approx(before-enemy.hp,fire_damage) and neighbor.hp==other_hp,"Pooled level 10 Fire adds exact primary damage and leaves the distant enemy untouched (actual %.3f expected %.3f neighbor %.3f)"%[before-enemy.hp,fire_damage,other_hp-neighbor.hp])
+ check(is_equal_approx(splash_hp-splash_enemy.hp,fire_damage),"Level 10 Fire splashes a nearby enemy that was absent during the sword's physical strike")
  Skills.set_level(p,"kazi/fire",1)
  var misses=pool.misses;var created=pool.created
  for cycle in 12:
@@ -174,7 +177,7 @@ func run():
  equip_sword("weapon:SW082");reset_case();enemy=spawn(Vector3(0,0,-2))
  var copies=preload("res://scripts/warcraft_mirrors.gd").new(p,0)
  for i in 5:check(copies.reinforce(37,home),"Fire sword ally uses native lifecycle")
- check(copies.bodies.all(func(body):return body.accessory_bonuses.get("attack",0)==380 and body.accessory_bonuses.get("sword_fire",0)==7),"Five native allies inherit active sword stats and prepared Fire")
+ check(copies.bodies.all(func(body):return body.accessory_bonuses.get("attack",0)==380 and body.accessory_bonuses.get("sword_fire",0)==10),"Five native allies inherit active sword stats and prepared level 10 Fire")
  var warmed_created=pool.created;var warmed_misses=pool.misses
  for cycle in 3:
   shots.clear()

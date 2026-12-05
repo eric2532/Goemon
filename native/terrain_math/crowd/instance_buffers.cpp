@@ -62,9 +62,9 @@ InstanceBuffers instance_buffers(const std::vector<InstanceRow>& rows,const std:
    bool slime=row.kind==SLIME_KIND;
    int clip=(row.action==1||row.action==HABARU_DOUBLE_EDGE||(slime&&(row.action==ZOMBIE_DRAIN||row.action==ZOMBIE_CHARGE||row.action==UNDERSEA_QIGONG||row.action==HABARU_COUNTER||ruby_spell_action(row.action))))?2:row.action==6||(slime&&row.flash>0)?3:speed_squared<=.01f?0:speed_squared<4?5:1;
    if(row.action==13||(slime&&row.action==HABARU_BRACE))clip=6;
-   if(slime&&row.action==GUARDIAN_CAST)clip=7;
+   if(slime&&(row.action==GUARDIAN_CAST||row.action==ENEMY_ELEMENT_CAST))clip=7;
    if(row.kind==HOUND_KIND&&row.action==HABARU_DOUBLE_EDGE)clip=7;
-   bool pet_cast=row.kind==HOUND_KIND&&row.action==PET_SOURCE_CAST;
+   bool pet_cast=row.kind==HOUND_KIND&&(row.action==PET_SOURCE_CAST||row.action==ENEMY_ELEMENT_CAST);
    if(pet_cast)clip=2;
    if(row.status&1){clip=3;pet_cast=false;}
    float hurt_time=slime?std::max(0.f,1.f-row.flash):0.f;
@@ -73,7 +73,7 @@ InstanceBuffers instance_buffers(const std::vector<InstanceRow>& rows,const std:
    double time=row.status&1?row.ice_time:(attack_clip||enemy_guard)?row.render_time:clip==3?hurt_time:row.pose_time;
    float flash=slime?std::max(0.f,.115f-hurt_time):row.flash;
    // Direction fits below bit 8; the sprite shader uses bit 8 for the guard border.
-   color={float(row.pose_row),float(clip+(row.status&1?8:0)+(attack_clip?row.index*16:0)+(enemy_guard?256:0)+(pet_cast?512:0)),float(time),flash};
+   color={float(row.pose_row),float(clip+(row.status&1?8:0)+(attack_clip?row.index*16:0)+(enemy_guard?256:0)+(pet_cast?512:0)+(row.action==ENEMY_ELEMENT_CAST&&!(row.status&1)?1024:0)),float(time),flash};
    // Spare fractional state bits carry coating only; source clip/direction integers stay intact.
    if(ice!=0)color[1]+=ice<0?.25f-.125f*ice:.125f*ice;
   }

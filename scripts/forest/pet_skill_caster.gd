@@ -32,7 +32,8 @@ func _ready():
  game.sound_library.prepare_character(character_id)
  model=preload("res://scripts/forest/pet_skill_model.gd").new();add_child(model)
  var skin=Pets.skin(pet_key);model.pattern=Pets.attack_pattern(skin)
- model.bounds=preload("res://scripts/forest/crowd/pet_dimensions.gd").companion_body(skin)
+ var dimensions=preload("res://scripts/forest/crowd/pet_dimensions.gd")
+ model.bounds=dimensions.scaled_body(dimensions.companion_body(skin),game.model.team_progression.pet_size(pet_key))
  spell_loadout=preload("res://scripts/spells/spell_loadout.gd").new();spell_loadout.hero=self;add_child(spell_loadout)
  charge=Sprite3D.new();charge.texture=preload("res://assets/characters/crossgate/qigong/charge.png")
  charge.hframes=8;charge.vframes=2;charge.pixel_size=Skills.BASE_DIAMETER/357.0;charge.offset=Vector2(22.5,-10.5)
@@ -120,8 +121,8 @@ func receive(event:Dictionary):
   ticket.sure_strike_size=Skills.BASE_DIAMETER*Skills.factor(ticket,"size")
  elif id==Pets.Spells.COMBO:
   ticket.combo_hit_size=Skills.BASE_DIAMETER*Skills.factor(ticket,"size");ticket.combo_hit_shin=Skills.Levels.is_ex(ticket)
- enemy.take_hit(damage,facing,false,ticket)
- game.confirm_ally_impact(enemy,anchor.position,facing,0,false,character_id,false)
+ if enemy.take_hit(damage,facing,false,ticket)==false:return
+ game.confirm_ally_impact(enemy,anchor.position,facing,0,false,character_id,false,null,"",ticket)
 func step(_delta:float):
  if native_handle==0:return
  var row=runtime.unit_state(native_handle)
@@ -167,7 +168,7 @@ func prepare_skill_groups():
  var mask=0
  for slot in selected.size():
   var id:String=selected[slot]
-  if Skills.Levels.family(id) in Skills.Levels.ELEMENTS and Skills.effective(self,id,"count")>=2:mask|=1<<slot
+  if Skills.Levels.family(id) in Skills.Levels.ELEMENTS and (Skills.effective(self,id,"count")>=2 or Skills.rules_for(self,id).get("splash_radius",0.0)>0.0):mask|=1<<slot
  var configured:bool=runtime.native.set_pet_skill_groups(native_handle,mask)
  assert(configured,"Invalid pet group skill profile")
 func damage_multiplier()->float:return team_progression.pet_damage_multiplier(pet_key)

@@ -7,8 +7,43 @@ static func mesh(g:Dictionary)->Mesh:
  if prepared!=null:return prepared
  var original:Dictionary=East.data().graphics["11082"]
  assert(g.rgba_sha256==original.native_rgba_sha256 and Vector2(g.footprint[0],g.footprint[1])==Vector2(3,8),"Keep original stable11082 art and footprint")
- prepared=Stalls.refine(build(g,original),g,original)
+ prepared=finish_roof(Stalls.refine(build(g,original),g,original),original)
  return prepared
+static func finish_roof(original:Mesh,spec:Dictionary)->Mesh:
+ # The hidden slope continues the observed planks/straw, without repeating a different roof tile.
+ var source:Array=original.get_meta("east_cpu_arrays");var roof:Array=source[3];var front:Array=source[2]
+ var vertices:PackedVector3Array=roof[Mesh.ARRAY_VERTEX];var roof_ids=[]
+ for i in vertices.size():
+  if roof[Mesh.ARRAY_TEX_UV2][i]==East.Surfaces.TILES[spec.roof]:roof_ids.append(i)
+ assert(roof_ids.size()==60,"Stable roof retains its two original five-strip slopes")
+ var axis=(vertices[roof_ids[1]]-vertices[roof_ids[0]]).normalized();var mapped=PackedVector2Array()
+ for i in range(30,60):
+  var at:Vector3=vertices[roof_ids[i]];var best=INF;var chosen=-1
+  for j in 30:
+   var candidate:Vector3=vertices[roof_ids[j]];var score=absf(candidate.y-at.y)*1000.+absf((candidate-at).dot(axis))
+   if score<best:best=score;chosen=j
+  assert(chosen>=0 and absf(vertices[roof_ids[chosen]].y-at.y)<.0001,"Reverse roof maps the same source layer height")
+  mapped.append(front[Mesh.ARRAY_TEX_UV][chosen])
+ var kept:Array=roof.duplicate(true);var reverse:Array=roof.duplicate(true);var reverse_ids=roof_ids.slice(30)
+ for attribute in Mesh.ARRAY_MAX:
+  if roof[attribute]==null or roof[attribute].is_empty():continue
+  assert(roof[attribute].size()==vertices.size(),"Stable roof is an unindexed static surface")
+  var remaining=roof[attribute].duplicate();remaining.resize(0)
+  var moved=roof[attribute].duplicate();moved.resize(0)
+  for i in vertices.size():
+   if i in reverse_ids:moved.append(roof[attribute][i])
+   else:remaining.append(roof[attribute][i])
+  kept[attribute]=remaining;reverse[attribute]=moved
+ reverse[Mesh.ARRAY_TEX_UV]=mapped;reverse[Mesh.ARRAY_TEX_UV2]=null
+ var result=ArrayMesh.new();var retained=[]
+ for slot in source.size():
+  var arrays:Array=kept if slot==3 else source[slot]
+  result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays);result.surface_set_material(slot,original.surface_get_material(slot));retained.append(arrays)
+ result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,reverse);result.surface_set_material(result.get_surface_count()-1,original.surface_get_material(2));retained.append(reverse)
+ for name_ in original.get_meta_list():
+  if name_!="east_cpu_arrays":result.set_meta(name_,original.get_meta(name_))
+ result.set_meta("east_cpu_arrays",retained);result.set_meta("stable_reverse_roof_native",true)
+ return result
 static func build(g:Dictionary,original:Dictionary)->Mesh:
  var spec:Dictionary=original.duplicate(true)
  spec.ridge_axis=1;spec.roof_faces_up=true;spec.details=[]

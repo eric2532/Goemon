@@ -181,6 +181,7 @@ func enemy_target(id:int)->Ninja:
  var game:Node=game_ref.get_ref() if game_ref!=null else null
  if data.is_empty() or data.team!=0 or game==null:return null
  var actor=load("res://scripts/forest/crowd/army_enemy_target.gd").new();actor.runtime=self;actor.game=game;actor.handle=h;actor.forest_id=id;actor.variant=data.kind
+ actor.body_scale=float(data.get("body_scale",1.0))
  var row:Dictionary=game.model.enemies.get(id,{})
  if row.has("habaru_slot"):
   actor.body_override=Habaru.CHAMBER_BODY
@@ -227,9 +228,9 @@ func register_actor_facade(actor:Node3D,row:Dictionary={})->bool:
    var box:AABB=actor.body_override
    for x in [box.position.x,box.end.x]:
     for z in [box.position.z,box.end.z]:query_padding=maxf(query_padding,Vector2(x,z).length())
-  if not query_kinds.has(actor.variant):
-   query_kinds[actor.variant]=true
-   for item in preload("res://scripts/forest/forest_enemy_contact.gd").shapes(actor.variant,false,enemy_size):
+  if not query_kinds.has(actor.variant) or float(query_kinds[actor.variant])<actor.body_scale:
+   query_kinds[actor.variant]=actor.body_scale
+   for item in preload("res://scripts/forest/forest_enemy_contact.gd").shapes(actor.variant,false,enemy_size*actor.body_scale):
     var box:AABB=item.bounds
     for x in [box.position.x,box.end.x]:
      for z in [box.position.z,box.end.z]:query_padding=maxf(query_padding,Vector2(x,z).length()+maxf(0,actor.body_radius))
@@ -475,7 +476,7 @@ func dispatch_events()->void:
         game.player.velocity+=event.direction*17
         if game.player.is_rogue_character():game.player.active_ability.receive_knockback(event.direction,17)
        if int(event.get("unit_kind",-1))==17 and int(event.get("action_index",0))==1 and game.player.hp<before:
-        game.player.combat_hold_source=int(event.source_id);game.player.combat_hold_left=.15;game.player.cancel_charge()
+        game.player.combat_hold_source=int(event.source_id);game.player.combat_hold_left=.15;game.player.cancel_charge(Hero.RogueRoster.is_crossgate_fighter(game.player.character_id))
        if int(event.get("unit_kind",-1))==4 and int(event.get("action_index",0))==105 and game.player.hp<before:game.player.skullpion_poison_left=4.0
       1:game.model.damage_worker(event.target_id,event.amount)
       2:game.model.damage_building(event.target_id,event.amount)

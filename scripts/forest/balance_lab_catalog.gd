@@ -2,6 +2,7 @@ extends RefCounted
 
 const Lab=preload("res://scripts/forest/balance_lab_values.gd")
 const Survival=preload("res://scripts/forest/east_gate_survival.gd")
+const CustomWaves=Survival.CustomWaves
 const Gear=preload("res://scripts/forest/equipment.gd")
 const Roster=Gear.Roster
 const Spells=Gear.Spells
@@ -31,7 +32,7 @@ const TITLES={
 	"defense_per_level":"Physical defense added per level","magic_defense_per_level":"Magic defense added per level",
 	"points_per_level":"Stat points awarded per level",
 	"starting_hp_fraction":"Starting HP (fraction of max)","starting_mana_fraction":"Starting MP (fraction of max)",
-	"food_rate":"Food drop chance (%)","elite_rate":"Elite arrivals (%)","level_offset":"Source level offset (levels)",
+	"elite_rate":"Elite arrivals (%)","level_offset":"Source level offset (levels)",
 	"enemy_count":"Ordinary enemies (total)","live_cap":"Maximum living enemies","pack":"Ordinary pack per side",
 	"themed_count":"Themed reinforcements per boss copy","themed_opening":"Themed opening per boss copy","themed_pack":"Themed refill per boss copy",
 	"reinforcement_interval":"Ordinary refill (s)","themed_interval":"Themed refill (s)","intermission":"Intermission (s)",
@@ -43,6 +44,8 @@ const TITLES={
 }
 var game
 var encounters:Array=[]
+var stock_encounters:Array=[]
+var current_sequence:Dictionary={}
 var entries:Array=[[],[],[],[],[]]
 var groups:Dictionary={}
 var skill_ids:Array[String]=[]
@@ -51,6 +54,7 @@ var item_ids:Array[String]=[]
 func _init(owner):
 	game=owner
 	encounters=Survival.Catalog.build()
+	stock_encounters=encounters
 	add(0,Lab.ATTACK_SPEED_GROUP,"Shared attack speed & level-up stats",{})
 	add(0,Team.XP_BALANCE_GROUP,"Shared XP thresholds",{})
 	for id in Roster.CROSSGATE:
@@ -62,12 +66,10 @@ func _init(owner):
 	for id in Skills.all():
 		var spec:Dictionary=Skills.all()[id]
 		if not Spells.available(spec):continue
-		if not Spells.all().has(id) and Spells.all().has(Lab.canonical_skill(id)) and Skills.Levels.family(id)!="assassination":continue
 		if not Spells.all().has(id) and Skills.Levels.family(id) not in ["two-birds","blade-dance","assassination"]:continue
 		skill_ids.append(id)
 		var label:String=spec.name
 		var icon:Texture2D=Spells.KAZI_ICONS.get(Lab.canonical_skill(id)) if Skills.Levels.family(id)=="assassination" else null
-		if id=="saizo/assassination":label+=" · Saizo"
 		add(3,"skill/"+id,label,{"skill":id,"icon":icon})
 	add(1,Survival.ENEMY_DEFAULTS_GROUP,"Shared enemy defaults",{})
 	for skin in Patrols.NAMES.size():
@@ -75,7 +77,7 @@ func _init(owner):
 	add(4,"wave/default","All waves",{"index":-1})
 	for index in encounters.size():
 		var spec:Dictionary=encounters[index]
-		add(4,"wave/"+spec.key,"%d · %s · Lv%d"%[index+1,spec.name,spec.level],{"index":index})
+		add(4,"wave/"+spec.key,"%d · %s · Lv%d"%[index+1,spec.name,spec.level],{"index":index,"spec":spec})
 		add(1,"boss/"+spec.key,"%s · Wave %d · all primary phases"%[spec.name,index+1],{"index":index,"phase":-1,"bank":spec.bank,"row":spec.phases[0][0]})
 		for phase in spec.phases.size():
 			var rows:Array=spec.phases[phase]
@@ -88,6 +90,27 @@ func _init(owner):
 			var row:Dictionary=original.duplicate()
 			row.boss=false
 			add_enemy(spec.bank,row,index,-1)
+	for detail in entries[1]:
+		if detail.get("index",-1)>=0:detail.spec=encounters[detail.index]
+	for detail in CustomWaves.Enemies.build().values():
+		var enemy_key="enemy/"+detail.key
+		if not groups.has(enemy_key):
+			add_enemy(detail.bank,detail.row,-1,-1)
+			groups[enemy_key].spec=CustomWaves.Enemies.encounter(detail.key)
+		groups[enemy_key].search=detail.search
+
+func set_waves(values:Dictionary):
+	var sequence=CustomWaves.sanitize(values)
+	current_sequence={} if sequence.is_empty() else {CustomWaves.GROUP:sequence}
+	for key in groups.keys():
+		if key.begins_with("wave/custom:"):groups.erase(key)
+	var custom=CustomWaves.specs(sequence)
+	for i in custom.size():
+		var spec:Dictionary=custom[i]
+		groups["wave/"+spec.key]={"key":"wave/"+spec.key,"label":"%d · %s"%[i+1,spec.name],"category":4,"index":i,"spec":spec}
+	encounters=custom if sequence.get("enabled",false) else stock_encounters
+	entries[4]=[groups["wave/default"]]
+	for spec in encounters:entries[4].append(groups["wave/"+spec.key])
 
 func add(category:int,key:String,label:String,detail:Dictionary):
 	if groups.has(key):return
@@ -123,14 +146,8 @@ func extension_script(category:int)->Script:
 		CARDS_TAB:return load("res://scripts/forest/balance_lab_cards.gd")
 	return null
 
-func food_context(values:Dictionary,recipe:Dictionary)->Dictionary:
-	var index:=int(recipe.wave)-1
-	var spec:Dictionary=encounters[index]
-	var wave=Survival.wave_values(values,spec,index)
-	wave.key=spec.key
-	wave.index=index
-	wave.character=int(recipe.character)
-	return wave
+func food_context(_values:Dictionary,recipe:Dictionary)->Dictionary:
+	return {"character":int(recipe.character)}
 
 func card_context(recipe:Dictionary)->Dictionary:
 	var context=recipe.duplicate()
@@ -155,9 +172,7 @@ func extension_final(detail:Dictionary,definition:Dictionary,values:Dictionary,r
 func extension_summary(detail:Dictionary,values:Dictionary,recipe:Dictionary)->String:
 	var script=extension_script(detail.category)
 	if detail.category==FOOD_TAB:
-		var wave=food_context(values,recipe)
-		wave.roster=wave_roster(values,wave.index)
-		return script.summary(detail.key,values,encounters[wave.index],wave)
+		return script.summary(detail.key,values)
 	return script.summary(detail.key,values,card_context(recipe))
 
 func extension_source(detail:Dictionary,definition:Dictionary,values:Dictionary,recipe:Dictionary)->String:
@@ -184,14 +199,34 @@ func active_item(recipe:Dictionary)->String:
 	if not saved.is_empty() and saved in weapons_for(id):return saved
 	return "weapon:"+Gear.default_weapon(id,settings)
 
+func sanitize_loadout(data:Variant)->Dictionary:
+	if not data is Dictionary:return {}
+	var id=data.get("character")
+	if not (id is int or id is float) or not valid_number(id,{"min":0,"max":1000}) or id!=roundf(id) or not Roster.CROSSGATE.has(int(id)):return {}
+	id=int(id)
+	var item=data.get("weapon","")
+	if not item is String or (not item.is_empty() and item not in weapons_for(id)):item=""
+	var result={"character":id,"weapon":item,"skills":{},"skill_level":1,"level":1,"saved_gear":data.get("saved_gear",false)==true}
+	for key in ["level","skill_level"]:
+		var value=data.get(key)
+		if valid_number(value,{"min":1,"max":Skills.Levels.MAX_LEVEL if key=="skill_level" else 99}) and value==roundf(value):result[key]=int(value)
+	var slots=data.get("skills",{})
+	if slots is Dictionary:
+		for slot in Spells.SLOTS:
+			var skill=slots.get(slot,"")
+			if not skill is String:continue
+			skill=Spells.canonical_id(skill)
+			if skill in skill_ids and skill_compatible(skill,active_item(result),id,not item.is_empty()):result.skills[slot]=skill
+	return result
+
 func skill_compatible(id:String,item:String,character:int,explicit_gear:bool=false)->bool:
 	if item=="weapon:beast-master":return false
 	var family:String=Gear.ITEMS.get(item,{}).get("weapon","")
 	if family=="three-weapon":family="sword"
 	if family=="water-dragon-boomerang":family="boomerang"
 	if not Spells.all().has(id):
-		var spec:Dictionary=Skills.all().get(id,{})
-		if spec.get("source",-1)!=character:return false
+		var native_id:String=Roster.crossgate_profile(character).get("id","")+"/"+Skills.Levels.family(id)
+		if not Skills.all().has(native_id) or Lab.canonical_skill(native_id)!=Lab.canonical_skill(id):return false
 		match Skills.Levels.family(id):
 			"two-birds":return family=="polearm"
 			"assassination":return Spells.weapon_matches("melee",family)
@@ -220,7 +255,7 @@ static func field(key:String,original:Variant,source:String,low:float=0,high:flo
 
 func enemy_context(detail:Dictionary,wave_index:int)->Dictionary:
 	var at:int=detail.index if detail.index>=0 else wave_index
-	var spec:Dictionary=encounters[at]
+	var spec:Dictionary=detail.get("spec",encounters[wave_index])
 	var row:Dictionary=detail.row
 	var phase:int=detail.phase
 	if detail.key.begins_with("enemy/") and detail.bank==encounters[wave_index].bank:
@@ -237,16 +272,23 @@ func enemy_result(values:Dictionary,detail:Dictionary,wave_index:int)->Dictionar
 	return Survival.resolve_member(values,context.spec,wave,detail.bank,context.row,context.phase)
 
 const ROSTER_FIELDS={
-	"count":[0,1024],"hp":[1,100000000],"damage":[.01,100000000],"xp":[0,100000000],
+	"count":[0,1024],"hp":[1,100000000],"damage":[.01,100000000],"xp":[0,100000000],"size":[10,200],
 }
 
-func wave_roster(values:Dictionary,at:int)->Array[Dictionary]:
-	var spec:Dictionary=encounters[at]
+func wave_roster(values:Dictionary,at:int,spec_:Dictionary={},prefix:String="",copies:int=-1)->Array[Dictionary]:
+	var spec:Dictionary=spec_ if not spec_.is_empty() else encounters[at]
 	var wave=Survival.wave_values(values,spec,at)
+	if copies>=0:wave.boss_copies=copies
 	var edits:Dictionary=values.get(Survival.ROSTER_PREFIX+spec.key,{})
+	if not prefix.is_empty():
+		var scoped={}
+		for key in edits:
+			if key.begins_with(prefix):scoped[key.trim_prefix(prefix)]=edits[key]
+		edits=scoped
 	var speeds=Survival.bank_speeds(spec.bank,spec)
 	var result:Array[Dictionary]=[]
 	for phase in spec.phases.size():
+		if spec.get("no_boss",false):break
 		var label="Boss & escorts" if spec.phases.size()==1 else "Boss & escorts · Phase %d"%(phase+1)
 		var rows:Array=spec.phases[phase]
 		var stage_key="phase_%d"%phase
@@ -277,6 +319,23 @@ func wave_roster(values:Dictionary,at:int)->Array[Dictionary]:
 			entry.elite=roster_member(values,spec,wave,Patrols,row,swarm_speeds,key,counts[skin],edits_)
 		swarm.append(entry)
 	if not swarm.is_empty():result.append({"label":"Swarm","members":swarm})
+	if not prefix.is_empty():
+		for group in result:
+			for member in group.members:member.key=prefix+member.key
+	if spec_.is_empty() and spec.get("custom",false):
+		for fight in CustomWaves.fights(spec):
+			if fight.prefix.is_empty():continue
+			var sub:Dictionary=fight.spec.duplicate();sub.key=spec.key;sub.custom=true
+			for group in wave_roster(values,at,sub,fight.prefix,int(fight.copies)):
+				group.label=fight.spec.name+" · "+group.label
+				result.append(group)
+		var extras=[]
+		for key in spec.get("extra_enemies",[]):
+			var entry:Dictionary=CustomWaves.Enemies.build()[key]
+			var row_key="extra/"+key
+			var stats:Dictionary=values.get(Survival.ROSTER_PREFIX+spec.key,{}).get(row_key,{})
+			extras.append(roster_member(values,spec,wave,entry.bank,entry.row,Survival.bank_speeds(entry.bank,CustomWaves.Enemies.encounter(key)),row_key,int(stats.get("count",1)),stats))
+		if not extras.is_empty():result.append({"label":"Added enemies","members":extras})
 	return result
 
 static func roster_counts(sequence:Array,edits:Dictionary,stage_key:String,copies:int)->Dictionary:
@@ -293,6 +352,7 @@ static func roster_member(values:Dictionary,spec:Dictionary,wave:Dictionary,sour
 	var stats=Survival.resolve_member(values,spec,wave,source,row,phase,edits,speeds)
 	var base_speed=Survival.move_speed(source,row,speeds,Survival.UNIT_FIELDS)
 	return {"name":row.name,"type":Survival.enemy_key(source,row),"key":key,"count":count_,"hp":stats.hp,"damage":stats.damage,
+		"boss":row.boss,"size":float(edits.get("size",100.0)) if row.boss else 100.0,
 		"xp":stats.xp_reward_tenths/10.0,"speed":Survival.move_speed(source,row,speeds,stats.tune),"base_speed":base_speed}
 
 static func roster_limits(stat:String,base_speed:float)->Array:
@@ -300,6 +360,13 @@ static func roster_limits(stat:String,base_speed:float)->Array:
 	return ROSTER_FIELDS[stat]
 
 static func roster_base_speed(spec:Dictionary,key:String)->float:
+	if key.begins_with("extra/"):
+		var id=key.trim_prefix("extra/")
+		if id not in spec.get("extra_enemies",[]):return 0.0
+		var entry:Dictionary=CustomWaves.Enemies.build()[id]
+		return Survival.move_speed(entry.bank,entry.row,Survival.bank_speeds(entry.bank,CustomWaves.Enemies.encounter(id)),Survival.UNIT_FIELDS)
+	for fight in CustomWaves.fights(spec) if spec.get("custom",false) else []:
+		if not fight.prefix.is_empty() and key.begins_with(fight.prefix):return roster_base_speed(fight.spec,key.trim_prefix(fight.prefix))
 	var parts=key.split("/")
 	if parts.size()!=2 or not parts[1].is_valid_int():return 0.0
 	var id=int(parts[1])
@@ -312,6 +379,7 @@ static func roster_base_speed(spec:Dictionary,key:String)->float:
 	elif parts[0]=="themed" and id<spec.reinforcements.size():
 		row=spec.reinforcements[id]
 	elif parts[0].begins_with("phase_") and parts[0].trim_prefix("phase_").is_valid_int():
+		if spec.get("no_boss",false):return 0.0
 		var phase=int(parts[0].trim_prefix("phase_"))
 		if phase<0 or phase>=spec.phases.size() or parts[0]!="phase_%d"%phase:return 0.0
 		var rows:Array=spec.phases[phase]
@@ -320,15 +388,22 @@ static func roster_base_speed(spec:Dictionary,key:String)->float:
 	else:return 0.0
 	return Survival.move_speed(source,row,Survival.bank_speeds(source,spec),Survival.UNIT_FIELDS)
 
-func sanitize_roster(at:int,source:Dictionary)->Dictionary:
+static func roster_boss(spec:Dictionary,key:String)->bool:
+	for fight in CustomWaves.fights(spec) if spec.get("custom",false) else []:
+		if not fight.prefix.is_empty() and key.begins_with(fight.prefix):return roster_boss(fight.spec,key.trim_prefix(fight.prefix))
+	if not key.begins_with("phase_"):return false
+	return spec.phases[int(key.get_slice("/",0).trim_prefix("phase_"))][int(key.get_slice("/",1))].boss
+
+func sanitize_roster(at:int,source:Dictionary,spec_:Dictionary={})->Dictionary:
 	var result={}
-	var spec:Dictionary=encounters[at]
+	var spec:Dictionary=spec_ if not spec_.is_empty() else encounters[at]
 	for key in source:
 		if not key is String or not source[key] is Dictionary:continue
 		var base_speed=roster_base_speed(spec,key)
 		if base_speed<=0.0:continue
 		var member={}
-		for stat in ["count","hp","damage","xp","speed"]:
+		for stat in ["count","hp","damage","xp","speed","size"]:
+			if stat=="size" and not roster_boss(spec,key):continue
 			var value=source[key].get(stat)
 			var limits=roster_limits(stat,base_speed)
 			if valid_number(value,{"min":limits[0],"max":limits[1]}) and (stat!="count" or float(value)==roundf(float(value))):
@@ -354,8 +429,8 @@ static func shared_level_fields()->Array:
 		result.append(row)
 	return result
 
-func opening_boss_stats(values:Dictionary,at:int)->Dictionary:
-	var spec:Dictionary=encounters[at]
+func opening_boss_stats(values:Dictionary,at:int,spec_:Dictionary={})->Dictionary:
+	var spec:Dictionary=spec_ if not spec_.is_empty() else encounters[at]
 	return Survival.resolve_member(values,spec,Survival.wave_values(values,spec,at),spec.bank,spec.phases[0][0],0)
 
 static func enemy_speed_field(prefix:String="")->Dictionary:
@@ -363,8 +438,8 @@ static func enemy_speed_field(prefix:String="")->Dictionary:
 	row.unit="%"
 	return row
 
-func enemy_default_fields(at:int,prefix:String="")->Array:
-	var stock=opening_boss_stats({},at)
+func enemy_default_fields(at:int,prefix:String="",spec_:Dictionary={})->Array:
+	var stock=opening_boss_stats({},at,spec_)
 	return [
 		field(prefix+"damage",stock.damage,"Survival · default attack damage before type, phase and elite bonuses",.01,10000000,.1,"Default enemy attack damage"),
 		field(prefix+"xp",stock.xp_reward_tenths/10.0,"Survival · default XP per kill before type, phase and elite bonuses",0,10000000,.1,"Default enemy XP per kill"),
@@ -433,7 +508,6 @@ func fields(detail:Dictionary,recipe:Dictionary)->Array:
 				var low:float=-10 if name=="chase_speed_delta" else 0 if name in ["defense","acceleration_scale"] else .1
 				var high:float=.99 if name=="defense" else 10 if name in ["chase_speed_delta","hp_scale"] else 5
 				result.append(field(name,original,"Survival member resolver" if name=="hp_scale" else "Native army · per spawned unit",low,high))
-			result.append(field("food_rate",20 if row.role==Survival.Roles.SLIME else 0,"Survival food shuffle bag · inherits wave rate when explicitly tuned",0,100,1))
 			if row.has("field_stats"):result.append(field("elite_chest_rate",100,"Survival elites · stock guaranteed",0,100,1))
 			result.append(field("gear_drop_rate",0,"Extra gear chest · enemy death loot",0,100,1))
 		2:
@@ -478,11 +552,12 @@ func fields(detail:Dictionary,recipe:Dictionary)->Array:
 			if family=="ice":result.append(field("ice_pulses",3,"Element projectile · ice hit marks",1,30,1,"Ice hit pulses per impact"))
 		4:
 			at=int(detail.index) if detail.index>=0 else at
-			var defaults=Survival.wave_values({},encounters[at],at)
-			result.append_array(enemy_default_fields(at,"enemy_"))
-			if detail.index>=0:
+			var spec:Dictionary=detail.get("spec",encounters[mini(at,encounters.size()-1)])
+			var defaults=Survival.wave_values({},spec,at)
+			result.append_array(enemy_default_fields(at,"enemy_",spec))
+			if detail.index>=0 and not spec.reinforcements.is_empty():
 				var options=[["Cycle the authored theme",-1]]
-				var profiles:Array=encounters[at].reinforcements
+				var profiles:Array=spec.reinforcements
 				for i in profiles.size():options.append([profiles[i].name,i])
 				var choice=field("themed_roster",-1,"Prepared thematic species in the encounter's native sprite bank",-1,profiles.size()-1,1,"Themed reinforcement species")
 				choice.options=options
@@ -514,13 +589,19 @@ func skill_cooldown(id:String)->float:
 func sanitize(data:Variant)->Dictionary:
 	var result={}
 	if not data is Dictionary:return result
-	data=with_wave_aliases(data)
+	var previous=current_sequence
+	set_waves(data)
+	var sequence=CustomWaves.sanitize(data)
+	if not sequence.is_empty():result[CustomWaves.GROUP]=sequence
+	var timing=Lab.wave_settings(data,encounters.size())
+	if not timing.is_empty():result[Lab.WAVE_SETTINGS_GROUP]=timing
+	data=with_wave_aliases(Lab.shared_skill_keys(data))
 	for key in data:
 		if not key is String or not data[key] is Dictionary:continue
 		if key.begins_with(Survival.ROSTER_PREFIX):
 			var wave=entry("wave/"+key.trim_prefix(Survival.ROSTER_PREFIX))
 			if not wave.is_empty() and wave.index>=0:
-				var roster=sanitize_roster(wave.index,data[key])
+				var roster=sanitize_roster(wave.index,data[key],wave.spec)
 				if not roster.is_empty():result[key]=roster
 			continue
 		var detail=entry(key)
@@ -565,6 +646,7 @@ func sanitize(data:Variant)->Dictionary:
 		var gain=agreed_number(legacy,row)
 		if gain!=null:shared[row.key]=gain
 	if not shared.is_empty():result[Lab.ATTACK_SPEED_GROUP]=shared
+	set_waves(previous)
 	return result
 
 static func with_wave_aliases(data:Dictionary)->Dictionary:

@@ -21,7 +21,8 @@ static func skill_ids()->Array[String]:
 	if not known_skills.is_empty():return known_skills
 	var ids:Array[String]=[]
 	for id in Skills.all():
-		var native:bool=Lab.canonical_skill(id)==id and Skills.all()[id].get("native",false) and Spells.Roster.is_crossgate_fighter(Skills.all()[id].source)
+		if Lab.canonical_skill(id)!=id:continue
+		var native:bool=Skills.all()[id].get("native",false) and Spells.Roster.is_crossgate_fighter(Skills.all()[id].source)
 		if Skills.Levels.stats(id,1).is_empty() and Spells.mana_cost(id)==0 and Skills.stock_cooldown(id)<0.0:continue
 		if (Spells.all().has(id) and Spells.available(Spells.all()[id])) or Pets.SKILLS.has(id) or native:
 			ids.append(id)
@@ -77,6 +78,9 @@ static func fields(key:String,_values:Dictionary={},_context:Dictionary={})->Arr
 			if kind=="explosion":
 				rows.append(row("explosion_upgrade_gain","Extra random explosion targets per pick",Team.SKILL_UPGRADE_DEFAULTS[kind],
 					"Each real hit draws this many distinct nearby enemies. Every rarity grants the same count. Explosions cannot chain.",0,32))
+			elif kind=="count":
+				rows.append(row("count_upgrade_gain","Extra attacks per pick",Team.SKILL_UPGRADE_DEFAULTS[kind],
+					"Every rarity adds the same number of single-target attacks. Prepared before the next cast; splash follows spell level.",0,32))
 			else:
 				var units="MP" if kind=="mana" else "seconds"
 				rows.append(row(kind+"_upgrade_gain","%s reduction per Silver (%s)"%[upgrade_label(kind),units],Team.SKILL_UPGRADE_DEFAULTS[kind],
@@ -86,11 +90,12 @@ static func fields(key:String,_values:Dictionary={},_context:Dictionary={})->Arr
 	return rows
 
 static func supports_upgrade(id:String,kind:String)->bool:
+	if kind=="count":return Skills.Levels.family(id) in Skills.Levels.ELEMENTS
 	if kind=="explosion":return Skills.Levels.family(id) in Skills.EXPLOSION_FAMILIES
 	return Spells.mana_cost(id)>0 if kind=="mana" else Skills.stock_cooldown(id)>=0.0
 
 static func upgrade_label(kind:String)->String:
-	return {"level":"Skill level","mana":"Mana cost","cooldown":"Cooldown","explosion":"Explosion"}[kind]
+	return {"level":"Skill level","mana":"Mana cost","cooldown":"Cooldown","explosion":"Explosion","count":"Extra attack"}[kind]
 
 static func _unit(stat:String)->String:
 	var unit:String=Team.stat_card(stat).get("unit","")
@@ -99,6 +104,7 @@ static func _unit(stat:String)->String:
 static func sanitize(data:Variant)->Dictionary:
 	var result={}
 	if not data is Dictionary:return result
+	data=Lab.shared_skill_keys(data)
 	for key in data:
 		if not key is String or not key.begins_with(PREFIX) or not data[key] is Dictionary:continue
 		var clean={}
@@ -124,7 +130,7 @@ static func _skill_selection(context:Dictionary)->Dictionary:
 	var slots:Dictionary=context.get("skills",{})
 	for slot in Spells.SLOTS:
 		var id:String=slots.get(slot,"")
-		if not id.is_empty():result[id]="Player"
+		if not id.is_empty():result[Spells.canonical_id(id)]="Player"
 	var pet_skills:Dictionary=Pets.sanitized_skills(context.get("pet_skills",settings.get("forest_pet_skills",{})))
 	for pet in Pets.sanitized(context.get("pets",settings.get("forest_pet_loadout",[]))):
 		for id in Pets.skill_slots(pet_skills,pet):
@@ -209,7 +215,7 @@ static func _skill_reason(target:String,values:Dictionary,context:Dictionary,gea
 	return ""
 
 static func upgrade_baseline(skill:String,kind:String,values:Dictionary,context:Dictionary,gear:Dictionary)->float:
-	if kind=="explosion":return Team.skill_upgrade_step(values,skill,kind)
+	if kind in ["explosion","count"]:return Team.skill_upgrade_step(values,skill,kind)
 	var stock:float=Spells.mana_cost(skill) if kind=="mana" else Skills.cooldown_baseline(skill,gear)
 	if stock<0.0:return 0.0
 	var key="mana_cost" if kind=="mana" else "cooldown"
@@ -246,7 +252,7 @@ static func preview_pool(values:Dictionary,context:Dictionary)->Dictionary:
 	var families={}
 	var ids=skill_ids()
 	for target in selected:
-		var id:String=target.get_slice("|",0)
+		var id:String=Spells.canonical_id(target.get_slice("|",0))
 		if not id in ids:continue
 		var reason="Fighter is already at maximum level" if max_level else _skill_reason(target,values,context,gear)
 		var family=Skills.Levels.family(id)
@@ -319,7 +325,7 @@ static func effective(key:String,field:String,values:Dictionary,context:Dictiona
 static func effective_source(key:String,field:String,values:Dictionary,_context:Dictionary)->String:
 	var text="Draft override for this card or bag" if values.get(key,{}).has(field) else "TeamProgression stock defaults"
 	if key.begins_with(SKILL) and field.ends_with("_upgrade_gain"):
-		text+=" · Distinct extra targets per hit, identical for every rarity" if field=="explosion_upgrade_gain" else " · Shown for Silver, capped by the equipped player's cost or cooldown"
+		text+=" · Identical whole count for every rarity" if field in ["explosion_upgrade_gain","count_upgrade_gain"] else " · Shown for Silver, capped by the equipped player's cost or cooldown"
 	elif key.begins_with(SKILL) and field.ends_with("_gain") and not values.get(key,{}).has(field):
 		if values.get(BAG,{}).has(field):text="Inherited from the draft Offer bags"
 		text+=" · The first eligible matching target's current level can cap the gain"
@@ -365,6 +371,7 @@ static func upgrade_summary(skill:String,kind:String,values:Dictionary,context:D
 	var issue:String=pool.skill_reasons.get(target,"Equip this skill on the player")
 	if not issue.is_empty():return upgrade_label(kind)+" · "+issue
 	var baseline=upgrade_baseline(skill,kind,values,context,pool.gear)
+	if kind=="count":return "Attacks +%d per cast · separate nearby targets · splash follows spell level"%int(baseline)
 	if kind=="explosion":return "Explosion +%d · distinct random nearby targets per hit · no chain explosions"%int(baseline)
 	var costs=PackedStringArray()
 	for rarity in Team.CARD_LEVELS.size():

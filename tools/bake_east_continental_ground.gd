@@ -5,6 +5,9 @@ const Cache=preload("res://scripts/forest/forest_east_ground_cache.gd")
 const REPORT="res://build/Other Files/Asset Toolkit/East Gate Region/Continental Ground/"
 var reports=[]
 var texture_proofs={}
+func effective_parameter(material:ShaderMaterial,name_:String)->Variant:
+ var value=material.get_shader_parameter(name_)
+ return RenderingServer.shader_get_parameter_default(material.shader.get_rid(),name_)if value==null else value
 func _initialize():
  create_timer(1800,true,false,true).timeout.connect(func():printerr("EAST_GROUND_BAKE_TIMEOUT");quit(1))
  run.call_deferred()
@@ -34,7 +37,7 @@ func fingerprint(stage:Node3D)->String:
    var texture:Texture2D=material.get_shader_parameter("base_texture")
    hash_.update(var_to_bytes([child.mesh.surface_get_primitive_type(surface),material.shader.resource_path,texture_proof(texture)]))
    for parameter in ["use_base_texture","use_vertex_color","base_color","surface_kind","alpha_cutout","original_palette","atlas_tile_pixels"]:
-    hash_.update(var_to_bytes(material.get_shader_parameter(parameter)))
+    hash_.update(var_to_bytes(effective_parameter(material,parameter)))
  return hash_.finish().hex_encode()
 
 func differences(a:Node3D,b:Node3D)->Array:
@@ -51,7 +54,7 @@ func differences(a:Node3D,b:Node3D)->Array:
    if m.shader.resource_path!=n.shader.resource_path:result.append([i,"shader",m.shader.resource_path,n.shader.resource_path])
    if before.mesh.surface_get_primitive_type(surface)!=after.mesh.surface_get_primitive_type(surface):result.append([i,"primitive"])
    for parameter in ["base_texture","use_base_texture","use_vertex_color","base_color","surface_kind","alpha_cutout","original_palette","atlas_tile_pixels"]:
-    var left=m.get_shader_parameter(parameter);var right=n.get_shader_parameter(parameter)
+    var left=effective_parameter(m,parameter);var right=effective_parameter(n,parameter)
     if left is Texture2D and right is Texture2D:
      if texture_proof(left)!=texture_proof(right):result.append([i,parameter,texture_proof(left),texture_proof(right)])
     elif left is Resource and right is Resource:
@@ -67,7 +70,7 @@ func descriptors(stage:Node3D)->Array:
   var texture:Texture2D=material.get_shader_parameter("base_texture")
   var row={"transform":var_to_bytes(child.transform).hex_encode(),"shader":material.shader.resource_path,"texture":texture_proof(texture)}
   for parameter in ["use_base_texture","use_vertex_color","base_color","surface_kind","alpha_cutout","original_palette","atlas_tile_pixels"]:
-   row[parameter]=var_to_bytes(material.get_shader_parameter(parameter)).hex_encode()
+   row[parameter]=var_to_bytes(effective_parameter(material,parameter)).hex_encode()
   result.append(row)
  return result
 

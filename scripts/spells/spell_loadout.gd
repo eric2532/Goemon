@@ -38,6 +38,7 @@ func spell_for(character:int,action:String)->String:
  return str(assignments(character).get(action,Catalog.defaults(character).get(action,"")))
 
 func equip(character:int,action:String,id:String)->bool:
+ id=Catalog.canonical_id(id)
  if character not in Catalog.Roster.PLAYABLE_IDS or not Catalog.SLOTS.has(action) or (id in [Catalog.RECOVERY,Catalog.MEDITATION,Catalog.ASSASSINATION] and not Catalog.Roster.is_crossgate_fighter(character)) or (not id.is_empty() and not Catalog.all().has(id)):return false
  if not id.is_empty() and not Catalog.available(Catalog.all()[id]):return false
  if id==Catalog.KAGEROU and not Catalog.Roster.is_crossgate_fighter(character):return false
@@ -166,8 +167,7 @@ func number_input(number:int,pressed:bool):
   var lab_id=lab_native_skill(slot[1])
   if lab_id.is_empty():hero._unhandled_input(Instance.event(slot[1],true))
   else:
-   var definition:Dictionary=preload("res://scripts/spells/skill_balance.gd").all().get(lab_id,{})
-   if definition.get("source",-1)!=hero.character_id:return
+   if not preload("res://scripts/spells/skill_balance.gd").can_use_equipped_skill(hero,lab_id):return
    casting_id=lab_id
    match lab_id.get_slice("/",1):
     "two-birds":hero.active_ability.start_shin_area_cast(true)
@@ -195,6 +195,7 @@ func number_event(event:InputEvent)->bool:
  return true
 
 func _instance(id:String,basic:bool=false)->Node:
+ id=Catalog.canonical_id(id)
  var key="%d:%s"%[hero.character_id,"basic:"+id if basic else id]
  if not instances.has(key):
   var instance=Instance.new();add_child(instance)
@@ -241,6 +242,7 @@ func input(event:InputEvent)->bool:
  return Catalog.Roster.is_crossgate_fighter(hero.character_id) and Catalog.SLOTS.keys().any(func(action):return event.is_action(action))
 
 func _cast(id:String,action:String):
+ id=Catalog.canonical_id(id)
  if hero.defend_held or id in [Catalog.BODYGUARD,Catalog.ASSASSINATION]:return
  var spec:Dictionary=Catalog.all()[id]
  if not Catalog.weapon_compatible(spec,hero.model):
@@ -270,6 +272,7 @@ func _cast(id:String,action:String):
  if instance==null:return
  if id==Catalog.BEARS:
   if instance.can_cast():
+   hero.interrupt_attack_for_movement()
    instance.cast()
    link_primary_combo()
   return
@@ -279,7 +282,7 @@ func _cast(id:String,action:String):
    instance.controller.start_recovery()
    link_primary_combo()
   return
- if not hero.ai_controlled and instance.controller is Instance.Qigong and id!=Catalog.MAZE_QI:
+ if not hero.ai_controlled and instance.controller is Instance.Qigong:
   if current!=null or not instance.can_cast():return
   if not magic_result.is_empty() and not magic_result.hit and magic_result.pending!=0:return
   _begin_cast(instance,"")
@@ -358,6 +361,10 @@ func tick(delta:float)->bool:
  if hero.is_rogue_character() and hero.surge_left>0:
   hero.surge_left=maxf(0,hero.surge_left-delta)
   if hero.surge_left<=0:hero.end_surge()
+ if current!=null and current.spec.id==Catalog.COMBO and hero.impact_pause>0:
+  current.controller.tick_timers(delta)
+  hero.impact_pause=maxf(0,hero.impact_pause-delta*hero.attack_speed_multiplier())
+  return true
  var controlled=false
  for key in instances:
   if not key.begins_with("%d:"%hero.character_id):continue
@@ -542,7 +549,7 @@ static func hit_effects(enemy,amount:float,ticket:Dictionary):
    var fire:Dictionary=ticket.sword_fire_ticket.duplicate()
    fire.element_target_ids={enemy.get_instance_id():true}
    ProjectilePool.service(sword_owner.game).launch(sword_owner,SwordFire,"sword-fire",{
-    "kind":"fire","position":enemy.global_position,"sound_lead":true,"ignore_cover":false,
+    "kind":"fire","position":enemy.global_position,"primary_target_id":enemy.get_instance_id(),"sound_lead":true,"ignore_cover":false,
     "effect_height":float(ticket.sword_fire_height),"effect_tier":int(fire.skill_rules.effect_tier),
     "cast_hits":[{}],"damage":float(ticket.sword_fire_damage),"attack_ticket":fire})
  if ticket.get("accessory_sure_explosion",false):

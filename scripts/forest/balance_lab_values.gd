@@ -9,6 +9,21 @@ const HIT_COMBO_SPEED_FIELD="hit_combo_speed_percent"
 const ATTACK_CHAIN_SPEED_FIELD="attack_chain_speed_percent"
 const TRIAL_LOG="balance_lab_trial_log"
 const PREVIOUS_TRIAL_LOG="balance_lab_previous_trial_log"
+const WAVE_SETTINGS_GROUP="wave_settings"
+
+static func wave_settings(values:Dictionary,maximum:int)->Dictionary:
+	var source=values.get(WAVE_SETTINGS_GROUP,{})
+	if not source is Dictionary:return {}
+	var result={}
+	for key in ["wave_gap","spawn_gap"]:
+		var value=source.get(key)
+		if (value is float or value is int) and is_finite(float(value)) and value>=0 and value<=3600:result[key]=float(value)
+	var first=source.get("wave_start")
+	var last=source.get("wave_end")
+	if (first is int or first is float) and (last is int or last is float) and is_finite(float(first)) and is_finite(float(last)):
+		if first==roundf(first) and last==roundf(last) and first>=1 and last>=first and last<=maximum:
+			result.wave_start=int(first);result.wave_end=int(last)
+	return result
 
 static func show_text(parent:Node,title:String,words:String):
 	var dialog=AcceptDialog.new()
@@ -76,29 +91,44 @@ static func weapon(hero,key:String,original:float)->float:
 	return weapon_value(values,hero.character_id,item_for(hero),key,original)
 
 static func canonical_skill(id:String)->String:
-	return {"combo":"kazi/combo","two-birds":"shin/two-birds","double-edge":"shin/double-edge",
-		"sure-strike":"shin/sure-strike","meditation":"shin/meditation","counter":"shin/counter",
-		"random-shot":"lancelot/random-shot","barrage-shadows":"lancelot/barrage-shadows","kagerou":"kazi/kagerou",
-		"blade-dance":"maze/blade-dance","assassination":"maze/assassination"}.get(id.get_slice("/",1),id)
+	return preload("res://scripts/spells/spell_catalog.gd").canonical_id(id)
 
 static func skill_value(values:Dictionary,item:String,id:String,key:String,original:float)->float:
 	var canonical=canonical_skill(id)
 	var base:float=get_value(values,"skill/"+canonical,key,original)
-	if canonical!=id:base=get_value(values,"skill/"+id,key,base)
-	base=get_value(values,"weapon_skill/%s/%s"%[item,canonical],key,base)
-	return get_value(values,"weapon_skill/%s/%s"%[item,id],key,base) if canonical!=id else base
+	return get_value(values,"weapon_skill/%s/%s"%[item,canonical],key,base)
 
 static func skill(hero,id:String,key:String,original:float)->float:
 	var values=values_for(hero.game)
 	if values.is_empty() or id.is_empty():return original
 	return skill_value(values,item_for(hero),id,key,original)
 
+static func shared_skill_keys(data:Dictionary)->Dictionary:
+	var result={}
+	var keys=data.keys().filter(func(key):return key is String)
+	keys.sort()
+	# Merge alias-only fields first; an explicit shared value wins conflicts.
+	for canonical_pass in [false,true]:
+		for key in keys:
+			if not data[key] is Dictionary:continue
+			var parts=key.split("/")
+			var start=1 if parts[0]=="skill" else 2 if parts[0]=="weapon_skill" or key.begins_with("card/skill/") else -1
+			var shared=key
+			if start>=0 and parts.size()==start+2:
+				shared="/".join(parts.slice(0,start))+"/"+canonical_skill(parts[start]+"/"+parts[start+1])
+			if (shared==key)!=canonical_pass:continue
+			result.get_or_add(shared,{}).merge(data[key],canonical_pass)
+	return result
+
 static func read(path:String)->Dictionary:
 	if not FileAccess.file_exists(path):return {}
 	var file=FileAccess.open(path,FileAccess.READ)
 	if file==null or file.get_length()>8*1024*1024:return {}
 	var data=JSON.parse_string(file.get_as_text())
-	return data if data is Dictionary and data.get("version")==FORMAT else {}
+	if not data is Dictionary or data.get("version")!=FORMAT:return {}
+	for name in ["active","draft"]:
+		if data.get(name) is Dictionary:data[name]=shared_skill_keys(data[name])
+	return data
 
 static func write(path:String,data:Dictionary)->Error:
 	var file=FileAccess.open(path+".tmp",FileAccess.WRITE)

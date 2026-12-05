@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 REGION=ROOT/'build/Other Files/Asset Toolkit/East Gate Region'
 CONTRACT=REGION/'Il Source Completion/Low Source Candidate/Host/Original100 Candidate/Diagonal Contract'
 OUT=REGION/'Village Props/Cliff Audit/Source Context Audit/Prototype/Native Failure Triage/Actual Binding Proof'
-SOURCES=['terrain_math.cpp','crowd_binding.cpp','crowd/core.cpp','crowd/terrain.cpp','crowd/air.cpp','crowd/kits.cpp','crowd/combat.cpp','crowd/skullpion.cpp','crowd/dark_lumina_3.cpp','crowd/dark_lumina.cpp','crowd/bunker.cpp','crowd/instance_buffers.cpp']
+SOURCES=['terrain_math.cpp','crowd_binding.cpp','crowd/core.cpp','crowd/terrain.cpp','crowd/air.cpp','crowd/kits.cpp','crowd/combat.cpp','crowd/elements.cpp','crowd/skullpion.cpp','crowd/dark_lumina_3.cpp','crowd/dark_lumina.cpp','crowd/bunker.cpp','crowd/instance_buffers.cpp']
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def main():

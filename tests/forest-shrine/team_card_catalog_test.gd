@@ -12,7 +12,7 @@ func present(ids:Array,rarities:Array):
 	p.award_kills(p.kills_required());game._process(0)
 	p.offer.assign(ids);p.offer_rarities.assign(rarities);game.team_upgrade_picker.refresh()
 func layout_check():
-	for button in game.team_upgrade_picker.buttons:
+	for button in game.team_upgrade_picker.cards:
 		for label_ in ["Category","Title","Description","Rank"]:
 			check(button.get_global_rect().encloses(button.find_child(label_,true,false).get_global_rect()),"Named card text fits: "+label_)
 func run():
@@ -30,8 +30,8 @@ func run():
 	var base=hero.melee_reach_setting();var old_circle=indicator.radius(hero)
 	present(["character_damage","player_range","character_speed"],[0,0,0])
 	await frames(5);layout_check();await capture("all-character-cards")
-	check(game.team_upgrade_picker.buttons.all(func(button):return button.find_child("Category",true,false).text.ends_with("CHARACTER")),"Every slot can show a Character card")
-	check(game.team_upgrade_picker.buttons[1].find_child("Rank",true,false).text=="RANK 0 → 1\nPLAYER TOTAL ×1.00 → ×1.25","Reach preview states player-only bonus")
+	check(game.team_upgrade_picker.cards.all(func(button):return button.find_child("Category",true,false).text.ends_with("CHARACTER")),"Every slot can show a Character card")
+	check(game.team_upgrade_picker.cards[1].find_child("Rank",true,false).text=="RANK 0 → 1\nPLAYER TOTAL ×1.00 → ×1.25","Reach preview states player-only bonus")
 	choose("player_range")
 	check(is_equal_approx(hero.melee_reach_setting(),base*1.25) and indicator.radius(hero)>old_circle,"Normal range card expands actual melee setting and cached ground outline")
 	present(["player_range","pet_speed","pet_health"],[3,0,0]);choose("player_range",3)
@@ -68,7 +68,7 @@ func run():
 	present(["legendary_goemon","legendary_musashi","legendary_illidan"],[4,4,4])
 	await frames(5);layout_check();await capture("named-heroes")
 	for i in 3:
-		var id=p.offer[i];check(game.team_upgrade_picker.buttons[i].find_child("Icon",true,false).texture==Roster.selection_portrait(p.CARDS[id].hero),"Hero card shows its named portrait in slot %d"%i)
+		var id=p.offer[i];check(game.team_upgrade_picker.cards[i].find_child("Icon",true,false).texture==Roster.selection_portrait(p.CARDS[id].hero),"Hero card shows its named portrait in slot %d"%i)
 	root.size=Vector2i(960,640);await frames(5);layout_check();await capture("named-heroes-small")
 	root.size=Vector2i(1280,800);choose("legendary_goemon",4)
 	await frames(5)

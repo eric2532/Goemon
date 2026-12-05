@@ -1,5 +1,735 @@
 # Keeping Goemon smooth
 
+## Enemy level-one elemental magic and priority — 2026-12-04
+
+Ruby now prefers the shared level-one Ice/Meteor spells even while all five
+Bloody Blades are alive. The elemental Cursed Maze guardian profiles prefer all
+four elements. Original ghost, shadow and elemental-spirit identities also cast
+the element recorded for their art identity; their IDs are listed in
+`PetCatalog.ENEMY_ELEMENTS`. These are affinity-based gameplay assignments,
+not a claim that every historical monster had that exact learned skill list.
+Other bosses retain their specialized patterns. Support, wards, counters, taunts,
+patrol limits and melee keep their existing owners between ready elemental casts.
+
+The shared native Combat owner selects a ready spell before melee, charges for
+2/3 second and uses a five-second cooldown from cast start. Multi-element casters
+draw without replacement from their allowed elements. A level-one cast has one
+target and a 100-point base budget split over Fire/Ice/Wind/Meteor's 1/3/4/2
+contacts. Physical enemy damage multipliers do not turn it into a higher-level
+spell; ordinary global incoming tuning, magical defenses, wards, dodges,
+invulnerability and immunity still apply. Existing protection can therefore
+reduce actual received damage. There is no splash or player item/card scaling.
+
+Released ground effects retain the selected target; Wind homes and retains its
+landed lock. Native generation handles prevent a dead caster or replaced target
+from delivering stale hits. Cover and interruption remain native. The same
+projectile vector, snapshots, event delivery and prepared MultiMesh presentation
+own all four elements. Level-one textures, anchors, clocks, cast colors and
+audio come from the existing shared resources. Cast poses play the whole source
+gesture across the windup; originals remain intact. No per-species controller,
+per-shot node/material creation, repeated resource load or army-wide target scan
+was added. Native kit validation covers the new identity masks and timing data.
+
+This is a gameplay addition, not a measured FPS bottleneck fix. Focused native
+and desktop-launcher evidence is under
+`build/Other Files/Asset Toolkit/Enemy Elemental Magic/`. Verify in Play Goemon by
+approaching Ruby before defeating her blades, then moving through Ice/Meteor's
+hit sequence. Elemental spirits, ghosts and shadows prefer their magic when its
+cooldown is ready. No app export is needed for this source change.
+
+Fresh verification passes 75 native elemental checks at 20/30/60 Hz, 149 Ruby
+spell checks, all seven guardian profiles (298 checks), Falken's existing source
+spell set, 17 source-cast checks and 16 mixed-bank checks. The final headless
+launcher run passes 636 checks; the Metal desktop run passes 643, including
+normal compact events, magical flags, duplicate-event rejection, actual movement
+input, saved settings and repeated casting with all 32 enemies retained. Warmed
+node/resource counts remain stable. All three asset/audio/cosmetic preservation
+checks pass. Accepted runs have no ScriptErrors. Earlier failed diagnostics are
+retained: they exposed omitted compact event fields, physical spell scaling and
+a review camera inside a wall; none is counted as passing evidence.
+
+The final Ruby and four-spirit captures were inspected separately. They show the
+shared small-tier Ice/Meteor/Fire/Wind artwork at the target. Close views can
+obscure the player's body with the original effect art; no sprite redesign was
+made. These focused captures and manual physics loops are not a long-session or
+full-army foreground frame-time qualification. Older performance results below
+remain historical measurements.
+
+## Balance Lab mixed enemy and boss waves — 2026-12-04
+
+The earlier custom picker exposed 29 Falan enemies and one source bank per wave.
+The expanded catalog exposes 618 prepared enemy entries and 263 playable boss
+encounters. Several added fights now overlap in one arena, each retaining its
+original phases, escorts and copy count. Five unprepared source entries remain
+unavailable. Skullpion and Dark Lumina 2 fail forest navigation at their original
+body sizes, so their picker entries are disabled rather than altering their art
+or silently shrinking them. Catalog entries can share source appearances.
+
+`survival_wave_sprites.gd` composes the selected original clips, atlas pages,
+palettes and fitted bodies during wave setup. It pads atlas pages without
+resampling and preserves each source's scale, origins and combat timeline.
+The same native army, shaders, spatial batches, queries and presentation pools
+own the result. Optional per-skin profiles, attack kits and rule flags preserve
+Habaru, Zombie, Ruby, Falken, Undersea and guardian behavior independently; stock
+single-bank waves retain their existing path. No per-species simulation, whole
+army search per enemy or combat-time asset-loading loop was added.
+
+Mixed Ruby/Falken escort checks count their own source family. Healing cues keep
+the original caster identity while remaining anchored on the recipient, so
+healing a different source family uses the healer's prepared effect clips.
+Effects are prepared by source during setup. A retry clears old presentation
+before replacing the composed bank and refreshes dependent corpse, afterimage
+and guardian-arrival meshes. Zero-count added enemies need no prepared form.
+The existing 304-form native capacity is checked before saving or playing an
+oversized lineup; arrivals retain the existing live cap and saved timing.
+
+This is a catalog/runtime compatibility change, not a measured frame-time
+bottleneck or an FPS improvement. Verify through Play Goemon: add Ruby and
+Modified Zombie to one custom wave, add a regional enemy, adjust each fight's
+copies, save, reopen, and play. Both fights should appear together; the wave must
+wait for every fight's phases and all added enemies before awarding its chest.
+Focused evidence and the full roster inventory are under
+`build/Other Files/Asset Toolkit/Mixed Waves/`; launcher and native logs use the
+`mixed-waves-` prefix in the Asset Toolkit folder. Earlier full-army stress
+results below are historical evidence, not a fresh stress pass for this change.
+
+Fresh final source-launcher Metal verification passes 109 assertions with no
+runtime script errors: seven overlapping fights plus regional/rigid enemies,
+six seconds of native skill clocks and healer-aware presentation, independent
+later phases, saved lineups and three retries. The retries each retain 1,733
+nodes and 2,914 resources. The custom-wave compatibility fixture passes 38
+assertions; all three asset-preservation checks pass. Native mixed-source checks
+pass 16 assertions, alongside the existing Habaru, Ruby, Falken, guardian,
+Undersea and player-approach regressions. The final rendered log is
+`mixed-waves-final-source.log`; the earlier accepted-render log includes a
+transient import compile error from concurrent work, so use the final runtime
+result for this change.
+
+Visual review confirms different original enemy families and their effects
+share the forest. With all seven bosses placed at melee distance, large source
+effects and overlapping bodies obscure Kaz in the player-camera capture; the
+overhead capture makes the combined roster easier to inspect. Passing checks
+do not establish ideal readability for every user-authored crowded lineup.
+
+## Elemental target attachment and faster windups — 2026-12-04
+
+Fire, Ice and Meteor used a position copied at release, so movement could leave
+their later hit volumes behind. Wind followed during flight but discarded the
+target on contact, losing later pulses. All four reuse the existing projectile
+target reference: ground effects follow its current position, and landed Wind
+retains its contact offset. Each extra attack keeps its own lock. Dead/freed
+targets finish at the last effect position without selecting another enemy;
+the existing pool clears references and resets the offset on reuse. Ice updates
+its floor anchor each active step so its existing crack/crystal art remains
+grounded while moving. Original art, local splash queries, per-pulse ledgers,
+damage, cover and hit clocks remain with the same owners, including pet effects.
+
+Character/mirror elemental windups now use 2/3 second instead of one second
+(1.5× speed); existing cast-speed bonuses still compose with that base. Native
+release animations, damage pulses, cooldowns, ordinary staff casts and native
+pet clocks keep their values. There is no new target search, runtime asset load,
+simulation owner or pool. This fixes a gameplay miss, not a measured performance
+bottleneck; no FPS or full-army smoothness improvement is claimed.
+
+The new movement regression reproduced 222 failures on the previous source;
+the first corrected headless run passes all 3,028 checks. Final launcher desktop
+verification passes 3,058 checks, including dead/freed targets and warmed reuse;
+casting duration passes 149, mirror movement/borrowed charge passes 721 (including
+nine Kaz copies), and all three asset-preservation checks pass. The pet fixture
+passes all four moving-element damage checks and warmed simultaneous five-pet
+reuse, but its broader run has two Moon/Spirit failures (93 checks). The unchanged
+fixture reproduces those same two failures (89 checks), with no ScriptErrors in
+either completed comparison; do not describe the whole pet suite as passing.
+Startup validation also required a local-ID rename and an explicit Script cast
+in the concurrently edited Survival custom-wave script; wave behavior is retained.
+
+The clean rendered movement captures were inspected separately from the damage
+assertions. The fixture advances existing feedback and refreshes the native
+render snapshot before capture so old frozen hit effects cannot look like a
+stationary spell. No art or effect-size change was made. Focused logs,
+asset preservation and rendered movement evidence live under
+`build/Other Files/Asset Toolkit/Elemental Tracking/` (elemental captures remain
+in the existing `Elemental Single Target/` folder). Older stress results below
+are historical evidence. To verify manually through Play Goemon, cast each
+element at a running enemy, watch every hit follow, then try extra attacks and
+compare the shorter charge. No app export was requested.
+
+## East Gate Survival forest — 2026-12-04
+
+Survival now scatters 202 existing Cross Gate tree masters: 68 woodland, 67
+evergreen and 67 silverleaf. A fixed setup-only seed, grid jitter, varied scale
+and rotation reproduce the forest on entry/retry. The central reward clearing,
+continuous approaches, original East Gate hills and terrain paint remain.
+The ordinary scenery catalog owns these three reusable kinds: shared trunk
+bounds, player passage, native navigation, spatial MultiMeshes, prepared wind
+materials and hero/camera canopy cutaway. Do not add per-tree renderers or asset
+loads during combat. Original GLBs, textures and Blender masters are untouched.
+
+The existing four arrival queues now fan across their full compass sectors,
+covering all eight compass directions. Only candidate positions change; the
+existing bounded 80-attempt search still checks player distance, live overlap,
+terrain clearance and exact-radius native reachability. Wave rosters, arrival
+pacing, side quotas, health/damage, native ownership and the 128-enemy mega cap
+retain their existing owners. Scenery variation uses its own setup RNG and
+does not consume combat or reward shuffle bags.
+
+Fresh desktop-launcher Metal verification passes 349 checks: all selected
+families and placements, shared batch/collision/cutaway registration, 64 regular
+and elite route probes, all eight approach directions, real movement input,
+and the full 128-enemy mega wave. Player, moving, overhead and crowded captures
+were inspected. The forest is visible around the clearing; the original large
+enemy sprites still crowd the player during the full mega workload. Visual
+judgment is separate from the passing route/count checks.
+The shared retry fixture also passes all 12 checks for victory, defeat,
+navigation readiness, staggered arrivals and returning to the menu.
+
+The short focused 120-frame sample retained all 202 trees and 128 enemies:
+median 16.68 ms, p95 20.07 ms, resources unchanged at 2,756 and nodes 1,812 to
+1,810. This is a roughly two-second sample, not a long-session, every-wave or
+subjective smoothness qualification, and establishes no FPS improvement over
+the former sparse map. There was no measured bottleneck to fix; reusing the
+existing batches was the smallest way to add the requested forest. All three
+asset/audio/cosmetic preservation checks pass. Earlier sparse-layout/fixture
+failures and sandbox graphics/import shutdown warnings remain in the evidence;
+the final game run has no ScriptError.
+
+Verify through Play Goemon: choose East Gate Survival, walk and turn through
+the clearing and tree gaps, and watch enemies emerge from diagonal as well as
+cardinal directions. Check that foreground crowns clear around the player and
+that restarting gives the same forest. Keep the full population and art quality
+when profiling longer runs. Evidence and cleanup receipts are under
+`build/Other Files/Asset Toolkit/East Gate Survival/Forest/`, with launcher logs
+in its parent folder. No app export is needed for this source change.
+
+## Saved Lab skills and Kaz's second-contact reach — 2026-12-04
+
+Balance Lab named presets now keep the six selected skill slots, skill level,
+fighter, weapon, fighter level and saved-gear selection in separate preset
+metadata. Import/export carries that setup; older presets without it keep the
+current selections. Validate IDs, compatibility and level bounds on load. This
+does not replace the player's ordinary equipment/skill preferences or turn a
+playtest loadout into a normal Survival balance override.
+
+Kaz's first normal contact marked the attack committed and disabled all target
+tracking, although his original animation still had another contact. Recoil or
+an enemy's backward step could leave that second swing outside exact reach.
+The existing melee approach now stays active for remaining normal contacts on
+the same committed target. Its animation clock waits while the existing bounded
+movement closes the gap, then resumes the original contact order. This adds no
+hit range or damage, does not reacquire a different target mid-swing, and retains
+cover, ground, player-movement and invalid-target checks. Ranged releases, skills,
+guard replies, combined attacks and AI copies keep their existing owners.
+
+This is a correctness fix, not a measured frame-time improvement. It reuses the
+current fitted-contact check and movement budget; committed follow-ups skip the
+path-target search. No new army scan, simulation, effect, pool or combat-time
+resource preparation was added. The initial deterministic fixture reproduced
+six misses (edge contact and charge, three uses each); the repaired headless run
+passed all 43 checks. Current final verification is recorded with the adjacent
+`followup-reach-*` and `lab-skills-*` logs under Asset Toolkit.
+
+Fresh final verification passes 53 rendered reach checks (including actual
+native recoil), 21 rendered skill-preset/UI/gameplay checks, 2 fresh-process
+preset checks, 427 held-attack checks, 146 charge-path checks and 721 Mirror
+Image checks over 9,060 native steps. Asset/audio/cosmetic preservation passes
+all three checks. No ScriptErrors occurred in those accepted runs. Earlier
+failures and Godot shutdown warnings remain recorded separately. The first
+rendered edge case had no first hit; positioning the fixture's click at the
+actual crosshair and asserting its selected attack corrected that input setup.
+The restored six-slot UI was inspected. Kaz's contact capture shows the original
+large hit flash obscuring much of the body, so it alone does not establish a
+clear visual judgment of his whole motion or crowded-game feel.
+
+Verify through Play Goemon: save six skill slots and a skill level in a named
+preset, change them, and reopen it. Repeat through JSON export/import. With Kaz,
+click a distant enemy and watch both normal contacts as it recoils. The second
+must close an actual gap rather than deal damage from outside weapon range.
+Ordinary crowded-game feel still needs the user's playtest; no app export or
+full-army frame-rate benchmark was requested.
+
+## Fire Sword level 10 proc — 2026-12-04
+
+SW082's on-hit Fire is now fixed at level 10 instead of 7, giving the existing
+medium Fire art and 3 m splash. Only its item effect value and description change;
+the normal contact still supplies the proc, independent of learned Fire level,
+without a casting gesture or mana cost. Reuse the existing prepared sword-fire
+pool, native hit owner and copied equipment. No resource bake or new owner is needed.
+
+Fresh chest-sword checks pass 232 headless / 236 desktop; sword upgrades pass
+116 headless and asset preservation passes all three checks. Coverage includes
+exact proc damage, a nearby enemy introduced after the physical strike receiving
+splash, a distant enemy untouched, independent learned level, no recursion,
+repeated pooling, actual LMB input and five simultaneous native allies. The
+existing swing/Fire capture was inspected; its receipt partly overlaps the effect.
+These scoped checks do not qualify full-army FPS. The first sandboxed fixture
+could not save to user://; disposable /tmp settings fix that test without changing
+player saves. Initial failures and existing shutdown warnings remain in logs.
+Evidence: `build/Other Files/Asset Toolkit/Fire Sword Level 10/`. No app export.
+
+## One food rate and five percentages — 2026-12-04
+
+Food & Drops now opens on Food drop settings: one overall chance (25% stock)
+and one whole percentage for each of the five foods (20% each). The mix must
+total 100%; the total is shown while editing, and invalid totals cannot be saved,
+applied, exported or used for a draft trial. Food effect pages remain separate.
+No auto-redistribution silently changes the other four values. JSON percentages
+are sanitized back to integer fields before comparing or applying a preset.
+
+The shared loot owner draws the same gate for all enemy deaths. Swarm, escort,
+reinforcement, boss, source and wave food overrides no longer participate; old
+source/wave food fields are ignored when reading old presets. Normal Explore
+and arena use the same stock rule; Balance Lab custom presets remain Survival
+presets. Chest food and weapon-chest food bonuses use the same percentage mix.
+Existing chest gear chances, gear shuffle bags, weapon saves and food effects
+retain their owners. Native deaths, gold and XP are unchanged.
+
+This removes the old food inheritance/picker branches and food-rate controls
+from enemy/wave editors, including the food page's wave-roster preview work.
+It is a settings/behavior simplification, not a measured FPS improvement. Gate
+and item draws reuse the existing shuffle bags, cached food metadata, prepared
+sprites and reusable slots. One gate draw per death replaces the old source
+routing; there is no army search, new timer or presentation owner. Historical
+food-effect fixtures may inject prepared tickets, but normal bags contain only
+the active five foods.
+
+Verify through Play Goemon: open Food & Drops and find six fields. Type 35% for
+the drop chance and a 50/25/15/10/0 mix. Change the playtest wave: the fields must
+stay the same. An invalid total must show its current percentage and block Save
+and Apply; restore 100% and test enemy deaths on different waves. The mix also
+applies to chest food without increasing gear odds. Evidence is under
+`build/Other Files/Asset Toolkit/Simple Food Drops/`. No app export is needed.
+
+Fresh Play Goemon checks pass 54 focused headless and 55 Metal-rendered
+assertions, 23 full food/card preset workflow checks, 163 pickup/jello checks
+and 66 chest save/gear/reward checks. The rendered page was visually inspected:
+all six percentage fields and the total are readable, with no gameplay HUD over
+its header. Native deaths on two waves cover slime/non-slime, ordinary, escort,
+reinforcement and boss tags; legacy overrides cannot change the configured
+100%-bread case. Full bags verify 23.45% drop frequency and exact 50/25/15/10/0
+food shares. Typed percent signs, invalid totals, correction, save/apply,
+restart-readable presets and unchanged settings after switching waves pass.
+All three asset/audio/cosmetic preservation checks pass. No new foreground FPS
+or long-session claim follows from these focused checks.
+
+The initial round-trip assertion compared JSON floating-number Variants with
+integer percentage fields directly. Validate through Catalog.sanitize, as the
+actual runtime does; never rewrite preservation hashes to silence a failure.
+Accepted runs are named in verification.json. Earlier logs and Godot shutdown
+warnings are retained. No app was exported.
+
+
+## Staff Space teleport and original smoke — 2026-12-04
+
+An accepted manual Space dodge now checks the equipped model's current weapon.
+Staff uses an instantaneous blink at five times that character's ordinary
+Lab-adjusted dodge distance; native staves and equipped staff routes share the
+same owner. Other weapons keep their ordinary outward step. Warning timing,
+Backstep Boots eligibility, Shift+Space jump, cooldown, protection, 10-MP reward,
+held-attack interruption and original-attacker counters retain their existing
+rules. Counter origins are captured before relocation. The existing grounded
+landing validator checks thirteen bounded path segments; walls, steep terrain,
+water and play bounds can shorten or stop the blink. It does not teleport through
+walls. Reset clears the per-use teleport flag.
+
+User selected original Blue Cross Gate animation 110007 for departure and
+arrival: seven frames over 250 ms. Both stationary puffs use one setup-time atlas
+batch and the existing bounded presentation effects; combat creates no sprite,
+material or texture. Smoke fits the current model's standing height. Selected
+sound 6 is source sound 61, cgsys10a.wav, played once through SoundLibrary's
+cg_staff_teleport slot; Sound Studio retains recording/gain/mute control. Original
+PNG/WAV bytes and provenance are preserved beside the runtime assets.
+
+Fresh focused results: headless 240/0 and desktop-launcher Metal rendering 242/0
+cover staff-compatible Cross Gate routes, instantaneous fivefold travel,
+departure/arrival slots and expiry, selected audio, cooldown/echo rejection,
+protection/MP, native attacker/counter origin, blocked walls, reset and thirty
+warmed repeats without retained node/resource growth. Plain dodge regression
+875/0 covered the movement/smoke implementation before the final audio selection;
+the focused final runs cover that audio selection. All three asset checks pass;
+audit reads 319 GLBs with zero errors. Original smoke/audio byte checks pass.
+The graphical run has no ScriptError; shutdown resource-leak warnings remain.
+The first new fixture used a user:// settings path blocked by the sandbox;
+its workspace-local disposable settings fix the fixture without changing saves.
+A separate fixture correction selects the Kaz Maze skin before testing alias 36.
+
+The before/puffs game captures were visually inspected: both large white puffs
+are readable at their separate endpoints, with the body at arrival. This is
+focused functional/rendered evidence, not a crowded foreground performance or
+subjective smoothness qualification. Computer Use inspection was unavailable
+(expired continuation); captured viewport evidence is retained. No new measured
+performance bottleneck or FPS improvement is claimed. To verify manually, hold a
+staff and press Space during the native warning, or use Backstep Boots; compare
+with a sword, try a nearby wall, and listen to the staff-only cue. Evidence and
+source-sound auditions: build/Other Files/Asset Toolkit/Staff Teleport/. No app
+export was requested or made.
+
+
+## Single-target elemental spells and attack cards — 2026-12-04
+
+Fire, Ice, Wind and Meteor now keep one primary attack at every spell level.
+Levels 10/20/30 unlock 3/5/7 m splash; separate Extra Attack cards add one
+primary attack per pick for the equipped spell, with the existing default
+three-pick cap. Every rarity grants the same count. Existing explicit count
+tuning and item bonuses remain; normal level-based damage, native releases,
+effect tiers, visibility and cover rules keep their owners.
+
+The shared cast selects its primary set once, with an aimed target first and
+additional nearby targets for additional attacks. A known single primary keeps
+the immediate-return path; only extra attacks need the additional local search.
+Each pooled effect retains
+its own primary ID, which resets through the existing pool defaults. Below
+level 10 an effect cannot damage a neighbouring enemy. Above it, the same local
+query can hit nearby combat bounds inside the splash radius. Keep the existing
+per-pulse/per-native-release ledgers: overlapping effects must not multiply an
+enemy's total cast budget. Player count cards do not change pet/copy counts;
+pets use their own levels and recognize the splash unlock through their existing
+native group-skill mask. No targeting, simulation or presentation owner was added.
+
+Count cards reuse the upgrade-kind shuffle bag and per-skill run bonuses. The
+real picker prepares increased projectile capacity before resuming play. Keep
+this setup path; do not add loading or pool construction to hit/pulse loops.
+No measured bottleneck, FPS improvement or fresh full-army smoothness claim is
+established by this gameplay change.
+
+Fresh launcher-rendered elemental verification passes 2,638 checks across the
+Cross Gate roster, actual pulse timing/collision, all unlock boundaries,
+separate-target cards at every rarity, shared overlap budgets, released-ticket
+snapshots, reset and warmed pool/resource reuse. Copy movement/borrowed-charge
+verification passes 721 checks, including nine Kaz copies. Asset preservation
+passes all three checks. The final focused headless run passes 2,632 checks;
+pet selection/independent levels pass 28/185, Balance Lab cards 26 and shared
+skill gameplay 629. Casting presentation/all stances passes 32,133 checks,
+including five simultaneous native allies; warmed reuse retains 3,351 nodes
+and 2,755 resources with no pool misses. Its older fixture exhausted mana
+between independent casts; refill fixture mana rather than disabling real costs.
+Test isolation matters: neutralize equipment crits and
+axe accuracy penalties for exact budgets, include normal level-based magic
+bonuses after a card purchase, measure reach against actual combat bounds, and
+clear both the native arena and model enemy records between cases. Otherwise
+old model enemies are reimported and legitimately attract the extra attacks.
+The failed diagnostic logs are retained, not counted as passing verification.
+
+Six actual desktop captures were inspected: original low-level Fire, the Extra
+Attack card, and all four EX effects with extra attacks. Source art is preserved;
+the high-tier effects remain large and can obscure enemies. Images alone do not
+prove target exclusivity; the separate damage assertions do. These captures and
+short warmed loops are not foreground dense-army frame-time qualification.
+Existing startup certificate/import-settings and shutdown allocation warnings
+are separate from runtime ScriptErrors. Evidence is under
+`build/Other Files/Asset Toolkit/Elemental Single Target/`.
+
+To review manually, launch Play Goemon, equip an elemental spell and compare
+levels 1, 10, 20 and 30 using the existing skill controls/Balance Lab. At level 1,
+cast into a pack and inspect the primary's damage; later levels can splash.
+Take an Extra Attack card and cast at separated enemies. Repeated casts should
+retain native timing and avoid combat-time pool growth. No app was exported.
+
+## Five active foods without another loot owner — 2026-12-04
+
+The active pool is red, blue and green jello, HP bread and MP soup. Enemy drops,
+Survival source bags, ordinary/elite chest food and boss bonus food all use the
+same five-item list. Balance Lab exposes those five foods and five source bag
+weights. Jello strength, stacking, glow and twenty-second timers retain their
+existing owner. HP and MP recovery start at 25% of maximum and clamp current
+values; MP soup is instant and never changes maximum MP or pet stats.
+
+Preserve the original numeric layout: thirteen regular foods and sixteen old
+nutrition foods retain IDs/indices. MP soup appends at 29 and references the
+existing pet-mana-broth PNG. Retired item definitions/assets and serialized Lab
+fields remain compatible; active pickers ignore retired tickets. Ground and
+chest rewards both resolve stable IDs through FoodLab instead of treating the
+five-item list position as the historical food index. Chest flight uses the
+same shared batch index and F/weapon-save/receipt paths.
+
+No frame-time bottleneck motivated this variety reduction. Existing shuffle
+bags, setup-time immutable materials, voice pools and reusable loot slots are
+reused. Total stock drop frequency stays 36/145 for Survival, 20/65 for Explore
+and 13/65 for arena slimes; successful draws share the five active foods evenly.
+Existing edited gates and wave/enemy inheritance continue to apply. This does
+not claim a new FPS improvement. Do not remove saved/legacy food definitions or
+regenerate original art to simplify a menu.
+
+Verify through Play Goemon: Food & Drops should list just the five foods, and
+each source should have five weights. Test HP bread with missing health and MP
+soup at empty/nearly full/full mana. Pick up all three jellos, then repeat one
+and wait for its separate expiry. Check ordinary and elite chest food plus a
+weapon chest with a food bonus. Evidence is under
+`build/Other Files/Asset Toolkit/Five Foods/`.
+
+Fresh Play Goemon verification passes 61 headless Lab/pickup checks, 63 Metal
+Lab/pickup/capture checks, 167 attraction/jello checks and 66 chest-save/reward
+checks. All three asset/audio/cosmetic preservation checks pass. Five hundred
+warmed pickups retain slot, node and resource counts. Final UI and ground views
+were inspected, with all five foods visible; no new art was authored. This is
+scoped correctness/resource evidence, not subjective balance acceptance or
+foreground full-army frame pacing. No app was exported.
+
+The first trial fixture omitted its skills dictionary and was rejected despite
+passing assertions. A later random arrival point blocked collection rays; the
+fixture now moves its native victim to the original verified-clear player-entry
+stand and synchronizes arrivals before using a handle. Preserve the production
+clear-path checks and map collision. A standalone review camera and moving the
+fixture player behind the row fix capture occlusion without changing the game
+camera. Earlier attempts and shutdown warnings remain in their logs;
+`verification.json` names the accepted runs.
+
+
+## 乾坤、崩擊 and 連擊 impact weight — 2026-12-04
+
+Confirmed contacts now use 60 ms of player hitstop for 乾坤, 120 ms for 崩擊
+and 30 ms per 連擊 contact. Their hit samples use 1.25×, 1.50× and 1.15× linear
+gain respectively, retaining Sound Studio recordings, gain and mute. Charge,
+swing and enemy-reaction audio keep their existing levels. Contact tickets
+travel through melee, released-projectile and pet feedback so an old projectile
+keeps its own skill's sound. 諸刃 retains its previous feedback.
+
+乾坤's actual surviving victim receives a minimum 250 ms native stun; a longer
+existing recoil/stun is preserved. Misses and evaded hits receive no new pause
+or stun. 崩擊 still requires an active frontal guard and retains its existing
+break/damage rules. Its equipped-weapon windup/contact retain their existing
+1.5× clock; connected recovery then uses the normal attack clock, making the
+animation linger in addition to the stronger impact hold. Guard Reply keeps
+its original boost.
+
+Reuse SkillBalance's contact feedback values, AttackChain's confirmed-hit owner
+and the existing impact_pause scalar. That scalar counts attack time: multiply
+the desired real-time pause by attack_speed_multiplier when setting it. Borrowed
+連擊 is stepped before the player's usual pause gate; SpellLoadout must hold its
+current controller/pose while draining the same pause, with cooldowns ticking.
+Allied and pet contacts never freeze the player's clock. Native stun remains
+owned by the existing army status handler; there is no global time dilation,
+new target search, asset loading, timer node, renderer or pool.
+
+This is impact tuning, not a measured performance fix. Verify through Play
+Goemon: land each skill, watch its pose briefly hold, then resume normal attacks.
+Compare 連擊's light beats with 乾坤 and the stronger 崩擊 on a guarding enemy;
+miss a target and confirm there is no hold. Change attack speed and repeat. Use
+Sound Studio to compare recorded/default hits and confirm mute still applies.
+Focused evidence lives in `build/Other Files/Asset Toolkit/Skill Impact Weight/`.
+
+Fresh verification passes 445 headless impact checks, 70 Metal-rendered impact
+checks, 721 Mirror Image checks (9,060 native steps), 185 companion level/casting
+checks and all three asset/audio/cosmetic preservation checks. All three final
+impact captures were inspected. These establish contact/hold/recovery behavior
+and exact audio gain, not subjective feel or foreground battle frame pacing.
+The companion fixture now skips passive Bodyguard, starts the actual combo
+before weakening its victim, and checks the current living-target rule rather
+than the retired defeated-body continuation. Repeated warmed companion casting
+retains node/resource/pool capacity without misses.
+
+Additional older guard fixtures were run but are not green: Guard Reply passes
+140/142, failing its kunai baseline/critical comparison; the standalone Guard
+Break fixture passes 11/31, beginning with a failed Equipment picker assignment
+and then failing its cast flow. Those are not counted as passing verification.
+Focused actual guard contacts across the roster pass the new 120 ms hold and
+unchanged pre-contact / slower connected-recovery clock checks. Initial fixture
+failures, graphics startup abort and Godot shutdown warnings remain in logs;
+`verification.json` identifies the accepted runs and limits. No app was exported.
+
+
+## Keep backtick auto attack independent of borrowed skills and panels — 2026-12-04
+
+The user requested a broader check that skills and other gameplay interruptions
+cannot break the new toggle. That check found two actual ownership problems.
+Cross Gate's fallback auto-attack branches lacked the `spell_owner == null`
+guard already used by the base recovered controller. A prepared borrowed Combo
+or Bee Flurry controller could therefore start an unsolicited normal attack
+when the player's auto toggle was on, then reject the requested skill as busy.
+Only the player's main combat owner now initiates automatic normal attacks;
+borrowed skill controllers still advance their explicitly requested casts.
+
+The level-up picker, status panel and pet-loadout panel also explicitly reset
+auto attack. They now suspend combat through their existing pause/cancel path
+without clearing the toggle, matching ordinary pause and Equipment. Opening a
+non-live camera state invalidates the existing aim cache, so closing a panel
+uses the current pointer rather than its pre-panel target. Focus loss, death,
+new runs and character changes retain their deliberate reset behavior.
+
+Automatic combined-party attacks also yield while the player is moving. Movement
+can break completed party recovery without immediately starting another rooted
+stroke; releasing movement resumes the pointed attack with the toggle still on.
+
+The continuity fixture casts through real numbered slots, requires actual mana
+spend and idle prepared controllers, then requires a new normal hit after each
+skill. A still-enabled boolean alone does not pass. It covers native/borrowed
+skills, compatible native spear/kunai routes, damage/status recovery, dodge,
+defense, pause, real panels, weapon replacement and repeated prepared Qi casts.
+Defense may finish an already committed normal stroke; the fixture checks that
+no new stroke starts while X is held rather than requiring every character's
+different source animation to finish in an arbitrary short interval.
+
+Fresh Play Goemon headless verification passes all 3,595 continuity checks across
+the 21 Cross Gate fighters, covering 19 compatible equippable active skill
+families plus native spear/kunai routes. Each cast must execute and be followed
+by a fresh normal hit. Actual status, pet, Equipment and level-up panels preserve
+the toggle, suspend attacks while open, and reacquire the new aim on close.
+The Equipment UI's bow/sword swaps pass, using an isolated settings file under
+Asset Toolkit because the test sandbox cannot write its earlier user-data path.
+Ten repeated Qi casts finish with the same warmed 8,167 nodes and 2,877 resources;
+transient active-effect node counts rise and settle between samples. Test audio
+is stopped and allowed to drain before those retained-resource snapshots.
+Native party verification passes 182 checks, including automatic movement yield
+and resumption; Mirror Image passes 721, including nine Kaz copies, borrowed
+charges, interruption and pooled reuse. All three asset/audio/cosmetic
+preservation checks pass. No runtime ScriptErrors occurred in these final runs;
+existing shutdown resource warnings remain separate.
+
+Fresh graphical verification is not established: this task's queued graphical
+run was cancelled while a separate scenery review held its desktop script slot;
+that review and the running game were left untouched. The earlier backtick
+Metal results below predate these ownership/panel fixes. Restart an already
+running game to load the updated source. These focused checks do not establish
+full-crowd frame pacing or long-session resource stability.
+
+This removes unintended background attacks and fixes state ownership. No new
+simulation, targeting loop, asset loading or pool was added, and no frame-time
+speedup or full-battle smoothness is claimed. Evidence uses
+`Auto Continuity-*.log` under `build/Other Files/Asset Toolkit/`. No app export
+was requested.
+
+## Backtick toggles mouse-aim auto attack — 2026-12-04
+
+The user requested automatic attacks against the enemy under mouse aim. The
+existing auto-attack action now uses physical backtick (`), freeing J for its
+existing Explore travel menu. Cross Gate auto targeting uses the same bounded
+crosshair/body selection and exact cover/visibility checks as a normal click,
+polled every .1 seconds through the existing auto-target fields, with immediate
+invalid-target refresh. A Tab lock
+or merely nearby enemy cannot override the pointed enemy. Empty aim waits;
+pointing at another enemy switches the next attack, and an uncommitted normal
+windup/approach follows that new aim without restarting its clock. Moving onto
+empty ground stops an uncommitted automatic approach. Committed hits and released
+projectiles retain their current target and timing.
+
+The toggle reuses the shared held-attack continuation and native melee approach,
+so distant melee targets approach before an actual in-range contact. Physical
+LMB holds retain their existing manual behavior. Skills still take priority and
+auto attack resumes after completion. Backtick can turn auto off during a skill,
+forced recovery, guarding or a committed party stroke; the current committed
+action finishes, with no new automatic attack afterward. Focus loss, death and
+character/run changes reset the toggle. Pause/defense and existing combat gates
+still suspend attacks. The existing toast reports ON/OFF and the new key.
+
+This is input behavior, not a measured performance improvement. It adds no new
+targeting owner, simulation, pool or runtime asset loading. The old automatic
+melee-range fixture now advances real player physics across the current roster
+at 1×, 2× and 6× equipped reach, replacing its stale cached-Tab/no-movement setup.
+It expects a valid distant pointed enemy to approach, while preserving actual
+contact reach and damage timing.
+
+Fresh Play Goemon verification passes 208 Metal-rendered mouse-auto checks over
+all 21 fighters, 427 headless held-attack/aim regressions, 514 real-physics range
+and input checks, 180 native party-formation checks and nine focused manual-hold
+checks. The party fixture uses a fresh target and keeps the pointer on its moving
+body: earlier attempts correctly lost aim after prior knockback displaced the
+shared target. Automatic party strokes repeat without LMB, and backtick off
+finishes the committed stroke without restarting. Skills retain immediate
+priority, and switching auto off does not release a real held left button.
+All three asset/audio/cosmetic preservation checks pass. No ScriptErrors occurred
+in these final runs; existing Godot shutdown resource warnings remain recorded
+separately. The inspected capture shows the ON toast and a real attack, with
+the existing impact flash obscuring part of the character.
+
+Verify through Play Goemon: press backtick, point at enemy A, move to enemy B,
+then aim at empty space. Repeat with a melee approach, a priority skill and R's
+combined party attack. Press backtick again while busy to stop continuation.
+Evidence uses `Mouse Auto Attack-*.log` under
+`build/Other Files/Asset Toolkit/`; its `Click Forgiveness/` directory contains
+the inspected `backtick-auto-attack.png` capture. No app was exported, and this
+does not establish full-battle frame pacing or long-session resource stability.
+
+## Held attack recovery and immediate skill priority — 2026-12-03
+
+The user's further playtest found that holding left attack could still stop.
+The earlier kill/hurt repair did not cover a press consumed by an active spell,
+Sleep/Stone/Magic Seal's full combat reset, the bat's brief stun, successful
+dodges, or native charged skills explicitly clearing hold intent. The player now
+records a valid combat press before spell/recovery routing. Temporary forced
+interruptions preserve Cross Gate hold intent, and skill approaches/charges keep
+that button state separate from the skill target. Release still clears it even
+while recovering or casting. Defense, pause/focus loss, death, equipment changes
+and movement that deliberately breaks a combined party attack retain their
+explicit cancellation behavior.
+
+The user also requested immediate skill priority over normal attacks. Ready
+native skills now accept an ordinary melee/ranged windup or recovery, rather
+than requiring a landed normal hit or queuing an accelerated swing first. The
+existing movement-interruption path cancels abandoned contacts and queued clicks;
+released projectiles keep their existing lifetime. Shared skill/number input also
+reaches the existing cast owner during combined party attacks, ending the native
+group stroke before the skill starts. An unavailable skill retains its normal
+mana/cooldown/weapon gates. Holding resumes normal attacks after the skill or
+dodge; releasing during either prevents continuation. This supersedes the older
+queued-area-skill and dodge/skill hold-clearing behavior documented below.
+
+No new simulation, target search, asset loading, renderer or pool was added.
+This fixes input/state ownership, not a measured frame-time bottleneck. New
+fixtures refill mana, reset cooldowns and retire old projectiles between cases;
+otherwise later fighters can test an unaffordable skill or an earlier shot.
+Guard Reply's damage comparison now sets Accuracy to 100 to exclude ordinary
+enemy evasion from that timing/critical fixture.
+
+Fresh Play Goemon verification passes 578 Metal-rendered interruption/priority
+checks, 427 headless held-attack/aim checks, 142 Guard Reply checks, 177 native
+combined-party checks and all 721 Cross Gate Mirror Image checks, including nine
+Kaz copies and borrowed charge interruption/reuse. The rendered cases cover all
+21 fighters, actual skill hits, cancelled normal contacts, release while casting,
+released-projectile preservation, rejected mana/cooldown presses, dodge
+continuation and instant Kagerou/bear summons. No runtime ScriptErrors occurred;
+Godot's shutdown resource warnings remain separate from those passing results.
+All three asset/audio/cosmetic preservation checks pass. These focused runs do
+not establish foreground full-crowd pacing or long-session resource stability.
+
+Verify with Play Goemon: hold left attack, press a ready skill before contact,
+then keep holding through its charge and recovery. The old swing must yield
+immediately, the skill must execute, and normal attacks must resume afterward.
+Repeat with release during the cast, a dodge, a bat hit and Sleep/Stone. Release,
+pause and focus loss must never leave a delayed attack. Evidence uses
+`Held Attack-interruptions-*` and `Held Attack-regression-*` under
+`build/Other Files/Asset Toolkit/`; inspected charge/resumed-sword captures are
+in its `Click Forgiveness/` directory. No app export or full-battle frame-time
+benchmark was requested.
+
+## One shared identity per Cross Gate spell — 2026-12-03
+
+Duplicate spell rows came from saved character-specific IDs and native balance
+records, not a measured simulation bottleneck. `spell_catalog.gd::canonical_id`
+now owns their shared identity. Balance Lab, card lists, ordinary skill tuning,
+equipment and attack tickets reuse it. Hero Qi aliases prepare one controller,
+so duplicate slots cannot create separate cooldowns. Native 一石二鳥 and
+刀刃亂舞 still use their existing owners and weapon/character restrictions.
+Pet wire codes, per-pet levels, source art and original hit clocks remain intact.
+
+Old presets merge alias fields once during load/validation; shared fields take
+priority over conflicting aliases. Otherwise sorted alias IDs make migration
+repeatable. Keep this work outside combat loops. ID lookup caches its bounded
+roster mapping; there is no new target search, simulation, asset load or pool.
+Use the shared ID when adding a fighter's existing spell instead of creating
+another selectable entry or per-character balance override.
+
+Verify with `tests/forest-shrine/shared_spell_identity_test.gd` through Play
+Goemon: search 氣功 or 一石二鳥 in Balance Lab and expect one result each.
+Equip Qi in two slots, including an old saved alias, and check that both show
+the same cooldown. Logs/captures use `Shared Spells/` and adjacent
+`shared-spell-*` files under `build/Other Files/Asset Toolkit/`.
+
+Fresh Play Goemon Metal verification passes 722 checks, covering one visible
+entry per skill/card family, preset migration, all 21 Cross Gate receivers,
+one prepared Qi controller/shared cooldown and the shared native Two Birds
+route for all 14 currently compatible spear receivers. Inspected captures show
+one search result each for Qi and Two Birds; the combat HUD overlaps the test
+panel's header because it was opened within the isolated gameplay fixture.
+The required headless Mirror Image regression passes 721 checks over 9,060
+native steps, including nine Kaz copies, charge progression, resumed following,
+interruption and pooled reuse. Existing Balance Lab verification passes 168
+checks; the live mana/cooldown card regression passes 19 checks. Asset/audio
+preservation passes all three checks. No ScriptErrors
+occurred in these final test runs; Godot shutdown resource warnings remain in
+the logs. Earlier failed fixture runs and the sandboxed graphical startup abort
+are retained separately. These are scoped correctness/UI results.
+This work does not establish new full-army frame pacing or long-session results.
+No app export was requested.
+
 ## Attack the enemy in the charge path first — 2026-12-03
 
 The user wants a normal melee approach to prioritize an enemy it encounters
@@ -472,6 +1202,46 @@ to satisfy a bounds equality assertion. Evidence is under the rounded-leaf
 candidate's `Transparent Branch Grid Study/` directory.
 
 ## East Gate Survival Balance Lab — 2026-12-02
+
+Boss size and simpler Waves page — 2026-12-04: each primary boss row now has
+Size (%) from 10 to 200, with 100 as its original size. Clearing the field
+restores the original. The value belongs to that wave, fight, phase and boss
+type, so copies share it while escorts and other bosses keep their own sizes.
+Named presets, JSON round trips, wave duplication and Apply to Survival reuse
+the existing roster override. Normal Explore does not read these overrides.
+Advanced tuning is removed from the Waves UI; saved advanced values still load
+through the existing catalog, without a replacement toggle or feature flag.
+
+The existing native body-scale owner supplies render transforms, exact hit
+bounds, corpse scaling and movement footprints. Boss arrival clearance uses the
+same factor before spawning. Native 3D boss contact proxies and airborne body
+clearance also follow that factor. No new simulation, renderer, target search,
+pool or combat-time asset loading was introduced. Attack counts, timing,
+damage, skill areas and source art retain their existing owners. This is an
+editor/gameplay control, with no measured frame-time improvement claimed.
+
+Verify through Play Goemon → Balance Lab → Waves: enter 50 in one boss's Size
+column, compare another boss at 150, clear one field, and test the draft. Save
+and reopen the preset or duplicate the wave to confirm the settings follow the
+intended row. Existing wave spawn/count controls and original native boss
+patterns remain. Logs use `Balance Lab-boss-size-*` under Asset Toolkit;
+rendered mixed-wave evidence is under `Mixed Waves/`.
+
+Fresh boss-size verification passes 109 Metal-rendered mixed-wave assertions
+and 169 existing Lab assertions. Coverage includes invalid input, reset, phase
+and mixed-fight isolation, wave duplication, named presets/JSON, repeated native
+reuse, exact player contact boxes and 50/100/150% native 3D/companion-form bosses.
+Native geometry, pet-balance and Dark Lumina 3 regressions pass; original attack
+patterns retain their 20/30/60 Hz checks. All three asset-preservation checks
+pass. Final gameplay logs contain no ScriptErrors. The first headless mixed run
+had 100 passing assertions plus healing-art ScriptErrors and is retained as a
+diagnostic, not a clean pass. The final run uses the rebuilt current library.
+
+Visual judgment: all seven wave columns are readable at 1280×800 with the
+Advanced tuning control absent. The inspected 50% and 150% native 3D captures
+show the original body proportions at different sizes, with no source-art edit.
+These focused captures and reuse checks do not establish full-army frame rates
+or long-session smoothness. No app was exported.
 
 Normal Explore keeps its existing settings and runtime path. The Lab opens from
 the development mode menu. Its draft and active Survival presets use a separate
@@ -5168,6 +5938,38 @@ forced dodge and counter reactions, and existing pet skills. Asset
 preservation passed. There was no controlled frame-time comparison.
 
 ## Skill cards — 2026-11-19
+
+2026-12-04, deliberate mouse selection: card frames are plain, noninteractive
+panels. Only a compact centered check button beneath each reward accepts a mouse
+choice. Reuse `PreparationSkin`'s existing ivory panel/button art and font. The
+250 ms opening/queued-choice guard, 1/2/3 shortcuts and keyboard confirmation
+remain in the existing picker. Clicking an icon, title, frame or backdrop, or
+releasing a click over a check after pressing outside it, must leave the choice
+unspent. This is paused UI setup; it adds no combat or native army work.
+Fresh Play Goemon desktop verification passes 77 checks, covering real clicks,
+stray releases, opening/queued guards, keyboard choices, distinct skills and
+companion ownership. All three asset preservation checks pass. Both captured
+window sizes were visually inspected; the small ivory checks fit inside the
+existing card frames. Evidence: `Skill Cards/Confirm Buttons/` and
+`skill-card-confirm-rendered-final.log` under the Asset Toolkit folder. The first
+UI run exposed a local naming clash, which was corrected before the accepted
+run. Existing Godot shutdown resource warnings remain; no app was exported.
+
+2026-12-04: each draft now offers a skill family at most once across the
+character, selected pets, saved aliases and upgrade kinds. After choosing a
+candidate, the shared picker removes its whole family from that draft; spare
+slots use other eligible skills or stats. Each companion keeps its own learned
+levels and remains eligible in later drafts. The existing rarity, upgrade-kind
+and stat bags retain their owners. This is paused offer generation, with no
+combat-loop, asset-loading or native army change and no claimed FPS gain.
+To verify, equip the same skill on two pets at different levels and earn a card:
+only one card should name that skill, with other skills or stats beside it.
+Fresh checks pass 67 headless and 71 desktop-rendered assertions through Play
+Goemon, plus all three asset preservation checks. The captured picker was
+inspected: the shared Fire skill appears once beside two different stats.
+Evidence is under `build/Other Files/Asset Toolkit/Skill Cards/Distinct Skills/`
+and the `skill-card-distinct-*.log` files in its toolkit parent. Existing Godot
+shutdown resource warnings remain. No full-army benchmark or app export was run.
 
 The level-up picker offers run-only rewards for the hero and selected pets.
 As of 2026-12-02, each draft includes a character stat. Eligible equipped
@@ -32992,6 +33794,41 @@ black Gyarados keeps the existing blue fit after800 alpha/origin/clock matches.
 
 ## Balance Lab assigned pet defaults — 2026-12-03
 
+Size adjustment added 2026-12-04: the same per-pet preferences now keep a
+10–200% size, defaulting to 100%, with no level growth. Reset removes only the
+size override. The existing native body-scale setter also accepts allied
+selectable pets; existing instance transforms, exact geometry and corpse scale
+reuse that value. Summon clearance, spacing, prepared navigation radii and skill
+anchors use the adjusted body. Species masters, shared pet/enemy form fits and
+enemy sizes stay in their original resources. No new simulation, renderer,
+material, pool or per-frame resource loading is needed. This adds an editor
+control, not a measured frame-time improvement.
+When size changes, mark the existing reaction/presentation flags dirty so a
+preview without another simulation tick cannot retain an old render snapshot.
+
+Verify through Play Goemon → Balance Lab → Pets: select a pet, enter 150 in
+Size (%), then Play draft. Compare with 50, recall/resummon and reopen the game.
+The size follows that pet while the other pet defaults and original artwork
+remain intact. Focused evidence is in the `Balance Lab-pet-size-*` logs and
+`Balance Lab/pets-size-150.png` / `pets-size-50.png` captures under Asset Toolkit.
+
+Size-specific verification on 2026-12-04 passes 62 desktop assertions, including
+preference reload, reset, limits, independent pets, exact defense damage,
+level-up, immediate render refresh and recall/resummon. The earlier headless
+run passed 58 checks before the render-refresh assertion was added. Native
+balance and geometry regressions pass size validation, 1,000 repeated updates
+per size, original-radius restoration, pooled reuse, scaled projectile contact,
+instance buffers and existing enemy-size checks. All three asset preservation
+checks pass. Gameplay logs have no ScriptErrors; Godot import cleanup warnings
+remain separate. These results do not establish full-army frame rates or clean
+engine shutdown. No app was exported.
+
+Visual review: the size row and all five existing stat rows fit at 1280×800.
+The final paused comparison shows Ember at 150% and 50% at the same foot position;
+the other companions retain their sizes. Summon effects overlap the 50% capture,
+so it verifies the size change rather than serving as a clean art approval.
+Use `Balance Lab-pet-size-rendered-capture.log` for that final 62-check run.
+
 The Pets page keeps five assigned-slot shortcuts beside a searchable race-filtered
 catalog. Each stable pet identity saves its own HP, MP, attack speed, damage and
 defense, plus optional flat gains per level, in `forest_pet_balance` within the
@@ -33080,3 +33917,626 @@ all placements/collision, then profile compatible batching. Do not reduce forest
 counts or mistake these object-layer fragments for floor art.15022is a separate
 small-clump/boulder classification needing source shape review. See Verification/
 TreeSea Ground Trace/live-dispatch.json and its untouched native PNG crops.
+
+
+### TreeSea / Earth Cavern native cliffs active (2026-12-03)
+
+Correction to the preceding initial leaf-fragment hypothesis:13720..13755are
+joined moss-cliff/cave-wall pieces with opaque black hidden/occlusion faces.
+The existing Forest137Study already measured them. Do not turn them into floating
+plants or infer terrain direction from one crop. Original13723has4894opaque-dark
+pixels and only115coloured opaque pixels; its canvas is not simply transparent.
+
+Six fixed sources11032..11037now reuse prepared OriginalCliffs geometry at all
+35475native closed cells. The independent baker checks each vertex against the
+original walk mask. It caught actual intrusion despite unchanged collision; the
+scoped respect_source_cells option fixes that with0walk intrusions. Other-map
+cliff defaults retain their old values. The new802chunks replace137xxgeneric
+prop batches without changing raw/walk/navigation/obstacles/NPC IDs/links/seed.
+Before67/0, default85/0,12literal camera/cell matches and6normal crossings all
+pass. All12current images were inspected. This is an incremental geometry/atlas
+repair: plain stone, crests/bases, cave ceilings/stairs and wider scenery are
+visibly unfinished. Do not call any whole map finished from these checks.
+
+There are2314086prepared triangles across the six maps, with1974882in TreeSea.
+Lossless indexing was attempted and rejected when mesh data changed. Preserve
+the original triangles. Removing an unused CPU-array metadata copy reduced its
+scene from125MBto48MB; no quality/count reduction was used. Runtime loads cached
+PackedScenes; it does not generate cliffs during play. Native trees/enemies and
+accepted10074volume remain. This is a structural submission reduction, not an
+FPS improvement claim. The current default forest15/2retains965trees/51peak/240
+native enemies, passes the ordinary6mroundtrip and skips both timing samples
+for missing foreground focus. Computer Use returned cgWindowNotFound while the
+exact script was live. No OS/JXA workaround or background substitute was used.
+
+OriginalMaps is part of both continental ground signatures. Refresh them after
+its scoped hook changes. The first refresh rejected NIL→explicit0for the unset
+atlas_tile_pixels shader parameter, while current/reloaded geometry matched.
+The checker now compares the actual shader default for unset parameters; all
+source/save/reload geometry, shader and texture-pixel guards remain. Both caches
+then passed and match current inputs/scene bytes. Never rewrite baseline hashes
+to bypass a real difference. Asset preservation3PASS and GLB audit319/0are fresh;
+new scene triangles/parts are accounted by their own bake. No export/Survival edit.
+Evidence: Verification/TreeSea Ground Trace/publication.json and Region/.
+
+
+### Minokia reverse roof paint without a new runtime owner (2026-12-03)
+
+The stable’s hidden slope previously used a generic repeating gold thatch tile while the native visible side shows weathered planks with straw near the ridge. Its existing cached group30owner now moves the ten reverse-slope triangles to the same native material and maps the observed layer/end pixels onto them. CPU8/0retains all7369triangles, positions, normals, winding, bounds and every other array/material; the shared shed builder and original front paint remain unchanged. It adds one material surface(10→11)to the one source stable, with no new textures, per-frame preparation or gameplay owner. Do not call this a performance improvement.
+
+Default playback75/0retains six literal before-camera/cell matches, original road input, complete Native/collision/48NPC/travel and accepted scenery. All before/after images were inspected. No runtime ScriptErrors or Metal waits were logged. Headless shutdown leak warnings are separate and retained in logs. Gable/trim paint, hidden horse anatomy and nearby thin vane silhouettes remain unfinished; no whole-map or forest-smoothness acceptance follows from this repair. Evidence: `build/Other Files/Asset Toolkit/Waterfront Screenshot Defects 2026-12-03/Stable Roof Finish/`.
+
+
+### Minokia cut-metal reverse faces without extra geometry (2026-12-03)
+
+Seven existing10718..10721ornaments retain their closed thin-metal geometry. Their Minokia-only offline preparer now assigns original silver detail to the reverse faces instead of blank sampled-metal fill. This is inferred unseen paint. Reassigning existing complete triangles between the same two surfaces adds no triangle, texture, runtime geometry generation or gameplay owner. The shared post master and lamp resource stay unchanged. Do not replace intentionally thin cut metal with a solid generic box.
+
+Independent archived-resource28/0keeps positions/winding/bounds/front points and UVs exact; normal packing differs by at most0.000090936vector length and is explicitly bounded. Saved/reloaded resources20/0pass. The first guard stopped before saving because tangents have four components per vertex; retain complete attribute records when filtering uploaded mesh arrays. Current default90/0retains all seven anchors/counts, ten literal camera/cell matches, normal road input and original Native/collision/48NPC/travel. All twenty before/after images were inspected. No runtime ScriptErrors, Metal waits or source drift in that run. Shafts and stepped bases remain visibly simplified. This is a partial material improvement, not whole-prop acceptance or a forest performance result. Evidence: `build/Other Files/Asset Toolkit/Waterfront Screenshot Defects 2026-12-03/Vane Reverse Metal/`.
+
+An additional default10718reverse54/0run resolves the matched pair’s front/edge-only limitation using original stands(119,112)and(115,111),55.58degree-separated full-bounds/clear-ray eyes. Both full-resolution frames were inspected. The120frame capped sample in that fixture is not a foreground or dense-forest timing qualification.
+
+
+### Ground-shadow pixels are not a post cross-section (2026-12-03)
+
+The Minokia post radius scan included51detached checkerboard shadow dots and treated a square plinth as circular. All four lower48row native images are identical; the source preparer retains the640connected body pixels unchanged and keeps the full originals. One common source base uses existing bevelled coping parts and a round metal socket. Its arrays are byte-identical across all four exported masters.10718also restores the two broad arrow rows cut off by the old42percent ornament scan; a numeric JSON ID-key guard now prevents that correction silently being skipped.
+
+This is an offline source/shape correction. The existing runtime loads four immutable meshes for seven original placements; no geometry, material or actor owner is added during frames. Surfaces change2→4per master to separate stone/native base paint from the retained metal/native ornament. This is not a measured speedup. Source29/0keeps original front/reverse ornament faces and upper shaft points/UVs outside the deliberately removed false cap, proves grounded cell bounds and closed stone parts with coherent normals. Saved/reloaded resources28/0pass. Default110/0has12literal before-camera/cell matches, all24images inspected, four normal original roads/pier approaches and preserved Native/collision/48NPC/travel. No source drift, runtime ScriptErrors or Metal waits. The general3PASSasset check/319GLB audit is separate from this prepared-resource evidence. Upper shaft reverse finish and wider village/region remain unfinished; forest timing remains unqualified. Evidence: `build/Other Files/Asset Toolkit/Waterfront Screenshot Defects 2026-12-03/Vane Stepped Bases/`.
+
+
+### Regional arch reuse and continental cache freshness (2026-12-04)
+
+Explore group46 shares four existing Minokia saved meshes at59 original PG1anchors on22fixed maps. Minokia keeps its five group41anchors; three separate Il/Alyut placements remain unfinished inside the goal. The initial library had3679triangles/24surfaces. Source review then found that discarding the native dark occluded-face region from physical silhouettes cut a wedge in the crown. Retaining it only in structural volume corrects all12original pairs on six maps, without painting dark rectangles or moving anchors. The library is now3662triangles/24surfaces. Native front PNGs, both timber-gate arrays and all four bounds remain exact. Offline16/0save/reload and11/0crown/closed-section/clearance proof pass; no frame-time geometry/material owner was added.
+
+Initial regional before331/0/default375/0retain38literal camera/cell pairs,19normal roads and22equal raw/walk/Native/obstacle/NPC/link/seed payloads. All92main/alternate/cached images were inspected, with three ownership-only maps and exact occlusion limits retained. Crown follow-up117/0across two regional runs and Minokia60/0retain12literal prior-active camera/cell pairs, six normal-road maps, three Minokia passage directions and43540entry/return. All24reference/current crown images were inspected.43700's first eye is fully or heavily obscured; the reverse supplies its representative arch. This is a scoped structural repair, not whole-map quality acceptance.
+
+Both continental caches were stale because OriginalMaps is one of their16signature inputs. Use the existing bake_east_continental_ground.gd after changing that owner; never relax signatures or rewrite hashes. The proper4/0rebuild retained exact geometry fingerprints,1144/2656chunks and483039/1017649floor placements. Actual cached-path53/0verified one prepared root per map, four literal cameras, two roads and original gameplay payloads. The structural-mask edit is not a ground-cache input; final current signatures and actual scene hashes are verified without another bake.
+
+Performance limits: cached43000still logged two Metal fence waits; initial main/alternate logs retain one, one/four respectively. All regional capture focus flags were false. Computer Use twice returned cgWindowNotFound for the exact Godot app while its review PID was confirmed live. The three later crown capture consoles were free of ScriptErrors/Metal waits, but that does not identify or fix the intermittent wait cause. Neither the short Minokia frame sample nor headless checks qualify foreground dense-forest smoothness. No FPS gain or loading speedup is claimed. Headless import/shutdown warnings remain in logs. Asset preservation3PASS and audit319/0are fresh; the GLB audit does not inventory.resgeometry, which is counted by the focused preparer.
+
+Verify the current look with Play Goemon in Explore: inspect 阿凱魯法村's original arch around178,130 from both original roads, then 米諾基亞鎮's passage around68,122and68,124↔68,119and its43540door/return. Keep source-facing paint, stepped cap joins, hidden stone finish and adjacent scenery open. Evidence: East Gate Region/Regional Arch Gates/publication.json, Crown Repair/publication.json and Ground Refresh/. Source100/Survival and app exports are unchanged.
+
+
+### Il/Alyut gate batches reuse saved source volumes (2026-12-04)
+
+The existing village prop batch now loads the two unchanged saved11075/11076leaf/post meshes at three original anchors. It keeps the old Props.mesh reference for other callers, shares the existing resource cache and adds no geometry/material construction per frame. AlyutNorthGate no longer draws eight duplicate visual boxes over the native source leaves. Other procedural gates, palisade/fence poses, full physics and every native prop anchor remain exact. No measured FPS gain follows from that small submission change.
+
+Before52/0/default50/0retain four literal reachable camera/cell pairs and normal Il61,73↔61,71and Alyut58,35↔58,31movement both ways. All8images inspected; complete Native/obstacles/NPC/links/seed and14frozen source/resource files remain exact. Two failed Il road probes are retained: terrain clearance alone did not include the existing scenery AABBs. Use the existing building-review clearance rule (terrain plus scenery AABBs at surface height), confirm the actual player stand after physics, and replay the same valid road after the visual edit. Never open a source mask or remove collision to make a scenery test pass.
+
+Final capture consoles have no ScriptError/Metal wait, while existing raw-image source/export warnings and headless shutdown warnings remain separate. These short static reviews do not qualify foreground dense-forest smoothness. The continental cache inputs and actual scene hashes remain current because these scenery-only batch/helper edits are not ground inputs; no rebake is needed. Asset preservation3PASS is current; no asset/resource was regenerated or exported. Native source paint, neighbouring11079/11080leaves, stockades and wider village scenery remain unfinished. Evidence: East Gate Region/Regional Arch Gates/Legacy Owners/. Source100/Survival and app exports are unchanged.
+
+### Gate counterpart and stockade input dependency (2026-12-04)
+
+Two unchanged11079meshes and a source-specific11080model now serve six new Explore
+placements on five maps. Saved11080is1486triangles/9surfaces, built offline5/0;
+no per-frame construction. Existing group43adds three exact-source tuples via a
+separate manifest; original351manifest/three masters stay byte-identical.
+Legacy54/0before52/0current and regional34/0before40/0current retain eight literal
+pairs, six normal road directions and full scoped protected payloads. All16final
+map images inspected.33298is ownership-only; visual finish/whole maps remain open.
+
+A dependency missed by the prior batch-only gate edit was exposed here: all five
+saved stockades include the entire forest_east_village_props.gd file in their
+source_inputs. Any dispatch/helper edit requires their proper rebuild, even if
+stockade geometry did not change. The initial green34/0baseline had five stale
+loader ScriptErrors/ten null-multimesh errors and was rejected. Rebuild11145with
+prepare_east_ghana_stockade.gd (9/0), then prepare_east_stockade_shapes.gd (30/0).
+Never rewrite stored hashes or unhook the guards. The focused
+ east_gate_stockade_dependency_refresh.gd comparison21/0 proves arrays, bounds,
+shader parameters and texture pixels exact, all current inputs/live loaders and
+that these are the only five helper-dependent saved East-region resources.
+General goemon_assets.py check's three PASS do not exercise those runtime guards.
+Fresh regional baseline34/0/current40/0and legacy captures have zero ScriptError,
+null-multimesh or Metal waits. Historical source/raw-image and shutdown warnings
+remain separate. Verify gate crossings and inspect both reachable eyes using the
+route in Regional Arch Gates/Legacy Gate Pair/REVIEW.md. Both ground cache hashes
+are current without rebake. No fresh FPS gain or foreground forest qualification
+is established, and there is no Survival edit or app export.
+
+### Il/Alyut source stockade reuse (2026-12-04)
+
+The same five-master stockade library now serves46existing native-batch
+11143/11145/11146placements,24Il/22Alyut. Setup validates native RGBA/numeric frame
+and loads existing cached resources without another vertical fit. The old
+Props.mesh reference remains available. No geometry/material is built per frame
+and no measured FPS improvement is claimed. The25gate-owned11140/11142tuples are
+not part of this batch. Full family1082/1107placements on29maps is partial work.
+
+The whole-file source dependency rule above was followed again: original9+30
+resource recipes, then actual old/current array/material-pixel comparison21/0
+with --output pointing at Stockade Shapes/Legacy Owners/Stockade Refresh/.
+All five current guards are valid and source/master art is preserved. The old
+27-map screenshot/input pins remain historical, linked to this scoped follow-up;
+no false claim that936regional checks were repeated. Current native batch before
+172/0/after263/0has four literal pairs/four normal road directions and complete
+physics/NPC records/Native/prop poses preserved. All9images inspected, including
+an extra reachable65,48Alyut flank because its matched reverse is roof-occluded.
+Use the short route in Stockade Shapes/Legacy Owners/REVIEW.md. Two current
+consoles are ScriptError/null-multimesh/Metal-wait clean; source export/shutdown
+warnings remain separate. General asset check3PASS/audit319zero read errors and
+both continental ground caches are current. No rebake or app export was needed.
+Static background captures still do not qualify foreground dense-forest play.
+Tall panels, source paint, stable facades and whole villages remain unfinished.
+
+### Same-source stable reuse and coupled cache signatures (2026-12-04)
+
+Alyut2400(58,46) and Kuruks43000(502,838) now reuse the existing Minokia11082
+cached model; Minokia retains its135,110placement. Original RGBA/origin/3x8frame,
+model builder, materials and20source/art/helper inputs are unchanged. Correct
+source crops had been fed to wrong generic shell/shelter geometry. Production
+changes are one village batch branch and one existing group30source predicate.
+Setup uses the same cached mesh; no frame-loop geometry/material work is added.
+Do not claim FPS savings: the repaired stable is more detailed than the old shell.
+
+The whole village helper remains a source input of five saved stockades. Proper
+original9+30rebuilds plus21/0actual array/bounds/shader/texture-pixel comparison
+keep their art exact and guards current. OriginalMaps also participates in both
+continental ground signatures. Refresh via bake_east_continental_ground.gd;
+4/0keeps exact floor geometry and1144/2656chunks plus483039/1017649placements.
+Never rewrite metadata hashes to bypass those dependencies. Actual cache replay
+54/0verifies both prepared roots/current signatures, four literal prior eyes,
+two original roads and43000's stable pointer/anchor. All four cache images seen.
+
+Stable before41/0/current44/0has four literal pairs and three road directions;
+all eight images inspected. Clear Alyut oblique eyes show separated roof/stall
+objects; Kuruks reverse is gateway-obscured. Horses, head cutouts, wood/roof
+finish and whole maps are still visibly unfinished. Five rendered consoles have
+zero ScriptError/null-multimesh/Metal waits; existing source-export and headless
+shutdown warnings remain separate. General check3PASS/audit319zero read errors
+are current. All capture focus flags are false: this is not foreground forest
+or controlled loading-performance evidence. Short verification route and exact
+limits: East Gate Region/Alyut Stable/REVIEW.md. No Survival edit or app export.
+
+Saved dependency coverage: changed-input scan6/0inspected all46East-region.resmeshes. Exactly five depend on village_props; none on OriginalMaps. Every full input set of each affected mesh is current. Both Main-dependent ground.scn files are covered by the separate4/0rebuild and54/0actual replay. Evidence: Alyut Stable/changed-input-dependencies.json.
+
+### NPC world size at the shared constructor (2026-12-04)
+
+User direction: all character NPCs are20percent smaller. NPC_WORLD_SCALE=.8
+in forest_falan_tour.gd is the single world presentation factor (0.043→0.0344
+units/pixel). Keep the original node transform/interaction anchor: center-origin
+sprites compensate their draw offset around the old ground pivot; native source
+offset rows retain that source origin. Do not shrink scenery-tagged event
+objects or their3Dchildren. Source art/portraits, player/enemy/companion runtime,
+collision, NPC identities and interaction distances are unchanged. New NPCs
+using the common constructor inherit the factor. Sizing occurs once at setup;
+no frame-loop owner or material/scene allocation was added.
+
+Rendered55/0before103/0current has two literal pairs/all four images inspected,
+16character sprites at80percent and8scenery sprites unchanged, with all24node
+transforms/records/textures and full protected map physics exact. Initial103/9
+probe queried world terrain using sprite-local coordinates below transformed
+village roots. Use global position/world_height and divide out global scale;
+the corrected check passes without changing the production patch. Existing
+NPC dialogue1222/0covers373placements/127appearances and liveF/Space/discovery/
+repeat talk across seven areas, preserving quest/gold and bag behavior.
+Asset preservation3PASSand46saved-resource dependency checks pass, with no
+Tour-dependent mesh or ground cache. No rebuild or app export is needed. This
+is not fresh foreground FPS evidence. Artifacts: NPC World Size2026-12-04/.
+
+### Venoa wall projection and roof closure (2026-12-04)
+
+This is a partial scenery correction on original village 2100. The 14 wall forms
+at 164 placements now reflect rear paint about their wall midplanes instead of
+the graphic origin. A focused test finds 960 old back-face mismatches and zero
+after, preserving geometry, recorded-front UVs, source crops and 164 old shapes.
+The six building forms at seven placements have outward roof end faces and
+32 original stair riser triangles facing downhill. Inferred eave lining and
+undersides reuse the existing village timber atlas and one owned material.
+All original vertex stations/bounds, seven placements and seven old building
+colliders remain. The lining adds 26 triangles across unique forms; the winding
+change removes two degenerate 11283 triangles. With the repeated 11276 placement,
+the village's net increase is 28 triangles. Each building mesh gains one material
+surface, with no new nodes. Keep these meshes/materials cached at setup rather
+than rebuilding or loading them in frame loops.
+
+Fresh rendered evidence is in `build/Other Files/Asset Toolkit/Venoa Scenery 2026-12-04/Matched Roof Finish/`. It passes
+16 checks/0 failures, two literal normal-camera/player matches, three normal input
+segments and four focused frames inspected visually. Existing fixtures preserve
+all 164 wall and seven building collision shapes. Native recovery and asset checks
+pass. The earlier two roof-cover prototypes were rejected visually and removed;
+headless geometry checks alone did not reveal their poor appearance. The culling
+diagnostic's longer straight walk stopped near local 36.14; its collider cause is
+still unconfirmed, and that segment is not counted as a passing crossing.
+
+This is not an FPS or whole-village-quality result. Facade/stair paint, wall
+crowns/posts, foliage, surrounding approaches and the foreground dense-forest
+measurement remain open. Review through Play Goemon, enter Venoa, follow the
+entry road to the verified near 36.8 position, inspect the raised building on the
+right and turn back toward the entry walls. Preserve current source anchors and
+collision while refining appearance; use actual normal-camera images to judge
+it. Exact source pins, retained failures and current checklist are in that
+folder's `publication.json`, `REVIEW.md` and `CHECKLIST.md`.
+
+Venoa eave junction follow-up (2026-12-04): original graphic 11284 has unequal
+eave heights. Stopping every wall at their lower height created the oversized
+cover band. Its wall tops and underside now meet the original four eave
+stations; original roof/floor stations and all six outer bounds stay exact.
+Five other meshes remain byte-identical. Seven placements/collision boxes are
+preserved. The reviewed mesh drops from 609 to 607 triangles, using the same two
+materials and no extra nodes. This interpolation runs only in the existing
+per-graphic setup cache; it adds no frame loop. The current evidence/pins are
+in `build/Other Files/Asset Toolkit/Venoa Scenery 2026-12-04/Eave Junction/`.
+Prior publication pins remain historical, not silently refreshed.
+
+The focused rendered follow-up passes 16 checks/0 failures, two literal camera
+pairs and the full original straight entry road in both directions. A trace of
+the earlier stop showed window-focus loss clearing the movement key and only
+terrain contact. The harness now restores foreground focus and resumes its
+held input; the full path passes. That earlier stop is not a confirmed map
+collision defect. Keep review-window/input failures distinct from gameplay
+collision failures. This does not establish complete village quality or dense
+forest frame time; facade/stair finish, foliage and surrounding maps remain open.
+
+
+### Southern Lakes and sea-cave stone finishes (2026-12-04)
+
+Southern Lakes uses cached stone/moss paint on inferred cliff faces, retaining
+native projected greenery and flat ground12544. Floors15005/15003/15004 use a
+coherent cold stone finish across the existing native volumes, intentionally
+replacing stretched projected fragments as well as flat blue faces. Native
+atlas files, silhouette masks, meshes, source anchors and palette tint remain;
+rendered cave paint is intentionally different. Their original roof relief,
+height/cutaway and physical slabs stay intact with a natural stone material.
+
+Fresh actual-source reviews pass101/0 on the approach/15005,132/0 on inner
+walls and57/0 on default ceiling playback, with eight wall pairs, six ceiling
+pairs and28 inspected current images. Normal road/exit/stair input passes,
+including a separate66/0 ceiling crossing review. Final current render logs
+have zero ScriptErrors/Metal fence timeouts; earlier diagnostics and headless
+shutdown warnings remain archived. Four-ID native mesh/parameter preservation
+passes; final general asset check has3 PASS. Cached setup-only materials add no
+nodes/geometry or per-frame loading. Additional texture reads are not a measured
+FPS improvement; dense-forest and long-session smoothness remain unverified.
+
+A whole-stone brown outdoor candidate was rejected for losing original greenery.
+The old recessed boundary backing also passed57 technical checks but failed
+visual/layout review: tall faces appeared across source water and roof XZ
+mapping streaked on side walls. It stays hidden; temporary backing code was
+removed and archived. Exact geometry preservation alone does not establish
+source fidelity or a correct-looking scene.
+
+Review through Play Goemon: Venoa's Southern Lakes road toward343,497, then
+15005→15003→15004toward Kili. Floors/pools/stairs, bases/joins, the mouth view,
+15004annex and village foliage/facades remain unfinished. Boats/farther regions
+are deferred. Current evidence and next owners are in Venoa Scenery2026-12-04/
+Sea Cave Approach/stone-publication.json and NEXT.md. Earlier village/eave and
+NPC80%size improvements remain active; the full regional goal stays unfinished.
+
+
+Sea-cave floor/opening follow-up (2026-12-04):15005/15003/15004 now use a matte
+blue-grey floor with original tile UVs/broad wear and shared native stone grain.
+Scene shadows now read on the floor. This is one setup-time owned material per
+map; no per-frame loading or simulation changes. Additional texture/normal
+work is not a measured FPS improvement; dense-forest smoothness remains open.
+
+Two original descending13269flights had floor triangles covering their below-
+floor meshes. The local visual open_stairs list removes only those two triangles
+per map. Do not extend shared DOWN_CELLS for this fix: forest_world uses that
+list for physical slabs, and collision/ramps/warps must stay unchanged. Frozen
+floor arrays verify all other vertices, normals, four-component tangents and
+UVs exact; pool arrays/material/coverage remain unchanged. Treat tangent data
+as4floats per vertex in preservation checks.
+
+Actual active-floor review78/0and focused opening review34/0have10literal camera/
+player pairs,20inspected images and original exits/downward stair transfers.
+Final render logs have zero ScriptError/Metal waits; first movement run failed
+because focus stayed false and no intended input was held. Focused replay passes
+without production control or collision edits. General assets3 PASS. Original
+stair textures, pool/shore finish, cliff bases/joins/mouth, annex and village
+scenery remain unfinished. Current evidence: Sea Cave Approach/floor-publication.
+json under Venoa Scenery2026-12-04. The whole regional goal remains active.
+
+
+### Sea-cave stair material follow-up (2026-12-04)
+
+Six original13268/13269stairs on15005/15003/15004now share two setup-time stone
+materials on70existing box surfaces. No frame loop, mesh, native mask, ramp,
+collision or warp changes. Current literal normal-camera pairs preserve every
+box array/transform, pit material and physical shape reference/transform.12images
+inspected, visual material improvement retained.3general asset checks pass.
+
+Current walking evidence is pending: render review359checks/6failures and
+six-crossing review188checks/12failures all lack focus, held input and movement
+traces. A minimal live window diagnostic confirms no-focus flag=false and root
+visible but never focused; CUA cannot bind its window. Do not remove the gate or
+claim travel/performance success from these checks. Earlier floor78/0and
+opening34/0focused travel are historical source-stage evidence only. Current
+publication: Venoa Scenery2026-12-04/Sea Cave Approach/stair-publication.json.
+No fresh dense-forest/FPS or long-session smoothness measurement follows.
+
+
+### Sea-cave pool/shore material follow-up (2026-12-04)
+
+`forest_sea_pool_material.gd` prepares owned native pool/floor shader variants at
+map setup on15005/15003/15004only. Immutable textures/shaders stay shared. The
+old pool tiles were correctly classified1282–1297water, but the original-palette
+branch displayed them through emission. Mixed shore overlays also contain both
+water and rock; a pool-only replacement left blue patches around the edge.
+Soft lit blue/native ripple shading and original-alpha mixed shore finishes
+now replace those appearances; no geometry, source mask, collision or travel
+owner changes. General asset checks3 PASS after activation.
+
+651/0current rendered checks retain549water cells and exact arrays/transforms
+of four water/bank mesh owners per map. Six literal normal-camera/player pairs,
+12images inspected; actual default material used after. All frames unfocused;
+no new walking/FPS/forest acceptance. Six-stair replay still pending from the
+focus-only failures recorded by the prior stair stage. Source checkpoints:
+Venoa Scenery2026-12-04/Sea Cave Approach/pool-publication.json.
+
+
+###15004guard-area fences (2026-12-04)
+
+18existing timber/rope meshes now keep their compatible raw atlas UVs, with
+cached owned lit materials in Ruby.annex_fence_surface. Full-picture source
+projection caused stretched fragments and purple fallback faces; shared original
+materials/geometry and the other21props remain unchanged.135/0current rendered
+checks,3literal normal-camera pairs/6inspected images,3asset PASS. Frames remain
+unfocused: no current walking/FPS/forest acceptance. Wall/furniture projections
+and floor gaps remain visibly unfinished. Stage pins/evidence:
+Venoa Scenery2026-12-04/Sea Cave Approach/annex-fence-publication.json.
+
+
+### Guard-room floor support and native gate frame (2026-12-05)
+
+15004floor support restores38source rock cells beneath late-built guard props
+using a floor-only furnished copy.133/0headless/154/0graphical checks preserve
+every old floor attribute and frozen static collision record. The old direct
+stair-opening verifier still passes0failures. No boundary/slab/nav/warp changes.
+
+Reuse11078's cached9surface master directly in its.045m/pixel original-owner
+frame. A second isometric-bounds fit was visually rejected despite green tests
+because it pushed the gate above the ceiling. Current167/0entry+161/0coast
+reviews retain all38otherprop arrays/transforms and static collisions, with
+5literal normal-camera pairs/10inspected images.3asset PASS. Original crate
+surfaces16524/11036differed between headless/Metal before activation; current
+graphical preservation uses its pre-change graphical baseline. Backend cause
+not resolved. All current windows unfocused: crossing replay and guard passage
+still pending, no FPS/dense-forest/long-session claim. Current stage evidence:
+Venoa Scenery2026-12-04/Sea Cave Approach/annex-gate-publication.json.
+
+
+### Native guard furnishings (2026-12-05)
+
+15004now uses eight cached original-owner furniture assemblies from existing
+components. Separate wood/metal/wax/pot materials replace whole-picture paint;
+plain tables/open bins/stool/source-raised candle retain their original roles.
+Source17656was incorrectly classified as flat detail; source17195origin[22,-109]
+requires table support. Native .045m/pixel projection and base/table contact
+are checked together.182/0entry,242/0details,182/0close,167/0coast,15literal
+pairs/30images inspected; some views remain obscured, no room quality acceptance.
+31otherprops/static collision records exact.6352triangles/17surfaces, setup-only
+cache;3asset PASS and319asset audit/0readerrors. No measured FPS/forest/long-session
+acceptance; all windows unfocused, normal walking still pending. Retain previous
+floor/gate/fences/stairs/pools/NPC improvements. Remaining walls/pillars/barrels/
+sack/bound post need source-led work. Current evidence and immutable predecessor:
+Venoa Scenery2026-12-04/Sea Cave Approach/annex-furniture-publication.json.
+
+
+### Sea guard annex wall reuse (2026-12-05)
+
+15004now reuses unchanged11143/11146masters at original native anchors/frame.
+forest_venoa_annex_stockades.gd changes only source-facing UVs/materials to the
+original cave palette with identical alpha; rounded bark/endgrain/rope/rear
+masonry remain separate existing parts. No second fit or edits to saved masters,
+source bitmaps or shared village builder. Two setup caches776triangles/10surfaces.
+Saved positions/topology exact; Godot re-packs normal/tangent directions with
+measured maxima0.00005993/0.00004624 (0.00007check), diagnosed separately from
+older crate backend vertex/count differences.179/0wall,188/0furniture,146/0gate
+checks;11literal pairs/22inspected images.37otherprops/static collisions exact.
+11143front/flank and11146rear show volume;11146front remains cave-occluded.
+3asset PASS; no whole-room, normal-input, FPS/forest/long-session acceptance.
+Current evidence: Venoa Scenery2026-12-04/Sea Cave Approach/annex-stockades-publication.json.
+
+
+### Guard scenery frame contracts (2026-12-05)
+
+Use the placement owner's frame when reusing scenery. Source15004's16timber
+fences were city-fitted in VERTICAL units; their native owner requires .045m per
+pixel. The existing native_coastal_frame inverse corrects only Y, retaining XZ,
+source projection, topology/UVs and materials.316/0current rendered checks cover
+normals as well. Do not apply that conversion to already-native saved gates,
+stockades or new furnishings. These are setup caches, with no per-frame work.
+
+A thin nonzero-Y surface is not enough evidence to fit it as full vertical
+volume.16582's .04box became a floating2.96m block. Inspect full original art,
+origin and logical footprint: its woven platform now uses an appropriate
+1.44m top and inferred reused supports, with checker shadow excluded from UVs.
+178/0current checks and matched views establish this scoped repair, not whole
+map quality or frame-rate acceptance. Input remains focus-blocked; no fresh
+dense-forest/FPS/long-session result. Evidence: Venoa Scenery2026-12-04/Sea Cave
+Approach/annex-native-frames-publication.json.
+
+
+### Venoa facade depth and source projection —2026-12-05
+
+11276visible wall/porch normals have a2degree plan lean. The old.01rear-face
+threshold mirrored source art there, giving measured frame-anchor errors up to
+165.113pixels. A graphic-scoped.1threshold restores the original facing; live
+wall UV samples now agree within.000063pixels. Geometry/normals/topology/other
+attributes remain exact. Do not move correctly measured new geometry to match
+incorrect old paint, and do not treat structural green checks as visual approval.
+
+Two source-measured cached facade recipes reuse existing atlas/frame/beam owners:
+11windows and1door across3houses,552unique/792placed triangles,5mesh surfaces,
+3new instances. Construction/material ownership is setup-only; no frame-loop
+loading, new simulation, collisions or FPS optimization claim. Native heights,
+original layouts, all1317unrelated scenery records and static physics retained.
+1462/0+1456/0Metal,6literal pairs/12inspected images,3asset PASS; separate native-height/material/
+frozen-scenery preservation regression4267/0.11280prototype
+excluded because source eaves do not back four upper anchors and its sill exceeds
+old bounds; do not relax checks to accept floating frames. Original tree/chest
+occlusion remains in the review. Check in Play Goemon around Venoa's northwestern
+house row and circle along the existing road to see frame/sill depth. No current
+foreground forest timing, held-input crossing or long-session acceptance; focus
+access remains blocked. Current pins: Venoa Scenery2026-12-04/Sea Cave Approach/
+facade-details-publication.json. All older before resources and reports retained.
+
+
+### House 11280 source eaves and physical roof backing — 2026-12-05
+
+The old translated front roof cross-section missed the original rear curve;
+a flat wall top also left four window anchors without backing. Correct the
+source master and reuse the existing sloped eave join rather than moving the
+windows or relaxing the bounds check. The near roof's original pixel stations,
+foundation and roots stay exact. Five rear samples are visible in the original;
+three concealed samples and the end-plane depths are explicitly inferred.
+
+A normal side view then exposed roof holes beneath the chimney bases despite
+a green structural run. Whole projected silhouettes had been removed as actual
+geometry. A separate 14 triangle roof backing uses an unchanged native roof crop,
+with one owned material, 3 mm below the source skin. The shared atlas material
+stays untouched. The existing setup caches own the corrected house and its
+180 triangle window assembly; no frame loop or simulation work is added.
+
+Final evidence: 1474/0 Metal and six inspected matched images, 45/0 focused
+geometry/backing checks, 4275/0 final height/material/frozen-scenery preservation,
+three asset PASS results, source recovery --check and a 319 asset audit with no
+read errors. Seven houses/164 wall placements retain their native height owner,
+20 cached shapes and now 27 material surfaces. All 1317 unrelated records and
+static collision remain exact. This is a scenery correctness change, not a
+measured FPS bottleneck fix. Foreground forest timing and normal crossings are
+still unverified because live Godot window access remains blocked.
+
+Review through Play Goemon at the western riverside Venoa house beside the
+perimeter gate, then circle along the existing road/grass. Walls obscure parts
+of the views and remain in place. Current authority is Venoa Scenery2026-12-04/
+Sea Cave Approach/house-11280-eaves-publication.json; older before resources and
+reports are preserved. Remaining house forms, foliage and surroundings stay open.
+
+
+### Venoa 11283 porch and duplicate window projection — 2026-12-05
+
+The old flat wall/eave builder clipped upper source details. Extending its roof
+and adding frame depth exposed a second problem: whole-picture projection put
+the forward gable window onto the back wall below it. Use distinct surface roles
+instead of moving a correct source contour to match wrong paint. The back wall
+now has owned braced infill, while the original barrel/two stacked crates reuse
+existing solid cask/crate parts. Their source feet and the separate porch header
+heights come from the original graphic; hidden supports/backs are documented
+inferences. Original atlas, foundation, root, entrance and collision are intact.
+
+This is renderer correctness, not a measured FPS bottleneck fix. House geometry
+increases from 145 to 1548 triangles and from two to six surfaces, using three
+shared textures. Parts remain in one cached house mesh; its 168 triangle facade
+assembly is one additional child. Reuse the closed crate's physical surface,
+validate its existing source hashes and fit physical dimensions once. Do not add
+per-plank nodes, per-frame loading or material creation, nor copy a whole object
+picture onto another object's sides. Preserve immutable shared materials and use
+owned tints. The accepted three detail meshes are frozen and remain exact.
+
+1516/0 final Metal with six inspected matched images; 39/0 focused geometry and
+4307/0 final native-height/material/frozen-scene preservation. All 1317 unrelated
+records and original static physics remain exact. General asset preservation has
+three PASS results; source recovery reproduces and a 319 asset audit has zero
+read errors. Roof/source UV errors are below 0.0001 pixels. Review via Play Goemon
+at Venoa's timber house beside the gate/mounted guard. Keep the existing NPC,
+gate and tree occlusion in the review; the third view is not unobstructed.
+Foreground forest timing, normal crossings and a long session remain unverified
+because native Godot window focus/access is blocked. Current authority:
+Venoa Scenery2026-12-04/Sea Cave Approach/house-11283-porch-publication.json.
+
+
+### Venoa11284 source projection correction (2026-12-05)
+
+This is renderer correctness, not a measured performance improvement. A small
+negative Z normal on a source-visible slanted wall triggered the rear reflection
+rule. Local11284threshold.1 restores its native paint;57.84309pixel error becomes
+.0002461or less on existing backing. Position/normal/topology/materials/bounds,
+source atlas and collision remain exact, so no geometry or runtime cost is added.
+Six upper window/door corners still lack backing. Keep that structural problem
+separate; do not claim the shop finished or add floating frames to pass a UV test.
+
+Fresh1447/0Metal with three matched pairs/six inspected images;4307/0village
+height/material/frozen-scenery guard; three asset PASS and source --check PASS.
+All1406other current records and1317unrelated frozen records/static physics
+remain exact. These are unfocused captures, not dense-forest FPS/input evidence.
+Review via Play Goemon at the long raised shop with two stairways in Venoa:
+side(-3,-33), front(12,-18), oblique(39,-18), local map coordinates. These are
+query-reachable viewpoints, not newly verified held-input paths. Source-backed
+roof/gable/bay reconstruction and11284/86frames stay pending. Authority:
+Venoa Scenery2026-12-04/Sea Cave Approach/house-11284-projection-publication.json.
+
+
+### Venoa11284 roof/wall volume (2026-12-05)
+
+A visible source eave is not the same curve on an inset gable wall: copying its
+pixels to the wall plane left an upper window corner unbacked. Intersect the
+actual roof extrusion with the original wall plane and clip infill to the
+foundation width. Keep the roof overhang separate. Two original small gabled
+caps now use that same intersection; twelve sampled facade corners have actual
+backing and correct source paint. Roof stations/foundation/bounds/stairs remain
+unchanged.12cmcurved timber undersides/fascia and hidden depth are inferred.
+Native roof backing closes projected cutout holes; original atlas is unchanged.
+
+This is renderer correctness, not an FPS optimization.607→803triangles, two→three
+surfaces, two shared textures in the same cached house node, no frame-loop work.
+Reuse existing Source/loft materials; the five other accepted house assemblies
+match their archived assembler exactly. Final1443/0Metal with three inspected
+matched pairs;147/0headless geometry/other-house guard;4315/0Metal village guard
+covers20shapes/164wall placements/32materials,1317unrelated frozen records and
+static collision. Three asset PASS, source --check PASS, audit319/0readerrors.
+
+Main dormer, surface finish, doorway recess/stair contact and new frames remain
+pending. These unfocused rendered views do not prove held-input crossing or
+foreground forest timing. Review via Play Goemon at the long raised shop in
+Venoa, side(-3,-33), front(12,-18), oblique(39,-18), local map coordinates.
+Authority: Venoa Scenery2026-12-04/Sea Cave Approach/house-11284-structure-publication.json.
+
+
+### Venoa11284 source-contour doors/windows (2026-12-05)
+
+Do not certify a source contour by reprojecting it onto its own guessed points.
+The old eight-point roof curve crossed visible upper-window art; the retained
+pink/cyan source overlay makes that error visible. Ten rim samples now follow
+the original timber/roof border. First four stations/eave/ridge depth, body tops,
+XZfootprint/stairs/roots/physics stay exact; the upper envelope refines from
+11.6189785to12.119174native m. Source flue pixels and bitmap/atlas remain unchanged.
+This is one source-led geometry correction, not another universal height fit.
+
+Four window rims follow actual casings rather than painted open shutters; two
+front rims follow source-clipped trapezoids. Closed casings bridge24cmprojecting
+fronts to stair-anchored door panels, with6cmsolid leaves. Remove the old broad-
+wall door picture where the physical opening is, then verify both removed front
+samples and source-matched back panels. Do not duplicate a whole door picture on
+the casing sides. Reuse existing atlas, timber/frame/roof and mesh owners.
+
+Final1586/0Metal with three inspected literal pairs;148/0Metal geometry/material
+checks preserve five other house assemblies and four accepted detail caches.
+4315/0Metal village guard preserves20shapes/164wall placements/32materials,
+1317unrelated frozen records/static physics. Three asset PASS/source --check
+PASS/audit319zero read errors. Initial headless material checks were diagnostic;
+actual Metal frozen-material comparisons pass. House803→900triangles/three
+surfaces/two textures; new336triangle/two-surface detail child. Full detail
+catalog1236unique/1476placed triangles across five caches. Setup-only; no FPS
+optimization or foreground smoothness claim. Normal input remains focus-blocked.
+
+Main dormer, shutters/flues/stair materials and village/region finish remain
+pending. Review via Play Goemon at Venoa's long two-stair shop, same local side/
+front/oblique points(-3,-33),(12,-18),(39,-18). Current authority:
+Venoa Scenery2026-12-04/Sea Cave Approach/house-11284-portals-publication.json.
+
+
+### Venoa11284 roof-supported dormer (2026-12-05)
+
+The original five-point dormer profile crossed roof shingle art; it did not trace
+the visible curved front rim. Unequal eaves and a flat loft base generated the
+blocky side.12reviewed rim points and two original timber feet now constrain its
+front plane; gable/side/back infill meets actual main-roof height.12cmcurved
+undersides give volume, and the unseen rear uses existing timber rather than
+reflecting the whole source building picture. Original atlas/SourceRGBA, main
+roof/body/stairs/roots and all five accepted facade caches remain unchanged.
+
+This is renderer correctness, not a measured performance optimization.900→961
+triangles, same three surfaces/two textures, no added nodes or per-frame work.
+Roof height queries are bounded setup-only checks over the existing main roof
+quads.1630/0final Metal with three inspected matched pairs;191/0Metal geometry/
+material and4315/0Metal village preservation; three asset PASS/source --check
+PASS/audit319zero read errors.1407other current records/1317unrelated frozen
+records/static physics remain exact. Foreground timing/normal input unverified.
+
+Source inspection corrected a handoff assumption: Venoa is not in current
+CONNECTED_VILLAGES. South Lakes has separate legacy11284/11286shell-copy rows,
+while native-height/facade apply is currently Venoa-only. Do not assume those
+copies share the direct-village presentation: inventory actual reachability/
+visibility and freeze their before state next. Keep source roots/collision/
+transitions and use the existing owner for any live subset that needs correction.
+Evidence: Venoa Scenery2026-12-04/Sea Cave Approach/house-11284-dormer-publication.json.

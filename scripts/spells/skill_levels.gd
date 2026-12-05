@@ -43,5 +43,5 @@ static func stats(id:String,level:int)->Dictionary:
   "barrage-shadows":return {"damage":1.0+.01*n,"count":1+floori(l/5.0)}
   "recovery":return {"healing":.20+.01*n,"effect_tier":shine_tier(l)}
   "meditation":return {"healing":.05+.01*n,"effect_tier":shine_tier(l)}
- if family(id) in ELEMENTS:return {"base_damage":100.0*l,"count":1+floori(l/5.0),"effect_tier":shine_tier(l)}
+ if family(id) in ELEMENTS:return {"base_damage":100.0*l,"count":1,"splash_radius":[0.0,3.0,5.0,7.0][l/10],"effect_tier":shine_tier(l)}
  return {}

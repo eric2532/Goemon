@@ -1,0 +1,729 @@
+{
+  "schema": 1,
+  "appearances": [
+    11075,
+    11076,
+    11331,
+    11332
+  ],
+  "maps": {
+    "33000": {
+      "size": [
+        800,
+        600
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            644,
+            273
+          ]
+        },
+        {
+          "serial": 11076,
+          "cell": [
+            647,
+            273
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 1,
+        "11076": 1
+      },
+      "source_raw_sha256": "3d748556a718dd51d210ba92361d08f0480504e03f198e123e5493bae520b300",
+      "source_walk_sha256": "925efd0f0444d2d305a5042d38fff89a968806577b7d43d6b3c99e50b8346916"
+    },
+    "33200": {
+      "size": [
+        250,
+        250
+      ],
+      "placements": [
+        {
+          "serial": 11332,
+          "cell": [
+            176,
+            130
+          ]
+        },
+        {
+          "serial": 11331,
+          "cell": [
+            180,
+            130
+          ]
+        },
+        {
+          "serial": 11075,
+          "cell": [
+            53,
+            178
+          ]
+        }
+      ],
+      "counts": {
+        "11332": 1,
+        "11331": 1,
+        "11075": 1
+      },
+      "source_raw_sha256": "ce6fad2e8e05128a616beb2ef26c47a99cf8b926d84a715156e61ed2f7a8dda9",
+      "source_walk_sha256": "75a24f56c140b507d892d7e3b03f026e90450ed3dba28950c8b988f882e1d855"
+    },
+    "33219": {
+      "size": [
+        50,
+        50
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            20,
+            20
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 1
+      },
+      "source_raw_sha256": "9720b19d21fe49dd914327bc1dc65f4faf9784c03e1702e889d82a824ba9a809",
+      "source_walk_sha256": "4cbae94e921e800386bb59022b15fdf40400a734e2226e8b4c04a899cd46d518"
+    },
+    "33220": {
+      "size": [
+        50,
+        50
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            31,
+            32
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 1
+      },
+      "source_raw_sha256": "ef3ec092f6222076077b199f83dc70299540c461f423e57ce5eed705027e7a80",
+      "source_walk_sha256": "fbc836b26eb17871869ed617386d4778fa8a3f149f526179e0a684f97851fe93"
+    },
+    "33298": {
+      "size": [
+        800,
+        600
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            644,
+            273
+          ]
+        },
+        {
+          "serial": 11076,
+          "cell": [
+            647,
+            273
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 1,
+        "11076": 1
+      },
+      "source_raw_sha256": "378e6354b39bb9c9ba82c620c6d3d1e4a85a29f60cf88f4320df46b056665157",
+      "source_walk_sha256": "151d31096bc1545b88531dcb7fbcbaf25782503d3cf40bbdf8047b3c3dd9700b"
+    },
+    "33500": {
+      "size": [
+        120,
+        120
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            30,
+            16
+          ]
+        },
+        {
+          "serial": 11076,
+          "cell": [
+            33,
+            16
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 1,
+        "11076": 1
+      },
+      "source_raw_sha256": "0ff0b68976b27ebebae419157b68a974af1d690854cd1a6bdc62aa888e3d6741",
+      "source_walk_sha256": "e3d5783d38b74534b5e1f323e75f5b7272fdd9f0ea08a94bc42dd8cd99cd91e6"
+    },
+    "40000": {
+      "size": [
+        100,
+        80
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            15,
+            56
+          ]
+        },
+        {
+          "serial": 11075,
+          "cell": [
+            85,
+            56
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 2
+      },
+      "source_raw_sha256": "a70474d20350645758911b7314c40301f117089e7a7e46daa9e8ecf6d9b34dc6",
+      "source_walk_sha256": "329b31c95066c653dca72be3b36a00eea995e0680cfed632af27bb660027e8aa"
+    },
+    "40001": {
+      "size": [
+        100,
+        80
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            15,
+            56
+          ]
+        },
+        {
+          "serial": 11075,
+          "cell": [
+            85,
+            56
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 2
+      },
+      "source_raw_sha256": "c99f269c2b3a2bf5584baebb0853f10cf5c0a3adc5423afdde08cfbcaf8f764f",
+      "source_walk_sha256": "0936a95ef545fa2d75efe46802779b81ac35ff5b8f4ea72c647aa39d4da2a0af"
+    },
+    "40002": {
+      "size": [
+        100,
+        80
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            15,
+            56
+          ]
+        },
+        {
+          "serial": 11075,
+          "cell": [
+            85,
+            56
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 2
+      },
+      "source_raw_sha256": "a5e726db9b49f373148cbaa53ed1862f5f1017c976b260ea9bcba337b168925b",
+      "source_walk_sha256": "bdda7c50131b931813ce990d8d3cf35027b4a9d006ddab2efb9bcc5c42e4f097"
+    },
+    "40003": {
+      "size": [
+        100,
+        80
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            15,
+            56
+          ]
+        },
+        {
+          "serial": 11075,
+          "cell": [
+            85,
+            56
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 2
+      },
+      "source_raw_sha256": "aef720adba744cd3fa8364b0e2dfd9dc49bcdc41eaeb73a9ee83e40194da6b05",
+      "source_walk_sha256": "e7688ffafc04a5ee1cbd739083242ee3ea4b3f8867981498e1235eea138699ee"
+    },
+    "40004": {
+      "size": [
+        100,
+        80
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            15,
+            56
+          ]
+        },
+        {
+          "serial": 11075,
+          "cell": [
+            85,
+            56
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 2
+      },
+      "source_raw_sha256": "2a9aef36df2565c238f9c27ac2f32830d69878ba1aeaca6f69745ade1722db84",
+      "source_walk_sha256": "e7688ffafc04a5ee1cbd739083242ee3ea4b3f8867981498e1235eea138699ee"
+    },
+    "40005": {
+      "size": [
+        100,
+        80
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            15,
+            56
+          ]
+        },
+        {
+          "serial": 11075,
+          "cell": [
+            85,
+            56
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 2
+      },
+      "source_raw_sha256": "23fb0abe150e26b454b7210b7d0a5fbf55d7f7afb781b86f757cb7934c07138e",
+      "source_walk_sha256": "0936a95ef545fa2d75efe46802779b81ac35ff5b8f4ea72c647aa39d4da2a0af"
+    },
+    "40006": {
+      "size": [
+        100,
+        80
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            15,
+            56
+          ]
+        },
+        {
+          "serial": 11075,
+          "cell": [
+            85,
+            56
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 2
+      },
+      "source_raw_sha256": "1bad12d1b6617fb2851adb66e931a8693cc1e4c0fa9de94316db6fe3e4ef207b",
+      "source_walk_sha256": "bdda7c50131b931813ce990d8d3cf35027b4a9d006ddab2efb9bcc5c42e4f097"
+    },
+    "43000": {
+      "size": [
+        1000,
+        1020
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            555,
+            316
+          ]
+        },
+        {
+          "serial": 11332,
+          "cell": [
+            571,
+            334
+          ]
+        },
+        {
+          "serial": 11331,
+          "cell": [
+            575,
+            334
+          ]
+        },
+        {
+          "serial": 11332,
+          "cell": [
+            567,
+            354
+          ]
+        },
+        {
+          "serial": 11331,
+          "cell": [
+            571,
+            354
+          ]
+        },
+        {
+          "serial": 11332,
+          "cell": [
+            567,
+            362
+          ]
+        },
+        {
+          "serial": 11331,
+          "cell": [
+            571,
+            362
+          ]
+        },
+        {
+          "serial": 11075,
+          "cell": [
+            574,
+            381
+          ]
+        },
+        {
+          "serial": 11076,
+          "cell": [
+            577,
+            381
+          ]
+        },
+        {
+          "serial": 11075,
+          "cell": [
+            431,
+            855
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 3,
+        "11332": 3,
+        "11331": 3,
+        "11076": 1
+      },
+      "source_raw_sha256": "e420a4153d35018abece203047b45b6371f63426acba3de6f19ed1362d9b52af",
+      "source_walk_sha256": "81f84022247cfbbc20f335887ee09f479e04c4576e85d6156953e77989c7ff3d"
+    },
+    "43100": {
+      "size": [
+        300,
+        300
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            90,
+            209
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 1
+      },
+      "source_raw_sha256": "8db1401e05ece0620d81df26aa81bb204f619b2f017d0a1b7c9e09cba9f05182",
+      "source_walk_sha256": "e76e9885818b36aaab7b9ba148101f3e49300e3d87f18fa9cf07c6ffd01babac"
+    },
+    "43700": {
+      "size": [
+        137,
+        137
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            55,
+            44
+          ]
+        },
+        {
+          "serial": 11332,
+          "cell": [
+            71,
+            62
+          ]
+        },
+        {
+          "serial": 11331,
+          "cell": [
+            75,
+            62
+          ]
+        },
+        {
+          "serial": 11332,
+          "cell": [
+            67,
+            82
+          ]
+        },
+        {
+          "serial": 11331,
+          "cell": [
+            71,
+            82
+          ]
+        },
+        {
+          "serial": 11076,
+          "cell": [
+            106,
+            83
+          ]
+        },
+        {
+          "serial": 11332,
+          "cell": [
+            67,
+            90
+          ]
+        },
+        {
+          "serial": 11331,
+          "cell": [
+            71,
+            90
+          ]
+        },
+        {
+          "serial": 11075,
+          "cell": [
+            74,
+            109
+          ]
+        },
+        {
+          "serial": 11076,
+          "cell": [
+            77,
+            109
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 2,
+        "11332": 3,
+        "11331": 3,
+        "11076": 2
+      },
+      "source_raw_sha256": "ed968ecd457ce13036a09359009b15e3ffff2d070ac30102677b98efdf4b259d",
+      "source_walk_sha256": "7a934670d788243bbaf1e9e7d33f789fa78ff50ed4f58599226c95ac182e5111"
+    },
+    "43900": {
+      "size": [
+        100,
+        100
+      ],
+      "placements": [
+        {
+          "serial": 11332,
+          "cell": [
+            50,
+            68
+          ]
+        },
+        {
+          "serial": 11331,
+          "cell": [
+            54,
+            68
+          ]
+        },
+        {
+          "serial": 11332,
+          "cell": [
+            50,
+            69
+          ]
+        },
+        {
+          "serial": 11331,
+          "cell": [
+            54,
+            69
+          ]
+        },
+        {
+          "serial": 11332,
+          "cell": [
+            50,
+            70
+          ]
+        },
+        {
+          "serial": 11331,
+          "cell": [
+            54,
+            70
+          ]
+        }
+      ],
+      "counts": {
+        "11332": 3,
+        "11331": 3
+      },
+      "source_raw_sha256": "dfa3ba94657f4aa1dbc473c0d31a84331a29a5cb256bf2fe53760ddbaeb6175e",
+      "source_walk_sha256": "63f8f6b089508c8575a70d5cc3ddf3169318d559c06ea6d99f705ff6f8b7cadf"
+    },
+    "44000": {
+      "size": [
+        200,
+        200
+      ],
+      "placements": [
+        {
+          "serial": 11332,
+          "cell": [
+            116,
+            137
+          ]
+        },
+        {
+          "serial": 11331,
+          "cell": [
+            120,
+            137
+          ]
+        }
+      ],
+      "counts": {
+        "11332": 1,
+        "11331": 1
+      },
+      "source_raw_sha256": "af0f5c072f126e80e16c85b0d553bee98f480592ba69506c667f4c21ca832af8",
+      "source_walk_sha256": "fa3b463c8c38b3912b330ea05355496f55bc5c683b0bef792cc58e245fd22c43"
+    },
+    "45013": {
+      "size": [
+        300,
+        300
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            90,
+            209
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 1
+      },
+      "source_raw_sha256": "81191c7ad138b742adfe7e8d0853d117abf696bc900ba71f910621cc991cc9a9",
+      "source_walk_sha256": "2ede8fba3a1752cb7ced6b5f2629b32c3a923970c1890e6b76061759c74804ca"
+    },
+    "46005": {
+      "size": [
+        300,
+        300
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            90,
+            209
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 1
+      },
+      "source_raw_sha256": "e6a1a73b41d69b13a927ff5468391d3a8b4e60e8081d710982d27ae5de21de1b",
+      "source_walk_sha256": "b56e542f2381a3b025321000ca1d116260071d5235706be645beeee638d7ec03"
+    },
+    "46026": {
+      "size": [
+        300,
+        300
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            90,
+            209
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 1
+      },
+      "source_raw_sha256": "9352e280c00a53c57570ec274addc93a91588a4725aa48d0562bc0962307b27c",
+      "source_walk_sha256": "641863174d302f1b8992b8e3a7efafa90af33029fb8a4b5752c2d01143c94b5a"
+    },
+    "59001": {
+      "size": [
+        100,
+        80
+      ],
+      "placements": [
+        {
+          "serial": 11075,
+          "cell": [
+            15,
+            56
+          ]
+        },
+        {
+          "serial": 11075,
+          "cell": [
+            85,
+            56
+          ]
+        }
+      ],
+      "counts": {
+        "11075": 2
+      },
+      "source_raw_sha256": "2a9aef36df2565c238f9c27ac2f32830d69878ba1aeaca6f69745ade1722db84",
+      "source_walk_sha256": "e7688ffafc04a5ee1cbd739083242ee3ea4b3f8867981498e1235eea138699ee"
+    }
+  },
+  "source_maps": 22,
+  "placements": 59,
+  "paired_arches": 11,
+  "geometry_source": "assets/maps/falan/east_region/minokia_arch_gates/",
+  "source_census_sha256": "79df2a83a71c019e9e7a0932091291519c3a628a637d559963d2cb58b976ca35",
+  "scope": "Exact original PG1tuples only; reuse the unchanged four saved masters. Existing43500group41and separate Il/Alyut owners remain distinct. Source100/Survival excluded. No collision, actor, encounter, door, route, terrain or gameplay change."
+}

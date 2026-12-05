@@ -288,6 +288,7 @@ func _sync_camera_mouse(capture_from_click:bool=false)->bool:
 	if not live and is_instance_valid(player) and player.active_ability!=null:
 		if player.RogueRoster.is_crossgate_fighter(player.character_id):player.active_ability.clear_primary_hold()
 		elif player.character_id==player.RogueRoster.MASTER_CHIEF_ID:player.active_ability.cancel()
+		player.auto_lock_refresh=0.0
 	if is_instance_valid(camera_rig) and camera_rig.has_method("sync_character_view"):camera_rig.sync_character_view()
 	# Browsers only allow pointer lock during a user gesture.
 	if live and OS.has_feature("web") and not capture_from_click:return false
@@ -1122,7 +1123,7 @@ func award_team_kill(reward_tenths:int=10,source_id:int=0,enemy_id:int=0):
 func show_pet_loadout():
 	if is_instance_valid(pet_loadout_panel) or is_instance_valid(status_panel) or ((not playing or ordinary_pause) and not is_instance_valid(equipment_hub)) or settings_open or rogue_roster_open or transitioning or is_instance_valid(team_upgrade_picker) or map_editor.active or model.phase not in ["wave","preparing"] or player.hp<=0:return
 	ordinary_pause=true;paused=true;get_tree().paused=true;Engine.time_scale=1
-	model.workforce.cancel_rally();player.cancel_charge(true);player.reset_auto_attack();player.rogue_controls.reset()
+	model.workforce.cancel_rally();player.cancel_charge(true);player.rogue_controls.reset()
 	forest_ui.close_guard_shop();_sync_camera_mouse()
 	pet_loadout_panel=preload("res://scripts/forest/pet_loadout_panel.gd").new();pet_loadout_panel.game=self;ui.add_child(pet_loadout_panel)
 func close_pet_loadout():
@@ -1153,7 +1154,7 @@ func save_pet_name(key:String,value:String)->bool:
 func show_status_panel():
 	if is_instance_valid(status_panel) or not playing or ordinary_pause or settings_open or rogue_roster_open or transitioning or is_instance_valid(team_upgrade_picker) or map_editor.active or model.phase not in ["wave","preparing"] or player.hp<=0:return
 	ordinary_pause=true;paused=true;get_tree().paused=true;Engine.time_scale=1
-	model.workforce.cancel_rally();player.cancel_charge(true);player.reset_auto_attack();player.rogue_controls.reset()
+	model.workforce.cancel_rally();player.cancel_charge(true);player.rogue_controls.reset()
 	forest_ui.close_guard_shop();_sync_camera_mouse()
 	status_panel=preload("res://scripts/forest/character_status_panel.gd").new();status_panel.game=self;ui.add_child(status_panel)
 func close_status_panel():
@@ -1231,6 +1232,7 @@ func skill_upgrade_runtime_value(target:String)->float:
 	var progression=model.team_progression
 	var kind:String=progression.skill_upgrade_type(target)
 	var id:String=progression.skill_upgrade_id(target)
+	if kind=="count":return SkillBalance.effective(player,id,"count")
 	if kind=="explosion":return float(progression.skill_upgrade_bonuses.get(target,0.0))
 	if kind=="mana":return player.skill_mana_cost(id)
 	var base=SkillBalance.cooldown_baseline(id,player.accessory_bonuses)
@@ -1239,6 +1241,9 @@ func skill_upgrade_runtime_value(target:String)->float:
 func skill_upgrade_display(target:String,rarity:int)->String:
 	var progression=model.team_progression
 	var before=skill_upgrade_runtime_value(target)
+	if progression.skill_upgrade_type(target)=="count":
+		var gain=progression.skill_upgrade_gain(progression.balance_cards,target,rarity)
+		return "Attacks +%d\n%d → %d / cast"%[int(gain),int(before),mini(128,int(before+gain))]
 	if progression.skill_upgrade_type(target)=="explosion":
 		var gain=progression.skill_upgrade_gain(progression.balance_cards,target,rarity)
 		return "Explosion +%d\n%d → %d extra targets / hit"%[int(gain),int(before),int(before+gain)]
@@ -1296,7 +1301,7 @@ func show_team_upgrade():
 	if progression.offer.is_empty():
 		progression.skip_offers();return
 	ordinary_pause=true;paused=true;get_tree().paused=true;Engine.time_scale=1
-	model.workforce.cancel_rally();player.cancel_charge(true);player.reset_auto_attack();player.rogue_controls.reset()
+	model.workforce.cancel_rally();player.cancel_charge(true);player.rogue_controls.reset()
 	_sync_camera_mouse()
 	forest_ui.close_overlay();forest_ui.close_guard_shop()
 	team_upgrade_picker=preload("res://scripts/forest/team_upgrade_picker.gd").new();team_upgrade_picker.game=self
@@ -1321,6 +1326,7 @@ func choose_team_upgrade(id:String,offered_level:int)->bool:
 			if not SkillBalance.set_level(player,skill,next):return false
 		else:set_pet_skill_level(pet_key,skill,next)
 	progression.choose(id,offered_level)
+	if progression.skill_upgrade_type(id)=="count":prepare_skill_count(progression.skill_upgrade_id(id))
 	if id=="stat/vitality":player.refresh_max_health(true)
 	if id=="stat/max_mana":player.refresh_max_mana(true)
 	if id in ["stat/max_mana","stat/mana_regen"] or (utility and progression.skill_upgrade_id(id)==SkillBalance.Catalog.BARRAGE_SHADOWS):
@@ -1356,7 +1362,7 @@ func switch_balance_trial():
 	if balance_lab_trial.is_empty():return
 	var next=balance_lab_trial.duplicate(true)
 	next.stock=not next.stock
-	next.values={} if next.stock else next.draft
+	next.values=preload("res://scripts/forest/survival_custom_waves.gd").stock_values(next.draft) if next.stock else next.draft
 	get_tree().set_meta("balance_lab_trial",next)
 	restart_area()
 
@@ -1436,9 +1442,9 @@ func damage_number(p: Vector3,amount: int,heavy: bool,critical: bool=false):
 	super.damage_number(p,amount,heavy,critical)
 func burst(p: Vector3,color: Color,count: int,scale_factor: float=1.0):
 	if forest_point_visible(p):super.burst(p,color,count,scale_factor)
-func confirm_impact(victim: Ninja,p: Vector3,direction: Vector3,strength: int,projectile: bool,source_character:int=0,spawn_visuals: bool=true,impact_sample:AudioStream=null,primary_feedback:bool=true,impact_cue:String=""):
+func confirm_impact(victim: Ninja,p: Vector3,direction: Vector3,strength: int,projectile: bool,source_character:int=0,spawn_visuals: bool=true,impact_sample:AudioStream=null,primary_feedback:bool=true,impact_cue:String="",impact_ticket:Dictionary={}):
 	if not forest_point_visible(p):return
-	super.confirm_impact(victim,p,direction,strength,projectile,source_character,spawn_visuals,impact_sample,primary_feedback,impact_cue)
+	super.confirm_impact(victim,p,direction,strength,projectile,source_character,spawn_visuals,impact_sample,primary_feedback,impact_cue,impact_ticket)
 func impact_effect(p: Vector3,direction: Vector3,strength: int):
 	if forest_point_visible(p):super.impact_effect(p,direction,strength)
 

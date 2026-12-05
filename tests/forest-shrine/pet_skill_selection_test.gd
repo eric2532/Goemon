@@ -39,22 +39,22 @@ func run():
   check(victim.dead and first_skill().is_empty(),"Pet family %d finishes a weak enemy with a real normal hit"%skin)
   check(army.unit_state(handle).mana>=mana-.0001,"Pet family %d saves its MP"%skin)
  await equip_pack([0],[loadout])
- game.set_pet_skill_level(Pets.key(0),"kazi/meteor",5)
+ game.set_pet_skill_level(Pets.key(0),"kazi/meteor",10)
  var handle:int=army.handles[army.HOUND_ID];var at:Vector3=army.unit_state(handle).position
- var victims=[spawn(at-home+Vector3.FORWARD*3),spawn(at-home+Vector3(8,0,-5))]
+ var victims=[spawn(at-home+Vector3.FORWARD*3),spawn(at-home+Vector3(2,0,-3))]
  for victim in victims:army.apply_hit(victim.handle,{"element":"ice","status_seconds":100})
  army.order_hounds(army.HoundOrder.HOLD)
  for tick in 240:
   advance()
   if victims.all(func(victim):return victim.hp<1000000):break
- check(int(first_skill().get("action_index",0))==9,"A trained area spell takes priority when two clear targets fit its victim limit")
- check(victims.all(func(victim):return victim.hp<1000000),"The preferred Meteor really damages both selected enemies")
+ check(int(first_skill().get("action_index",0))==9,"A trained splash spell takes priority against two nearby clear enemies")
+ check(victims.all(func(victim):return victim.hp<1000000),"The preferred Meteor really damages its primary and nearby splash enemy")
  check(int(first_skill().get("target_id",0))==victims[0].forest_id,"Area preference keeps the pet's existing primary target")
  await snapshot("meteor-group",at)
- # Reducing the prepared target count immediately removes the group-only preference.
+ # Dropping below the splash unlock immediately removes the group-only preference.
  game.set_pet_skill_level(Pets.key(0),"kazi/meteor",1)
  var caster=army.pet_skills.casters[Pets.key(0)]
- check(is_equal_approx(caster.Skills.effective(caster,"kazi/meteor","count"),1),"Pet skill-level changes refresh the trained target limit")
+ check(is_equal_approx(caster.Skills.effective(caster,"kazi/meteor","count"),1) and caster.Skills.rules_for(caster,"kazi/meteor").splash_radius==0.0,"Pet skill-level changes restore a single-target spell")
  await equip_pack([61],[[Pets.Spells.BEE_FLURRY,"kazi/qigong",Pets.Spells.SURE_STRIKE]])
  handle=army.handles[army.HOUND_ID-61];at=army.unit_state(handle).position
  var distant=spawn(at-home+Vector3.FORWARD*12,1)

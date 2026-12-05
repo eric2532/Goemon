@@ -344,7 +344,10 @@ static func build_legacy(root:Node3D,id:int,run_seed:int=0)->Array[AABB]:
  elif mountain_trail:WinterArt.mountain_trail(root,boxes,bits)
  elif winter:furnished=WinterArt.build(root,boxes,id,bits,run_seed,obstacles)
  elif decree:furnished=DecreeArt.build(root,boxes,id,bits)
- else:RoomArt.build_floor(root,id,floors,size,origin,bits,pools,furnished if exact_cave else {},run_seed)
+ else:
+  # Later guard-area props need their source floor; keep physical furnishing data unchanged.
+  var floor_furnished=RoomArt.annex_floor_furnished(furnished,floors,size) if id==15004 else furnished
+  RoomArt.build_floor(root,id,floors,size,origin,bits,pools,floor_furnished if exact_cave else {},run_seed)
  if id==Winter.ABANIS:DecreeArt.village_gate(root)
  if id in Dungeons.UNDERSEA_FLOORS:RoomArt.build_undersea_edges(root,id,origin,CEILING_HEIGHT-.04)
  var freyja=Freyja.TITLES.has(id)

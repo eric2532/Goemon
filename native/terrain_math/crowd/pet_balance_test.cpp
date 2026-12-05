@@ -18,8 +18,18 @@ int main(){
  assert(!c.set_pet_balance(pet,{100,25,1031,.6,150,1},false));
  assert(!c.set_pet_balance(pet,{100,25,20,12,150,1},false));
  assert(!c.set_pet_balance(pet,{100},false));
+ const float radius=u->radius;
+ for(float size:{.1f,.5f,1.5f,2.f,1.f}){
+  for(int i=0;i<1000;++i)assert(c.set_body_scale(pet,size));
+  assert(std::abs(u->radius-radius*size)<.00001f&&u->body_scale==size&&u->hp==90&&u->pet_mana==20);
+ }
+ for(float size:{0.f,-1.f,2.01f,std::numeric_limits<float>::quiet_NaN(),std::numeric_limits<float>::infinity()})assert(!c.set_body_scale(pet,size));
+ assert(c.set_body_scale(c.spawn(2,0,HOUND_KIND,{10,0,0},100,.5),1.5f));
+ assert(!c.set_body_scale(c.spawn(-3,1,12,{10,0,0},100,.5),1.5f));
+ assert(c.set_body_scale(pet,2));
  c.despawn(pet);auto reused=c.spawn(-2,1,HOUND_KIND,{0,0,0},150,.5);
  assert(!c.set_pet_balance(pet,{100,25,20,.6,150,1},false));assert(c.unit(reused)->pet_defense==0);
  assert(c.set_pet_balance(reused,{150,50,50,1,0,1},true));assert(c.unit(reused)->pet_damage_bonus==0);
+ assert(c.unit(reused)->body_scale==1&&c.unit(reused)->radius==.5f&&!c.set_body_scale(pet,1.5f));
  std::cout<<"PET_BALANCE_NATIVE_PASS: low/high stats, defense damage, rest, validation and 1000 repeated updates\n";
 }

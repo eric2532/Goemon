@@ -79,7 +79,7 @@ func run():
 	var cooldown_idx:int=progress.offer.find(COOLDOWN)
 	check(mana_idx>=0 and cooldown_idx>=0 and progress.offer_rarities[mana_idx]==2,"The live picker offers both actual Diamond utility upgrades")
 	if mana_idx>=0:
-		check(game.team_upgrade_picker.buttons[mana_idx].find_child("Level",true,false).text=="8 → 5 MP","Mana card displays the actual before and after cost")
+		check(game.team_upgrade_picker.cards[mana_idx].find_child("Level",true,false).text=="8 → 5 MP","Mana card displays the actual before and after cost")
 	if DisplayServer.get_name()!="headless":
 		DirAccess.make_dir_recursive_absolute(EVIDENCE)
 		await create_timer(.25).timeout

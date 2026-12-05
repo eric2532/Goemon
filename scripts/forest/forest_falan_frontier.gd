@@ -376,6 +376,7 @@ static func outer_art(parent:Node3D,model):
    var at:Vector2=row[0]
    Kili.Buildings.build(root,Vector3(at.x,model.surface_height(at.x,at.y),at.y),row[1])
  if not native_walls.is_empty():load("res://scripts/forest/forest_venoa_walls.gd").batch(root,native_walls)
+ if model.falan_area=="venoa":load("res://scripts/forest/forest_venoa_native_height.gd").apply(root)
  for kind in batches:
   var first=root.get_child_count()
   var asset=kind if kind.begins_with("res://") else Kili.PALM if kind=="kili_palm" else Kili.WELL if kind=="ghana_well" else Scenery.asset(kind)

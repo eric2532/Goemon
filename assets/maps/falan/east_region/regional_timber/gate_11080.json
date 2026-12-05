@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "appearance": 11080,
+  "source_maps": 3,
+  "placements": 3,
+  "maps": {
+    "33000": {
+      "size": [
+        800,
+        600
+      ],
+      "placements": [
+        {
+          "serial": 11080,
+          "cell": [
+            647,
+            360
+          ]
+        }
+      ],
+      "source_raw_sha256": "3d748556a718dd51d210ba92361d08f0480504e03f198e123e5493bae520b300",
+      "source_walk_sha256": "925efd0f0444d2d305a5042d38fff89a968806577b7d43d6b3c99e50b8346916"
+    },
+    "33298": {
+      "size": [
+        800,
+        600
+      ],
+      "placements": [
+        {
+          "serial": 11080,
+          "cell": [
+            647,
+            360
+          ]
+        }
+      ],
+      "source_raw_sha256": "378e6354b39bb9c9ba82c620c6d3d1e4a85a29f60cf88f4320df46b056665157",
+      "source_walk_sha256": "151d31096bc1545b88531dcb7fbcbaf25782503d3cf40bbdf8047b3c3dd9700b"
+    },
+    "33500": {
+      "size": [
+        120,
+        120
+      ],
+      "placements": [
+        {
+          "serial": 11080,
+          "cell": [
+            33,
+            103
+          ]
+        }
+      ],
+      "source_raw_sha256": "0ff0b68976b27ebebae419157b68a974af1d690854cd1a6bdc62aa888e3d6741",
+      "source_walk_sha256": "e3d5783d38b74534b5e1f323e75f5b7272fdd9f0ea08a94bc42dd8cd99cd91e6"
+    }
+  },
+  "census_sha256": "a38ad21b3fe3c0d4f42921008a52c95ccde0175baf1d8145c6c5d502eb9d1863",
+  "scope": "Three exact original PG1tuples from the frozen final-box audit; existing group43 shares native_gate_11080/11080.res. Original351timber tuples and all source maps remain unchanged. Alyut fourth placement uses its separate existing owner."
+}

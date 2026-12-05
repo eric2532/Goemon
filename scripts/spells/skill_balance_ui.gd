@@ -2,6 +2,7 @@ extends "res://scripts/character_balance_ui.gd"
 const Skills=preload("res://scripts/spells/skill_balance.gd")
 var skill_id=""
 func _ready():
+ skill_id=Skills.Catalog.canonical_id(skill_id)
  var catalog=Skills.all().duplicate()
  for id in catalog.keys():
   if not Skills.Catalog.available(catalog[id]) or id==Skills.Catalog.MAZE_QI:catalog.erase(id)

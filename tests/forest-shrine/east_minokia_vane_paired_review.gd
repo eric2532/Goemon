@@ -16,7 +16,7 @@ func fixture_scope()->String:return "Private native10721at132,115 replacement on
 func prepare_candidate(_state:Dictionary)->Dictionary:
  for serial in Vanes.IDS:
   var g:Dictionary=Maps.Art.data().graphics[str(serial)];var mesh=Vanes.mesh(serial,g)
-  check(mesh==Vanes.mesh(serial,g)and mesh.get_surface_count()==2,"Vane"+str(serial)+"loads its cached complete metal geometry and original front paint")
+  check(mesh==Vanes.mesh(serial,g)and mesh.get_surface_count()==4 and mesh.get_meta("minokia_vane_square_base",false),"Vane"+str(serial)+"loads its cached metal, native paint and separate source plinth")
   check(mesh.get_meta("source_rgba_sha256","")==g.rgba_sha256 and absf(mesh.get_aabb().position.y)<.02,"Vane"+str(serial)+"retains its source image and grounded base")
  bar_mesh=Vanes.mesh(sign_serial(),Maps.Art.data().graphics[str(sign_serial())]);var at=Maps.point(43500,sign_cell());var g:Dictionary=Maps.Art.data().graphics[str(sign_serial())]
  var local=bar_mesh.get_aabb().merge(Maps.Forms.mesh(sign_serial(),"prop",g,Maps.Art.solid_texture(int(g.page))).get_aabb());local.position+=Vector3(at.x,0,at.y);target_bounds=AABB(local.position*game.model.falan_scale,local.size*game.model.falan_scale);candidates_ready=errors==0

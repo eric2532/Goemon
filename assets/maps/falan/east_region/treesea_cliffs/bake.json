@@ -1,0 +1,64 @@
+{
+  "default_active": false,
+  "records": {
+    "11032": {
+      "bounds": "AABB(-592.3799, 0, -595.4159, 1184.7959, 5.9505377, 1184.7959)",
+      "chunks": 671,
+      "open_walk_vertices": 0,
+      "placements": 30321,
+      "scene_sha256": "392e761a84016a425ed8cca3691d62f45810ffbbf8dea0d7924db5d29b25cc54",
+      "triangles": 1974882
+    },
+    "11033": {
+      "bounds": "AABB(-34.481804, 0, -40.4159, 65.89771, 5.950525, 77.897705)",
+      "chunks": 4,
+      "open_walk_vertices": 0,
+      "placements": 176,
+      "scene_sha256": "596563ff9595bce5b4fc06b1ccb09242df30006c19b843463ee74b1cf3ce4e60",
+      "triangles": 10976
+    },
+    "11034": {
+      "bounds": "AABB(-109.3799, 0, -109.4159, 215.7958, 5.950525, 224.7958)",
+      "chunks": 35,
+      "open_walk_vertices": 0,
+      "placements": 1334,
+      "scene_sha256": "74871ae84572c5c7e21f055017099e74ce37f589cbb79558e994f42094085e3f",
+      "triangles": 87724
+    },
+    "11035": {
+      "bounds": "AABB(-109.3799, 0, -109.4159, 224.7958, 5.950525, 203.7958)",
+      "chunks": 25,
+      "open_walk_vertices": 0,
+      "placements": 1180,
+      "scene_sha256": "27faa5c0caddee6857bd5afc7d0b497d8068b70cc8476b4fbc439a628b27c2d3",
+      "triangles": 77880
+    },
+    "11036": {
+      "bounds": "AABB(-109.3799, 0, -109.4159, 215.7958, 5.950525, 215.7958)",
+      "chunks": 31,
+      "open_walk_vertices": 0,
+      "placements": 1128,
+      "scene_sha256": "6729b1ba7c8f83b344b604bc4a470df8d0922dc789f1f742ee68af561347c7b6",
+      "triangles": 74448
+    },
+    "11037": {
+      "bounds": "AABB(-109.3799, 0, -109.4159, 215.7958, 5.950525, 215.7958)",
+      "chunks": 36,
+      "open_walk_vertices": 0,
+      "placements": 1336,
+      "scene_sha256": "f9b7441a0feef6d8e1ba5050c692d665ef437ac061c2b1da5965186d19d11e25",
+      "triangles": 88176
+    }
+  },
+  "scope": "Six original source maps, all native cliff cells and original walk clearances. Prepared static geometry only; current playable enrollment and per-map visual/crossing checks remain required.",
+  "source_inputs": {
+    "assets/maps/falan/east_region/treesea_cliffs/data.json": "22b8d271811d43b000e376dcacfa3b5f5a8893e472dd7c836bcc79b6202b0193",
+    "assets/materials/forest_stone.gdshader": "056022bcb7058d101677c9f6a523b9a0834cd0519c98157153f6ccc7c5e31a7c",
+    "scripts/forest/forest_original_cliffs.gd": "d0ad72bd9c2af165bfb3b97a56358e8e489d4139139ea8645cee713c15ff6dd3",
+    "scripts/forest/forest_stone_fort.gd": "3d8135a1f95790f397ce34d093f5fab221e1e434939d0d251de83cd1da24563b",
+    "tools/bake_east_treesea_cliffs.gd": "dcd5443717dec299d068b69b3b0d909d7b951ec6d11bf4c5c5b77d9bf0a556c0",
+    "tools/prepare_abanis_cliffs.py": "8bd2c3eb9e57e9f4cfefe844ff5c675d300c5f1ac7ae9f0881fa156361c708c0",
+    "tools/prepare_east_treesea_cliff_assets.py": "63470602049ba20386cad5558c93d635cfdae0c92ffe4f9a69e710c0b6df3dbe",
+    "tools/prepare_east_treesea_cliffs.py": "5f23dc1c0c6d90f85ccf7096ba92ea7172f7fc54bd09a22593a16d65bfd1188d"
+  }
+}

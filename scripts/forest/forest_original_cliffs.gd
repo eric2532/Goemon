@@ -154,7 +154,9 @@ static func section_mesh(cells:Dictionary,section:Array,offset:Vector3,cache:Dic
       var source_vertex:Array=native.vertices[roundi(v*6)*16+(24-face*4)%16]
       var g:Dictionary=graphic(serial,context)
       var radius=Vector2((float(source_vertex[0])-float(native.crown[0]))/(float(g.footprint[0])*1.5),(float(source_vertex[2])-float(native.crown[2]))/(float(g.footprint[1])*1.5)).length()
-      p+=normal*clampf(.12+radius*.20,.18,.30)*sin(v*PI)*sin(u*PI)
+      p+=normal*clampf(.12+radius*float(context.get("wall_relief_scale",.20)),.18,float(context.get("wall_relief_limit",.30)))*sin(v*PI)*sin(u*PI)
+     if context.get("respect_source_cells",false)and not cells.has(Vector2i(floori((p.x+1.5)/3.),floori((p.z+1.5)/3.))):
+      p.x=clampf(p.x,cell.x*3.-1.5,cell.x*3.+1.5);p.z=clampf(p.z,cell.y*3.-1.5,cell.y*3.+1.5)
      var painted=p;painted.y=(p.y-base.y)*float(native.height)/float(cells[cell][0])
      wall.append(p+offset);pixels.append(wall_pixel(native,anchor,face,painted,context))
    for level in subdivisions:

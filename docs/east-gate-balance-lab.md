@@ -13,7 +13,19 @@ Escape in a trial to retry, switch balance and retry, or return to the Lab.
 Trials use a fixed run seed and a temporary copy of the equipment settings.
 Playtest changes and earned trial loot stay out of the regular save.
 
+**Save preset** also keeps all six selected skill slots, skill level, fighter,
+weapon, fighter level and Use saved gear selection. Opening the preset restores
+that compatible playtest setup. Empty saved slots clear earlier selections.
+JSON import/export includes the setup. Older presets without a saved setup keep
+your current selections. This playtest setup is stored separately from balance
+overrides and does not replace your ordinary equipment or skill saves when you
+apply balance to normal Survival.
+
 Open **Wave settings** beside **Waves** to set the playtest range and gap.
+**Save preset** now keeps the range, time between waves and time between enemy
+spawns. Opening that preset restores all three fields, including zero and
+fractional seconds. Import/export includes them too. **Apply to Survival** also
+uses the saved times in normal Survival; the range limits playtests only.
 Enter **10-30** to play waves 10 through 30 inclusive, or enter one wave
 number for a single-wave trial. Leave the range blank to start at the Wave
 picker and continue to the end. Leave the gap blank to use the wave's
@@ -44,12 +56,55 @@ XP per kill or move speed to type a new value. Press Enter or leave the
 field to commit it. Clear a field to inherit its original or broader
 balance setting. Each edit applies to that row's wave and section.
 
+For your own sequence, click **Add wave**. This switches on **Use custom waves**
+and creates an empty wave. Name it, search for a boss, set **Copies**, and click
+**Add boss fight**. Repeat to add different fights to this same wave. Added fights
+run **together in the same arena**, alongside added enemies. Each fight keeps its
+original phases, escorts, attacks and native combat. The added-fight list gives
+each fight its own copy count and **Remove boss fight** button. Repeating Add boss
+fight for an existing fight increases its count, up to 12. Custom waves start
+without extra themed packs.
+
+Search for a regular enemy and click **Add enemy**, then set its count and stats
+in the table. Repeating Add enemy increases that entry's count. Set count to zero
+to remove its arrivals. The old picker exposed only 29 Falan swarm types. The
+expanded picker exposes 618 prepared enemy entries across the regional, cave,
+maze, escort and original native sources, plus 263 playable boss encounters.
+Entries can share an appearance across source regions; these are catalog counts,
+not counts of unique drawings. Search accepts names, source regions and source IDs.
+Five source entries remain unavailable because their original data is unprepared.
+Skullpion and Dark Lumina 2 are visible but disabled: their original bodies cannot
+navigate the Survival forest.
+
+Arrivals share the wave's saved spawn timer and live cap, so a large lineup can
+queue arrivals while its fights overlap. Each fight advances its own phases;
+the wave clears after every fight and added enemy finishes. An enemy-only wave
+needs no boss, and a blank wave clears immediately. Each cleared wave retains its
+normal weapon chest. A single wave supports 304 selected sprite forms; an oversized
+lineup must be split across waves. This limit concerns forms, not enemy copies.
+
+**Add wave** appends another wave. **Duplicate**, **Move up**, **Move down** and
+**Remove wave** edit the selected wave and its order. A preset supports up to 512
+custom waves. Turning off Use custom waves returns to the stock ladder and keeps
+your custom list in the draft. Saving, importing/exporting and applying a preset
+include its wave list, assignments, stats and order. **Play stock** keeps a custom
+sequence's assigned enemies, counts and fights while using original enemy stats;
+Retry and the stock/draft switch retain that same sequence.
+
 Count is the total of that enemy type scheduled across all sides. Enter
 zero to remove its scheduled spawns. Boss abilities can still summon
 extra enemies. The swarm fields edit regular stats and retain the existing
 elite bonus. Hover over HP, attack damage or XP to see the elite value.
 Use **Play Draft** to test the edits. Named presets and **Apply to Survival**
-include them. **Advanced tuning** opens the other wave controls.
+include them.
+
+Boss rows also have **Size (%)**, from **10% to 200%**. **100%** is that boss's
+original size; enter **50** to halve it. The size applies to that boss row in the
+selected wave and phase, including each copy. Other bosses and escorts retain
+their own sizes. Clear the field to reset it. Named presets, JSON import/export
+and Apply to Survival include boss size. Artwork, collision and spawn clearance
+use the same factor. Advanced tuning is removed from Waves; existing saved
+advanced values remain compatible.
 
 Search the Lab pages by name or source ID. Hover a field name for its
 source. **Original** is the stock value. **Draft override** accepts a
@@ -75,6 +130,10 @@ The existing 10%–1100% pet attack-speed range and 1,030 total MP cap apply.
 Defense uses the player's defense curve: incoming damage is multiplied by
 100 / (100 + Defense), so 100 defense halves damage.
 
+**Size (%)** sets that pet's size from **10% to 200%**. **100%** is its original
+size. Size has no per-level gain; it scales the artwork, collision body and summon
+spacing together. Its **Reset** button restores 100% and keeps the other stats.
+
 Press Enter or leave a numeric field to save it automatically. **Reset** beside
 a stat restores that pet's original base and level gain. Defaults are keyed by
 the exact pet identity, independent of the assigned slot, and survive restarts.
@@ -85,17 +144,35 @@ to restore pet defaults. Existing food, team bonuses, pet skills and XP remain.
 
 ### Food & Drops
 
-Pick a wave in the playtest bar. Search for a food to see its icon, effect and
-drop availability. Choose an enemy or chest source to see its scheduled
-enemies and its drop settings. **All waves** applies to that source throughout
-Survival, and **This wave** overrides it on the selected wave. Wave clear
-awards a weapon. Food comes from the listed enemy and chest routes.
+The active food list has five items:
 
-Use the **Food drop gate** for how often a drop happens and **bag tickets**
-for which item is drawn. The stock death picker has 36 food tickets and
-109 misses, including eight melon bread tickets among the food. Hover a
-**Final** bag count for its share. An elite or enemy gear chest has its own
-gear gate and filters its food bag by eligibility.
+| Food | Default effect |
+|---|---|
+| Red jello | +50% physical damage for 20 seconds |
+| Blue jello | +50% magic damage for 20 seconds |
+| Green jello | +50% attack speed for 20 seconds |
+| HP bread | Restore 25% maximum HP immediately |
+| MP soup | Restore 25% maximum MP immediately |
+
+Choose **Food drop settings** for the six shared controls:
+
+- **Overall food drop chance**: how often a defeated enemy drops food. Stock is 25%.
+- **Red jello, Blue jello, Green jello, HP bread, MP soup**: each food's percentage
+  of successful drops. Stock is 20% each. Enter whole percentages totaling 100%.
+
+The total updates while editing. Save, Apply, export and draft playtests reject
+an invalid total; no automatic redistribution changes your other numbers. These
+values apply to every Survival wave and enemy type. The playtest Wave picker
+only changes where the trial starts. Source rows, per-wave food settings and
+per-enemy food rates are removed. Old food-rate overrides are ignored on load;
+other balance fields and each food's effects remain compatible.
+
+Both chance and item selection use shuffle bags, drawing without replacement
+before refill. A 25% overall chance and a 20% Red jello share mean 5% Red jello
+per defeated enemy over complete bags. Chest food uses the same mix; the overall
+chance is per enemy death, not a chance to empty an opened chest. Elite/enemy
+gear chances remain in enemy settings, and wave-clear weapons retain their
+existing rules. Normal Explore/arena runs use the same stock food rule.
 
 The **Ground lifetime** starts at spawn. **Effect duration** starts at pickup
 for timed foods. Refresh and stacking settings tell the pickup what to do
@@ -150,7 +227,7 @@ Under **Enemies & bosses → Shared enemy defaults**, set **Enemy attack speed**
 as a percentage. **100%** is each enemy's original timing and **150%** advances
 its attack clock 1.5 times as fast. Search for an enemy, boss or phase to set
 its own percentage. The **Final** column shows the inherited or overridden
-value. **Waves → Advanced tuning** also lets a wave override the shared rate.
+value. Existing saved per-wave attack-speed settings remain compatible.
 
 **Save preset** stores a named draft. JSON import opens a draft, and JSON
 export writes the current draft. **Apply to Survival** publishes a snapshot
@@ -228,11 +305,12 @@ its stock default. Explicit shared values take priority.
 | Section | Runtime controls |
 | --- | --- |
 | Characters | Base HP, MP, damage, magic, physical and magic defense, accuracy, crit, dodge, counter, model size, movement, jump and melee reach. Shared base attack speed, automatic level gains and XP thresholds. Per-fighter starting stats, gains from spending points, and passive, kill and dodge recovery. |
+| Pets | Five companion assignments, per-pet size percentage, HP, MP, attack speed, damage and defense. Optional per-level gains for the five stats; saved in ordinary preferences. |
 | Enemies and bosses | Shared defaults for attack damage, attack speed and XP. Source level, HP, damage, XP, incoming damage reduction, movement, chase adjustment, close-in acceleration, attack wind-up and recovery, food and gear drops. Source HP per level where applicable. Type, primary encounter and individual phase member overrides. |
 | Weapons | All equipment weapons, stat bonuses and existing on-hit effects. Normal damage, reach and attack tempo multipliers, plus the weapon accuracy adjustment. Character–weapon overrides. |
 | Skills | Active and passive Cross Gate routes, with eligible weapons and fighters. The existing controls for damage, count, size, impact area and projectile speed, plus supported mana, cooldown, cast tempo, target range, status, heal and level-curve controls. Weapon–skill overrides. |
-| Waves | All-wave and individual-wave settings for enemy budgets, lane openings and arrival pace, live cap, level and health scaling, default damage and XP, boss copies, themed packs and prepared thematic species, elites, food, rest time and weapons from the existing reward pool. |
-| Food & Drops | All 29 items, healing and progression effects, timed effect strength and behavior, ground lifetime, wave and source drop gates, and food tickets. |
+| Waves | Custom ordered waves with searchable enemy assignments and several simultaneous boss fights, each with its own copies and removal; per-row counts, stats and boss sizes. Saved wave and enemy spawn timers. Existing saved advanced settings retain compatibility. |
+| Food & Drops | Three jellos, HP bread and MP soup; recovery amounts, timed jello behavior, ground lifetime, one overall drop chance and five food percentages. |
 | Level-Up Cards | Stat card counts, gains, scaling, caps and availability. Global skill rarity counts and gains, plus individual skill card gain, scaling, cap and availability. |
 
 ## Values tied to source content
@@ -247,7 +325,7 @@ its stock default. Explicit shared values take priority.
   Boss and escort counts inside a source formation remain authored. Boss copies
   duplicate that formation and themed packs can be changed separately.
 - Compatible ready-to-use thematic species and chest weapons can be selected.
-  Raw encounter rosters, lane geometry, additional reward pools, per-item food
+  New source boss formations, lane geometry, additional reward pools, per-item food
   weights, item upgrade formulas and individual animation cue editing remain
   in the source systems that own them.
 - New statuses, per-pet ability tuning, accessory definitions and retired
@@ -272,3 +350,37 @@ The fixture uses a separate temporary preset file. It checks the mode menu,
 fields, reset, import/export, draft/stock retries, the live skill and weapon
 paths, native boss HP and defense, preset application and Explore isolation.
 It captures the editor and the native fight when run with a display.
+
+The custom-wave fixture checks creation, enemy counts, boss formations, order,
+named presets, JSON round trips, saved seconds, draft/stock retries, native
+arrivals, wave completion and normal Survival application. It uses disposable
+settings and presets and captures the editor, timer page and native fight.
+
+```sh
+"/Users/eric/Desktop/Play Goemon.command" --script res://tests/forest-shrine/balance_lab_custom_waves_test.gd
+"/Users/eric/Desktop/Play Goemon.command" --headless --script res://tests/forest-shrine/balance_lab_custom_waves_test.gd -- --verify-custom-wave-preset
+```
+
+The second command verifies the fixture's saved preset in a fresh process.
+Fresh checks on 2026-12-04 passed 41 rendered custom-wave assertions, 2
+fresh-process assertions and 168 existing Lab assertions. Asset preservation
+also passed. These focused results do not establish full-army frame rates.
+
+For saved skill setups, run `tests/forest-shrine/balance_lab_loadout_test.gd`
+through the launcher. The rendered fixture verifies all six slots, levels,
+compatible weapon restoration, empty slots, older presets, JSON import/export
+and the actual numbered gameplay HUD. Add `-- --verify-lab-skill-restart` to
+verify its retained disposable preset in a new process.
+
+For the expanded roster and simultaneous boss fights, run
+`tests/forest-shrine/balance_lab_mixed_waves_test.gd` through the launcher.
+It checks independent fight counts/removal, preset and JSON round trips, exact
+native bodies, seven concurrent boss formations, cross-fight healing effects,
+independent later phases, wave completion and warmed retries. The inventory
+fixture `survival_roster_inventory.gd` writes the full searchable catalog and
+unavailable source entries to
+`build/Other Files/Asset Toolkit/Mixed Waves/roster-coverage.json`.
+The final 2026-12-04 rendered mixed-wave run passes 109 assertions, with stable
+nodes/resources across three retries. The updated custom-wave compatibility
+fixture passes 38 headless assertions. These are focused correctness and reuse
+checks, not a full-army performance claim.

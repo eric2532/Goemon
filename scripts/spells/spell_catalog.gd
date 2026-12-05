@@ -49,6 +49,26 @@ const MANA_COSTS={
  "spirit":26,"mirror-image":35,"barrage-shadows":35,"cave-bears":40,"kagerou":5
 }
 
+# Old character-specific IDs remain readable, but name one shared skill.
+const SHARED_SKILLS={
+ "qigong":"kazi/qigong","combo":COMBO,"two-birds":"shin/two-birds",
+ "double-edge":DOUBLE_EDGE,"sure-strike":SURE_STRIKE,"meditation":MEDITATION,
+ "counter":COUNTER,"random-shot":RANDOM_SHOT,"barrage-shadows":BARRAGE_SHADOWS,
+ "kagerou":KAGEROU,"blade-dance":BLADE_DANCE,"assassination":ASSASSINATION,"cave-bears":BEARS
+}
+
+static var _canonical_ids:Dictionary={}
+
+static func canonical_id(id:String)->String:
+ if _canonical_ids.has(id):return _canonical_ids[id]
+ var source=id.get_slice("/",0)
+ for character in Roster.CROSSGATE:
+  if Roster.CROSSGATE[character].id==source:
+   _canonical_ids[id]=SHARED_SKILLS.get(id.get_slice("/",1),id)
+   return _canonical_ids[id]
+ _canonical_ids[id]=id
+ return id
+
 static func mana_cost(id:String)->int:
  return MANA_COSTS.get(id.get_slice("/",1),0)
 
@@ -212,7 +232,7 @@ static func all()->Dictionary:
  _spells["kazi/qigong"].description="Release 1–16 Qi blasts. Each deals 1.5× to 7.3× base damage. Gain +10 critical-chance points at levels 10, 20 and 30. Color items share this skill and level."
  _spells[MAZE_QI].description="氣功蛋; shares its level, damage, count and critical milestones. Regular blue by default; color items change presentation."
  for element in ["fire","ice","wind","meteor"]:
-  _spells["kazi/"+element].description="Each target takes 100 × skill level plus the caster's base magic damage, split across the cast's contacts and pulses. Start with one target and gain one every five levels. Original effect tiers change at levels 10, 19 and 28."
+  _spells["kazi/"+element].description="Start with one single-target attack. Splash unlocks at level 10 (3 m), growing at level 20 (5 m) and 30 (7 m). Extra Attack level-up cards add one attack per cast, preferring separate nearby enemies. Each enemy takes up to 100 × skill level plus the caster's base magic damage across the cast's contacts and pulses; overlapping effects share that budget. Original effect tiers change at levels 10, 19 and 28."
  _spells[RECOVERY].description="Cast on yourself to restore 20% of current missing HP at level 1, +1 percentage point per level, reaching 49%. Original recovery circles change at levels 10, 19, and 28. EX unlocks at level 30. 10s cooldown."
  _spells[SPIRIT].description="精神衝擊波 Lv. 11 · Each normal strike fires at every visible enemy within 192 m. The strikes share 5,000 spell damage plus the caster's base magic damage per target. Solid cover stops the shots. 5s cooldown."
  for key in ["qigong","fire","ice","wind","meteor"]:
@@ -223,7 +243,7 @@ static func all()->Dictionary:
  return _spells
 
 static func available(spec:Dictionary)->bool:
- return Roster.is_crossgate_fighter(spec.source) or spec.id=="blademaster/mirror-image"
+ return canonical_id(spec.id)==spec.id and (Roster.is_crossgate_fighter(spec.source) or spec.id=="blademaster/mirror-image")
 
 static func weapon_matches(required:String,weapon:String)->bool:
  if required=="melee":return weapon not in ["","beast-master","bow","kunai","boomerang"]
@@ -269,6 +289,7 @@ static func valid_loadouts(value:Variant)->Dictionary:
   for action in value[character]:
    if action=="special_6" and not Roster.is_crossgate_fighter(int(str(character).get_slice(":",0))):continue
    var id=value[character][action]
+   if id is String:id=canonical_id(id)
    if id==KAGEROU and not Roster.is_crossgate_fighter(int(str(character).get_slice(":",0))):continue
    if SLOTS.has(action) and id is String and (id not in [RECOVERY,MEDITATION] or Roster.is_crossgate_fighter(int(str(character).get_slice(":",0)))) and all().has(id):slots[action]=id
   # An empty skin record prevents inheriting the old fighter loadout.

@@ -87,6 +87,8 @@ static func from_model(model:RefCounted,damage_taken_multiplier:float=1.0,game:N
  result.bear_attacks=expanded_timelines(PackedFloat32Array(Habaru.motions().timelines))
  result.hound_attacks=PackedFloat32Array(Pets.motions().timelines)
  result.hound_casts=PackedFloat32Array(Pets.motions().get("cast_timelines",[]))
+ result.enemy_elements=Pets.enemy_elements(Pets.motions().variants,Pets.COUNT)
+ result.element_timings=preload("res://scripts/crossgate_element_projectile.gd").native_level_one_timings()
  if combat_floor in Winter.SNOW_FLOORS:
   result.snow_patrol_skins=PackedInt32Array(Winter.creature_keys(combat_floor).map(func(key):return Pets.skin(key)))
  result.cave_sprites=Habaru if bear_cave or habaru_passage else Zombie if zombie else Captain if captain else Grave if grave else Ruby if ruby else Falken if falken else Undersea if undersea else model.waves.patrol_source if frontier else Cursed if cursed else Beast if beast else null
@@ -103,6 +105,11 @@ static func from_model(model:RefCounted,damage_taken_multiplier:float=1.0,game:N
  if not survival.is_empty():result.survival_chase_speeds=survival.get("speeds",PackedFloat32Array())
  result.map_enemy_scale=roles.MAP_ENEMY_SCALE
  result.pet_geometry=dimensions.geometry(result.cave_sprites,not survival.is_empty() or dimensions.exploring(model),roles.MAP_ENEMY_SCALE)
+ if combat_bank!=null and combat_bank.has_method("configure") and combat_bank.resource_path.ends_with("/survival_wave_sprites.gd"):
+  result.pet_geometry=combat_bank.fitted
+  result.survival_skin_rules=combat_bank.rules
+  result.survival_profiles=combat_bank.profiles
+  result.survival_kits=combat_bank.kits
  result.undersea_boss=combat_floor==Undersea.SOKIA
  result.slime_approach_boost=model.terrain_detail==model.Arena.ID and model.waves.crossgate_pet_test
  result.slime_guard=use_slimes and (result.cave_sprites in [null,Patrols,preload("res://scripts/forest/crowd/shalena_sprites.gd"),preload("res://scripts/forest/crowd/snow_region_sprites.gd"),preload("res://scripts/forest/crowd/elsa_region_sprites.gd"),preload("res://scripts/forest/crowd/sokia_region_sprites.gd"),University,East,Undersea] or habaru_passage or combat_floor==Habaru.ROOM)
@@ -115,10 +122,12 @@ static func from_model(model:RefCounted,damage_taken_multiplier:float=1.0,game:N
  if result.cave_sprites!=null:result.slime_attacks=result.cave_sprites.timelines()
  elif use_slimes:result.slime_attacks=PackedFloat32Array(preload("res://scripts/forest/crowd/slime_sprites.gd").motions().timelines)
  if result.has("slime_attacks"):
+  result.enemy_elements.append_array(Pets.enemy_elements(result.cave_sprites.motions().variants if result.cave_sprites!=null else preload("res://scripts/forest/crowd/slime_sprites.gd").motions().variants,dimensions.CAVE_SKINS))
   if not survival.is_empty():
    var motions:Dictionary=result.cave_sprites.motions()
    result.slime_attacks=expanded_timelines(result.slime_attacks,int(motions.get("timeline_stride",motions.timelines.size()/(motions.variants.size()*8))),dimensions.CAVE_SKINS)
   else:result.slime_attacks=expanded_timelines(result.slime_attacks,int(result.cave_sprites.motions().get("timeline_stride",28 if ruby or tina_flowers or undersea else 32 if frontier or snow or university or elsa or combat_floor in [11000,11001,11002] else 28)) if result.cave_sprites!=null else 28,dimensions.CAVE_SKINS)
+ else:result.enemy_elements.resize(Pets.COUNT+dimensions.CAVE_SKINS)
  var pose_meta=PackedInt32Array();var pose_rows=PackedInt32Array();var enemy_kits=PackedFloat32Array();var contact_ends=PackedFloat32Array()
  for kind in kinds:
   if kind in [roles.GATEKEEPER_HOUND,roles.SLIME,roles.CAVE_BEAR]:

@@ -119,7 +119,7 @@ func run():
 	check(game.east_gate_survival.enabled() and prog.level==8 and prog.pending()==1 and prog.offer==[QI,"stat/attack"] and prog.offer_rarities==[2,-1],
 		"The real offer uses the one-token Diamond bag, the equipped skill and the eligible stat")
 	check(prog.stat_card_bonus("attack")==75.0 and Skills.level_for(game.player,QI)==7,"The real trial starts with both selected existing ranks")
-	var stat_button=game.team_upgrade_picker.buttons[1]
+	var stat_button=game.team_upgrade_picker.cards[1]
 	check(stat_button.find_child("Level",true,false).text=="+80","The actual card displays its configured rank-two effect")
 	await screenshot("Level-Up Cards draft offer.png")
 	var before:float=game.player.level_attack_bonus()

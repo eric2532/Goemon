@@ -56,9 +56,9 @@ func run():
 	var wave:int=editor.catalog.encounters.find_custom(func(spec):return spec.key=="habaru")+1
 	editor.wave_picker.select(wave-1)
 	editor.wave_picker.item_selected.emit(wave-1)
-	expect(select_lab_entry(editor,"food_drop/reinforcement/habaru"),"Food & Drops lists a scoped 熊弟 reinforcement source")
-	expect("穴熊" in editor.summary.text,"The selected wave preview names the actual 熊弟 reinforcement")
-	expect("1/36 tickets" in field_row(editor,"bag/bread").get_child(3).tooltip_text,"The Final bag field exposes source and conditional share")
+	expect(select_lab_entry(editor,"food_drop/global"),"Food & Drops lists one shared settings page")
+	expect("every wave" in editor.summary.text,"The selected wave retains the shared drop settings")
+	expect("100%" in field_row(editor,"percent/bread").get_child(3).tooltip_text,"The Final percentage field shows the food mix total")
 	await screenshot("Food and Drops.png")
 	select_lab_entry(editor,"food/red-jello")
 	editor.preset_name.text="Food and cards trial"

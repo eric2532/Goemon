@@ -255,8 +255,8 @@ func strike(from:Vector3,to:Vector3,radius:float,damage_scale:float=1.0,min_dot:
   if not connected:continue
   if strike_ticket.has("guard_break_target"):strike_ticket.guard_break_connected=true
   if role==Roles.BOSS and action==105 and enemy.has_method("apply_defense_slow"):enemy.apply_defense_slow(.55,4.0)
-  if hero.ai_controlled:game.confirm_ally_impact(enemy,contact.point,facing,impact_strength,false,source_id(),true,impact_sample)
-  else:game.confirm_impact(enemy,contact.point,facing,impact_strength,false,source_id(),true,impact_sample,primary)
+  if hero.ai_controlled:game.confirm_ally_impact(enemy,contact.point,facing,impact_strength,false,source_id(),true,impact_sample,"",strike_ticket)
+  else:game.confirm_impact(enemy,contact.point,facing,impact_strength,false,source_id(),true,impact_sample,primary,"",strike_ticket)
   if not primary:hero.play_sound("hit",.65,strike_ticket,impact_sample)
   if role==Dark.ROLE and action==Dark.CLAW:captured=weakref(enemy);break
 

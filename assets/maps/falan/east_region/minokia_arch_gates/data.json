@@ -1,0 +1,957 @@
+{
+  "graphics": {
+    "11331": {
+      "serial": 11331,
+      "size": [
+        124,
+        213
+      ],
+      "origin": [
+        -82,
+        -184
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "source_rgba_sha256": "5a2bd413695ec65fe482f0578ed642f1d541b5e079ebcac4a7383f8dc30eec0e",
+      "kind": "stone_arch_half",
+      "front_z": 1.40625,
+      "depth": 3.0,
+      "depth_projection": [
+        -32,
+        -24
+      ],
+      "ground_near_pixel": [
+        84,
+        205
+      ],
+      "front_mask_pixels": 8234,
+      "native_stone_component_pixels": 12935,
+      "native_structural_component_pixels": 14102,
+      "physical_includes_native_unseen_face": true,
+      "inference": "Observed32x24pixel square-post depth; inverse extrusion includes native dark occluded structural stone, excluded from visible paint. Hidden rear material and subpixel bedding are inferred."
+    },
+    "11332": {
+      "serial": 11332,
+      "size": [
+        112,
+        295
+      ],
+      "origin": [
+        -37,
+        -266
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "source_rgba_sha256": "1bc6400684136fcd1a8552913990691c6997c68fd8ec2874568a5114fccf9b38",
+      "kind": "stone_arch_half",
+      "front_z": 1.328125,
+      "depth": 3.0,
+      "depth_projection": [
+        -32,
+        -24
+      ],
+      "ground_near_pixel": [
+        36,
+        288
+      ],
+      "front_mask_pixels": 7950,
+      "native_stone_component_pixels": 17073,
+      "native_structural_component_pixels": 17081,
+      "physical_includes_native_unseen_face": true,
+      "inference": "Observed32x24pixel square-post depth; inverse extrusion includes native dark occluded structural stone, excluded from visible paint. Hidden rear material and subpixel bedding are inferred."
+    },
+    "11075": {
+      "serial": 11075,
+      "size": [
+        92,
+        159
+      ],
+      "origin": [
+        -79,
+        -151
+      ],
+      "footprint": [
+        1,
+        3
+      ],
+      "source_rgba_sha256": "9b2c9f97785096429121c7c980c2a1c72c54451d88ab6662270ccd47760196bc",
+      "leaf_bottom": [
+        [
+          36,
+          119
+        ],
+        [
+          76,
+          153
+        ]
+      ],
+      "arch_x": [
+        36,
+        84
+      ],
+      "post_feet": [
+        [
+          3,
+          113
+        ],
+        [
+          18,
+          125
+        ],
+        [
+          34,
+          114
+        ]
+      ],
+      "post_polygon": [
+        [
+          2,
+          10
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          35,
+          10
+        ],
+        [
+          35,
+          113
+        ],
+        [
+          18,
+          126
+        ],
+        [
+          2,
+          115
+        ]
+      ],
+      "wood_sample": [
+        49,
+        22,
+        57,
+        40
+      ],
+      "stone_sample": [
+        7,
+        40,
+        15,
+        70
+      ],
+      "hinge_runs": [
+        [
+          [
+            40,
+            43
+          ],
+          [
+            69,
+            64
+          ]
+        ],
+        [
+          [
+            40,
+            83
+          ],
+          [
+            69,
+            104
+          ]
+        ]
+      ],
+      "kind": "open_gate_leaf",
+      "shift": 0,
+      "leaf_polygon": [
+        [
+          36,
+          4
+        ],
+        [
+          38,
+          3
+        ],
+        [
+          40,
+          1
+        ],
+        [
+          42,
+          0
+        ],
+        [
+          44,
+          0
+        ],
+        [
+          46,
+          0
+        ],
+        [
+          48,
+          0
+        ],
+        [
+          50,
+          0
+        ],
+        [
+          52,
+          0
+        ],
+        [
+          54,
+          1
+        ],
+        [
+          56,
+          1
+        ],
+        [
+          58,
+          2
+        ],
+        [
+          60,
+          4
+        ],
+        [
+          62,
+          5
+        ],
+        [
+          64,
+          7
+        ],
+        [
+          66,
+          9
+        ],
+        [
+          68,
+          11
+        ],
+        [
+          70,
+          13
+        ],
+        [
+          72,
+          15
+        ],
+        [
+          74,
+          17
+        ],
+        [
+          76,
+          21
+        ],
+        [
+          78,
+          23
+        ],
+        [
+          80,
+          24
+        ],
+        [
+          82,
+          29
+        ],
+        [
+          84,
+          34
+        ],
+        [
+          84,
+          148
+        ],
+        [
+          82,
+          150
+        ],
+        [
+          80,
+          152
+        ],
+        [
+          78,
+          152
+        ],
+        [
+          76,
+          153
+        ],
+        [
+          74,
+          151
+        ],
+        [
+          72,
+          149
+        ],
+        [
+          70,
+          148
+        ],
+        [
+          68,
+          146
+        ],
+        [
+          66,
+          143
+        ],
+        [
+          64,
+          141
+        ],
+        [
+          62,
+          140
+        ],
+        [
+          60,
+          138
+        ],
+        [
+          58,
+          137
+        ],
+        [
+          56,
+          135
+        ],
+        [
+          54,
+          134
+        ],
+        [
+          52,
+          132
+        ],
+        [
+          50,
+          130
+        ],
+        [
+          48,
+          129
+        ],
+        [
+          46,
+          127
+        ],
+        [
+          44,
+          126
+        ],
+        [
+          42,
+          124
+        ],
+        [
+          40,
+          122
+        ],
+        [
+          38,
+          121
+        ],
+        [
+          36,
+          119
+        ]
+      ],
+      "arch": [
+        [
+          36,
+          4
+        ],
+        [
+          38,
+          3
+        ],
+        [
+          40,
+          1
+        ],
+        [
+          42,
+          0
+        ],
+        [
+          44,
+          0
+        ],
+        [
+          46,
+          0
+        ],
+        [
+          48,
+          0
+        ],
+        [
+          50,
+          0
+        ],
+        [
+          52,
+          0
+        ],
+        [
+          54,
+          1
+        ],
+        [
+          56,
+          1
+        ],
+        [
+          58,
+          2
+        ],
+        [
+          60,
+          4
+        ],
+        [
+          62,
+          5
+        ],
+        [
+          64,
+          7
+        ],
+        [
+          66,
+          9
+        ],
+        [
+          68,
+          11
+        ],
+        [
+          70,
+          13
+        ],
+        [
+          72,
+          15
+        ],
+        [
+          74,
+          17
+        ],
+        [
+          76,
+          21
+        ],
+        [
+          78,
+          23
+        ],
+        [
+          80,
+          24
+        ],
+        [
+          82,
+          29
+        ],
+        [
+          84,
+          34
+        ]
+      ],
+      "leaf_plane_slope": 0.85,
+      "leaf_plane_offset": 4.549999999999997,
+      "leaf_thickness": 0.22,
+      "post_height_pixels": 104,
+      "post_body_top_pixels": 97
+    },
+    "11076": {
+      "serial": 11076,
+      "size": [
+        72,
+        169
+      ],
+      "origin": [
+        -63,
+        -159
+      ],
+      "footprint": [
+        1,
+        3
+      ],
+      "source_rgba_sha256": "9992a6d6cdddbc38f5c7e7fb65bb6c07225d95871fe23c228484144cd954e566",
+      "leaf_bottom": [
+        [
+          11,
+          129
+        ],
+        [
+          53,
+          162
+        ]
+      ],
+      "arch_x": [
+        11,
+        61
+      ],
+      "post_feet": [
+        [
+          0,
+          117
+        ],
+        [
+          14,
+          128
+        ],
+        [
+          30,
+          117
+        ]
+      ],
+      "post_polygon": [
+        [
+          0,
+          13
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          30,
+          13
+        ],
+        [
+          30,
+          116
+        ],
+        [
+          14,
+          128
+        ],
+        [
+          0,
+          118
+        ]
+      ],
+      "wood_sample": [
+        30,
+        26,
+        38,
+        43
+      ],
+      "stone_sample": [
+        1,
+        40,
+        6,
+        80
+      ],
+      "hinge_runs": [
+        [
+          [
+            16,
+            48
+          ],
+          [
+            53,
+            73
+          ]
+        ],
+        [
+          [
+            16,
+            93
+          ],
+          [
+            53,
+            119
+          ]
+        ]
+      ],
+      "kind": "open_gate_leaf",
+      "shift": 0,
+      "leaf_polygon": [
+        [
+          11,
+          4
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          23,
+          2
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          27,
+          5
+        ],
+        [
+          29,
+          6
+        ],
+        [
+          31,
+          8
+        ],
+        [
+          33,
+          9
+        ],
+        [
+          35,
+          10
+        ],
+        [
+          37,
+          11
+        ],
+        [
+          39,
+          15
+        ],
+        [
+          41,
+          17
+        ],
+        [
+          43,
+          18
+        ],
+        [
+          45,
+          21
+        ],
+        [
+          47,
+          23
+        ],
+        [
+          49,
+          25
+        ],
+        [
+          51,
+          27
+        ],
+        [
+          53,
+          30
+        ],
+        [
+          55,
+          32
+        ],
+        [
+          57,
+          36
+        ],
+        [
+          59,
+          41
+        ],
+        [
+          61,
+          48
+        ],
+        [
+          61,
+          156
+        ],
+        [
+          59,
+          157
+        ],
+        [
+          57,
+          160
+        ],
+        [
+          55,
+          160
+        ],
+        [
+          53,
+          162
+        ],
+        [
+          51,
+          161
+        ],
+        [
+          49,
+          159
+        ],
+        [
+          47,
+          158
+        ],
+        [
+          45,
+          156
+        ],
+        [
+          43,
+          154
+        ],
+        [
+          41,
+          151
+        ],
+        [
+          39,
+          150
+        ],
+        [
+          37,
+          148
+        ],
+        [
+          35,
+          147
+        ],
+        [
+          33,
+          145
+        ],
+        [
+          31,
+          143
+        ],
+        [
+          29,
+          142
+        ],
+        [
+          27,
+          140
+        ],
+        [
+          25,
+          138
+        ],
+        [
+          23,
+          137
+        ],
+        [
+          21,
+          135
+        ],
+        [
+          19,
+          134
+        ],
+        [
+          17,
+          132
+        ],
+        [
+          15,
+          131
+        ],
+        [
+          13,
+          129
+        ],
+        [
+          11,
+          129
+        ]
+      ],
+      "arch": [
+        [
+          11,
+          4
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          23,
+          2
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          27,
+          5
+        ],
+        [
+          29,
+          6
+        ],
+        [
+          31,
+          8
+        ],
+        [
+          33,
+          9
+        ],
+        [
+          35,
+          10
+        ],
+        [
+          37,
+          11
+        ],
+        [
+          39,
+          15
+        ],
+        [
+          41,
+          17
+        ],
+        [
+          43,
+          18
+        ],
+        [
+          45,
+          21
+        ],
+        [
+          47,
+          23
+        ],
+        [
+          49,
+          25
+        ],
+        [
+          51,
+          27
+        ],
+        [
+          53,
+          30
+        ],
+        [
+          55,
+          32
+        ],
+        [
+          57,
+          36
+        ],
+        [
+          59,
+          41
+        ],
+        [
+          61,
+          48
+        ]
+      ],
+      "leaf_plane_slope": 0.7857142857142857,
+      "leaf_plane_offset": 10.857142857142854,
+      "leaf_thickness": 0.22,
+      "post_height_pixels": 104,
+      "post_body_top_pixels": 97
+    }
+  },
+  "placements": [
+    {
+      "serial": 11075,
+      "cell": [
+        17,
+        114
+      ]
+    },
+    {
+      "serial": 11332,
+      "cell": [
+        66,
+        120
+      ]
+    },
+    {
+      "serial": 11331,
+      "cell": [
+        70,
+        120
+      ]
+    },
+    {
+      "serial": 11076,
+      "cell": [
+        66,
+        122
+      ]
+    },
+    {
+      "serial": 11075,
+      "cell": [
+        70,
+        122
+      ]
+    }
+  ],
+  "source": 43500,
+  "source_raw_sha256": "1f5e12aec4d034409b4a24d86ffb783bc8aeb31873941d2105c4cb8bd6adab16",
+  "source_walk_sha256": "30d36d44305b8048d553686c126b5180ee74212d900a9d60634d6ffe36761ad7",
+  "source_catalog_sha256": "554a2dbae3de1aaae3b05f5bde293c5c5d01054f5f68cc1d8efd3fa85379e0bc",
+  "reuse": [
+    "Existing closed Shapes.extrude/native surface builders and weathered stone material",
+    "Existing Il leaf/post/rim/metal construction with source-specific Minokia inputs",
+    "Existing Edo wood/plaster grain; original source art and gameplay remain unchanged"
+  ],
+  "scope": "Only five original43500placements. No collider, opening, door trigger, route, NPC or Survival change. Actual map source/reverse review is required."
+}

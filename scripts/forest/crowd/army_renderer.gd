@@ -75,6 +75,18 @@ func configure_profiles(data:Dictionary):
    for key in batches:
     if key.x==Roles.SLIME:batches[key].multimesh.mesh=selected_mesh
  presentation.cave_sprites=cave_sprites
+ presentation.mixed_source=cave_sprites if cave_sprites!=null and cave_sprites.resource_path.ends_with("/survival_wave_sprites.gd") else null
+ if presentation.mixed_source!=null:
+  var prepared={}
+  for entry in cave_sprites.records:
+   var source:Script=entry.bank
+   if prepared.has(source):continue
+   prepared[source]=true;presentation.cave_sprites=source
+   var family=source.resource_path.get_file().get_basename()
+   if family=="undersea_sprites":presentation.prepare_undersea()
+   if family in ["habaru_sprites","zombie_sprites","grave_sprites","ruby_boss_sprites","falken_sprites","cursed_maze_sprites"]:presentation.prepare_zombie_warning()
+   if family in ["ruby_boss_sprites","falken_sprites","cursed_maze_sprites"]:presentation.prepare_ruby()
+  presentation.cave_sprites=cave_sprites
  if cave_sprites==preload("res://scripts/forest/crowd/undersea_sprites.gd"):presentation.prepare_undersea()
  for node in batches.values()+presentation.corpse_batches.values()+presentation.batches.values():Hound.apply_world_scale(node,game.model)
  if data.get("zombie_boss",false) or data.get("grave_boss",false) or data.get("ruby_boss",false) or data.get("habaru_bears",false):presentation.prepare_zombie_warning()

@@ -1,5 +1,29 @@
 # Explore food and chest rewards
 
+Food drop controls (2026-12-04): the current rule is one overall 25% death-drop
+chance and five food percentages totaling 100% (20% each stock). Food & Drops
+has one settings page; source, enemy and wave food overrides are retired.
+Chest food shares the mix while gear/weapon rolls remain separate. This
+supersedes the source/wave gate notes in the five-food milestone below.
+
+## Active five-food selection — 2026-12-04
+
+Normal enemy drops, chest food rewards and Balance Lab now offer only red,
+blue and green jello, HP bread (`bread`) and MP soup (`mana-soup`). Jello effects
+remain +50% physical damage / magic damage / attack speed for 20 seconds.
+HP bread and MP soup restore 25% of the player's maximum HP/MP immediately,
+clamped to the current maximum. MP soup reuses `pet-mana-broth.png`; it does not
+apply the original pet max-MP meal's effect. Its new ID appends at index 29,
+keeping all original IDs/indices, PNGs, masters and saved fields intact.
+
+Active bags have one ticket per food by default and ignore retired item
+weights. Source/wave gates, chest gear odds and weapon rewards retain their
+existing owners. Prepared immutable textures/material batches and reusable loot
+slots still handle ground motion, F chest opening and consumption. The remaining
+food catalog and historical rules below document preserved source/compatibility
+behavior, not additional currently selectable or randomly awarded foods.
+
+
 Thirty-five unchanged RGBA sprites from the preserved Blue CG original pack. Source
 rows, dimensions and pixel/PNG hashes are in `provenance.json`. Rebuild with:
 

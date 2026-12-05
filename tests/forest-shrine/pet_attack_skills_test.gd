@@ -24,6 +24,10 @@ func spawn(offset:Vector3,hp_:float=1000000)->Ninja:
  var row=game.model.waves.spawn_enemy(Roles.SLIME,at);row.hp=hp_;row.max_hp=hp_
  game.army_runtime.import_arrivals();game.army_runtime.sync_targets()
  return game.army_runtime.enemy_target(row.id)
+func move_element_target(enemy:Ninja,origin:Vector3,elapsed:float):
+ var at=origin+Vector3(10*sin(elapsed*1.7),0,0)
+ at.y=game.model.surface_height(at.x,at.z)
+ game.army_runtime.set_pose(enemy.handle,at,0)
 func equip_pack(skins:Array,loadouts:Array):
  var army=game.army_runtime
  army.clear();game.model.enemies.clear();await frames(2);game.enemies=game.enemies.filter(is_instance_valid)
@@ -105,6 +109,8 @@ func run():
   if skin==20:game.camera_rig.camera.global_basis=Basis.IDENTITY
   var handle:int=army.handles[army.HOUND_ID-skin];var at:Vector3=army.unit_state(handle).position
   var victim=spawn(at-home+Vector3.FORWARD*12);var before=victim.hp;var expected=0
+  var elemental=id in ["kazi/fire","kazi/ice","kazi/wind","kazi/meteor"]
+  var target_origin=victim.global_position
   army.apply_hit(victim.handle,{"element":"ice","status_seconds":10.0})
   army.order_hounds(army.HoundOrder.HOLD)
   var focused:bool=id=="kazi/qigong"
@@ -117,6 +123,7 @@ func run():
   var grounded_charge=false
   var checked_aim=false
   for tick in 240:
+   if elemental and not shots.is_empty():move_element_target(victim,target_origin,tick*DT)
    advance()
    if focused and not checked_aim and not shots.is_empty():
     checked_aim=true
@@ -132,7 +139,9 @@ func run():
    if not starts.is_empty():expected=roundi(1.0/float(starts[0].amount))
    if expected>0 and army.event_log.filter(func(event):return event.kind=="pet_skill_contact").size()>=expected:break
   army.native.set_guard(handle,at,0)
-  for tick in 240:advance()
+  for tick in 240:
+   if elemental:move_element_target(victim,target_origin,(tick+240)*DT)
+   advance()
   check(not shots.is_empty() and shots.all(func(shot):return shot.attack_ticket.is_empty() or shot.attack_ticket.get("allied",false)),"Pet %s uses prepared allied projectiles"%id)
   if id in ["kazi/qigong",Pets.Spells.MAZE_QI]:
    check(not shots.is_empty() and shots.all(func(shot):return float(shot.visual.get_instance_shader_parameter("gold_palette"))==0.0 and float(shot.visual.get_instance_shader_parameter("uru_palette"))==0.0 and shot.visual.get_instance_shader_parameter("qi_tint")==Color.WHITE),"Pet %s defaults to the same blue Qi, including saved color aliases"%id)
@@ -143,6 +152,7 @@ func run():
    check(expected==1 and Pets.attack_pattern(skin).contacts.size()==6 and shots.size()==moon.skill_count(Qi.MOON_SHOTS,moon.ticket),"Moon releases its full quota on the actual one-contact facing")
   if focused:check(checked_aim,"The focused ranged cast released a real projectile")
   check(victim.hp<before,"Pet %s causes real native enemy damage"%id)
+  if elemental:check(is_equal_approx(before-victim.hp,100.0),"Pet %s keeps every elemental hit on a moving enemy"%id)
   check(pool.misses==0,"Pet %s prepares capacity outside combat"%id)
   if id in ["kazi/fire","kazi/ice","kazi/wind","kazi/meteor"]:check(grounded_charge,"Pet %s displayed a grounded charge"%id)
  # Live count changes also warm pet-owned pools and apply to the next combo.

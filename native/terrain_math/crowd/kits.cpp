@@ -2,6 +2,23 @@
 #include <algorithm>
 namespace army {
 bool valid_kit_data(const KitData& d){
+    if(!d.enemy_elements.empty()&&(d.enemy_elements.size()!=HOUND_SKINS+SLIME_SKINS||std::any_of(d.enemy_elements.begin(),d.enemy_elements.end(),[](int mask){return mask<0||mask>15;})))return false;
+    if(!d.element_timings.empty()&&(d.element_timings.size()!=24||std::any_of(d.element_timings.begin(),d.element_timings.end(),[](double value){return !std::isfinite(value)||value<0;})))return false;
+    if(!d.element_timings.empty())for(int element=0;element<4;++element){
+        const double* clock=d.element_timings.data()+element*6;const int count=element==0?1:element==1?3:element==2?4:2;
+        if(clock[0]<=clock[count]||(element==2&&clock[5]<=0))return false;
+        for(int pulse=2;pulse<=count;++pulse)if(clock[pulse]<=clock[pulse-1])return false;
+    }
+    if(!d.survival_kits.empty()&&(d.survival_kits.size()!=SLIME_SKINS*26||std::any_of(d.survival_kits.begin(),d.survival_kits.end(),[](float value){return !std::isfinite(value);})))return false;
+    if(!d.survival_profiles.empty()){
+        if(d.survival_profiles.size()!=SLIME_SKINS*6)return false;
+        for(float value:d.survival_profiles)if(!std::isfinite(value)||value<=0)return false;
+    }
+    if(!d.survival_skin_rules.empty()){
+        if(d.survival_skin_rules.size()!=SLIME_SKINS*3)return false;
+        for(size_t i=0;i<d.survival_skin_rules.size();i+=3)
+            if(d.survival_skin_rules[i]<0||d.survival_skin_rules[i]>127||d.survival_skin_rules[i+1]<0||d.survival_skin_rules[i+1]>=SLIME_SKINS||d.survival_skin_rules[i+2]<0||d.survival_skin_rules[i+2]>7)return false;
+    }
     if(!d.survival_chase_speeds.empty()&&(d.survival_chase_speeds.size()!=SLIME_SKINS||std::any_of(d.survival_chase_speeds.begin(),d.survival_chase_speeds.end(),[](float speed){return !std::isfinite(speed)||speed<0||speed>10;})))return false;
     if(!d.enemy_evasion.empty()&&(d.enemy_evasion.size()!=ENEMY_KIND_COUNT||std::any_of(d.enemy_evasion.begin(),d.enemy_evasion.end(),[](double v){return !std::isfinite(v)||v<0||v>100;})))return false;
     if(d.cursed_guardian<0||d.cursed_guardian>6)return false;

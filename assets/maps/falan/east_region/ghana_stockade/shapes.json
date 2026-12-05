@@ -1,0 +1,284 @@
+{
+  "source": 43600,
+  "size": [
+    130,
+    130
+  ],
+  "source_raw_sha256": "7cdebeb72249dfd03ee1568fcfa2b571c675f75a9268efed8c5f4a1c479f4fe3",
+  "source_walk_sha256": "18763e50fb7e3583951fa3a5ebf072198029d038959b4f8263d4a486a089e0e0",
+  "placements": [
+    {
+      "serial": 11140,
+      "cell": [
+        49,
+        21
+      ]
+    },
+    {
+      "serial": 11140,
+      "cell": [
+        57,
+        22
+      ]
+    },
+    {
+      "serial": 11143,
+      "cell": [
+        49,
+        24
+      ]
+    },
+    {
+      "serial": 11143,
+      "cell": [
+        49,
+        26
+      ]
+    },
+    {
+      "serial": 11140,
+      "cell": [
+        49,
+        32
+      ]
+    },
+    {
+      "serial": 11146,
+      "cell": [
+        52,
+        32
+      ]
+    },
+    {
+      "serial": 11146,
+      "cell": [
+        53,
+        32
+      ]
+    },
+    {
+      "serial": 11146,
+      "cell": [
+        55,
+        32
+      ]
+    },
+    {
+      "serial": 11146,
+      "cell": [
+        56,
+        32
+      ]
+    },
+    {
+      "serial": 11142,
+      "cell": [
+        49,
+        33
+      ]
+    },
+    {
+      "serial": 11140,
+      "cell": [
+        50,
+        33
+      ]
+    },
+    {
+      "serial": 11142,
+      "cell": [
+        49,
+        34
+      ]
+    },
+    {
+      "serial": 11142,
+      "cell": [
+        50,
+        34
+      ]
+    },
+    {
+      "serial": 11142,
+      "cell": [
+        50,
+        35
+      ]
+    },
+    {
+      "serial": 11142,
+      "cell": [
+        50,
+        36
+      ]
+    }
+  ],
+  "graphics": {
+    "11140": {
+      "cut_centers": [
+        [
+          8.5,
+          12.5
+        ],
+        [
+          19.5,
+          5
+        ],
+        [
+          31,
+          10
+        ],
+        [
+          15.5,
+          28.5
+        ],
+        [
+          28.5,
+          27
+        ]
+      ],
+      "cut_depths": [
+        0.36875,
+        1.11875,
+        1.11875,
+        0.36875,
+        0.36875
+      ],
+      "radius": 0.35,
+      "depth": 1.5,
+      "stone_seam_pixel": [
+        20,
+        64
+      ],
+      "wall_offset": -0.71875,
+      "along_x": false,
+      "cluster": true,
+      "serial": 11140,
+      "source_rgba_sha256": "4cf9f306919e5c193e6994df2e4d04af89b7bae6d06364d52a685f76dcd70b58",
+      "origin": [
+        -16,
+        -101
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "inference": "Original cut-end centers and distinct log arrangement. Shared original closed stone section uses0.045m/pixel. Hidden log depth/lashings use existing regional parts. The five-log11140cluster extends only the inferred stone back to1.5m; original front remains fixed."
+    },
+    "11142": {
+      "cut_centers": [
+        [
+          10,
+          5.5
+        ],
+        [
+          20.5,
+          25.5
+        ],
+        [
+          31.5,
+          24.5
+        ]
+      ],
+      "radius": 0.4,
+      "depth": 1.1,
+      "stone_seam_pixel": [
+        24,
+        62
+      ],
+      "wall_offset": -0.765625,
+      "along_x": false,
+      "serial": 11142,
+      "source_rgba_sha256": "a2fc3232f81d595809a433f9e135dc0aea728d2389b895691521d70fe37c6652",
+      "origin": [
+        -24,
+        -98
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "inference": "Original cut-end centers and distinct log arrangement. Shared original closed stone section uses0.045m/pixel. Hidden log depth/lashings use existing regional parts. The five-log11140cluster extends only the inferred stone back to1.5m; original front remains fixed."
+    },
+    "11143": {
+      "cut_centers": [
+        [
+          14,
+          4.5
+        ],
+        [
+          24.5,
+          12.5
+        ],
+        [
+          33.5,
+          20
+        ],
+        [
+          40,
+          26
+        ]
+      ],
+      "radii": [
+        0.4,
+        0.4,
+        0.38,
+        0.35
+      ],
+      "radius": 0.4,
+      "depth": 1.1,
+      "stone_seam_pixel": [
+        28,
+        60
+      ],
+      "wall_offset": -0.8125,
+      "along_x": false,
+      "serial": 11143,
+      "source_rgba_sha256": "dbe69c2cbe11d59895ce5b606392bea89d484daf5cce09331aac4977e75f08a8",
+      "origin": [
+        -30,
+        -97
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "inference": "Original cut-end centers and distinct log arrangement. Shared original closed stone section uses0.045m/pixel. Hidden log depth/lashings use existing regional parts. The five-log11140cluster extends only the inferred stone back to1.5m; original front remains fixed."
+    },
+    "11146": {
+      "cut_centers": [
+        [
+          15,
+          13
+        ],
+        [
+          24.5,
+          5.5
+        ],
+        [
+          36,
+          9
+        ]
+      ],
+      "radius": 0.4,
+      "depth": 1.1,
+      "stone_seam_pixel": [
+        28,
+        56
+      ],
+      "wall_offset": 1.078125,
+      "along_x": true,
+      "serial": 11146,
+      "source_rgba_sha256": "403d5d837125ea50063b9d95400289a703477bdf6e9f073d2aa7ee98ddc19948",
+      "origin": [
+        -17,
+        -90
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "inference": "Original cut-end centers and distinct log arrangement. Shared original closed stone section uses0.045m/pixel. Hidden log depth/lashings use existing regional parts. The five-log11140cluster extends only the inferred stone back to1.5m; original front remains fixed."
+    }
+  }
+}

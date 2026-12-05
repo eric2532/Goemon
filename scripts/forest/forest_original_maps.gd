@@ -393,10 +393,24 @@ static func porch_floors(placements:Array,raw:PackedByteArray,size_:Vector2i)->A
 
 static func build(root:Node3D,id:int,seed_:int=0)->Array[AABB]:
  var row=state(id,seed_)
+ var prepared_cliffs=load("res://scripts/forest/forest_east_treesea_cliffs.gd").instantiate(source_id(id),row)if source_id(id)in [11032,11033,11034,11035,11036,11037]else null
  var stilt=load("res://scripts/forest/forest_east_stilt_backgrounds.gd").new(row)if source_id(id)==43500 else null
  var blue_stilt=load("res://scripts/forest/forest_east_blue_stilt_backgrounds.gd").new(row)if source_id(id)==43500 else null
  var green_tower_stilt=load("res://scripts/forest/forest_east_green_tower_backgrounds.gd").new(row)if source_id(id)==43500 else null
+ var twin_turret_stilt=load("res://scripts/forest/forest_east_twin_turret_backgrounds.gd").new(row)if source_id(id)==43500 else null
  var red_stilt=load("res://scripts/forest/forest_east_red_stilt_backgrounds.gd").new(row)if source_id(id)==43500 else null
+ var minokia_arch_gates=load("res://scripts/forest/forest_east_minokia_arch_gates.gd")if source_id(id)==43500 else null
+ if minokia_arch_gates!=null:minokia_arch_gates.validate(row)
+ var minokia_crates=load("res://scripts/forest/forest_east_minokia_crates.gd")if source_id(id)==43500 else null
+ if minokia_crates!=null:minokia_crates.validate(row)
+ var timber_family=load("res://scripts/forest/forest_east_regional_timber.gd")
+ var minokia_timber=timber_family.new(source_id(id),row)if source_id(id)in timber_family.SOURCES else null
+ var stockade_family=load("res://scripts/forest/forest_east_regional_stockades.gd")
+ var regional_stockades=stockade_family.new(source_id(id),row)if source_id(id)in stockade_family.SOURCES else null
+ var gate_family=load("res://scripts/forest/forest_east_regional_gate_leaves.gd")
+ var regional_gate_leaves=gate_family.new(source_id(id),row)if source_id(id)in gate_family.SOURCES else null
+ var arch_family=load("res://scripts/forest/forest_east_regional_arch_gates.gd")
+ var regional_arch_gates=arch_family.new(source_id(id),row)if source_id(id)in arch_family.SOURCES else null
  var mouse_statue=null
  if source_id(id)==33608:
   if EastMouseStatue==null:EastMouseStatue=load("res://scripts/forest/forest_east_mouse_statue.gd")
@@ -438,11 +452,15 @@ static func build(root:Node3D,id:int,seed_:int=0)->Array[AABB]:
  for placement in art.placements:
   var serial:int=placement[3];var g:Dictionary=Art.data().graphics[str(serial)]
   var cell:Vector2i=placement[5];var pos=Vector3(origin.x+cell.x*3,0,origin.y+cell.y*3)
+  if prepared_cliffs!=null and placement[4]>=cells and serial in range(13720,13756):
+   total+=1;continue
   if stilt!=null and placement[4]<cells and stilt.owns_background(cell+crop(id).position,serial):
    floor_placements+=1;total+=1;continue
   if blue_stilt!=null and placement[4]<cells and blue_stilt.owns_background(cell+crop(id).position,serial):
    total+=1;continue
   if green_tower_stilt!=null and placement[4]<cells and green_tower_stilt.owns_background(cell+crop(id).position,serial):
+   floor_placements+=1;total+=1;continue
+  if twin_turret_stilt!=null and placement[4]<cells and twin_turret_stilt.owns_background(cell+crop(id).position,serial):
    floor_placements+=1;total+=1;continue
   if red_stilt!=null and placement[4]<cells and red_stilt.owns_background(cell+crop(id).position,serial):
    floor_placements+=1;total+=1;continue
@@ -541,6 +559,41 @@ static func build(root:Node3D,id:int,seed_:int=0)->Array[AABB]:
    if not groups.has(key):groups[key]=[green_tower_stilt.Cottages.mesh(serial),[]]
    groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
    continue
+  if twin_turret_stilt!=null and placement[4]>=cells and twin_turret_stilt.owns_roof(source_cell,serial):
+   var key=Vector2i(serial,40)
+   if not groups.has(key):groups[key]=[twin_turret_stilt.Cottages.mesh(serial),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
+  if minokia_arch_gates!=null and placement[4]>=cells and minokia_arch_gates.owns(source_cell,serial):
+   var key=Vector2i(serial,41)
+   if not groups.has(key):groups[key]=[minokia_arch_gates.mesh(serial,g),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
+  if minokia_crates!=null and placement[4]>=cells and minokia_crates.owns(source_cell,serial):
+   var key=Vector2i(serial,42)
+   if not groups.has(key):groups[key]=[minokia_crates.mesh(serial,g),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
+  if minokia_timber!=null and placement[4]>=cells and minokia_timber.owns(source_cell,serial):
+   var key=Vector2i(serial,43)
+   if not groups.has(key):groups[key]=[minokia_timber.mesh(serial,g),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
+  if regional_stockades!=null and placement[4]>=cells and regional_stockades.owns(source_cell,serial):
+   var key=Vector2i(serial,44)
+   if not groups.has(key):groups[key]=[regional_stockades.mesh(serial,g),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
+  if regional_gate_leaves!=null and placement[4]>=cells and regional_gate_leaves.owns(source_cell,serial):
+   var key=Vector2i(serial,45)
+   if not groups.has(key):groups[key]=[regional_gate_leaves.mesh(serial,g),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
+  if regional_arch_gates!=null and placement[4]>=cells and regional_arch_gates.owns(source_cell,serial):
+   var key=Vector2i(serial,46)
+   if not groups.has(key):groups[key]=[regional_arch_gates.mesh(serial,g),[]]
+   groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
+   continue
   if red_stilt!=null and placement[4]>=cells and red_stilt.owns_roof(source_cell,serial):
    var key=Vector2i(serial,28)
    if not groups.has(key):groups[key]=[red_stilt.Cottages.mesh(serial),[]]
@@ -605,7 +658,7 @@ static func build(root:Node3D,id:int,seed_:int=0)->Array[AABB]:
    if not groups.has(key):groups[key]=[EastLektalRoof.mesh(serial,g),[]]
    groups[key][1].append(Transform3D(Basis.IDENTITY,pos));total+=1
    continue
-  if placement[4]>=cells and source_id(id)==43500 and serial==11082:
+  if placement[4]>=cells and source_id(id) in [43000,43500] and serial==11082:
    var key=Vector2i(serial,30)
    if not groups.has(key):
     if EastMinokiaStable==null:EastMinokiaStable=load("res://scripts/forest/forest_east_minokia_stable.gd")
@@ -833,6 +886,7 @@ static func build(root:Node3D,id:int,seed_:int=0)->Array[AABB]:
    if not groups.has(serial):groups[serial]=[mesh,[]]
    groups[serial][1].append(Transform3D(Basis.IDENTITY,pos))
   total+=1
+ if prepared_cliffs!=null:root.add_child(prepared_cliffs)
  if cliff_mass:cliff_art.build(root,art.placements,size_,row.bits,origin,source_id(id),crop(id).position)
  if not scoped_cliffs.is_empty():
   var context:Dictionary=scoped_cliffs.duplicate(true);context.texture=Art.page_texture(int(context.texture_page))
@@ -876,6 +930,7 @@ static func build(root:Node3D,id:int,seed_:int=0)->Array[AABB]:
  if red_stilt!=null:red_stilt.build(root,row)
  if blue_stilt!=null:blue_stilt.build(root,row)
  if green_tower_stilt!=null:green_tower_stilt.build(root,row)
+ if twin_turret_stilt!=null:twin_turret_stilt.build(root,row)
  for key in groups:
   var serial:int=key.x if key is Vector2i else key
   var chunks={};var span=Forms.Boxes.CHUNK_SIZE

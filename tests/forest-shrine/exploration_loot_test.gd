@@ -128,7 +128,7 @@ func run():
  var chest:Dictionary=placed[0];var chest_key:String=chest.key
  game.player.position=chest.pos+Vector3.UP*.15;game.player.hp=1
  var weapons_before=game.settings.chest_swords.duplicate()
- chest.reward="weapon";chest.sword="weapon:SW016";loot.reward_bag=["power-steak"]
+ chest.reward="weapon";chest.sword="weapon:SW016"
  loot.open_nearest();loot._process(Loot.CONSUME_TIME)
  check(loot.opened_chests.has(chest_key),"Opening a regular chest records its scattered location")
  check(game.settings.chest_swords==weapons_before and not chest.has("sword"),"Regular chest rejects stale weapon contents")
@@ -224,8 +224,11 @@ func active(loot)->int:
  return loot.slots.filter(func(slot):return slot.active).size()
 
 func force_food(loot,kind:int):
- var bag:Array=loot.explore_drop_bag if loot.exploring() else loot.drop_bag
- bag.assign([kind])
+ # Historical effect cases inject prepared tickets; normal drops use only the active foods.
+ var tune=Loot.FoodLab.drop_tune(game.balance_lab_values)
+ var hits=roundi(float(tune.get("chance",Loot.FoodLab.DEFAULT_CHANCE))*100.0)
+ loot.food_gate_bags["food/%d"%hits]=[kind>=0]
+ loot.food_item_bags[hash(tune)]=[kind]
 
 func capture_loot(filename:String):
  if DisplayServer.get_name()=="headless":return

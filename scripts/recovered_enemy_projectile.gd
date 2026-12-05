@@ -148,9 +148,9 @@ func damage_contact(contact:Dictionary,dark:bool,primary:bool=true)->bool:
  if connected:
   if water_wave and game.get("crowd")!=null:
    game.crowd.army.presentation.water_weapon_burst(contact.point,hero.model.direction_for(velocity),water_wave_scale)
-  if hero.ai_controlled:game.confirm_ally_impact(contact.enemy,contact.point,velocity.normalized(),0,true,source,generic_impact,impact_sample,impact_cue)
+  if hero.ai_controlled:game.confirm_ally_impact(contact.enemy,contact.point,velocity.normalized(),0,true,source,generic_impact,impact_sample,impact_cue,attack_ticket)
   else:
-   game.confirm_impact(contact.enemy,contact.point,velocity.normalized(),0,true,source,generic_impact,impact_sample,primary and attack_ticket.get("action","")!="stat_counter",impact_cue)
+   game.confirm_impact(contact.enemy,contact.point,velocity.normalized(),0,true,source,generic_impact,impact_sample,primary and attack_ticket.get("action","")!="stat_counter",impact_cue,attack_ticket)
    if (not primary or attack_ticket.get("action","")=="stat_counter") and impact_sound!=null:game.sound("hit",.65,false,attack_ticket,source,impact_sound)
  return connected
 

@@ -118,7 +118,7 @@ bool Crowd::set_enemy_scaling(Handle h,double health_scale,double damage_scale){
 }
 bool Crowd::set_body_scale(Handle h,float scale){
     auto u=unit(h);
-    if(!u||u->team!=0||u->kind!=SLIME_KIND||!std::isfinite(scale)||scale<=0||scale>2)return false;
+    if(!u||!((u->team==0&&(pet_skin_count(u->kind)>0||u->kind==18))||(u->team==1&&u->kind==HOUND_KIND))||!std::isfinite(scale)||scale<=0||scale>2)return false;
     u->radius*=scale/u->body_scale;u->body_scale=scale;
     combat.include_body_bounds(*u);dirty_=true;++pose_revision_;
     return true;

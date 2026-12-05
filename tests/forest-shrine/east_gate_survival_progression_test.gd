@@ -41,10 +41,10 @@ func run():
  game.set_physics_process(false);game.player.set_physics_process(false);game.set_process(false)
  game.exploration_loot.set_process(false);game.tuning.invincible=true
  var s=game.east_gate_survival;var loot=game.exploration_loot;var keys={}
- for i in (Loot.FOODS.size()+Loot.Nutrition.ITEMS.size())*5:
+ for i in 10000:
   var food=loot.draw_food_drop(true)
   if food>=0:keys[food]=true
- check(keys.size()==Loot.FOODS.size()+Loot.Nutrition.ITEMS.size(),"Drop shuffle bag includes all 29 original foods")
+ check(keys.size()==Loot.FoodLab.item_ids().size() and Loot.FoodLab.item_ids().all(func(id):return keys.has(Loot.FoodLab.kind_for(id))),"Drop shuffle bag includes exactly the five active foods")
  for food in Loot.FOODS.size():
   loot.clear();game.player.clear_food_buffs();game.player.hp=1
   loot.spawn_food(food,game.player.position)

@@ -8,12 +8,25 @@ const BASE_ATTACK_DAMAGE_FIELD="base_attack_damage"
 const ROWS=[["size","Visual size ×",.1,5,.1],["hit_area","Hit area ×",.1,5,.1],["travel_speed","Travel speed ×",.1,5,.1],["damage","Damage ×",0,10,.1]]
 const COUNTS={
  "blademaster/mirror-image":[5,"Copies"],
- "kazi/qigong":[8,"Blasts per cast"],"maze/qigong":[8,"Blasts per cast"],
- "kazi/moon":[6,"Waves per cast"],"kazi/wind":[8,"Target limit"],
- "kazi/fire":[8,"Target limit"],"kazi/ice":[8,"Target limit"],"kazi/meteor":[8,"Target limit"]
+ "kazi/qigong":[8,"Blasts per cast"],
+ "kazi/moon":[6,"Waves per cast"],"kazi/wind":[1,"Attacks per cast"],
+ "kazi/fire":[1,"Attacks per cast"],"kazi/ice":[1,"Attacks per cast"],"kazi/meteor":[1,"Attacks per cast"]
 }
 const NATIVE_ACTIONS={"kazi_combo":"combo","shin_two_birds":"two-birds","shin_counter":"counter","shin_counter_arm":"counter","shin_meditation":"meditation","maze_assassination":"assassination","maze/blade-dance":"blade-dance","lancelot_random_shot":"random-shot"}
 static var definitions:Dictionary={}
+
+# Contact-only feedback; charge and swing audio keep their original gain.
+static func impact_stop(ticket:Dictionary)->float:
+ if ticket.has("guard_break_target"):return .12
+ if ticket.has("sure_strike_size") and not ticket.get("sure_strike_polearm",false):return .06
+ if ticket.has("combo_hit_size"):return .03
+ return 0.0
+
+static func impact_gain(ticket:Dictionary)->float:
+ if ticket.has("guard_break_target"):return 1.5
+ if ticket.has("sure_strike_size") and not ticket.get("sure_strike_polearm",false):return 1.25
+ if ticket.has("combo_hit_size"):return 1.15
+ return 1.0
 
 static func all()->Dictionary:
  if definitions.is_empty():
@@ -50,6 +63,7 @@ static func add_native(source:int,suffix:String,name_:String,controls:Array,coun
  if count_>0:definitions[id].count=[count_,{"combo":"Combo hits","counter":"Counter hits","barrage-shadows":"Shadows","random-shot":"Arrows per volley"}.get(suffix,"Daggers / target limit")]
 
 static func count_spec(id:String)->Array:
+ id=Catalog.canonical_id(id)
  return COUNTS.get(id,all().get(id,{}).get("count",[]))
 
 static func rows(id:String)->Array:
@@ -80,11 +94,16 @@ const ACTIONS={
 static func sanitized(values:Variant)->Dictionary:
  var result={}
  if not values is Dictionary:return result
+ var groups={}
  for id in values:
-  if not all().has(id) or not values[id] is Dictionary:continue
+  if id is String:groups["skill/"+id]=values[id]
+ values=preload("res://scripts/forest/balance_lab_values.gd").shared_skill_keys(groups)
+ for group in values:
+  var id:String=group.trim_prefix("skill/")
+  if not all().has(id) or not values[group] is Dictionary:continue
   var profile={}
   for row in rows(id):
-   var value=values[id].get(row[0])
+   var value=values[group].get(row[0])
    if supports(id,row[0]) and (value is float or value is int) and is_finite(float(value)):
     var bounded=clampf(float(value),row[2],row[3])
     if row[0]=="count":bounded=roundf(bounded)
@@ -94,9 +113,9 @@ static func sanitized(values:Variant)->Dictionary:
 
 static func value(game:Node,id:String,key:String)->float:
  if not is_instance_valid(game):return baseline(id,key)
+ id=Catalog.canonical_id(id)
  var profiles:Dictionary=game.settings.get("skill_balance",{})
  var profile:Dictionary=profiles.get(id,{})
- if Levels.family(id)=="qigong":profile=profiles.get("kazi/qigong",profiles.get("maze/qigong",{}))
  return float(profile.get(key,baseline(id,key)))
 
 static func effective(hero:Hero,id:String,key:String,extra_card:String="",extra_ranks:int=0,level_override:int=0)->float:
@@ -109,6 +128,8 @@ static func effective(hero:Hero,id:String,key:String,extra_card:String="",extra_
  if key in ["size","hit_area"]:base*=float(rules.get(key,1.0))
  if hero.team_progression==null:return base
  var bonus=modifier(hero,id,key)
+ if key=="count" and Levels.family(id) in Levels.ELEMENTS and not hero.ai_controlled:
+  bonus+=float(hero.team_progression.skill_upgrade_bonuses.get("count:"+Catalog.canonical_id(id),0.0))
  if not hero.ai_controlled and hero.game.player==hero:bonus+=hero.team_progression.skill_bonus(id,key,extra_card,extra_ranks)
  var result=base+bonus if key=="count" else base*maxf(0.0,1.0+bonus)
  if key=="count":result=clampf(roundf(result),1,128)
@@ -233,9 +254,10 @@ static func active_slots(hero:Hero)->Array[String]:
   elif equipped.has(action):result[i]=equipped[action]
   elif i==0 and Catalog.Roster.has_crossgate_throws(hero.character_id) and not hero.model.gear_external:result[i]=source+("/blade-dance" if hero.model.daggers else "/assassination")
   elif native_names.has(slots[i][0]):result[i]=source+"/"+native_names[slots[i][0]]
+ for i in result.size():result[i]=Catalog.canonical_id(result[i])
  return result
 
-const UPGRADE_KINDS=["mana","cooldown","explosion"]
+const UPGRADE_KINDS=["mana","cooldown","explosion","count"]
 const EXPLOSION_FAMILIES=["combo","sure-strike","double-edge"]
 static var stock_cooldowns:Dictionary={}
 
@@ -264,8 +286,8 @@ static func can_use_equipped_skill(hero:Hero,id:String)->bool:
  if hero.spell_loadout.beast_master_equipped():return false
  var spec:Dictionary=Catalog.all().get(id,{})
  if not spec.is_empty():return Catalog.weapon_compatible(spec,hero.model)
- var native:Dictionary=all().get(id,{})
- if native.get("source",-1)!=hero.character_id:return false
+ var native_id:String=Catalog.Roster.crossgate_profile(hero.character_id).get("id","")+"/"+Levels.family(id)
+ if not all().has(native_id) or Catalog.canonical_id(native_id)!=Catalog.canonical_id(id):return false
  match Levels.family(id):
   "two-birds":return hero.model.current_weapon()=="polearm"
   "assassination":return Catalog.weapon_matches("melee",hero.model.current_weapon())
@@ -280,7 +302,8 @@ static func effect_tier_name(id:String,tier:int)->String:
 
 static func level_preview(id:String,level_:int)->String:
  var rules=Levels.stats(id,level_);var parts:PackedStringArray=[]
- if rules.has("count"):parts.append("%d %s"%[rules.count,{"combo":"hits","counter":"hits","random-shot":"arrows","qigong":"blasts","moon":"waves","mirror-image":"copies","barrage-shadows":"shadows"}.get(Levels.family(id),"targets")])
+ if rules.has("count"):parts.append("%d %s"%[rules.count,"attack" if Levels.family(id) in Levels.ELEMENTS else {"combo":"hits","counter":"hits","random-shot":"arrows","qigong":"blasts","moon":"waves","mirror-image":"copies","barrage-shadows":"shadows"}.get(Levels.family(id),"targets")])
+ if rules.has("splash_radius"):parts.append("%d m splash"%rules.splash_radius if rules.splash_radius>0.0 else "Single target")
  if rules.has("damage"):parts.append("%.2f× damage"%rules.damage)
  if rules.has("secondary_damage"):parts.append("%.2f× follow-up"%rules.secondary_damage)
  if rules.has("base_damage"):parts.append("%d spell damage / target"%rules.base_damage)
@@ -357,7 +380,7 @@ static func identify(hero:Hero,action:String)->String:
  return ACTIONS.get(action,"")
 
 static func decorate(hero:Hero,ticket:Dictionary,action:String,level_override:int=0):
- var id=identify(hero,action)
+ var id=Catalog.canonical_id(identify(hero,action))
  if id.is_empty():return
  ticket.skill_id=id
  for row in rows(id):ticket["skill_"+row[0]]=effective(hero,id,row[0],"",0,level_override)
@@ -379,6 +402,7 @@ static func decorate(hero:Hero,ticket:Dictionary,action:String,level_override:in
  if rules.has("chance"):ticket.skill_chance=clampf(float(rules.chance)+modifier(hero,id,"chance"),0,1)
 
 static func supports(id:String,key:String)->bool:
+ id=Catalog.canonical_id(id)
  if id==Catalog.BEE_FLURRY:return key in ["size","hit_area","damage"]
  if id==Catalog.GUARD_BREAK:return key in ["size","damage"]
  if id==Catalog.BODYGUARD:return false

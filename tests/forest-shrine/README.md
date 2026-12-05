@@ -1,5 +1,19 @@
 # Forest Shrine tests
 
+## Enemy level-one elemental magic
+
+Run `"/Users/eric/Desktop/Play Goemon.command" --script res://tests/forest-shrine/enemy_elemental_test.gd`
+(add `--headless` for logic only). The real Ruby encounter keeps all five blades
+alive while checking prioritized Ice/Meteor. Four original elemental spirits
+exercise Fire/Wind/Ice/Meteor, moving-target attachment, compact native events,
+magic flags, duplicate delivery, actual movement input, saved settings and warmed
+32-enemy reuse. Native `crowd/enemy_elements_test.cpp` also checks exact damage
+budgets, 20/30/60 Hz, melee priority, physical-scaling exclusion, shuffle bags,
+cover, frozen/dead casters and target generation reuse. Keep Ruby, Cursed Guardian,
+Falken, source-cast and mixed-source native regressions when changing this path.
+Rebuild `native/terrain_math/build.sh` after native edits; no app export is needed.
+Evidence belongs under `build/Other Files/Asset Toolkit/Enemy Elemental Magic/`.
+
 ## Ranged-hit enemy aggro
 
 Run `"/Users/eric/Desktop/Play Goemon.command" --script res://tests/forest-shrine/ranged_aggro_test.gd`

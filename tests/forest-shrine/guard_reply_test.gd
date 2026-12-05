@@ -384,21 +384,14 @@ func priority_skill_case():
  await aim_sword(target)
  kit.primary_tab_target=weakref(target)
  click_attack();click_attack()
- var base:float=kit.primary_attack_tempo()
+ var before:float=target.hp
  tap("equip")
- check(kit.state.get("next_area_skill",{}).get("id")==skill and not kit.state.has("next_primary_target"),"A skill press replaces a buffered click during the normal windup")
+ check(kit.clip=="6" and kit.ticket.get("skill_id")==skill and not kit.state.has("next_primary_target"),"A skill press immediately cancels the normal windup and its buffered click")
  var cue:int=game.voice_idx
  click_attack()
- check(game.voice_idx==cue and is_equal_approx(kit.primary_attack_tempo(),minf(p.ATTACK_SPEED_CAP,base*1.5)),"The current swing speeds up and clicks yield to the skill")
- var before:float=target.hp
- await driver.advance(1,func(_dt):
-  for i in 100:
-   advance(1,false)
-   if kit.clip=="6":break)
- check(target.hp<before and kit.primary_combo_hits==1 and kit.ticket.get("skill_id")==skill,"The normal attack connects before the priority skill charges")
- before=target.hp
+ check(game.voice_idx==cue and target.hp==before and kit.primary_combo_hits==0,"Clicks yield to the skill and the abandoned normal attack never connects")
  await driver.advance(1,func(_dt):advance(100,false))
- check(target.hp<before and kit.primary_combo_hits==1 and not kit.is_attacking(),"The skill hits next and the displaced click stays cleared")
+ check(target.hp<before and kit.primary_combo_hits==0 and not kit.is_attacking(),"The priority skill hits and the displaced click stays cleared")
 
 func enemy_guard_break_case(release:bool):
  var p=game.player;var army=game.army_runtime
@@ -475,6 +468,7 @@ func reply_case(id:int,weapon:String):
  var p=game.player
  game.settings.gear_loadouts={Gear.character_key(id):{"1":"weapon:"+weapon}}
  await settle(id)
+ game.update_character_tuning(id,"accuracy",100)
  p.timed_dodge.shadow_counter_enabled=false
  var kit=p.active_ability
  var target=opponent(12.0 if kit.primary_is_ranged() else kit.primary_reach()*.4)

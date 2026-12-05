@@ -1,5 +1,5 @@
 extends "res://scripts/forest/forest_wind_meadow_terrain.gd"
-## A forest patch from the East Gate, with wide cardinal approaches cleared for combat.
+## Original East Gate hills with shared Cross Gate trees and open routes through the forest.
 const ID="east_gate_survival"
 const CENTER=Vector2(-90,300)
 const BOUNDS=Rect2(-120,-120,240,240)
@@ -27,12 +27,19 @@ func terrain_field()->Resource:
  return survival_field
 static func layout()->Dictionary:
  var props=[]
- var scenery=preload("res://scripts/forest/forest_scenery.gd")
- for row in preload("res://assets/maps/falan/gate_exterior_data.gd").EXTERIORS.east_gate.trees:
-  var point:Vector2=row[1]-CENTER
-  if not BOUNDS.grow(-9).has_point(point) or point.length()<39 or absf(point.x)<25 or absf(point.y)<25:continue
-  if not scenery.is_tree(row[0]):continue
-  props.append({"kind":row[0],"x":point.x/6.,"z":point.y/6.,"scale":row[2],"rotation":row[3]})
+ var rng=RandomNumberGenerator.new();rng.seed=1005810088
+ var occupied={};var families=["woodland","evergreen","silverleaf"]
+ for z in range(-18,19,2):
+  for x in range(-18,19,2):
+   var cell=Vector2i(x+rng.randi_range(-1,1),z+rng.randi_range(-1,1));var point=Vector2(cell)*6.
+   if not BOUNDS.grow(-9).has_point(point) or point.length()<18 or absf(point.x)<9 or absf(point.y)<9:continue
+   var crowded=false
+   for dz in range(-1,2):
+    for dx in range(-1,2):
+     if dx*dx+dz*dz<=1 and occupied.has(cell+Vector2i(dx,dz)):crowded=true
+   if crowded:continue
+   occupied[cell]=true
+   props.append({"kind":families[props.size()%3],"x":cell.x,"z":cell.y,"scale":rng.randf_range(.85,1.2),"rotation":rng.randi_range(0,23)*15})
  return {"title":"East Gate Survival","terrain_source":"wind_meadow","terrain_detail":ID,"trees":[],"props":props,"buildings":[],"roads":[],"portals":[],"deposits":[],"ramparts":[]}
 static func paint(ground:ShaderMaterial):
  var art=preload("res://scripts/forest/forest_freyja_art.gd")

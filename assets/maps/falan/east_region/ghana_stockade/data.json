@@ -1,0 +1,277 @@
+{
+  "source": 43600,
+  "size": [
+    130,
+    130
+  ],
+  "source_raw_sha256": "7cdebeb72249dfd03ee1568fcfa2b571c675f75a9268efed8c5f4a1c479f4fe3",
+  "source_walk_sha256": "18763e50fb7e3583951fa3a5ebf072198029d038959b4f8263d4a486a089e0e0",
+  "placements": [
+    {
+      "serial": 11145,
+      "cell": [
+        58,
+        22
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        59,
+        22
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        60,
+        22
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        51,
+        26
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        52,
+        26
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        53,
+        26
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        54,
+        26
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        55,
+        26
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        56,
+        26
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        50,
+        27
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        51,
+        27
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        52,
+        27
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        53,
+        27
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        54,
+        27
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        55,
+        27
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        56,
+        27
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        50,
+        32
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        51,
+        32
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        54,
+        32
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        51,
+        33
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        52,
+        33
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        53,
+        33
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        54,
+        33
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        55,
+        33
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        56,
+        33
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        57,
+        33
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        45,
+        38
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        46,
+        38
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        47,
+        38
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        48,
+        38
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        45,
+        39
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        45,
+        40
+      ]
+    },
+    {
+      "serial": 11145,
+      "cell": [
+        97,
+        41
+      ]
+    }
+  ],
+  "graphics": {
+    "11145": {
+      "source_rgba_sha256": "e9c3f0cfa8956597c5c67619fdc6bf646678e560b152151fcd2843f5d1a96a67",
+      "origin": [
+        -20,
+        -96
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "wall_offset": 1.03125,
+      "depth": 1.1,
+      "radius": 0.4,
+      "cut_centers": [
+        [
+          16.5,
+          20.0
+        ],
+        [
+          28.5,
+          25.0
+        ],
+        [
+          36.5,
+          4.0
+        ]
+      ],
+      "stone_seam_pixel": [
+        30,
+        60
+      ],
+      "inference": "Three cut-end centers from original native cap regions11..22x16..24,23..34x21..29and32..41x0..8. Original stone section retained. Hidden log depth/bark/rope and unobserved stone faces use the existing regional kit."
+    }
+  }
+}

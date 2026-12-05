@@ -5,13 +5,14 @@ func sites()->Array:return [
  [43500,1233287,Vector2i(44,82),"green-4482-depth",Vector2i(48,87),Vector2i(48,87)],
  [43500,1233287,Vector2i(90,82),"green-9082-depth",Vector2i(94,87),Vector2i(94,87)],
  [43500,1233287,Vector2i(90,143),"green-90143-depth",Vector2i(94,148),Vector2i(94,148)]]
+func camera_pitches()->Array:return [.65,.9,1.1]
 func camera_view(id:int,wanted:Vector2i,center:Vector2,_height:float,second:bool,bounds:AABB)->Dictionary:
  var attempts=[]
  for shift in [Vector2i(0,4),Vector2i(4,4),Vector2i(-4,4),Vector2i(0,8),Vector2i(4,8),Vector2i(-4,8)]:
   var stand=walk_cell(id,wanted+shift);var at=Maps.point(id,stand)
   if not camera_component.has(stand)or not game.model.terrain.disk_clear(Vector3(at.x,0,at.y),.55):continue
   await position_at(at);var toward=(center-at).normalized();var target=bounds.get_center()
-  for pitch in [.65,.9,1.1]:
+  for pitch in camera_pitches():
    for orbit in [0.,.45,-.45,.85,-.85,1.2,-1.2]:
     game.camera_rig.yaw=atan2(-toward.x,-toward.y)+orbit;game.camera_rig.pitch=pitch;game.camera_rig.reset_follow()
     for frame in 18:await physics_frame;game.camera_rig.update_camera(1./60.)

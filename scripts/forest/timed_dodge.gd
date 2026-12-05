@@ -3,6 +3,7 @@ extends Node3D
 const WINDOW=.55
 const RECOVERY=.75
 const MANA_RESTORE=10.0
+const STAFF_DISTANCE=5.0
 var hero
 var mark:Sprite3D
 var cooldown=0.0
@@ -13,6 +14,7 @@ var counter_source=0
 var counter_origin=Vector3.INF
 var step_time=0.0
 var step_ticks=0
+var teleporting=false
 var threat:Dictionary={}
 var bodyguard_equipped=false
 var rescue_left=0.0
@@ -82,6 +84,7 @@ func press()->bool:
   var wish=Vector3(move.x,0,move.y).rotated(Vector3.UP,hero.game.camera_rig.yaw)
   step= -side if side.dot(wish)<0 else side
  hero.model.clear_kagerou_dodge();hero.model.show_kagerou_dodge(step,false,false)
+ teleporting=hero.model.current_weapon()=="staff"
  step_time=0;step_ticks=0
  counter_source=0;counter_origin=Vector3.INF
  if hero.accessory_bonuses.get("manual_dodge_shadow",0)>0:
@@ -95,9 +98,25 @@ func press()->bool:
   hero.active_ability.counter_after_hit(away,int(threat.source_id),true)
  evade_left=hero.lab_character("dodge_window",WINDOW)+.05
  reacting=true;hero.invuln=maxf(hero.invuln,evade_left)
+ if teleporting:teleport()
  if hero.uses_mana():hero.mana=minf(hero.max_mana,hero.mana+hero.lab_character("dodge_mana",MANA_RESTORE))
- hero.play_sound("cg_kagerou_dodge")
+ hero.play_sound("cg_staff_teleport" if teleporting else "cg_kagerou_dodge")
  return true
+
+func teleport():
+ var from:Vector3=hero.global_position
+ var landing:Vector3=from
+ var step:Vector3=hero.model.kagerou_step*STAFF_DISTANCE*hero.lab_character("dodge_distance",1.0)
+ # Validate the same grounded path as a dodge before making one instantaneous move.
+ for i in hero.model.KAGEROU_BACK_TICKS:
+  var next:Vector3=hero.active_ability.combo_landing(landing,landing+step)
+  if not next.is_finite():break
+  landing=next
+ hero.global_position=landing
+ hero.velocity=Vector3.ZERO
+ hero.reset_physics_interpolation()
+ var size_:float=hero.model.standing_height()/ (51.0*hero.game.crowd.army.presentation.CONTACT_PIXEL_SIZE)
+ for at in [from,landing]:hero.game.crowd.army.presentation.add_effect("staff-teleport",at+Vector3.UP*hero.model.standing_height()*.5,.25,size_)
 
 func counter_attack()->bool:
  if not shadow_counter_enabled or counter_source<=0 or not available() or hero.dodge_time>0 or hero.active_ability.is_attacking() or not hero.active_ability.shin_counter.is_empty():return false
@@ -118,11 +137,11 @@ func tick(delta:float):
   reacting=false;return
  step_time+=delta
  var ticks=mini(floori(step_time*hero.model.KAGEROU_HZ+.00001),hero.model.KAGEROU_BACK_TICKS)
- if ticks>step_ticks:
+ if ticks>step_ticks and not teleporting:
   var from:Vector3=hero.global_position
   var to:Vector3=hero.active_ability.combo_landing(from,from+hero.model.kagerou_step*(ticks-step_ticks)*hero.lab_character("dodge_distance",1.0))
   if to.is_finite():hero.move_and_collide(to-from)
-  step_ticks=ticks
+ step_ticks=ticks
  if step_ticks==hero.model.KAGEROU_BACK_TICKS:
   hero.model.clear_kagerou_dodge();reacting=false
 
@@ -130,7 +149,7 @@ func reset():
  rescue_left=0;rescue_mark_left=0
  if reacting and is_instance_valid(hero.model):hero.model.clear_kagerou_dodge()
  if counter_source>0 and is_instance_valid(hero.model) and hero.active_ability.shin_counter.is_empty() and hero.model.stat_counter_shadow!=null:hero.model.stat_counter_shadow.hide()
- cooldown=0;evade_left=0;reacting=false;shadow_counter_enabled=false;counter_source=0;counter_origin=Vector3.INF;step_time=0;step_ticks=0;threat={};hide()
+ cooldown=0;evade_left=0;reacting=false;teleporting=false;shadow_counter_enabled=false;counter_source=0;counter_origin=Vector3.INF;step_time=0;step_ticks=0;threat={};hide()
 
 func _process(_delta:float):
  if not available():hide();return

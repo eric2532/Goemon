@@ -13,6 +13,9 @@ const CATALOG={
 	"pine":{"label":"Cloud Pine","short":"Pine","asset":MEADOW+"pine_tree.glb","box":AABB(Vector3(-.4,0,-.4),Vector3(1,5.6,.8)),"size":1.5,"material":"wood","wind":true},
 	"sakura":{"label":"Sakura Tree","short":"Sakura","asset":MEADOW+"sakura_tree.glb","box":AABB(Vector3(-.4,0,-.4),Vector3(1,5.6,.8)),"size":1.5,"material":"wood","wind":true},
 	"bamboo":{"label":"Bamboo Cluster","short":"Bamboo","asset":MEADOW+"bamboo_cluster.glb","box":AABB(Vector3(-.9,0,-.6),Vector3(2.1,6.31,1.3)),"size":1.0,"material":"wood","wind":true},
+	"woodland":{"label":"Cross Gate Woodland","short":"Woodland","asset":MEADOW+"crossgate_flora/cg_woodland.glb","box":AABB(Vector3(-1.25,0,-1.25),Vector3(2.5,8,2.5)),"size":1.3,"material":"wood","wind":true},
+	"evergreen":{"label":"Cross Gate Evergreen","short":"Evergreen","asset":MEADOW+"crossgate_flora/cg_evergreen.glb","box":AABB(Vector3(-1.25,0,-1.25),Vector3(2.5,8,2.5)),"size":1.3,"material":"wood","wind":true},
+	"silverleaf":{"label":"Cross Gate Silverleaf","short":"Silverleaf","asset":MEADOW+"crossgate_flora/cg_silverleaf.glb","box":AABB(Vector3(-1.25,0,-1.25),Vector3(2.5,8,2.5)),"size":1.3,"material":"wood","wind":true},
 	"river_rock":{"label":"River Rock","short":"River","asset":CEDAR+"river_rock.glb","box":AABB(Vector3(-1.241,0,-.931),Vector3(2.658,1.3,1.805)),"size":1.5,"material":"stone"},
 	"moss_rock":{"label":"Moss Boulder","short":"Moss","asset":CEDAR+"moss_boulder.glb","box":AABB(Vector3(-1.311,0,-1.137),Vector3(2.879,2.401,2.303)),"size":1.5,"material":"stone"},
 	"stone_block":{"label":"Stone Block","short":"Block","asset":MEADOW+"buildings/stone_block.glb","box":AABB(Vector3(-3,0,-3),Vector3(6,6,6)),"size":1.0,"material":"stone"},
@@ -35,7 +38,7 @@ static func anchor(item:Dictionary):
 	var height=float(item.get("height",0))
 	return Vector2i(item.x,item.z) if is_zero_approx(height) else Vector3i(item.x,item.z,roundi(height*10000))
 static func cell(anchor_)->Vector2i:return Vector2i(anchor_.x,anchor_.y)
-static func is_tree(kind:String)->bool:return kind in ["tree","cedar","pine","sakura","bamboo"]
+static func is_tree(kind:String)->bool:return kind in ["tree","cedar","pine","sakura","bamboo","woodland","evergreen","silverleaf"]
 static func player_passable(kind:String)->bool:
 	return is_tree(kind) or kind in ["shrub","rock","river_rock","moss_rock","boulder_pair","river_cluster","kili_palm","stone_block","wall_ruins","fence","fence_corner","ghana_well"]
 static func asset(kind:String)->String:return CATALOG[kind].asset if CATALOG.has(kind) else MEADOW+("broadleaf_tree" if kind=="tree" else "mossy_boulder")+".glb"

@@ -87,7 +87,10 @@ func run():
  for point in candidates.slice(1):waves.spawn_enemy(Roles.SLIME,point)
  army.import_arrivals();army.sync_compatibility()
  for i in victims.size():
-  loot.drop_bag=[Loot.MELON_BREAD] if i==3 else [-1]
+  var tune=Loot.FoodLab.drop_tune(game.balance_lab_values)
+  var hits=roundi(float(tune.get("chance",Loot.FoodLab.DEFAULT_CHANCE))*100.0)
+  loot.food_gate_bags["food/%d"%hits]=[i==3]
+  loot.food_item_bags[hash(tune)]=[Loot.MELON_BREAD]
   army.damage_enemy(victims[i],1000000);army.dispatch_events();army.sync_compatibility()
   check(not waves.swarm_active,"Real native defeat %d cannot trigger a swarm"%(i+1))
  check(not army.external_targets().player_map_swarm,"Four native deaths leave map-wide pursuit disabled")

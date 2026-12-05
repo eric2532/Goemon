@@ -104,9 +104,9 @@ func run():
   cast.cancel(true)
  Skills.set_level(p,"kazi/fire",30)
  check(Skills.set_modifier(p,"kazi/fire","test-item",{"count":3}),"An item can add three targets")
- check(Skills.effective(p,"kazi/fire","count")==10,"Lv30 Fire plus item has ten targets")
+ check(Skills.effective(p,"kazi/fire","count")==4,"Lv30 Fire plus item has four attacks")
  Skills.set_modifier(p,"kazi/fire","test-item",{})
- check(Skills.effective(p,"kazi/fire","count")==7,"Removing an item restores the level count")
+ check(Skills.effective(p,"kazi/fire","count")==1,"Removing an item restores one attack")
  # Nearby unselected enemies must not turn a one-target spell into an unlimited area attack.
  army.clear();army.refresh_kits()
  var crowd=[]
@@ -119,14 +119,14 @@ func run():
    var health=crowd.map(func(enemy):return enemy.hp)
    release_cast(cast)
    var selected=launched[0].attack_ticket.element_target_ids if not launched.is_empty() else {}
-   check(selected.size()==(1 if level_==1 else 10),"%s Lv%d selects exactly the level plus item target limit"%[kind,level_])
+   check(selected.size()==(1 if level_==1 else 4),"%s Lv%d selects exactly the base plus item attack limit"%[kind,level_])
    for tick in 600:
     for shot in launched:
      if shot.pool_live:shot._physics_process(DT)
-    if kind=="fire" and level_==30 and tick==30:await shot_picture("fire-ten-targets")
+    if kind=="fire" and level_==30 and tick==30:await shot_picture("fire-four-attacks-splash")
    for i in crowd.size():
-    var expected=100.0*level_+50.0 if selected.has(crowd[i].get_instance_id()) else 0.0
-    check(is_equal_approx(health[i]-crowd[i].hp,expected),"%s Lv%d crowded target %d receives only its own cast budget (%.2f vs %.2f)"%[kind,level_,i,health[i]-crowd[i].hp,expected])
+    var expected=100.0*level_+50.0 if level_==30 or selected.has(crowd[i].get_instance_id()) else 0.0
+    check(is_equal_approx(health[i]-crowd[i].hp,expected),"%s Lv%d crowded target %d receives its primary or nearby splash budget (%.2f vs %.2f)"%[kind,level_,i,health[i]-crowd[i].hp,expected])
    retire_shots();Skills.set_modifier(p,id,"count-item",{})
  army.clear();army.refresh_kits();victim=spawn(Vector3(0,0,-10))
  check(not Skills.set_level(p,"kazi/fire",NAN) and not Skills.set_modifier(p,"kazi/fire","bad",{"count":INF}),"Nonfinite modifier inputs are rejected")

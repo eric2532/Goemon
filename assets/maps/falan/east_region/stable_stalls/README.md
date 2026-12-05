@@ -1,13 +1,45 @@
-# Minokia stable feeding bays
+# Minokia stable details and roof
 
-The original11082stable at43500(135,110) has three feeding horses and buckets beneath the long native thatched roof. This is static scenery, with no new animal controller, interaction, collision or route.
+The original source43500 stable11082 remains at cell(135,110), with its original
+3×8 footprint, native bitmap, source collision and group30 placement. Its owner
+is `scripts/forest/forest_east_minokia_stable.gd`; it caches one completed mesh.
+`Stable.build` is also used by the livestock shed and must remain independent
+of the stable-only finishes.
 
-Authoritative geometry: `scripts/forest/forest_east_minokia_stalls.gd`, called once from the existing cached `forest_east_minokia_stable.gd::mesh`. The shared `Stable.build` shell remains available unchanged for livestock shed11083. Reuse its roof, foundation, wall and support vertices/normals exactly; remove only the old combined rectangular stall-picture surface. The unobserved short end continues timber, the existing paving uses a separate source material, and visible rails, buckets, metal hoops, horse bodies/legs and source head contours are separate closed pieces. The model stays within the original bounds and is shared in the original single group30placement.
+`tools/prepare_east_stable_stalls.py` derives this folder’s atlas and provenance
+from preserved native pail/horse pixels and existing building materials. Run it
+with `--check` to verify those derivatives. The static bucket/rail/horse geometry
+uses the existing timber, vessel and primitive helpers in
+`forest_east_minokia_stalls.gd`.
 
-Material preparation: `python3 tools/prepare_east_stable_stalls.py`, or `--check` to verify. Reuse the existing Tina fence wood, native stone and barrel hoop library crops. The pail wood and coat samples come from the exact original stable bitmap; `source.json` records every crop and source hash. No original bitmap, shared atlas or source profile is edited. Runtime materials own their atlas override and do not mutate shared materials.
+The reverse roof uses the measured visible roof’s original plank/straw pixels.
+`Stable.finish_roof` moves the ten original hidden-slope triangles to that
+existing material and pairs their layer heights/long-axis ends with the observed
+slope. It preserves every vertex, normal, winding and bound. It does not modify
+the shared roof builder, original front paint, shed, atlas or other map owners.
+The extra material surface belongs to this single stable; no frame-time geometry
+or material creation is added.
 
-The three source bucket bases/radii/heights and source head contours are recorded in the geometry script. Horse front placement follows the native hoof plane, not the building's outer post plane. Hidden body/leg depth and the closed85cm head continuation are inferred. Original horse face UV registration is retained to0.000018pixel; original source RGBA remains exact. This does not claim an original recovered3Dhorse model or animation.
+Focused contracts: `east_minokia_stable_roof_preflight.gd` and
+`east_minokia_stalls_preflight.gd`. Actual matched views and normal road input:
+`east_minokia_stable_roof_review.gd`. Evidence lives under
+`build/Other Files/Asset Toolkit/Waterfront Screenshot Defects 2026-12-03/Stable Roof Finish/`.
+Technical preservation does not certify the appearance: source-painted trim,
+hidden horse anatomy, end-wall finish and the surrounding village still need
+visual work.
 
-Evidence lives in `build/Other Files/Asset Toolkit/Waterfront Screenshot Defects 2026-12-03/Stable Detail Depth/`. CPU10/0checks unchanged shell geometry, zero open horse-shell edges at0.1mmwelding, source UVs/bitmap and bit-identical shared shed arrays. Actual matched camera/road results must be read from the final publication record; CPU checks alone do not approve the appearance or foreground performance. Headless shutdown resource warnings and historical fixture failures remain in their logs. The blocked low/front full-bounds camera search is retained as a limit; close feeding-bay views are intentionally detail crops, while separate wider views cover the full building.
+## Alyut and Kuruks reuse (2026-12-04)
 
-Final current default review:74checks/0failures, six inspected matched captures, literal camera/cell equality6/6, original139..143,114road and source/Native/collision/48NPC/travel retained. Full-building before58/0and detail-before58/0are separate. Geometry is7369triangles/10surfaces; cached once. The dark-paving/grey-pail stage passed geometry checks but was rejected visually and archived; source-brown pail wood and the existing native stone tile are current. Horse forms and rear palette remain partial, so the stable and whole village remain pending in the regional checklist. No app export, Survival edit or foreground-FPS claim.
+The same cached11082mesh now serves Alyut2400(58,46) through the existing village
+batch and Kuruks43000(502,838) through existing group30. Minokia43500(135,110)
+retains its original path. All three frozen regional contexts share the exact
+original RGBA539x431/origin(-295,-410)/3x8frame. The builder, native pixels,
+materials and shed remain unchanged; no second height fit is applied.
+
+Current evidence: East Gate Region/Alyut Stable/publication.json and REVIEW.md.
+Before41/0/current44/0 retain four literal pairs and three normal crossings;
+all eight images inspected. Horse anatomy, head cutouts and roof/wood finish
+remain below the quality bar. Both continental caches rebuilt4/0with identical
+geometry; actual cached paths54/0pass. Five stockade dependencies properly
+rebuilt9+30and compared21/0after the helper edit. No whole-map/FPS acceptance,
+Survival edit or app export. Keep historical Minokia review pins intact.

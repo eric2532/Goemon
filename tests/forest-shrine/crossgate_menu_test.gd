@@ -65,8 +65,8 @@ func run():
   progression.cards_enabled=true;progression.award_enemy(progression.kills_required()*10)
   game.show_team_upgrade();await settle()
   fits(game.team_upgrade_picker.panel,"Upgrade picker")
-  for card in game.team_upgrade_picker.buttons:
-   check(card.get_theme_stylebox("normal").texture==MenuSkin.PANEL,"Upgrade cards share the recovered frame")
+  for card in game.team_upgrade_picker.cards:
+   check(card.get_theme_stylebox("panel").texture==MenuSkin.PANEL,"Upgrade cards share the recovered frame")
   await shot("upgrades"+suffix)
   game.choose_team_upgrade(progression.offer[0],progression.choice_level());await settle()
  var path=game.settings_path

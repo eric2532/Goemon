@@ -8,6 +8,7 @@ var handle:int
 var forest_id:int
 var fitted_contact:Dictionary={}
 var body_override:=AABB()
+var body_scale=1.0
 var pose_data:Dictionary={}
 # Death stays native; committed sequences retain only geometry and presentation.
 var sequence_users=0
@@ -28,7 +29,7 @@ func overkill_feedback(ticket:Dictionary):
 func set_enemy_kind(kind:int):
  if variant==kind:return
  variant=kind;fitted_contact.clear();_pose_dirty=true;_fit_dirty=true;_bounds_dirty=true;_contact_dirty=true
- var item:Dictionary=Contact.shapes(variant,false,runtime.enemy_size)[0]
+ var item:Dictionary=Contact.shapes(variant,false,runtime.enemy_size*body_scale)[0]
  for collider:CollisionShape3D in find_children("*","CollisionShape3D",false,false):collider.shape=item.shape;collider.position=item.center
 func _ready():
  set_physics_process(false);set_process(false);collision_layer=4;collision_mask=0;body_radius=0
@@ -41,7 +42,7 @@ func _ready():
   collider.shape=box
   collider.position=body_override.get_center()
  else:
-  var item=Contact.shapes(variant,false,runtime.enemy_size)[0]
+  var item=Contact.shapes(variant,false,runtime.enemy_size*body_scale)[0]
   collider.shape=item.shape
   collider.position=item.center
  add_child(collider)
@@ -114,7 +115,7 @@ func _combat_data()->Dictionary:
  var packed:Snapshot=_packed
  if _index>=0 and packed!=null:
   var i=_index;data={"pose_velocity":packed.pose_velocities[i],"pose_time":packed.pose_time[i],"frozen":1.0 if packed.status[i]&1 else 0.0,"action_time":packed.action_time[i],"pose_row":packed.pose_rows[i],"action":packed.actions[i],"stun":packed.stun_left[i],"walk_phase":packed.walk_phase[i]}
- pose_data={"enemy_size":runtime.enemy_size,"variant":variant,"pos":global_position,"facing":_yaw,"velocity":data.get("pose_velocity",velocity),"soldier_pose_tick":data.get("pose_time",0.0)*30,"frozen":data.get("frozen",0.0),"action":"walk","soldier_tick":data.get("action_time",0.0)*30}
+ pose_data={"enemy_size":runtime.enemy_size*body_scale,"variant":variant,"pos":global_position,"facing":_yaw,"velocity":data.get("pose_velocity",velocity),"soldier_pose_tick":data.get("pose_time",0.0)*30,"frozen":data.get("frozen",0.0),"action":"walk","soldier_tick":data.get("action_time",0.0)*30}
  if int(data.get("pose_row",-1))>=0:pose_data.army_pose_row=data.pose_row
  var action=int(data.get("action",0))
  if action in [1,2,3,4,5]:
@@ -130,7 +131,7 @@ func _ensure_contact():
  fitted_contact=Contact.prepare(_combat_data());_fit_dirty=false
 func _sync_fitted_pose():sync(runtime.unit_state(handle))
 func local_combat_box()->AABB:
- return body_override if body_override.has_volume() else Contact.shapes(variant,false,runtime.enemy_size)[0].bounds
+ return body_override if body_override.has_volume() else Contact.shapes(variant,false,runtime.enemy_size*body_scale)[0].bounds
 func combat_bounds()->AABB:
  _refresh_shared()
  if _bounds_dirty:
@@ -194,6 +195,8 @@ func take_hit(amount:float,direction:Vector3,heavy:bool,ticket:Dictionary={}):
  if breaker and ticket.get("guard_break_ex",false):attribution.guard_break_ex=true
  var joint=not breaker and is_instance_valid(source) and source==game.player and source.RogueRoster.is_crossgate_fighter(source.character_id) and ticket.get("skill_id","")=="" and ticket.get("action","") in ["kazi_sword","shin_basic","uru_staff"] and not ticket.get("projectile",false)
  var result=runtime.hit_target(handle,{"amount":amount,"accuracy":100.0 if ticket.get("tower",false) else float(ticket.get("accuracy",0.0)),"source_id":source_id,"direction":direction,"heavy":heavy,"critical":critical,"provoke":not ticket.get("tower",false),"projectile":ticket.get("projectile",false),"magical":ticket.get("magical",false),"responsive_recoil":responsive,"counter":ticket.get("action","") in ["stat_counter","shin_counter"],"joint_attack":joint,"guard_break":breaker},attribution)
+ if result.accepted and ticket.has("sure_strike_size") and not ticket.get("sure_strike_polearm",false):
+  apply_stun(.25)
  if result.accepted and is_instance_valid(source):
   if not ticket.get("tower",false):source.attack_chain.confirm(ticket)
   if source.get("spell_loadout")!=null:source.spell_loadout.hit_effects(self,amount,ticket)

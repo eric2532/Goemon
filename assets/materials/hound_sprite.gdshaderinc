@@ -67,12 +67,13 @@ void vertex() {
   direction = locked_direction;
  }
  int source_clip = clip == 6 ? guard_clip : (clip == 7 ? (actions_per_skin == 8 ? 7 : 2) : clip);
- bool casting = packed_state >= 512;
+ bool casting = (packed_state / 512) % 2 == 1;
  int timing_row = (skin * actions_per_skin + source_clip) * 8 + direction;
  if (clip == 6 && pet_guard_clip_offset >= 0) timing_row = pet_guard_clip_offset + skin * 8 + direction;
  if (casting && pet_cast_clip_offset >= 0) timing_row = pet_cast_clip_offset + skin * 8 + direction;
  vec4 timing = frame_entry(timing_row);
  float seconds = INSTANCE_CUSTOM.z;
+ if ((packed_state / 1024) % 2 == 1) seconds = clamp(seconds / (2.0 / 3.0), 0.0, 1.0) * timing.z;
  int pose = 0;
  if (timing.z > 0.0 && timing.y > 1.0) {
   float elapsed = (clip < 2 || clip == 5) ? mod(seconds, timing.z) : clamp(seconds, 0.0, timing.z);

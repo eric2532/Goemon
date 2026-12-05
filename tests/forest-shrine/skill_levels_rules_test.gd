@@ -13,9 +13,9 @@ func _initialize():
  for row in [["combo",1,3],["combo",3,4],["combo",30,17],["counter",4,1],["counter",5,2],["counter",30,7],["random-shot",30,32],["qigong",1,1],["qigong",2,2],["qigong",30,16],["moon",3,3],["moon",4,4],["moon",30,10],["mirror-image",30,9],["barrage-shadows",30,7]]:
   check(Rules.stats("test/"+row[0],row[1]).count==row[2],"Count "+str(row))
  for kind in Rules.ELEMENTS:
-  for row in [[1,100,1,0],[9,900,2,0],[10,1000,3,1],[18,1800,4,1],[19,1900,4,2],[27,2700,6,2],[28,2800,6,3],[29,2900,6,3],[30,3000,7,4]]:
+  for row in [[1,100,1,0],[9,900,1,0],[10,1000,1,1],[18,1800,1,1],[19,1900,1,2],[20,2000,1,2],[27,2700,1,2],[28,2800,1,3],[29,2900,1,3],[30,3000,1,4]]:
    var s=Rules.stats("kazi/"+kind,row[0])
-   check(s.base_damage==row[1] and s.count==row[2] and s.effect_tier==row[3],"Element boundary "+kind+str(row[0]))
+   check(s.base_damage==row[1] and s.count==1 and s.effect_tier==row[3] and s.splash_radius==[0.0,3.0,5.0,7.0][row[0]/10],"Element boundary "+kind+str(row[0]))
  check(Rules.family("kazi/qigong")==Rules.family("maze/qigong"),"Qi colors share levels")
  check(is_equal_approx(Rules.stats("shin/sure-strike",30).size,1.29),"Approved size growth is one percent per level")
  check(Rules.stats("shin/double-edge",30).get("hit_area",1.0)==1.0,"Double Edge level growth does not enlarge its impact area")

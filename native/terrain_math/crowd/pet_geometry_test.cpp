@@ -8,7 +8,7 @@ struct PetGeometryTest {
  static bool contact(Crowd& c,const Unit& u){return c.combat.melee_contact(c,u);}
  static float segment(Crowd& c,const Unit& u,Vec3 a,Vec3 b){return c.combat.enemy_segment(u,a,b,0);}
  static Vec3 nearest(Crowd& c,const Unit& u,Vec3 p){return c.combat.enemy_contact(u,p);}
- static void shot(Crowd& c,Vec3 point){Projectile p;p.position=point+Vec3{0,0,1};p.direction={0,0,-1};p.speed=20;p.life=2;p.damage=30;p.tail=2;p.radius=.01f;c.combat.projectiles_.push_back(p);c.combat.projectiles(c,.1);}
+ static void shot(Crowd& c,Vec3 point,int team=0){Projectile p;p.source_team=team;p.position=point+Vec3{0,0,1};p.direction={0,0,-1};p.speed=20;p.life=2;p.damage=30;p.tail=2;p.radius=.01f;c.combat.projectiles_.push_back(p);c.combat.projectiles(c,.1);}
 };
 }
 using namespace army;
@@ -90,11 +90,33 @@ int main(){
   assert(pet->hp==(outside?3000:2970)); // Above the former generic 1.8m body, through the real projectile broad phase.
  }
  // A hovering bee's shadow is not its body: low shots pass beneath, body-height shots hit.
+ for(float size:{.1f,.5f,1.5f,2.f})for(bool outside:{false,true}){
+  Crowd pets;pets.configure(10,10);assert(pets.combat.configure(companions));pets.set_navigation({});
+  auto handle=pets.spawn(-1,1,HOUND_KIND,{0,0,0},3000,.5);pets.unit(handle)->pose_row=0;
+  assert(pets.set_body_scale(handle,size));
+  assert(std::abs(PetGeometryTest::nearest(pets,*pets.unit(handle),{0,20,0}).y-3.4f*size)<.00001f);
+  PetGeometryTest::shot(pets,{0,3.4f*size+(outside?.1f:-.05f),0});
+  assert(pets.unit(handle)->hp==(outside?3000:2970));
+  InstanceRow row;row.kind=HOUND_KIND;row.team=1;row.pose_row=0;row.body_scale=size;
+  auto packed=instance_buffers({row},{});assert(packed.valid&&packed.batches[0].buffer[5]==size);
+ }
  auto hovering=companions;auto bee=hovering.pet_geometry.data()+(HOUND_SKINS-1)*7;bee[1]=.6f;bee[4]=2.1f;
  for(float height:{.5f,1.2f,2.2f}){
   Crowd pets;pets.configure(10,10);assert(pets.combat.configure(hovering));pets.set_navigation({});
   auto handle=pets.spawn(-1,1,HOUND_KIND,{0,0,0},3000,.5);pets.unit(handle)->pose_row=HOUND_SKINS-1;
   PetGeometryTest::shot(pets,{0,height,0});assert(pets.unit(handle)->hp==(height==1.2f?2970:3000));
+ }
+ auto rigid=data;rigid.soldier_kinds.push_back(18);rigid.soldier_profiles.insert(rigid.soldier_profiles.end(),{3000,4.2f,30,3.4f,6,1.75f});
+ for(float size:{.1f,.5f,1.f,1.5f,2.f})for(bool outside:{false,true}){
+  Crowd bosses;bosses.configure(10,10);assert(bosses.combat.configure(rigid));bosses.set_navigation({});
+  auto handle=bosses.spawn(1,0,18,{0,0,0},3000,.5);assert(bosses.set_body_scale(handle,size));
+  assert(std::abs(PetGeometryTest::nearest(bosses,*bosses.unit(handle),{0,20,0}).y-2.016f*size)<.00001f);
+  PetGeometryTest::shot(bosses,{0,2.016f*size+(outside?.1f:-.05f),0},1);
+  assert(bosses.unit(handle)->hp==(outside?3000:2970));
+  InstanceRow row;row.kind=18;row.pose_row=0;row.body_scale=size;
+  auto packed=instance_buffers({row},{});assert(packed.valid&&packed.batches[0].buffer[5]==size);
+  for(int i=0;i<1000;++i)assert(bosses.set_body_scale(handle,size));
+  assert(std::abs(bosses.unit(handle)->radius-.5f*size)<.00001f);
  }
  auto ordinary=data;ordinary.pet_geometry.clear();assert(c.combat.configure(ordinary));
  assert(PetGeometryTest::segment(c,*u,{-4,2.3f,0},{4,2.3f,0})<0); // Ordinary fitted soldier default remains 2.016.

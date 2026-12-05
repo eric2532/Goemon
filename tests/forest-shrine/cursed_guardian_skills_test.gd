@@ -87,6 +87,12 @@ func observe_guardians(local:Dictionary):
  var events=game.army_runtime.event_log.duplicate();game.army_runtime.event_log.clear()
  for event in events:
   if event.kind!="status":continue
+  if event.get("action_index")==786:
+   var key="element:"+str(int(event.amount));local[key]=true;casts[key]=true
+  if event.get("action_index")==788:impacts["element:"+str(int(event.amount))]=true
+  if event.get("action_index")==Spells.CAST:
+   var tech=int(event.amount);local[tech]=true;casts[tech]=true
+  if event.get("action_index")==Spells.IMPACT:impacts[int(event.amount)]=true
   if event.get("action_index")==Spells.ARRIVAL and not recovered_fx.has(Spells.ARRIVAL):
    game.army_runtime.flush_presentation()
    var p=game.crowd.army.presentation

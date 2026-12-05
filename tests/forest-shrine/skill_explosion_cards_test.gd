@@ -38,7 +38,7 @@ func card(skill:String):
  var picker=game.team_upgrade_picker
  check(is_instance_valid(picker),"The real picker opens for "+id)
  if not is_instance_valid(picker):return
- check(picker.buttons[0].find_child("Level",true,false).text.begins_with("Explosion +1"),"Even Diamond adds exactly one extra explosion")
+ check(picker.cards[0].find_child("Level",true,false).text.begins_with("Explosion +1"),"Even Diamond adds exactly one extra explosion")
  await picture("card-"+Skills.Levels.family(skill))
  picker.ready_at=0;picker.select(0)
  check(not paused and int(progress.skill_upgrade_bonuses.get(id,0))>0,"Choosing "+id+" resumes play and records the run bonus")

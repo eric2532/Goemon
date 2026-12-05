@@ -7,6 +7,9 @@ const Dark=preload("res://scripts/forest/dark_lumina_kit.gd")
 const Roles=preload("res://scripts/forest/forest_enemy_roles.gd")
 const Hound=preload("res://scripts/forest/crowd/hound_sprites.gd")
 const Pets=preload("res://scripts/forest/pet_catalog.gd")
+const Elements=preload("res://scripts/crossgate_element_projectile.gd")
+const ElementTiers=preload("res://scripts/spells/skill_effects.gd")
+const ELEMENT_HEIGHT=preload("res://scripts/character_proportions.gd").GOEMON_HEIGHT*4.4
 const Slime=preload("res://scripts/forest/crowd/slime_sprites.gd")
 const Zombie=preload("res://scripts/forest/crowd/zombie_sprites.gd")
 const Grave=preload("res://scripts/forest/crowd/grave_sprites.gd")
@@ -89,6 +92,7 @@ var effect_snapshot:Dictionary={}
 func configure(owner_:Node,shared_meshes:Dictionary={}):
  Dark.prepare();Finale.prepare()
  game=owner_;meshes=load("res://assets/characters/ally_crowd/visuals.res").get_meta("meshes")
+ prepare_elements()
  for key in ["ring","shield","spark","smoke"]:batches[key]=make_batch(meshes[key],"ArmyFX_"+key)
  var ice_shard=PrismMesh.new();ice_shard.size=Vector3(.17,.26,.1)
  var ice_paint=StandardMaterial3D.new();ice_paint.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;ice_paint.albedo_color=Color("c6efff")
@@ -97,6 +101,7 @@ func configure(owner_:Node,shared_meshes:Dictionary={}):
  batches["melee-wind"].multimesh.instance_count=MAX_EFFECTS
  batches["melee-wind"].multimesh.visible_instance_count=0
  for sheet in [
+  ["staff-teleport",preload("res://assets/characters/crossgate/hit_feedback/teleport-smoke.png"),7],
   ["bodyguard-mark",preload("res://assets/characters/crossgate/hit_feedback/exclamation.png"),1],
   [GOLD_SPARKS[0],preload("res://assets/characters/crossgate/elements/wind-hit-1.png"),7],
   [GOLD_SPARKS[1],preload("res://assets/characters/crossgate/elements/wind-hit-2.png"),7],
@@ -189,41 +194,107 @@ func prepare_zombie_warning():
  batch.material_override=material
  batches["zombie-warning"]=batch
 var cave_sprites:Script
+var mixed_source:Script
+
+func element_batch(key:String,texture:Texture2D,columns:int,rows:int,frames:int,fps:float,pixel:float,anchors:Image,upright:bool=false,looping:bool=false,opacity:float=1.0,center:Vector3=Vector3.ZERO):
+ var mesh=QuadMesh.new();mesh.size=texture.get_size()/Vector2(columns,rows)*pixel;mesh.center_offset=center
+ var material=ShaderMaterial.new();material.shader=preload("res://assets/materials/army_element.gdshader")
+ var values={"atlas":texture,"anchors":ImageTexture.create_from_image(anchors),"columns":float(columns),"rows":float(rows),"frames":float(frames),"fps":fps,"pixel_size":pixel,"upright":upright,"looping":looping,"opacity":opacity}
+ for field in values:material.set_shader_parameter(field,values[field])
+ mesh.material=material;projectile_batches[key]=make_batch(mesh,"ArmyFX_"+key)
+
+func prepare_elements():
+ ElementTiers.prepare()
+ for kind in ["fire","ice","wind","meteor"]:
+  var ref:String=ElementTiers.element(kind,0).targets[0]
+  var clip:Dictionary=ElementTiers.clip(ref)
+  var anchors=Image.create(int(clip.frames),1,false,Image.FORMAT_RGBAF)
+  for frame in int(clip.frames):
+   var flat=kind=="ice" and frame<4
+   var bounds:Array=clip.frame_bounds[frame]
+   var anchor=float(clip.height)*.5
+   if kind=="fire":anchor=float(clip.frame_bounds[clip.hit_frames[0]][3])-float(clip.height)*.5
+   elif kind=="ice":anchor=((float(bounds[1])+float(bounds[3]))*.5 if flat else float(bounds[3]))-float(clip.height)*.5
+   anchors.set_pixel(frame,0,Color(anchor,1.0 if flat else 0.0,0,0))
+  var pixel=ELEMENT_HEIGHT/float(Elements.BODY_PIXELS.get(kind,140.0))*Elements.VISUAL_SCALE
+  var fps=60.0 if kind=="wind" else 30.0 if kind=="meteor" else float(clip.frames)*1000.0/float(clip.duration)
+  element_batch("element-"+kind,ElementTiers.textures[ref],int(clip.columns),ceili(float(clip.frames)/float(clip.columns)),int(clip.frames),fps,pixel,anchors,kind in ["ice","wind"],kind=="wind",128.0/255.0 if kind=="fire" else 1.0)
+ var center=Image.create(7,1,false,Image.FORMAT_RGBAF);center.fill(Color(0,0,0,0))
+ var wind:Dictionary=ElementTiers.clip(ElementTiers.element("wind",0).targets[0])
+ var wind_center=ELEMENT_HEIGHT/Elements.BODY_PIXELS.wind*float(wind.height)*Elements.VISUAL_SCALE*.5
+ for kind in ["wind","meteor"]:
+  element_batch("element-"+kind+"-trail",Elements.TRAIL,7,1,7,15.0,.02*ELEMENT_HEIGHT/Elements.WIND_REFERENCE_HEIGHT*Elements.VISUAL_SCALE,center,false,true,.5,Vector3.UP*(wind_center if kind=="wind" else ELEMENT_HEIGHT*.4))
+ element_batch("element-wind-hit",Elements.BURSTS[0],7,1,7,30.0,ELEMENT_HEIGHT/131.0*Elements.VISUAL_SCALE,center,false,false,1.0,Vector3.UP*wind_center)
+ var meteor:Dictionary=ElementTiers.clip(ElementTiers.element("meteor",0).targets[0])
+ var bounds:Array=meteor.frame_bounds[mini(9,int(meteor.frames)-1)]
+ var ratio=float(bounds[3]-bounds[1])/140.0
+ element_batch("element-meteor-hit",Elements.BURSTS[0],7,1,7,30.0,ELEMENT_HEIGHT*ratio/131.0*Elements.VISUAL_SCALE,center,false,false,1.0,Vector3.UP*ELEMENT_HEIGHT*ratio*.5*Elements.VISUAL_SCALE)
+ var cast:Dictionary=ElementTiers.clip("110055")
+ var anchors=Image.create(int(cast.frames),1,false,Image.FORMAT_RGBAF)
+ for frame in int(cast.frames):anchors.set_pixel(frame,0,Color(float(cast.frame_bounds[frame][3])-float(cast.height)*.5,0,0,0))
+ element_batch("element-charge",ElementTiers.textures["110055"],int(cast.columns),ceili(float(cast.frames)/float(cast.columns)),int(cast.frames),float(cast.frames)/(2.0/3.0),2.0*ELEMENT_HEIGHT/4.4/127.0*Elements.VISUAL_SCALE,anchors)
+ batches["element-charge"]=projectile_batches["element-charge"];projectile_batches.erase("element-charge")
+ var material:ShaderMaterial=batches["element-charge"].multimesh.mesh.material
+ material.set_shader_parameter("casting",true)
+ var cast_colors:Dictionary=load("res://scripts/qigong_combat.gd").ELEMENT_CHARGE_COLORS
+ material.set_shader_parameter("cast_colors",PackedColorArray(["fire","ice","wind","meteor"].map(func(kind):return cast_colors[kind])))
+
+func element_cast(event:Dictionary):
+ var effect=add_effect("element-charge",event.position,2.0/3.0,1.0,0,event.source_id)
+ if not effect.is_empty():
+  effect.handle=game.army_runtime.handles.get(event.source_id,0);effect.action=event.action_index;effect.element=int(event.amount)
+ var kind:String=["fire","ice","wind","meteor"][int(event.amount)-1]
+ if MoveAudio.ally_nearby(game,event.position):game.sound("cg_"+kind+"_charge",.65,false,{},34)
+
+func element_sound(event:Dictionary):
+ var kind:String=["fire","ice","wind","meteor"][int(event.amount)-1]
+ var cue="cg_"+kind+("_hit" if event.action_index==788 else "_fly" if kind=="wind" else "_fall" if kind=="meteor" else "_rise")
+ if kind=="ice" and event.action_index==788:cue="cg_ice_a" if event.get("source_tick",0)<3 else "cg_ice_b"
+ if MoveAudio.ally_nearby(game,event.position):game.sound(cue,.65,false,{},34)
+
+func spell_ref(ref:String)->String:
+ return cave_sprites.resource_path.get_file()+":"+ref if mixed_source!=null else ref
 func prepare_undersea():
- if batches.has("undersea-afterimage"):return
- var mesh:QuadMesh=Undersea.make_mesh().duplicate()
+ var mesh:QuadMesh=(mixed_source if mixed_source!=null else Undersea).make_mesh().duplicate()
  var material:ShaderMaterial=mesh.material.duplicate()
  material.shader=preload("res://assets/materials/hound_afterimage.gdshader")
  mesh.material=material
- batches["undersea-afterimage"]=make_batch(mesh,"ArmyFX_UnderseaAfterimage",true)
+ if batches.has("undersea-afterimage"):batches["undersea-afterimage"].multimesh.mesh=mesh
+ else:batches["undersea-afterimage"]=make_batch(mesh,"ArmyFX_UnderseaAfterimage",true)
 func prepare_ruby():
  Ruby.prepare_spells()
- boss_spell_clips.merge(Ruby.spell_art.clips);boss_spell_sounds.merge(Ruby.spell_sounds)
+ var clips=Ruby.spell_art.clips.duplicate();var sounds_=Ruby.spell_sounds.duplicate()
  if cave_sprites==Falken:
-  Falken.prepare_spells();boss_spell_clips.merge(Falken.spell_art.clips);boss_spell_sounds.merge(Falken.spell_sounds)
+  Falken.prepare_spells();clips.merge(Falken.spell_art.clips);sounds_.merge(Falken.spell_sounds)
  if cave_sprites==Cursed:
-  CursedSpells.prepare();boss_spell_clips.merge(CursedSpells.manifest.clips);boss_spell_sounds.merge(CursedSpells.sounds)
- for ref in boss_spell_clips:
-  if batches.has("ruby-native-"+ref):continue
-  var clip:Dictionary=boss_spell_clips[ref]
+  CursedSpells.prepare();clips.merge(CursedSpells.manifest.clips);sounds_.merge(CursedSpells.sounds)
+ boss_spell_sounds.merge(sounds_)
+ for ref in clips:
+  var prepared=spell_ref(ref)
+  var clip:Dictionary=clips[ref].duplicate();clip.prepared_sounds=sounds_
+  boss_spell_clips[prepared]=clip
+  if batches.has("ruby-native-"+prepared):continue
   var pixel_size:float=Ruby.KAZ_HEIGHT*1.1/clip.reference_body_pixels if clip.has("reference_body_pixels") else CONTACT_PIXEL_SIZE
   var mesh=QuadMesh.new();mesh.size=Vector2(clip.width,clip.height)*pixel_size
   var material=ShaderMaterial.new();material.shader=preload("res://assets/characters/crossgate/hit_feedback/critical.gdshader")
   material.set_shader_parameter("atlas",CursedSpells.textures[ref] if cave_sprites==Cursed else Falken.spell_textures[ref] if cave_sprites==Falken and Falken.spell_textures.has(ref) else Ruby.spell_textures[ref]);material.set_shader_parameter("frame_count",float(clip.columns))
   material.set_shader_parameter("frame_rows",float(ceili(float(clip.frames)/clip.columns)))
-  mesh.material=material;batches["ruby-native-"+ref]=make_batch(mesh,"ArmyRubyNative_"+ref)
+  mesh.material=material;batches["ruby-native-"+prepared]=make_batch(mesh,"ArmyRubyNative_"+ref)
  if cave_sprites==Cursed:
   for kind in [Roles.GATEKEEPER_HOUND,Roles.SLIME,Roles.CAVE_BEAR]:
    var key="guardian-arrival-"+str(kind)
-   if batches.has(key):continue
+   if batches.has(key) and mixed_source==null:continue
    var mesh:QuadMesh=get_parent().meshes[kind].duplicate()
    var material:ShaderMaterial=mesh.material.duplicate();material.shader=preload("res://assets/materials/hound_afterimage.gdshader")
-   mesh.material=material;batches[key]=make_batch(mesh,"ArmyGuardianArrival_"+str(kind),kind==Roles.SLIME)
+   mesh.material=material
+   if batches.has(key):batches[key].multimesh.mesh=mesh
+   else:batches[key]=make_batch(mesh,"ArmyGuardianArrival_"+str(kind),kind==Roles.SLIME)
 
 func ruby_sheet(ref:String,point:Vector3,owner:int=0,life:float=0.0,delay:float=0.0)->Dictionary:
- var row:Dictionary=boss_spell_clips[ref]
- var duplicate_cue=effects.any(func(e):return e.kind=="ruby-native-"+ref and is_equal_approx(e.age,-delay))
- var effect=add_effect("ruby-native-"+ref,point,life if life>0 else row.duration/1000.0,1.0,0,owner)
+ var prepared=spell_ref(ref)
+ var row:Dictionary=boss_spell_clips[prepared]
+ var duplicate_cue=effects.any(func(e):return e.kind=="ruby-native-"+prepared and is_equal_approx(e.age,-delay))
+ var effect=add_effect("ruby-native-"+prepared,point,life if life>0 else row.duration/1000.0,1.0,0,owner)
  if not effect.is_empty():
   effect.handle=game.army_runtime.handles.get(owner,0) if owner!=0 else 0
   effect.age=-delay;effect.loop=life>row.duration/1000.0
@@ -234,6 +305,10 @@ func ruby_sheet(ref:String,point:Vector3,owner:int=0,life:float=0.0,delay:float=
 
 func ruby_cast(event:Dictionary):
  var action=int(event.action_index)
+ if action in [Ruby.FROST,Ruby.METEOR]:
+  var cast=event.duplicate();cast.amount=2 if action==Ruby.FROST else 4
+  cast.position=game.model.enemies.get(event.source_id,{}).get("pos",event.position)
+  element_cast(cast);return
  var at:Vector3=event.position
  var row=undersea_row(event.source_id)
  if row>=0:at=effect_snapshot.positions[row]
@@ -255,6 +330,10 @@ func ruby_cast(event:Dictionary):
 
 func guardian_cast(event:Dictionary):
  var tech=int(event.amount)
+ if tech/100 in [27,28,29,30]:
+  var cast=event.duplicate();cast.amount={27:4,28:2,29:1,30:3}[tech/100]
+  cast.position=game.model.enemies.get(event.source_id,{}).get("pos",event.position)
+  element_cast(cast);return
  var source:Dictionary=game.model.enemies.get(event.source_id,{})
  game.toast(source.get("enemy_name","守護者")+" · "+CursedSpells.NAMES.get(tech,str(tech)))
  if CursedSpells.physical(tech):return
@@ -267,6 +346,7 @@ func guardian_cast(event:Dictionary):
 
 func guardian_impact(event:Dictionary):
  var tech=int(event.amount)
+ if tech/100 in [27,28,29,30]:return
  var spec=CursedSpells.visual(tech)
  if spec.has("impactSound"):play_sound(event.position,CursedSpells.sounds.get(str(spec.impactSound.id)),.75,35,true)
  if tech not in [2702,2802,2902,3002,2705,2805,2905,3005]:return
@@ -296,7 +376,7 @@ func guardian_affliction(event:Dictionary):
 
 func guardian_magic_seal(event:Dictionary):
  var spec:Dictionary=CursedSpells.manifest.magic_seal
- var key="ruby-native-"+spec.resource
+ var key="ruby-native-"+spell_ref(spec.resource)
  for effect in effects:
   if effect.kind==key:
    effect.life=maxf(effect.life,effect.age+event.amount)
@@ -356,9 +436,18 @@ func present(events:Array,snapshot:Dictionary={}):
    label.hide();label_ages[i]=0;label.remove_meta("guard_cue")
   else:label.position=snapshot.positions[row]+Vector3.UP*float(cue[1])
  for event in events:
+  if mixed_source!=null:
+   cave_sprites=mixed_source
+   var id=int(event.get("target_id",0)) if event.kind=="damage" else int(event.get("source_id",0))
+   if event.kind=="status" and int(event.get("action_index",0)) in [Ruby.HEAL_EFFECT,Ruby.RECOVER_TICK] and int(event.get("target_id",0))!=0:id=int(event.target_id)
+   var native_skin=int(game.model.enemies.get(id,{}).get("skin",-1))
+   if event.kind=="death" and int(event.get("unit_kind",-1))==Roles.SLIME:native_skin=int(event.action_index)
+   if native_skin>=0 and native_skin<mixed_source.records.size():cave_sprites=mixed_source.source(native_skin)
   var serial=int(event.get("serial",0))
   if serial>0 and serial<=last_serial:continue
   last_serial=maxi(last_serial,serial)
+  if event.kind=="status" and int(event.get("action_index",0))==786:element_cast(event);continue
+  if event.kind=="status" and int(event.get("action_index",0)) in [787,788]:element_sound(event);continue
   if event.kind=="status" and event.get("action_index",0)==6010 and int(event.source_id)!=0:
    var skin=-1000000-int(event.source_id)
    var height=Hound.Dimensions.companion_body(skin).size.y if skin>=0 and skin<Pets.COUNT else 3.0
@@ -375,7 +464,7 @@ func present(events:Array,snapshot:Dictionary={}):
     var stream=Slime.sounds.get(cue)
     if cave_sprites!=null:
      var skin:int=game.model.enemies.get(int(event.get("source_id",0)),{}).get("skin",1)
-     stream=cave_sprites.sounds.get("%d:%d"%[skin,cue])
+     stream=(mixed_source if mixed_source!=null else cave_sprites).sounds.get("%d:%d"%[skin,cue])
     play_sound(point,stream,.85,35,false,true)
    continue
   if kind=="status" and event.get("action_index",0)==802:
@@ -402,7 +491,7 @@ func present(events:Array,snapshot:Dictionary={}):
    if type==Roles.BOSS:height=12.0*Roles.BOSS_SCALE
    if type==Roles.SLIME and cave_sprites!=null:
     var row=undersea_row(int(event.source_id))
-    if row>=0:height=float(cave_sprites.motions().variants[effect_snapshot.pose_rows[row]].get("standing_height",height))
+    if row>=0:height=float((mixed_source if mixed_source!=null else cave_sprites).motions().variants[effect_snapshot.pose_rows[row]].get("standing_height",height))
    var record:Dictionary=add_effect("ice-thaw",point,2.0,height,0,int(event.source_id))
    if not record.is_empty():record.handle=event.ticket_id
    continue
@@ -421,11 +510,11 @@ func present(events:Array,snapshot:Dictionary={}):
   if kind=="hound_recall":play_sound(point,Hound.RECALL_SOUND,.9,35,true)
   if kind=="status" and int(event.get("action_index",0))==CursedSpells.ARRIVAL:guardian_arrival(event);continue
   if kind=="status" and int(event.get("action_index",0)) in range(790,796):guardian_affliction(event);continue
-  if type==Roles.CAVE_BEAR and kind=="status":
+  var healed_ally=kind=="status" and (int(event.action_index)==Ruby.HEAL_EFFECT or event.get("amount",0)>0 and int(event.action_index) in [Zombie.HEAL,Ruby.RECOVER_TICK])
+  if type==Roles.CAVE_BEAR and kind=="status" and not healed_ally:
    if int(event.action_index)==499:add_effect("smoke",point+Vector3.UP*.6,.28,1.35)
    else:play_sound(point,Habaru.sounds.get("%d:%d"%[Habaru.VENOA_BEAR_SKIN,int(event.action_index)-500]),.85,35,false,true)
-  var healed_pet=type==Roles.GATEKEEPER_HOUND and kind=="status" and event.get("amount",0)>0 and int(event.action_index) in [Zombie.HEAL,Ruby.RECOVER_TICK,Ruby.HEAL_EFFECT]
-  if type==Roles.GATEKEEPER_HOUND and kind=="status" and not healed_pet:
+  if type==Roles.GATEKEEPER_HOUND and kind=="status" and not healed_ally:
    if int(event.action_index)==499:add_effect("smoke",point+Vector3.UP*.6,.28,1.35)
    elif int(event.action_index)==Habaru.DOUBLE_EDGE:
     if event.amount>0:sure_strike_burst(point,2.6,true,.01)
@@ -436,7 +525,7 @@ func present(events:Array,snapshot:Dictionary={}):
       label.font=ThemeDB.fallback_font
       label.modulate=Color("ffc18b")
    else:play_sound(point,Pets.sounds.get(int(event.action_index)-500),1.5,35,true,true)
-  if (type==Roles.SLIME or healed_pet) and kind=="status":
+  if (type==Roles.SLIME or healed_ally) and kind=="status":
    match int(event.action_index):
     CursedSpells.CAST:
      guardian_cast(event)
@@ -510,7 +599,7 @@ func present(events:Array,snapshot:Dictionary={}):
      ruby_sheet(spec.targets[0] if not spec.is_empty() else "110087",point,event.source_id)
     Ruby.RECOVER_TICK:
      for i in range(effects.size()-1,-1,-1):
-      if effects[i].kind=="ruby-native-110178" and effects[i].owner_id==event.source_id:effects.remove_at(i)
+      if effects[i].kind=="ruby-native-"+spell_ref("110178") and effects[i].owner_id==event.source_id:effects.remove_at(i)
      var recovery=ruby_sheet("110179" if event.source_tick==6602 else "110178",point,event.source_id,event.amount)
      if not recovery.is_empty() and event.source_tick==6602:recovery.half_height=true
     Ruby.WARD_ACTIVE:
@@ -550,11 +639,12 @@ func present(events:Array,snapshot:Dictionary={}):
     Zombie.BLAST, Grave.EARTH_IMPACT:
      add_effect("finale-blast",point+Vector3.UP*.12,.85,1.0)
      play_sound(point,Finale.sounds.earth_impact,1.0,45,true)
+   if healed_ally:continue
    var cue=int(event.action_index)-500
    var stream=Slime.sounds.get(cue)
    if cave_sprites!=null:
     var skin:int=game.model.enemies.get(int(event.get("source_id",0)),{}).get("skin",1)
-    stream=cave_sprites.sounds.get("%d:%d"%[skin,cue])
+    stream=(mixed_source if mixed_source!=null else cave_sprites).sounds.get("%d:%d"%[skin,cue])
    play_sound(point,stream,.85,35,false,true)
   if type==31 and int(event.get("team",0))==1:
    var slot="wc_spin" if kind=="status" and int(event.get("action_index",0))==9 else "wc_mirror_end" if kind=="death" else "wc_slam" if int(event.get("action_index",0))==2 else "wc_attack_%d"%(int(event.get("action_index",0))%2+1)
@@ -596,7 +686,7 @@ func present(events:Array,snapshot:Dictionary={}):
      if effects[i].kind=="zombie-warning" and effects[i].owner_id==event.target_id:effects.remove_at(i)
    if type in [Roles.GATEKEEPER_HOUND,Roles.SLIME,Roles.CAVE_BEAR] and corpse_batches.has(type) and corpses.size()<corpse_capacity:
     var skin=int(event.action_index);var direction:Vector3=event.direction
-    var data=Habaru.motions() if type==Roles.CAVE_BEAR else (cave_sprites if cave_sprites!=null else Slime).motions() if type==Roles.SLIME else Pets.motions()
+    var data=Habaru.motions() if type==Roles.CAVE_BEAR else (mixed_source if mixed_source!=null else cave_sprites if cave_sprites!=null else Slime).motions() if type==Roles.SLIME else Pets.motions()
     corpses.append({"age":0.0,"life":data.variants[skin].fall_duration+.2,"kind":type,"position":point,"yaw":atan2(direction.x,direction.z),"pitch":0.0,"tumble":false,"skin":skin})
    elif type not in [Roles.GATEKEEPER_HOUND,Roles.SLIME,Roles.CAVE_BEAR] and int(event.get("team",0))==0 and Soldier.supports(type) and corpses.size()<corpse_capacity:
     var direction:Vector3=event.get("direction",Vector3.BACK);var yaw=atan2(direction.x,direction.z)
@@ -642,6 +732,8 @@ func present(events:Array,snapshot:Dictionary={}):
   elif kind=="projectile_impact" and int(event.get("action_index",0))==Undersea.QIGONG:
    play_sound(point,preload("res://assets/audio/crossgate/kazi/cgefc04.wav"));add_effect("spark",point,.16,.55)
   elif kind=="projectile_impact" and type not in [Dark.ROLE,Finale.ROLE]:add_effect("spark",point,.16,.55)
+ if mixed_source!=null:cave_sprites=mixed_source
+
 static func prepare_melee_wind()->QuadMesh:
  if melee_wind_mesh==null:
   melee_wind_mesh=QuadMesh.new();melee_wind_mesh.size=Vector2.ONE*2
@@ -867,6 +959,10 @@ func tick(delta:float):
  for i in range(effects.size()-1,-1,-1):
   var before:float=effects[i].age
   effects[i].age+=dt
+  if effects[i].kind=="element-charge":
+   var row=undersea_row(effects[i].owner_id)
+   if row<0 or effect_snapshot.hp[row]<=0 or effect_snapshot.handles[row]!=effects[i].handle or effect_snapshot.render_actions[row]!=effects[i].action:effects.remove_at(i);continue
+   effects[i].age=effect_snapshot.render_time[row]
   if str(effects[i].kind).begins_with("ruby-native-"):
    var effect=effects[i]
    if effect.has("guardian_status") and effect.get("hero",false) and (game.player.hp<=0 or game.player.cursed_afflictions[effect.guardian_status]<=0):effects.remove_at(i);continue
@@ -878,7 +974,7 @@ func tick(delta:float):
    while effect.sound_index<clip.sounds.size() and effect.age>=float(clip.sounds[effect.sound_index].at_ms)/1000.0:
     var point:Vector3=effect.position
     if effect.handle!=0:point=effect_snapshot.positions[undersea_row(effect.owner_id)]
-    play_sound(point,boss_spell_sounds.get(str(int(clip.sounds[effect.sound_index].id))),.75,35,true)
+    play_sound(point,clip.get("prepared_sounds",boss_spell_sounds).get(str(int(clip.sounds[effect.sound_index].id))),.75,35,true)
     effect.sound_index+=1
   if str(effects[i].kind).begins_with("guardian-arrival-"):
    var effect=effects[i];var row=undersea_row(effect.owner_id)
@@ -959,6 +1055,13 @@ func draw_effects():
  var contact_fade=.35 if is_instance_valid(game) and game.settings.get("reduced_flashes",false) else 1.0
  for record in effects:
   var key:String=record.kind
+  if key=="element-charge":
+   var row=undersea_row(record.owner_id)
+   if row<0 or effect_snapshot.handles[row]!=record.handle or effect_snapshot.hp[row]<=0 or effect_snapshot.render_actions[row]!=record.action:continue
+   if not grouped.has(key):grouped[key]=[[],[]]
+   grouped[key][0].append(Transform3D(Basis.IDENTITY,effect_snapshot.positions[row]+Vector3.UP*.04))
+   grouped[key][1].append(Color(effect_snapshot.render_time[row],contact_fade,record.element,0))
+   continue
   if key=="pet-audio":continue
   if record.age<0:continue
   var undersea_cast=key in ["undersea-meditation","undersea-charge"]
@@ -1025,7 +1128,7 @@ func draw_effects():
     var pixel_size:float=Ruby.KAZ_HEIGHT*1.1/clip.reference_body_pixels if clip.has("reference_body_pixels") else CONTACT_PIXEL_SIZE
     var offset=Vector3(float(clip.bounds[0])+clip.width*.5,-float(clip.bounds[1])-clip.height*.5,.07)*pixel_size
     if record.has("guardian_status"):offset.y-=pixel_size
-    if key=="ruby-native-110178" or record.get("half_height",false):foot+=Vector3.UP*Ruby.KAZ_HEIGHT*.55
+    if key=="ruby-native-110178" or key.ends_with(":110178") or record.get("half_height",false):foot+=Vector3.UP*Ruby.KAZ_HEIGHT*.55
     # shortcut: Fit the native cube to the 3D body; recover exact status anchors/repetition with the original scheduler.
     if record.get("confusion",false):foot+=Vector3.UP*Ruby.KAZ_HEIGHT*.6
     var effect_basis=Basis(Vector3.RIGHT,-PI/2) if record.get("ground",false) else contact_basis
@@ -1036,6 +1139,9 @@ func draw_effects():
   if key=="melee-wind":
    poses.append(record.pose);colors.append(Color(t,contact_fade,record.padding,record.arc+record.style*2.0));continue
   var contact_pose=Transform3D(contact_basis,record.position)
+  if key=="staff-teleport":
+   poses.append(Transform3D(contact_basis.scaled(Vector3.ONE*scale_),record.position))
+   colors.append(Color(minf(6,floorf(t*7)),1,0,0));continue
   if record.has("contact_depth") and camera!=null:
    contact_pose=AttackChain.centered_effect_pose(camera,record.position,Vector3.ONE,record.contact_depth)
   if key=="undersea-meditation":

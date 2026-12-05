@@ -1,7 +1,7 @@
 extends "res://tests/forest-shrine/unified_equipment_test.gd"
 
 const Progression=preload("res://scripts/forest/team_progression.gd")
-const EVIDENCE="res://build/Other Files/Asset Toolkit/Skill Cards/"
+const EVIDENCE="res://build/Other Files/Asset Toolkit/Skill Cards/Confirm Buttons/"
 
 func capture(stem:String):
  if DisplayServer.get_name()=="headless":return
@@ -34,8 +34,35 @@ func run():
  check(bag.rarity_bag.is_empty(),"Stat offers do not use skill rarity draws")
  bag.stat_card_bag.assign(["attack"]);bag.roll_offer([],stats)
  check(bag.offer.count("stat/attack")==1,"A draft crossing the bag refill has no duplicate stats")
+ var repeated:Array[String]=["shin/sure-strike","shin/sure-strike|pet/0","kazi/sure-strike|pet/21"]
+ var unique=true;var filled=true;var owners={}
+ for seed_ in 64:
+  bag.rng.seed=seed_
+  bag.rarity_bag.assign([0,1,2])
+  bag.roll_offer(repeated,stats)
+  unique=unique and bag.offer.filter(func(id):return not id.begins_with("stat/")).size()==1
+  filled=filled and bag.offer.size()==3 and bag.offer_rarities.slice(1)==[-1,-1] and bag.rarity_bag.size()==2
+  bag.roll_offer(repeated.slice(1))
+  unique=unique and bag.offer.size()==1
+  owners[bag.offer[0]]=true
+ check(unique,"The same skill and its aliases appear once across the hero and pets, even without stat fillers")
+ check(filled,"Duplicate skill slots become stat choices without consuming extra rarity draws")
+ check(owners.size()==2,"Either companion can receive the skill card in later drafts")
+ bag.survival_card_upgrades=true
+ repeated.append_array(["mana:shin/sure-strike","cooldown:shin/sure-strike","explosion:shin/sure-strike"])
+ unique=true
+ for seed_ in 64:
+  bag.rng.seed=seed_
+  bag.roll_offer(repeated,stats)
+  unique=unique and bag.offer.size()==3 and bag.offer.filter(func(id):return not id.begins_with("stat/")).size()==1
+ check(unique,"Different upgrade kinds cannot repeat the same skill in Survival")
+ bag.reset()
+ bag.roll_offer(["shin/sure-strike","shin/sure-strike|pet/0","kazi/fire","shin/combo"])
+ var families=bag.offer.map(func(id):return Skills.Levels.family(Progression.skill_upgrade_id(id)))
+ check(bag.offer.size()==3 and families.all(func(family):return families.count(family)==1),"Three different eligible skills still fill a draft without stats")
 
  root.size=Vector2i(1280,800)
+ root.set_flag(Window.FLAG_NO_FOCUS,true)
  var config=ConfigFile.new()
  config.set_value("settings","forest_level_up_cards",false)
  config.set_value("settings","volume",.37)
@@ -60,6 +87,17 @@ func run():
  var base_attack=Skills.basic_damage({},p)
  var saved=FileAccess.get_sha256(cfg)
  await capture("stat-cards-1280x800")
+ var waiting=progression.offer.duplicate()
+ picker.ready_at=0
+ for surface in [picker.cards[0],picker.cards[0].find_child("Icon",true,false),picker.cards[0].find_child("Title",true,false),picker.cards[1],picker.heading]:
+  await click(surface)
+ check(paused and progression.pending()==1 and progression.offer==waiting and Skills.basic_damage({},p)==base_attack,"Clicking card bodies, icons, text and the surrounding overlay cannot choose an upgrade")
+ var press=InputEventMouseButton.new();press.device=104;press.button_index=MOUSE_BUTTON_LEFT;press.pressed=true
+ press.position=picker.cards[0].find_child("Icon",true,false).get_global_rect().get_center();root.push_input(press,true)
+ var release=press.duplicate();release.pressed=false;release.position=picker.buttons[0].get_global_rect().get_center();root.push_input(release,true);await frames()
+ check(progression.offer==waiting,"A click started outside the check cannot confirm on release over it")
+ picker.ready_at=Time.get_ticks_msec()+10000;await click(picker.buttons[0])
+ check(progression.offer==waiting,"The opening click guard also protects the small confirmation button")
  picker.ready_at=0;await click(picker.buttons[0])
  check(Skills.basic_damage({},p)==base_attack+30 and not paused,"Choosing Attack Damage adds flat weapon damage and resumes combat")
  p.active_ability.start_basic_attack(Vector3.FORWARD)
@@ -77,7 +115,7 @@ func run():
  var id:String=progression.offer[0]
  var gain:int=Progression.CARD_LEVELS[progression.offer_rarities[0]]
  saved=FileAccess.get_sha256(cfg)
- check(picker.buttons[0].find_child("Category",true,false).text=="1" and picker.buttons[0].find_child("Description",true,false)==null and picker.buttons[0].find_child("Rarity",true,false)==null,"Player cards omit the name, rarity text and description")
+ check(picker.cards[0].find_child("Category",true,false).text=="1" and picker.cards[0].find_child("Description",true,false)==null and picker.cards[0].find_child("Rarity",true,false)==null,"Player cards omit the name, rarity text and description")
  picker.ready_at=0;await click(picker.buttons[0])
  check(Skills.level_for(p,id)==1+gain and progression.stat_points==2 and not paused,"A real card click raises the skill and resumes without spending stat points")
  check(saved==FileAccess.get_sha256(cfg),"Skill rewards do not rewrite saved settings or loadouts")
@@ -95,27 +133,31 @@ func run():
  progression.stat_card_bag.assign(["critical_chance"])
  game.award_team_kill((48+64)*10);game._process(0);await frames()
  picker=game.team_upgrade_picker
- var label_:Label=picker.buttons[0].find_child("Level",true,false)
+ var label_:Label=picker.cards[0].find_child("Level",true,false)
  check(progression.offer[0]=="kazi/qigong" and label_.text=="Lv 25 → 30" and progression.offer_rarities==[2,0,-1],"Mixed draft shows the exact Diamond skill level alongside a pet and a stat card")
  check(progression.offer[1].contains("|") and progression.offer[2].begins_with("stat/"),"The draft reserves one choice for stats when both hero and pet skills are eligible")
- check(is_same(picker.buttons[0].get_theme_stylebox("normal").texture,picker.PreparationSkin.PANEL),"Skill cards use the Cross Gate ivory frame")
- check(picker.buttons[0].get_theme_stylebox("focus") is StyleBoxEmpty and picker.buttons[0].get_theme_stylebox("normal")==picker.buttons[0].get_theme_stylebox("hover") and picker.buttons[0].get_node_or_null("Shine")==null,"Focus and hover use the same ivory frame artwork with no extra outline")
+ check(is_same(picker.cards[0].get_theme_stylebox("panel").texture,picker.PreparationSkin.PANEL),"Skill cards use the Cross Gate ivory frame")
+ check(picker.cards[0].mouse_filter==Control.MOUSE_FILTER_IGNORE and is_same(picker.buttons[0].get_theme_stylebox("normal").texture,picker.PreparationSkin.BUTTON),"Only the small check button is interactive and uses the existing Cross Gate button art")
  for dimensions in [Vector2i(1280,800),Vector2i(960,640)]:
   root.size=dimensions;await frames(8)
   check(root.get_visible_rect().encloses(picker.panel.get_global_rect()),"Cards fit at %s"%str(dimensions))
-  var category_y:float=picker.buttons[0].find_child("Category",true,false).get_global_rect().position.y
-  check(picker.buttons.all(func(button):return is_equal_approx(button.find_child("Category",true,false).get_global_rect().position.y,category_y)),"Skill and stat card badges align")
+  var category_y:float=picker.cards[0].find_child("Category",true,false).get_global_rect().position.y
+  check(picker.cards.all(func(card):return is_equal_approx(card.find_child("Category",true,false).get_global_rect().position.y,category_y)),"Skill and stat card badges align")
+  check(picker.buttons.all(func(button):return button.get_global_rect().size.x<=48 and button.get_global_rect().size.y<=44 and picker.cards[picker.buttons.find(button)].get_global_rect().encloses(button.get_global_rect())),"Confirmation buttons stay small and inside their cards at %s"%str(dimensions))
   await capture("mixed-cards-%dx%d"%[dimensions.x,dimensions.y])
  var wave_time:float=game.model.waves.wave_clock;var level_:int=progression.choice_level()
  game._physics_process(1.0)
  check(game.model.waves.wave_clock==wave_time,"Wave time stays paused while choosing")
  picker.ready_at=0;key(KEY_1);await frames()
  check(Skills.level_for(p,"kazi/qigong")==30 and progression.stat_points==4 and paused and progression.pending()==1,"Diamond honors the cap and the queued next level keeps the game paused")
+ await click(picker.buttons[0])
+ check(progression.pending()==1,"An immediate second click cannot consume the queued next upgrade")
  check(not game.choose_team_upgrade("kazi/qigong",level_) and not progression.offer.has("kazi/qigong"),"A capped skill leaves the draft and a stale selection cannot apply again")
  id=progression.offer[0]
  var chosen_pet=id.get_slice("|",1);var other_pet=green if chosen_pet==ember else ember
  gain=Progression.CARD_LEVELS[progression.offer_rarities[0]]
- check(progression.offer[1].contains("|") and progression.offer[1]!=id,"Each companion keeps its own choice even with the same spell")
+ check(progression.offer.slice(1).all(func(target):return target.begins_with("stat/")),"Companions sharing a spell offer it once alongside two different stat choices")
+ await capture("shared-pet-skill-once")
  picker.ready_at=0;picker.select(3)
  check(progression.pending()==1,"An unused keyboard slot cannot consume a queued choice")
  await click(picker.buttons[0])

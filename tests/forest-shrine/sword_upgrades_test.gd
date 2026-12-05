@@ -2,6 +2,7 @@ extends "res://tests/forest-shrine/chest_swords_test.gd"
 const UPGRADE_OUT="res://build/Other Files/Asset Toolkit/Chest Swords/Upgrades/"
 
 func _initialize():
+ cfg="/tmp/crossgate-sword-upgrades-%d.cfg"%OS.get_process_id()
  create_timer(240).timeout.connect(func():printerr("SWORD_UPGRADES_TIMEOUT");quit(1))
  run.call_deferred()
 
@@ -64,7 +65,7 @@ func run():
  equip_sword("weapon:SW101");reset_case();spawn(Vector3(0,0,-2));sword_swing()
  check(swing_starts==2 and p.accessory_bonuses.attack==336,"Upgraded SW101 retains two normal attacks")
  equip_sword("weapon:SW082");reset_case();spawn(Vector3(0,0,-2));sword_swing()
- check(p.accessory_bonuses.attack==456 and not shots.is_empty() and shots.all(func(shot):return shot.attack_ticket.skill_level==7),"Upgraded SW082 raises physical ATK while retaining level 7 Fire")
+ check(p.accessory_bonuses.attack==456 and not shots.is_empty() and shots.all(func(shot):return shot.attack_ticket.skill_level==10),"Upgraded SW082 raises physical ATK while retaining level 10 Fire")
  resolve_shots()
  reset_case();equip_sword("weapon:SW052")
  check(p.spell_loadout.equip(37,"special_5","blademaster/mirror-image"),"Equip existing native copy skill")
